@@ -3,7 +3,7 @@
 // Állapotok: verified (bolti adat, dátummal) · estimated (DREAMR becslés / szemléltető) · missing (nincs adat).
 // Elv: méret csak akkor „verified”, ha a bolt egyértelműen közli; a tervbeli alapterület csak akkor, ha egyezik vele.
 import { readFile, writeFile } from 'node:fs/promises';
-import { fetchWithRetry, evaluate, ldProducts, STATUS } from './store-pages.mjs';
+import { fetchWithRetry, evaluate, ldProducts, STATUS, storeDims } from './store-pages.mjs';
 
 const TODAY = new Date().toISOString().slice(0, 10);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -11,23 +11,6 @@ const text = html => html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<s
   .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 const cm = s => { const m = String(s ?? '').replace(',', '.').match(/(\d+(?:\.\d+)?)\s*cm/); return m ? Math.round(+m[1]) : null; };
 const V = (value, url, extra = {}) => ({ value, status: 'verified', source: url, checkedAt: TODAY, ...extra });
-
-// --- bolti méretek (szó szerint) ---
-function storeDims(store, page, product) {
-  if (store === 'ikea') {
-    const d = { width: cm(product.width), depth: cm(product.depth), height: cm(product.height), length: cm(product.length), diameter: cm(product.diameter) };
-    return Object.values(d).some(x => x != null) ? d : null;
-  }
-  const t = text(page.html);
-  const m = t.match(/Részletes Adatok[\s\S]*?Méret\s+([\s\S]{0,160})/); if (!m) return null;
-  const s = m[1];
-  const g = re => { const x = s.match(re); return x ? +x[1] : null; };
-  const d = { width: g(/Szélesség:\s*(\d+)/) ?? g(/\bSZ\s*(\d+)/), depth: g(/Mélység:\s*(\d+)/), height: g(/Magasság:\s*(\d+)/) ?? g(/\bMA\s*(\d+)/),
-    length: g(/Hosszúság:\s*(?:\d+\/)*(\d+)/) ?? g(/\bH\s*(\d+)/), diameter: g(/Átmérő:\s*(\d+)/) };
-  const ext = s.match(/Hosszúság:\s*(\d+(?:\/\d+)+)\s*cm/);           // bővíthető asztal: „38/100/163”
-  if (ext) { const parts = ext[1].split('/').map(Number); d.lengthClosed = parts.length > 2 ? parts[1] : parts[0]; d.length = Math.max(...parts); }
-  return Object.values(d).some(x => x != null) ? d : null;
-}
 
 // --- csomagolás (IKEA: „Csomagolás N × … Szélesség: Magasság: Hosszúság: Súly:”) ---
 function packages(store, page) {

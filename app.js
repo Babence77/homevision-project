@@ -333,6 +333,9 @@
     privDeleteH:'Delete',privDelete:'Delete all DREAMR data from this browser with one click ({n} entries). Download a backup in “My home” first if you want to keep your rooms.',
     privDeleteBtn:'Delete my local data',privDeleteConfirm:'Delete all DREAMR data from this browser? Saved rooms are deleted too, and this cannot be undone.'
   });
+  // ---- 9. szakasz szövegei (T05: lejárt akció) ----
+  Object.assign(T.hu,{pcSaleExpired:'Az akció {until} után lejárt — az ár változhatott, a boltban ellenőrizd. Utoljára ellenőrizve:'});
+  Object.assign(T.en,{pcSaleExpired:'The sale ended after {until} — the price may have changed, verify at the store. Last checked:'});
   const t=k=>T[state.lang][k];
   const M=window.DRMotion;
   const catName=id=>!META[id]?id:state.lang==='hu'?META[id].cat:(CAT.categories[id].label.en||META[id].cat);
@@ -559,9 +562,12 @@
     if(!priceDataLoaded) return {kind:'loading'};
     if(c&&c.status==='gone') return {kind:'gone',c};
     if(!c||!c.checkedAt) return {kind:'unverified',c,blocked:!!(c&&c.status==='blocked')};
+    // T05: ha a mentett akciós ár érvényessége lejárt (pl. kimaradt a napi frissítés), az ár nem tekinthető frissnek
+    if(c.listPrice&&c.saleUntil&&c.saleUntil<todayYMD()) return {kind:'stale',c,saleExpired:true};
     const age=(Date.now()-Date.parse(c.checkedAt))/36e5;
     return {kind:age>FRESH_HOURS?'stale':'fresh',c,failedSince:c.status!=='ok'};
   }
+  function todayYMD(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
   const isUncertain=it=>['stale','unverified','gone'].includes(priceState(it).kind);
   const fmtWhen=iso=>new Date(iso).toLocaleString(state.lang==='hu'?'hu-HU':'en-GB',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
   const fmtDay=ymd=>new Date(ymd+'T12:00:00Z').toLocaleDateString(state.lang==='hu'?'hu-HU':'en-GB',{month:'short',day:'numeric'}).replace(/\.$/,'');
@@ -608,7 +614,7 @@
     const sale=c.listPrice&&c.saleUntil&&s.kind==='fresh'?` · <span class="price-sale">${t('pcSale').replace('{price}',fmt(c.listPrice)).replace('{until}',fmtDay(c.saleUntil))}</span>`:'';
     const store=c.availability==='InStoreOnly'?` · ${t('pcStoreOnly')}`:'';
     if(s.kind==='fresh') return `<div class="price-check is-fresh">${t('pcChecked')} ${fmtWhen(c.checkedAt)}${sale}${store}</div>`;
-    if(s.kind==='stale') return `<div class="price-check is-stale" role="note">${t('pcStale')} ${fmtWhen(c.checkedAt)}</div>`;
+    if(s.kind==='stale') return `<div class="price-check is-stale" role="note">${s.saleExpired?t('pcSaleExpired').replace('{until}',fmtDay(c.saleUntil)):t('pcStale')} ${fmtWhen(c.checkedAt)}</div>`;
     if(s.kind==='unverified') return `<div class="price-check is-unverified" role="note">${s.blocked?t('pcBlocked'):t('pcUnverified')}</div>`;
     return '';
   }
@@ -1076,6 +1082,8 @@
     const fk=focusKey();
     renderCore();
     sizeCheck(); renderGuide(); updateNudge(); if(typeof priceLoadNote==='function') priceLoadNote();
+    // T04: mérési pont — az első teljes kirajzolás (a tervező használható); a böngésző teljesítménymérője olvassa
+    if(!render.marked){ render.marked=true; try{ performance.mark('dreamr-ready'); }catch(e){} }
     if(fk&&(!document.activeElement||document.activeElement===document.body||!document.activeElement.isConnected)){ const el=document.querySelector(fk); if(el) el.focus({preventScroll:true}); }
     // U05: piszkozat mentése (a bevitt adatok újratöltés után is megmaradnak)
     if(!document.body.classList.contains('welcome-mode')&&!window.__dreamrWiping){ clearTimeout(draftTimer); draftTimer=setTimeout(()=>{ if(window.__dreamrWiping) return; try{ localStorage.setItem(DRAFT_KEY,JSON.stringify(currentConfig())); }catch(e){} },400); }
@@ -1375,7 +1383,19 @@
     cv.addEventListener('wheel',e=>{ e.preventDefault(); radius=Math.max(1.6,Math.min(45,radius+e.deltaY*0.01)); draw(); },{passive:false});
     R3={stop:()=>{}}; draw();
   }
-  document.getElementById('view3dBtn').addEventListener('click',open3D);
+  // T04: a 3D-könyvtár (three.js, ~290 KB tömörítve) csak a 3D-nézethez kell — nem a kezdőoldal betöltésekor
+  // töltődik, hanem amikor a felhasználó a gomb felé indul (rámutatás, fókusz, érintés) vagy rákattint.
+  // Ha nem tölthető be (pl. nincs internet), a beépített egyszerű 3D-nézet fut.
+  let lib3D=null;
+  function load3D(){
+    if(window.HV3D) return Promise.resolve(true);
+    if(!lib3D) lib3D=import('./viewer3d.js?v=dreamr-v10').then(()=>!!window.HV3D).catch(e=>{ console.warn('DREAMR 3D:',e); lib3D=null; return false; });
+    return lib3D;
+  }
+  const v3b=document.getElementById('view3dBtn');
+  ['pointerenter','focus','touchstart'].forEach(ev=>v3b.addEventListener(ev,()=>{ load3D(); },{once:true,passive:true}));
+  v3b.addEventListener('click',()=>{ if(v3b.getAttribute('aria-busy')==='true') return; v3b.setAttribute('aria-busy','true');
+    load3D().then(()=>{ v3b.removeAttribute('aria-busy'); open3D(); }); });
 
   // ---- HÁZAM (mentett szobák) ----
   const LSKEY='homevision_house_v1';
@@ -1432,7 +1452,7 @@
   function loadRoom(r){
     // S06: a terv (link, mentés) előbb a tisztítón megy át — ismeretlen mező és érték nem jut tovább
     let c; try{ c=CAT.sanitizePlan(r.config,PLAN_OPTS); }catch(e){ console.warn('DREAMR terv:',e); restoreNotes=[{code:'brokenLink'}]; render(); return false; }
-    r={...r,priceSnap:r.priceSnap?(()=>{ try{ return CAT.sanitizePlan({room:c.room,style:c.style,snap:r.priceSnap},PLAN_OPTS).snap; }catch(e){ return null; } })():null}; document.getElementById('len').value=c.len; document.getElementById('wid').value=c.wid; document.getElementById('hei').value=c.hei; state.room=c.room; state.style=c.style; state.color=c.color; state.budget=c.budget; state.tvPlacement=c.tvPlacement==='wall'?'wall':'stand'; state.quantity=JSON.parse(JSON.stringify(c.quantity||{})); state.itemColors=JSON.parse(JSON.stringify(c.itemColors||{})); document.getElementById('budgetNum').value=c.budget; document.getElementById('budgetRange').value=Math.min(Math.max(c.budget,100000),1200000); const mig=migrateConfig(c); restoreNotes=mig.notes; state.sel=JSON.parse(JSON.stringify(mig.config.sel)); state.replaced=JSON.parse(JSON.stringify(c.replaced||{})); if(c.fulfillment==='pickup'||c.fulfillment==='delivery') state.fulfillment=c.fulfillment; state.zone=c.zone==='A'||c.zone==='B'?c.zone:state.zone; state.compareSnap=r.priceSnap||c.snap||null; state.off=new Set(c.off||[]); state.pos=JSON.parse(JSON.stringify(c.pos||{}));
+    r={...r,priceSnap:r.priceSnap?(()=>{ try{ return CAT.sanitizePlan({room:c.room,style:c.style,snap:r.priceSnap},PLAN_OPTS).snap; }catch(e){ return null; } })():null}; document.getElementById('len').value=c.len; document.getElementById('wid').value=c.wid; document.getElementById('hei').value=c.hei; state.room=c.room; state.style=c.style; state.color=c.color; state.budget=c.budget; state.tvPlacement=c.tvPlacement==='wall'?'wall':'stand'; state.quantity=JSON.parse(JSON.stringify(c.quantity||{})); state.itemColors=JSON.parse(JSON.stringify(c.itemColors||{})); document.getElementById('budgetNum').value=c.budget; document.getElementById('budgetRange').value=Math.min(Math.max(c.budget,100000),1200000); const mig=migrateConfig(c); restoreNotes=mig.notes; state.sel=JSON.parse(JSON.stringify(mig.config.sel)); state.replaced=JSON.parse(JSON.stringify(c.replaced||{})); if(c.fulfillment==='pickup'||c.fulfillment==='delivery') state.fulfillment=c.fulfillment; state.zone=c.zone==='A'||c.zone==='B'?c.zone:state.zone; state.compareSnap=r.priceSnap||c.snap||null; state.off=new Set(c.off||[]); state.stores=new Set(c.stores&&c.stores.length?c.stores.filter(s=>STORES.includes(s)):STORES); if(!state.stores.size) state.stores=new Set(STORES); state.pos=JSON.parse(JSON.stringify(c.pos||{}));
     // 5. szakasz (opcionális mezők — régebbi mentésben hiányoznak, akkor alapérték)
     state.rot=JSON.parse(JSON.stringify(c.rot||{})); state.locked=new Set(c.locked||[]); state.door={...LY.DOOR_DEFAULT,...(c.door||{})}; state.picked=JSON.parse(JSON.stringify(c.picked||{})); state.budgetLog=null; state.selBlock=null;
     closeHouse(); render(); }
@@ -1520,7 +1540,7 @@
     const sel=JSON.parse(JSON.stringify(state.sel));
     getSlots().forEach(slot=>{ const i=selIndex(slot.id); if(i>=0) sel[keyOf(slot.id)]=slot.options[i].vid; });
     return {format:'dreamr-plan/2',room:state.room,style:state.style,len:len(),wid:wid(),hei:hei(),color:state.color,budget:state.budget,tvPlacement:state.tvPlacement,
-      fulfillment:state.fulfillment,zone:state.zone,
+      fulfillment:state.fulfillment,zone:state.zone,stores:STORES.filter(s=>state.stores.has(s)),
       quantity:{...state.quantity},itemColors:{...state.itemColors},sel,replaced:JSON.parse(JSON.stringify(state.replaced)),off:[...state.off],pos:JSON.parse(JSON.stringify(state.pos)),
       rot:JSON.parse(JSON.stringify(state.rot)),locked:[...state.locked],door:{...state.door},picked:JSON.parse(JSON.stringify(state.picked))};
   }

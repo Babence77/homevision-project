@@ -163,3 +163,24 @@ export function offerPrice(offer, now = new Date()) {
   return { price, listPrice: valid(listPrice) && listPrice > price ? listPrice : null, saleUntil: active[0].validThrough ? String(active[0].validThrough).slice(0, 10) : null };
 }
 const valid = p => Number.isInteger(p) && p > 0 && p <= 20000000;
+
+// --- bolti méretek (szó szerint; a katalógus-kitöltő és a végső mintavétel közösen használja) ---
+export const pageText = html => html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')
+  .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+const cmOf = s => { const m = String(s ?? '').replace(',', '.').match(/(\d+(?:\.\d+)?)\s*cm/); return m ? Math.round(+m[1]) : null; };
+export function storeDims(store, page, product) {
+  if (store === 'ikea') {
+    const d = { width: cmOf(product.width), depth: cmOf(product.depth), height: cmOf(product.height), length: cmOf(product.length), diameter: cmOf(product.diameter) };
+    return Object.values(d).some(x => x != null) ? d : null;
+  }
+  const t = pageText(page.html);
+  const m = t.match(/Részletes Adatok[\s\S]*?Méret\s+([\s\S]{0,160})/); if (!m) return null;
+  const s = m[1];
+  const g = re => { const x = s.match(re); return x ? +x[1] : null; };
+  const d = { width: g(/Szélesség:\s*(\d+)/) ?? g(/\bSZ\s*(\d+)/), depth: g(/Mélység:\s*(\d+)/), height: g(/Magasság:\s*(\d+)/) ?? g(/\bMA\s*(\d+)/),
+    length: g(/Hosszúság:\s*(?:\d+\/)*(\d+)/) ?? g(/\bH\s*(\d+)/), diameter: g(/Átmérő:\s*(\d+)/) };
+  const ext = s.match(/Hosszúság:\s*(\d+(?:\/\d+)+)\s*cm/);           // bővíthető asztal: „38/100/163”
+  if (ext) { const parts = ext[1].split('/').map(Number); d.lengthClosed = parts.length > 2 ? parts[1] : parts[0]; d.length = Math.max(...parts); }
+  return Object.values(d).some(x => x != null) ? d : null;
+}
+
