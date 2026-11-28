@@ -515,3 +515,16 @@ input[aria-invalid="true"]{border-color:var(--bad)!important;box-shadow:0 0 0 3p
   #printArea tr{page-break-inside:avoid;}
   #printArea a{text-decoration:underline;}
 }
+
+/* ---- 7. szakasz: adatkezelés és mentés ---- */
+.save-state{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:var(--good-soft);color:var(--good);font-size:12.5px;}
+.save-state.is-error{background:var(--bad-soft);color:var(--bad);}
+.backup-row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--dream-line);font-size:12.5px;}
+.backup-row .linkbtn{cursor:pointer;}
+.backup-row .linkbtn[disabled]{opacity:.5;cursor:default;}
+.privacy-box h4{margin:14px 0 4px;font:700 13px var(--sans);color:var(--dream-ink);}
+.privacy-box p,.privacy-box li{font-size:13px;line-height:1.55;color:var(--dream-muted);}
+.privacy-box ul{margin:4px 0;padding-left:18px;}
+.slbtns .pr.danger{background:var(--bad);color:#fff;}
+.welcome-privacy{margin-top:6px;font-size:12px;}
+.foot .linkbtn{font-size:12px;}

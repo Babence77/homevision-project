@@ -28,10 +28,15 @@
     {id:'terra',name:"Terrakotta",hex:"#cf9077"},{id:'char',name:"Antracit",hex:"#6b7178"}
   ];
   const STORE_LABEL={ikea:'IKEA',jysk:'JYSK',momax:'MÖMAX',mobelix:'MÖBELIX',kondela:'KONDELA',bonami:'BONAMI'};
-  const escapeHtml=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const escapeHtml=value=>String(value==null?'':value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // S06: külső (bolti, feedből jövő, mentett) link csak https lehet — javascript:, data: és társai nem
+  const safeUrl=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/i.test(u)?u:'#';
+  const HEX6=/^#[0-9a-fA-F]{6}$/;
+  // 7–8. szakasz: az első kiadás fiók, felhőmentés és AI nélkül indul (cloud.js: DRFeatures)
+  const FEATURES=window.DRFeatures||{cloud:false,ai:false};
   function productPhoto(it){
     // C05: a kép a katalógusból jön (a termék saját bolti oldaláról, elérhetőség-ellenőrzéssel); hiányzó vagy elérhetetlen kép helyett érthető jelzés
-    const im=it.variant&&it.variant.image, image=im&&im.url&&(im.status==='verified'||im.status==='unchecked')?im.url:null, label=t('imgMissing');
+    const im=it.variant&&it.variant.image, image=im&&im.url&&(im.status==='verified'||im.status==='unchecked')&&safeUrl(im.url)!=='#'?im.url:null, label=t('imgMissing');
     return `<figure class="product-photo">${image?`<img src="${escapeHtml(image)}" alt="${escapeHtml(t('photoAlt').replace('{name}',it.name))}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}<span class="photo-fallback" ${image?'hidden':''}>${it.icon}<small>${label}</small></span><span class="photo-store-logo ${it.store}">${STORE_LABEL[it.store]||String(it.store).toUpperCase()}</span>${image?`<figcaption class="photo-src">${t('photoStore')}</figcaption>`:''}</figure>`;
   }
   // 4. szakasz: a boltok listája a katalógusból jön — új partner felvételéhez nem kell kódot módosítani
@@ -293,6 +298,41 @@
     shareOffline:'The library needed for sharing did not load (offline?). Connect and reload the page — your plan stays on this device meanwhile.',
     priceLoadFail:'Live prices could not be loaded — showing catalogue prices marked “not verified”.',priceRetry:'Try again'
   });
+  // ---- 7–8. szakasz szövegei (adatkezelés, mentés; I01: az AI nem része az első kiadásnak) ----
+  Object.assign(T.hu,{
+    heroKicker:'Lakberendezés · valódi termékek',tvChoiceText:'Az alaprajz és a 3D is ehhez igazodik — később is átállítható.',
+    precisionNote:'Ellenőrizve: falak (6 cm), bútorok átfedése, az ajtó nyitási területe, a belmagasság (ahol a magasság ismert) és a falra szerelés. Csak jelezve: szék kihúzása, szekrény- és fióknyitás (szaggatott sáv). Nincs ellenőrizve: ablak, radiátor, konnektor, közlekedési útvonal a szobán át.',
+    authUnavailable:'Fiók nélkül használható: a terveid ezen az eszközön maradnak, linkkel megoszthatók, és biztonsági mentésként letölthetők.',
+    houseNameAria:'A szoba neve',houseLocalNote:'A mentett szobák ebben a böngészőben, ezen az eszközön vannak. Másik eszközre biztonsági mentéssel (fájl) vagy megosztott linkkel viheted át.',
+    saveOkLocal:'✓ Mentve ezen az eszközön ({t}).',saveFailLocal:'⚠ A mentés ezen az eszközön nem sikerült (pl. privát böngészés vagy megtelt tárhely). Töltsd le biztonsági mentésként, mielőtt bezárod az oldalt.',
+    backupExport:'⤓ Biztonsági mentés letöltése',backupImport:'⤒ Visszatöltés fájlból',backupImported:'Visszatöltve: {n} szoba ({skip} már megvolt vagy hibás volt).',backupBad:'Ez a fájl nem DREAMR-mentés, vagy sérült.',backupTooBig:'A fájl túl nagy (legfeljebb 5 MB).',
+    footPrivacy:'Adatkezelés és helyi adatok',
+    privTitle:'Adatkezelés és helyi adatok',privLead:'Röviden, hogyan működik most a DREAMR: nincs fiók, nincs mérés, a terveid nálad maradnak.',
+    privLocalH:'Ezen az eszközön',privLocal:'A böngésző helyi tárában: a „Házam” mentett szobái, a legutóbbi terv piszkozata, az útmutató állapota és a beállítások (téma, szállítási mód, díjzóna). Ezek nem kerülnek szerverre.',
+    privShareH:'Megosztott link',privShare:'A terv a link # utáni részében utazik — ezt a böngésző nem küldi el a szervernek. Benne van a szoba, a méret, a választott termékek, az elrendezés és a keret; neved, e-mail-címed nincs benne. Aki megkapja a linket, látja a tervet.',
+    privThirdH:'Külső szolgáltatók (az oldal betöltésekor technikai adatot, pl. IP-címet kapnak)',
+    privGh:'GitHub Pages — a weboldal kiszolgálása.',privFonts:'Google Fonts — a betűtípusok.',privCdn:'jsDelivr — a 3D-nézet és a link-tömörítés programkönyvtárai.',privStores:'IKEA, JYSK, Mömax, Möbelix — a termékfotók megjelenítésekor (hivatkozó cím nélkül), és ha a bolt oldalára kattintasz.',
+    privNoneH:'Amit nem csinálunk',privNone:'Nincs fiók, nincs látogatottság-mérés, nincs hirdetési süti, és nem küldünk képet AI-szolgáltatónak.',
+    privDeleteH:'Törlés',privDelete:'Egy kattintással törölheted a DREAMR összes adatát ebből a böngészőből ({n} tétel). Előtte érdemes biztonsági mentést letölteni a „Házam” ablakban.',
+    privDeleteBtn:'Helyi adataim törlése',privDeleteConfirm:'Biztosan törlöd a DREAMR összes adatát ebből a böngészőből? A mentett szobák is törlődnek, és ez nem vonható vissza.'
+  });
+  Object.assign(T.en,{
+    heroKicker:'Interior design · real products',tvChoiceText:'The plan and 3D view follow this — you can change it later.',
+    precisionNote:'Checked: walls (6 cm), overlapping furniture, the door swing area, ceiling height (where the height is known) and wall mounting. Only flagged: pulling out chairs, opening cabinets and drawers (dashed band). Not checked: windows, radiators, sockets, walkways through the room.',
+    authUnavailable:'No account needed: your plans stay on this device, can be shared by link and downloaded as a backup.',
+    houseNameAria:'Room name',houseLocalNote:'Saved rooms live in this browser on this device. Move them to another device with a backup file or a share link.',
+    saveOkLocal:'✓ Saved on this device ({t}).',saveFailLocal:'⚠ Saving on this device failed (e.g. private browsing or storage full). Download a backup before you close the page.',
+    backupExport:'⤓ Download backup',backupImport:'⤒ Restore from file',backupImported:'Restored: {n} rooms ({skip} already present or invalid).',backupBad:'This file is not a DREAMR backup, or it is damaged.',backupTooBig:'The file is too large (5 MB max).',
+    footPrivacy:'Privacy and local data',
+    privTitle:'Privacy and local data',privLead:'In short, how DREAMR works now: no account, no tracking, your plans stay with you.',
+    privLocalH:'On this device',privLocal:'In the browser’s local storage: rooms saved in “My home”, the draft of your last plan, the guide progress and settings (theme, delivery mode, fee zone). None of this is sent to a server.',
+    privShareH:'Share link',privShare:'The plan travels in the part of the link after # — browsers do not send it to the server. It holds the room, size, chosen products, layout and budget; no name or e-mail. Anyone with the link can see the plan.',
+    privThirdH:'Third parties (they receive technical data such as your IP address when the page loads)',
+    privGh:'GitHub Pages — hosts the website.',privFonts:'Google Fonts — the typefaces.',privCdn:'jsDelivr — libraries for the 3D view and link compression.',privStores:'IKEA, JYSK, Mömax, Möbelix — when product photos are shown (without referrer) and when you click through to the store.',
+    privNoneH:'What we do not do',privNone:'No account, no visitor tracking, no advertising cookies, and no images are sent to an AI provider.',
+    privDeleteH:'Delete',privDelete:'Delete all DREAMR data from this browser with one click ({n} entries). Download a backup in “My home” first if you want to keep your rooms.',
+    privDeleteBtn:'Delete my local data',privDeleteConfirm:'Delete all DREAMR data from this browser? Saved rooms are deleted too, and this cannot be undone.'
+  });
   const t=k=>T[state.lang][k];
   const M=window.DRMotion;
   const catName=id=>!META[id]?id:state.lang==='hu'?META[id].cat:(CAT.categories[id].label.en||META[id].cat);
@@ -462,7 +502,7 @@
       ${row(t('dSale'),sale,v.sale?{status:'verified',checkedAt:v.sale.checked||null}:{status:'estimated'})}
       ${row(t('dImage'),lic,imgF)}
       </tbody></table>
-      <p class="detail-foot">${t('detailFoot')} <a href="${escapeHtml(v.urls.canonical)}" target="_blank" rel="noopener">${t('slOpen')}</a></p>
+      <p class="detail-foot">${t('detailFoot')} <a href="${escapeHtml(safeUrl(v.urls.canonical))}" target="_blank" rel="noopener">${t('slOpen')}</a></p>
       <div class="slbtns"><button class="cl" id="dX2">${t('slClose')}</button></div></div>`;
     const ov=document.getElementById('slOverlay'); ov.innerHTML=html; ov.style.display='flex';
     const close=()=>{ ov.style.display='none'; }; ov.querySelector('#dX').onclick=close; ov.querySelector('#dX2').onclick=close; ov.onclick=e=>{ if(e.target===ov) close(); };
@@ -487,10 +527,10 @@
     el('zoneSel').value=state.zone||'';
     el('grandNote').textContent=T.hasUnknown?t('grandPlusUnknown'):'';
     const u=cost.unknown, items=[];
-    u.prices.forEach(p=>items.push(t('openPrice').replace('{name}',p.name)));
+    u.prices.forEach(p=>items.push(t('openPrice').replace('{name}',escapeHtml(p.name))));
     u.accessories.forEach(a=>items.push(`${L10N(a.label)}${a.note?` (${a.note})`:''} × ${a.need} — ${escapeHtml(a.forName)}`));
     u.shipping.forEach(s=>items.push(`${STORE_LABEL[s.store]}: ${t('openShipping')} (${shipText(s)})`));
-    cost.extras.forEach(x=>items.push(t('openExtra').replace('{name}',x.name).replace('{n}',x.extra)));
+    cost.extras.forEach(x=>items.push(t('openExtra').replace('{name}',escapeHtml(x.name)).replace('{n}',x.extra)));
     if(T.paint) items.push(t('openPaint'));
     el('costOpen').hidden=!items.length;
     el('costOpenList').innerHTML=items.map(x=>`<li>${x}</li>`).join('');
@@ -573,7 +613,7 @@
     return '';
   }
   function finishFor(it){
-    if(it && state.itemColors[it.id]) return state.itemColors[it.id];
+    if(it && HEX6.test(state.itemColors[it.id]||'')) return state.itemColors[it.id];   // S06: csak #rrggbb kerülhet stílusba/attribútumba
     const s=((it&&it.name)||'').toLowerCase();
     if(/black|fekete|antracit|sötét/.test(s)) return '#343434';
     if(/white|fehér|világos/.test(s)) return '#e8e5de';
@@ -908,9 +948,9 @@
       const sn=it.variant&&it.variant.storeName&&it.variant.storeName.value;
       const variantLine=`<div class="variant-line"><span>${t('variantLbl')}</span> <b>${escapeHtml(sn||it.name)}</b>${it.sku?` · ${t('skuLbl')} ${escapeHtml(it.sku)}`:''}${sn?'':` <span class="muted">(${t('variantUnchecked')})</span>`}</div>`;
       // B01: a darabszám minden tételnél állítható (a bútoroknál a szín is); a megvásárolandó mennyiséget a költségszámítás adja.
-      const colorCtl=it.plan?`<label class="item-color"><span>${colorLabel}</span><input class="furn-color" type="color" aria-label="${colorLabel}: ${it.name}" title="${t('vizColorTitle')}" value="${itemColor}" data-id="${it.id}"></label>${vizNote}`:'';
+      const colorCtl=it.plan?`<label class="item-color"><span>${colorLabel}</span><input class="furn-color" type="color" aria-label="${escapeHtml(colorLabel+': '+it.name)}" title="${t('vizColorTitle')}" value="${itemColor}" data-id="${it.id}"></label>${vizNote}`:'';
       const controls=`<div class="item-controls">${colorCtl}<div class="quantity-control"><span>${quantityLabel}</span><button type="button" class="qty-btn" data-id="${it.id}" data-step="-1" aria-label="Kevesebb">−</button><b class="qty-value" data-qty-for="${it.id}">${qty}</b><button type="button" class="qty-btn" data-id="${it.id}" data-step="1" aria-label="Több">+</button></div><button type="button" class="detail-btn" data-detail="${it.id}">${t('details')}</button>${lockBtn}</div>`;
-      el.innerHTML=`<input type="checkbox" class="chk" ${on?'checked':''} ${ok?'':'disabled'} data-id="${it.id}" aria-label="${escapeHtml(t('includeAria').replace('{name}',catName(it.id)+': '+it.name))}">${productPhoto(it)}<div class="info"><div class="name">${it.name}${roleTag}</div><div class="meta"><span class="dims">${dimsText(it)}</span> · ${catName(it.id)} ${storeBadge(it.store)}${badge}</div>${variantLine}${priceNoteHtml(it)}${replaceNoteHtml(it)}${whyHtml(it)}<div class="cost-notes" data-notes-for="${it.id}"></div>${controls}${swap}${cmp}</div><div class="right"><div class="price${isUncertain(it)?' is-uncertain':''}" data-price-for="${it.id}"${isUncertain(it)?` title="${t('pcUncertainTitle')}"`:''}>—</div><div class="unit-price" data-unit-for="${it.id}"></div><a class="buy" href="${it.url}" target="_blank" rel="noopener" aria-label="${escapeHtml(t('buyAria').replace('{name}',it.name).replace('{store}',STORE_LABEL[it.store]||it.store))}">${t('buy')}</a></div>`;
+      el.innerHTML=`<input type="checkbox" class="chk" ${on?'checked':''} ${ok?'':'disabled'} data-id="${it.id}" aria-label="${escapeHtml(t('includeAria').replace('{name}',catName(it.id)+': '+it.name))}">${productPhoto(it)}<div class="info"><div class="name">${escapeHtml(it.name)}${roleTag}</div><div class="meta"><span class="dims">${dimsText(it)}</span> · ${catName(it.id)} ${storeBadge(it.store)}${badge}</div>${variantLine}${priceNoteHtml(it)}${replaceNoteHtml(it)}${whyHtml(it)}<div class="cost-notes" data-notes-for="${it.id}"></div>${controls}${swap}${cmp}</div><div class="right"><div class="price${isUncertain(it)?' is-uncertain':''}" data-price-for="${it.id}"${isUncertain(it)?` title="${t('pcUncertainTitle')}"`:''}>—</div><div class="unit-price" data-unit-for="${it.id}"></div><a class="buy" href="${escapeHtml(safeUrl(it.url))}" target="_blank" rel="noopener" aria-label="${escapeHtml(t('buyAria').replace('{name}',it.name).replace('{store}',STORE_LABEL[it.store]||it.store))}">${t('buy')}</a></div>`;
       el.querySelector('.product-photo img')?.addEventListener('error',e=>{
         e.currentTarget.hidden=true;
         el.querySelector('.photo-fallback').hidden=false;
@@ -1038,7 +1078,7 @@
     sizeCheck(); renderGuide(); updateNudge(); if(typeof priceLoadNote==='function') priceLoadNote();
     if(fk&&(!document.activeElement||document.activeElement===document.body||!document.activeElement.isConnected)){ const el=document.querySelector(fk); if(el) el.focus({preventScroll:true}); }
     // U05: piszkozat mentése (a bevitt adatok újratöltés után is megmaradnak)
-    if(!document.body.classList.contains('welcome-mode')){ clearTimeout(draftTimer); draftTimer=setTimeout(()=>{ try{ localStorage.setItem(DRAFT_KEY,JSON.stringify(currentConfig())); }catch(e){} },400); }
+    if(!document.body.classList.contains('welcome-mode')&&!window.__dreamrWiping){ clearTimeout(draftTimer); draftTimer=setTimeout(()=>{ if(window.__dreamrWiping) return; try{ localStorage.setItem(DRAFT_KEY,JSON.stringify(currentConfig())); }catch(e){} },400); }
   }
   // ---- U01: végigvezetés (szoba → stílus → keret → összeállítás → vásárlás) ----
   const STEPS=['size','style','budget','list','shop'], STEP_TARGET={size:'stepSize',style:'stepStyle',budget:'stepBudget',list:'furnitureSection',shop:'summarySection'};
@@ -1103,8 +1143,8 @@
     // B05: ugyanaz a számítás, mint a képernyőn (currentCost) — tételenként a megvásárolandó egységgel
     const cost=lastCost||currentCost(), lines=offerLines(cost), {now,link}=printMeta(); let unsure=0;
     let rows=lines.map(x=>{ const mark=x.uncertain?(unsure++,' *'):'';
-      return `<tr><td>${escapeHtml(x.cat)}</td><td><b>${escapeHtml(x.name)}</b><div class="pa-sub">${t('variantLbl')} ${escapeHtml(x.variant)}${x.sku?` · ${t('skuLbl')} ${escapeHtml(x.sku)}`:''}</div><div class="pa-sub"><a href="${escapeHtml(x.url)}">${escapeHtml(shortUrl(x.url))}</a></div></td><td>${STORE_LABEL[x.store]||String(x.store).toUpperCase()}</td><td class="r">${qtyText(x)}</td><td class="r">${x.total!=null?fmt(x.total)+' Ft':t('costNoPrice')}${mark}</td></tr>`; }).join('');
-    cost.accessories.forEach(a=>{ rows+=`<tr><td>${t('exAcc')}</td><td>${L10N(a.label)}${a.note?` (${a.note})`:''}${a.known?' — '+escapeHtml(a.ref.name)+`<div class="pa-sub"><a href="${escapeHtml(a.ref.url)}">${escapeHtml(shortUrl(a.ref.url))}</a></div>`:''}</td><td>${a.known?STORE_LABEL[a.ref.store]:'—'}</td><td class="r">${a.known?a.units+' '+unitWord(a.unit):a.need}</td><td class="r">${a.known?'≈ '+fmt(a.total)+' Ft':t('shipUnknown')}</td></tr>`; });
+      return `<tr><td>${escapeHtml(x.cat)}</td><td><b>${escapeHtml(x.name)}</b><div class="pa-sub">${t('variantLbl')} ${escapeHtml(x.variant)}${x.sku?` · ${t('skuLbl')} ${escapeHtml(x.sku)}`:''}</div><div class="pa-sub"><a href="${escapeHtml(safeUrl(x.url))}">${escapeHtml(shortUrl(x.url))}</a></div></td><td>${STORE_LABEL[x.store]||String(x.store).toUpperCase()}</td><td class="r">${qtyText(x)}</td><td class="r">${x.total!=null?fmt(x.total)+' Ft':t('costNoPrice')}${mark}</td></tr>`; }).join('');
+    cost.accessories.forEach(a=>{ rows+=`<tr><td>${t('exAcc')}</td><td>${L10N(a.label)}${a.note?` (${a.note})`:''}${a.known?' — '+escapeHtml(a.ref.name)+`<div class="pa-sub"><a href="${escapeHtml(safeUrl(a.ref.url))}">${escapeHtml(shortUrl(a.ref.url))}</a></div>`:''}</td><td>${a.known?STORE_LABEL[a.ref.store]:'—'}</td><td class="r">${a.known?a.units+' '+unitWord(a.unit):a.need}</td><td class="r">${a.known?'≈ '+fmt(a.total)+' Ft':t('shipUnknown')}</td></tr>`; });
     const T=cost.totals;
     const svg=document.querySelector('#plan svg') ? document.querySelector('#plan').innerHTML : '';
     document.getElementById('printArea').innerHTML=
@@ -1150,7 +1190,7 @@
     if(!groups.length) html+=`<p class="empty-state">${t('slEmpty')}</p>`;
     groups.forEach(gr=>{
       html+=`<div class="slstore"><div class="sst"><span>${storeBadge(gr.store)} <span class="muted" style="font-size:12.5px;">${gr.items.length} ${t('slItems')}</span></span><span class="sub">${fmt(gr.sub)} Ft</span></div>`;
-      gr.items.forEach(it=>{ html+=`<div class="slitem"><span class="in">${it.icon} <b>${escapeHtml(it.name)}</b><small>${it.acc?escapeHtml(it.cat)+' · ':''}${t('variantLbl')} ${escapeHtml(it.variant)}${it.sku?' · '+t('skuLbl')+' '+escapeHtml(it.sku):''} · ${qtyText(it)}</small></span><span class="ip">${it.unknown?t('costNoPrice'):fmt(it.price)+' Ft'}${it.uncertain&&!it.unknown?' *':''}</span><a href="${escapeHtml(it.url)}" target="_blank" rel="noopener" aria-label="${escapeHtml(t('buyAria').replace('{name}',it.name).replace('{store}',STORE_LABEL[gr.store]||gr.store))}">${t('slOpen')}</a></div>`; });
+      gr.items.forEach(it=>{ html+=`<div class="slitem"><span class="in">${it.icon} <b>${escapeHtml(it.name)}</b><small>${it.acc?escapeHtml(it.cat)+' · ':''}${t('variantLbl')} ${escapeHtml(it.variant)}${it.sku?' · '+t('skuLbl')+' '+escapeHtml(it.sku):''} · ${qtyText(it)}</small></span><span class="ip">${it.unknown?t('costNoPrice'):fmt(it.price)+' Ft'}${it.uncertain&&!it.unknown?' *':''}</span><a href="${escapeHtml(safeUrl(it.url))}" target="_blank" rel="noopener" aria-label="${escapeHtml(t('buyAria').replace('{name}',it.name).replace('{store}',STORE_LABEL[gr.store]||gr.store))}">${t('slOpen')}</a></div>`; });
       if(gr.shipping) html+=`<div class="slitem sl-ship"><span class="in">${cost.mode==='pickup'?t('modePickup'):t('modeDelivery')}</span><span class="ip">${shipText(gr.shipping)}</span><span></span></div>`;
       html+=`</div>`;
     });
@@ -1166,7 +1206,7 @@
     const {groups,grand,cost}=shoppingGroups(), {now,link}=printMeta();
     let rows='';
     groups.forEach(gr=>{ rows+=`<tr><td colspan="3" class="pa-store">${STORE_LABEL[gr.store]||gr.store} — ${fmt(gr.sub)} Ft${gr.shipping?' · '+(cost.mode==='pickup'?t('modePickup'):t('modeDelivery'))+': '+shipText(gr.shipping):''}</td></tr>`;
-      gr.items.forEach(it=>{ rows+=`<tr><td><span class="pa-box" aria-hidden="true">☐</span> <b>${escapeHtml(it.name)}</b><div class="pa-sub">${t('variantLbl')} ${escapeHtml(it.variant)}${it.sku?' · '+t('skuLbl')+' '+escapeHtml(it.sku):''}</div><div class="pa-sub"><a href="${escapeHtml(it.url)}">${escapeHtml(shortUrl(it.url))}</a></div></td><td class="r">${qtyText(it)}</td><td class="r">${it.unknown?t('costNoPrice'):fmt(it.price)+' Ft'}${it.uncertain&&!it.unknown?' *':''}</td></tr>`; }); });
+      gr.items.forEach(it=>{ rows+=`<tr><td><span class="pa-box" aria-hidden="true">☐</span> <b>${escapeHtml(it.name)}</b><div class="pa-sub">${t('variantLbl')} ${escapeHtml(it.variant)}${it.sku?' · '+t('skuLbl')+' '+escapeHtml(it.sku):''}</div><div class="pa-sub"><a href="${escapeHtml(safeUrl(it.url))}">${escapeHtml(shortUrl(it.url))}</a></div></td><td class="r">${qtyText(it)}</td><td class="r">${it.unknown?t('costNoPrice'):fmt(it.price)+' Ft'}${it.uncertain&&!it.unknown?' *':''}</td></tr>`; }); });
     document.getElementById('printArea').innerHTML=`<div class="pa-h">${t('slTitle')}</div><div class="pa-meta">DREAMR · ${ROOM_LABEL[state.room][li()]} · ${t('exMade')}: ${now} · ${t('exDate')}: ${PRICE_DATE}</div><table><thead><tr><th>${t('exProd')}</th><th class="r">${t('exQty')}</th><th class="r">${t('exPrice')}</th></tr></thead><tbody>${rows}</tbody></table><div class="pa-tot"><span class="g">${t('slTotal')}: ${fmt(grand)} Ft${cost.totals.hasUnknown?' '+t('grandPlusUnknown'):''}</span></div>${conditionsHtml(cost)}${link?`<div class="pa-meta pa-link">${t('exPlanLink')} <a href="${escapeHtml(link)}">${t('exPlanLinkText')}</a></div>`:''}`;
     window.print();
   }
@@ -1242,7 +1282,7 @@
   }
   function open3D(){
     const ov=document.getElementById('d3Overlay');
-    ov.innerHTML=`<div class="slbox" style="max-width:760px;"><div class="slhead"><h3>${t('d3Title')}</h3><button class="slclose" id="d3X">✕</button></div><div id="d3canvas" style="width:100%;height:440px;border-radius:14px;overflow:hidden;background:${document.body.classList.contains('dark')?'#12151b':'#eef1f5'};touch-action:none;"></div><div style="font-size:12.5px;color:var(--muted);margin-top:10px;">${t('d3Hint')}</div><div id="threeDFurnitureControls"></div><div id="d3MoveStatus" role="status" aria-live="polite"></div><div id="aiResult"></div><div class="slbtns">${(window.HVCloud&&window.HVCloud.enabled)?`<button class="pr" id="aiBtn">${t('aiBtn')}</button>`:''}<button class="cl" id="d3X2">${t('slClose')}</button></div></div>`;
+    ov.innerHTML=`<div class="slbox" style="max-width:760px;"><div class="slhead"><h3>${t('d3Title')}</h3><button class="slclose" id="d3X">✕</button></div><div id="d3canvas" style="width:100%;height:440px;border-radius:14px;overflow:hidden;background:${document.body.classList.contains('dark')?'#12151b':'#eef1f5'};touch-action:none;"></div><div style="font-size:12.5px;color:var(--muted);margin-top:10px;">${t('d3Hint')}</div><div id="threeDFurnitureControls"></div><div id="d3MoveStatus" role="status" aria-live="polite"></div><div id="aiResult"></div><div class="slbtns">${(FEATURES.ai&&window.HVCloud&&window.HVCloud.enabled)?`<button class="pr" id="aiBtn">${t('aiBtn')}</button>`:''}<button class="cl" id="d3X2">${t('slClose')}</button></div></div>`;
     ov.style.display='flex';
     document.getElementById('d3X').onclick=close3D; document.getElementById('d3X2').onclick=close3D;
     ov.onclick=e=>{ if(e.target===ov) close3D(); };
@@ -1258,8 +1298,8 @@
         const img=window.HV3D.snapshot();
         const prompt=`Turn this 3D room render into a photorealistic interior design photograph of a ${STYLE_LABEL[state.style][1]} style ${ROOM_LABEL[state.room][1].toLowerCase()}. Keep the exact same camera angle, room shape, wall and floor layout, and keep every piece of furniture in exactly the same position, size and proportion. Do not add, remove, move or resize any object. Walls colour ${wallHex()}. ${tvInstruction()} Furniture finishes and all instance counts must match the source. Realistic materials, soft natural daylight, sharp details, high quality.`;
         const res=await window.HVCloud.aiRender(img,prompt);
-        if(res&&res.url){
-          document.getElementById('aiResult').innerHTML=`<img src="${res.url}" style="width:100%;border-radius:14px;margin-top:12px;" alt="AI render">`+(res.remaining!=null?`<div style="font-size:12px;color:var(--muted);margin-top:6px;">${t('aiLeft')} ${res.remaining}</div>`:'');
+        if(res&&res.url&&safeUrl(res.url)!=='#'){
+          document.getElementById('aiResult').innerHTML=`<img src="${escapeHtml(res.url)}" style="width:100%;border-radius:14px;margin-top:12px;" alt="AI render">`+(res.remaining!=null?`<div style="font-size:12px;color:var(--muted);margin-top:6px;">${t('aiLeft')} ${res.remaining}</div>`:'');
         }
         else if(res&&res.error==='limit') alert(t('aiLimit'));
         else if(res&&res.error==='auth') alert(t('aiLogin'));
@@ -1339,14 +1379,35 @@
 
   // ---- HÁZAM (mentett szobák) ----
   const LSKEY='homevision_house_v1';
-  function loadHouse(){ try{ const s=localStorage.getItem(LSKEY); if(s) state.house=JSON.parse(s)||[]; }catch(e){} }
-  function saveHouse(){ try{ localStorage.setItem(LSKEY, JSON.stringify(state.house)); }catch(e){} if(window.HVCloud&&window.HVCloud.enabled) window.HVCloud.scheduleSave(state.house); }
+  // S06: a mentett szobák (helyi tár, fájl, felhő) nem megbízható bemenet — minden mező típusellenőrzött, a terv a
+  // DRCatalog.sanitizePlan szűrőjén megy át; az értelmezhetetlen rekord kimarad (nem töri el az appot).
+  const PLAN_OPTS={styles:STYLES.map(s=>s.id),colors:COLORS.map(c=>c.id)};
+  function sanitizeHouseRecord(r){
+    if(!r||typeof r!=='object'||!r.config) return null;
+    let config; try{ config=CAT.sanitizePlan(r.config,PLAN_OPTS); }catch(e){ return null; }
+    const str=(v,m=120)=>typeof v==='string'?v.replace(/[\u0000-\u001f\u007f]/g,'').slice(0,m):'';
+    const num=v=>Number.isFinite(+v)?+v:0;
+    let snap=null; try{ snap=r.priceSnap?CAT.sanitizePlan({room:config.room,style:config.style,snap:r.priceSnap},PLAN_OPTS).snap||null:null; }catch(e){}
+    return {format:'dreamr-room/2',id:/^[a-z0-9]{3,40}$/i.test(r.id)?r.id:'h'+Date.now()+Math.random().toString(36).slice(2,6),
+      name:str(r.name,80)||ROOM_LABEL[config.room][0],roomId:config.room,styleLabel:str(r.styleLabel,40),sizeStr:str(r.sizeStr,40),
+      total:num(r.total),hasUnknown:!!r.hasUnknown,priceSnap:snap,config,
+      items:(Array.isArray(r.items)?r.items:[]).slice(0,200).filter(x=>x&&typeof x==='object').map(x=>({cat:str(x.cat,60),name:str(x.name,200),store:str(x.store,30),price:num(x.price),quantity:num(x.quantity),color:HEX6.test(x.color||'')?x.color:undefined,url:safeUrl(x.url)}))};
+  }
+  function loadHouse(){ try{ const s=localStorage.getItem(LSKEY); if(s){ const arr=JSON.parse(s); state.house=(Array.isArray(arr)?arr:[]).map(sanitizeHouseRecord).filter(Boolean); } }catch(e){ console.warn('DREAMR Házam:',e); } }
+  // S04: a mentés eredménye mindig látszik — sikertelen mentés nem kap sikerüzenetet
+  let houseSaveState={ok:true,where:'local',at:null,error:null};
+  function saveHouse(){
+    try{ localStorage.setItem(LSKEY, JSON.stringify(state.house)); houseSaveState={ok:true,where:'local',at:new Date(),error:null}; }
+    catch(e){ houseSaveState={ok:false,where:'none',at:null,error:e&&e.name||'error'}; console.error('DREAMR mentés:',e); }
+    if(FEATURES.cloud&&window.HVCloud&&window.HVCloud.enabled) window.HVCloud.scheduleSave(state.house);
+    return houseSaveState.ok;
+  }
   function currentSnapshot(){
     // B05: a mentés ugyanabból a számításból készül, és árpillanatképet is őriz (mikor, mennyi, milyen egységárral).
     const L=len(),W=wid(),H=hei(), cost=lastCost||currentCost(), items=[];
     cost.lines.filter(l=>l.units).forEach(l=>{ const it=curItems().find(x=>x.id===l.id)||{};
-      items.push({cat:catName(l.id),name:`${l.name} × ${l.units} ${unitWord(l.unit)}`,store:l.store,price:l.total||0,quantity:l.units,color:finishFor(it),url:l.url}); });
-    cost.accessories.filter(a=>a.known).forEach(a=>items.push({cat:L10N(a.label),name:`${a.ref.name} × ${a.units} ${unitWord(a.unit)}`,store:a.ref.store,price:a.total,quantity:a.units,url:a.ref.url}));
+      items.push({cat:catName(l.id),name:l.name+' × '+l.units+' '+unitWord(l.unit),store:l.store,price:l.total||0,quantity:l.units,color:finishFor(it),url:l.url}); });
+    cost.accessories.filter(a=>a.known).forEach(a=>items.push({cat:L10N(a.label),name:a.ref.name+' × '+a.units+' '+unitWord(a.unit),store:a.ref.store,price:a.total,quantity:a.units,url:a.ref.url}));
     return {items,furn:cost.totals.products,paint:cost.totals.paint,grand:cost.totals.known,hasUnknown:cost.totals.hasUnknown,priceSnap:DRPricing.snapshot(cost),L,W,H};
   }
   function saveRoom(){
@@ -1368,7 +1429,10 @@
       if(v&&!slot.options.some(o=>o.vid===v)&&!(CAT.variant(v)&&CAT.variant(v).category===slot.category)){ m.notes.push({key:k,slot:slot.id,code:"notInRoom",was:v}); delete m.config.sel[k]; } });
     return m;
   }
-  function loadRoom(r){ const c=r.config; document.getElementById('len').value=c.len; document.getElementById('wid').value=c.wid; document.getElementById('hei').value=c.hei; state.room=c.room; state.style=c.style; state.color=c.color; state.budget=c.budget; state.tvPlacement=c.tvPlacement==='wall'?'wall':'stand'; state.quantity=JSON.parse(JSON.stringify(c.quantity||{})); state.itemColors=JSON.parse(JSON.stringify(c.itemColors||{})); document.getElementById('budgetNum').value=c.budget; document.getElementById('budgetRange').value=Math.min(Math.max(c.budget,100000),1200000); const mig=migrateConfig(c); restoreNotes=mig.notes; state.sel=JSON.parse(JSON.stringify(mig.config.sel)); state.replaced=JSON.parse(JSON.stringify(c.replaced||{})); if(c.fulfillment==='pickup'||c.fulfillment==='delivery') state.fulfillment=c.fulfillment; state.zone=c.zone==='A'||c.zone==='B'?c.zone:state.zone; state.compareSnap=r.priceSnap||c.snap||null; state.off=new Set(c.off||[]); state.pos=JSON.parse(JSON.stringify(c.pos||{}));
+  function loadRoom(r){
+    // S06: a terv (link, mentés) előbb a tisztítón megy át — ismeretlen mező és érték nem jut tovább
+    let c; try{ c=CAT.sanitizePlan(r.config,PLAN_OPTS); }catch(e){ console.warn('DREAMR terv:',e); restoreNotes=[{code:'brokenLink'}]; render(); return false; }
+    r={...r,priceSnap:r.priceSnap?(()=>{ try{ return CAT.sanitizePlan({room:c.room,style:c.style,snap:r.priceSnap},PLAN_OPTS).snap; }catch(e){ return null; } })():null}; document.getElementById('len').value=c.len; document.getElementById('wid').value=c.wid; document.getElementById('hei').value=c.hei; state.room=c.room; state.style=c.style; state.color=c.color; state.budget=c.budget; state.tvPlacement=c.tvPlacement==='wall'?'wall':'stand'; state.quantity=JSON.parse(JSON.stringify(c.quantity||{})); state.itemColors=JSON.parse(JSON.stringify(c.itemColors||{})); document.getElementById('budgetNum').value=c.budget; document.getElementById('budgetRange').value=Math.min(Math.max(c.budget,100000),1200000); const mig=migrateConfig(c); restoreNotes=mig.notes; state.sel=JSON.parse(JSON.stringify(mig.config.sel)); state.replaced=JSON.parse(JSON.stringify(c.replaced||{})); if(c.fulfillment==='pickup'||c.fulfillment==='delivery') state.fulfillment=c.fulfillment; state.zone=c.zone==='A'||c.zone==='B'?c.zone:state.zone; state.compareSnap=r.priceSnap||c.snap||null; state.off=new Set(c.off||[]); state.pos=JSON.parse(JSON.stringify(c.pos||{}));
     // 5. szakasz (opcionális mezők — régebbi mentésben hiányoznak, akkor alapérték)
     state.rot=JSON.parse(JSON.stringify(c.rot||{})); state.locked=new Set(c.locked||[]); state.door={...LY.DOOR_DEFAULT,...(c.door||{})}; state.picked=JSON.parse(JSON.stringify(c.picked||{})); state.budgetLog=null; state.selBlock=null;
     closeHouse(); render(); }
@@ -1376,27 +1440,77 @@
   function printHouseShopping(){
     const g={}; let grand=0; const order=STORES;
     state.house.forEach(r=>r.items.forEach(it=>{ grand+=it.price; (g[it.store]=g[it.store]||[]).push(it); }));
-    let rows=''; order.filter(s=>g[s]).forEach(s=>{ const sub=g[s].reduce((a,x)=>a+x.price,0); rows+=`<tr><td colspan="2" style="padding-top:14px;font-weight:800;border-bottom:none;">${STORE_LABEL[s]} — ${fmt(sub)} Ft</td></tr>`; g[s].forEach(it=>{ rows+=`<tr><td>${it.name}</td><td class="r">${fmt(it.price)} Ft</td></tr>`; }); });
+    let rows=''; order.filter(s=>g[s]).forEach(s=>{ const sub=g[s].reduce((a,x)=>a+x.price,0); rows+=`<tr><td colspan="2" style="padding-top:14px;font-weight:800;border-bottom:none;">${STORE_LABEL[s]} — ${fmt(sub)} Ft</td></tr>`; g[s].forEach(it=>{ rows+=`<tr><td>${escapeHtml(it.name)}</td><td class="r">${fmt(+it.price||0)} Ft</td></tr>`; }); });
     document.getElementById('printArea').innerHTML=`<div class="pa-h">${t('houseTitle')} — ${t('slTitle')}</div><div class="pa-meta">DREAMR · ${PRICE_DATE}</div><table><tbody>${rows}</tbody></table><div class="pa-tot"><span class="g">${t('slTotal')}: ${fmt(grand)} Ft</span></div>`;
     window.print();
   }
   function openHouse(){
     const ov=document.getElementById('houseOverlay'); let rows='';
     if(!state.house.length){ rows=`<div style="color:var(--muted);padding:14px 2px;font-size:14px;">${t('houseEmpty')}</div>`; }
-    else state.house.forEach(r=>{ rows+=`<div class="slstore"><div class="sst"><input class="hname" data-id="${r.id}" value="${(r.name||'').replace(/"/g,'&quot;')}"><span class="sub">${fmt(r.total)} Ft</span></div><div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">${ROOM_LABEL[r.roomId]?ROOM_LABEL[r.roomId][li()]:r.roomId} · ${r.styleLabel} · ${r.sizeStr} · ${r.items.length} ${t('slItems')}</div><div class="slbtns" style="margin-top:0;"><button class="pr" data-load="${r.id}">${t('load')}</button><button class="cl" data-del="${r.id}">${t('del')}</button></div></div>`; });
+    else state.house.forEach(r=>{ rows+=`<div class="slstore"><div class="sst"><input class="hname" data-id="${escapeHtml(r.id)}" value="${escapeHtml(r.name||'')}" aria-label="${escapeHtml(t('houseNameAria'))}"><span class="sub">${fmt(+r.total||0)} Ft</span></div><div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">${ROOM_LABEL[r.roomId]?ROOM_LABEL[r.roomId][li()]:r.roomId} · ${escapeHtml(r.styleLabel)} · ${escapeHtml(r.sizeStr)} · ${r.items.length} ${t('slItems')}</div><div class="slbtns" style="margin-top:0;"><button class="pr" data-load="${r.id}">${t('load')}</button><button class="cl" data-del="${r.id}">${t('del')}</button></div></div>`; });
     const grand=state.house.reduce((a,r)=>a+r.total,0);
-    let html=`<div class="slbox"><div class="slhead"><h3>${t('houseTitle')}</h3><button class="slclose" id="hX">✕</button></div>${rows}`;
+    const st=houseSaveState, saveMsg=!st.ok?`<p class="save-state is-error" role="alert">${t('saveFailLocal')}</p>`
+      :st.at?`<p class="save-state" role="status">${t('saveOkLocal').replace('{t}',st.at.toLocaleTimeString(state.lang==='hu'?'hu-HU':'en-GB',{hour:'2-digit',minute:'2-digit'}))}</p>`:'';
+    let html=`<div class="slbox"><div class="slhead"><h3>${t('houseTitle')}</h3><button type="button" class="slclose" id="hX" aria-label="${t('slClose')}">✕</button></div>${saveMsg}<p class="detail-lead">${t('houseLocalNote')}</p>${rows}`;
     if(state.house.length) html+=`<div class="slgrand"><span>${t('houseTotal')}</span><span>${fmt(grand)} Ft</span></div>`;
-    html+=`<div class="slbtns"><button class="pr" id="hSave">${t('saveRoomBtn')}</button>${state.house.length?`<button class="cl" id="hShop">${t('houseShop')}</button>`:''}<button class="cl" id="hX2">${t('slClose')}</button></div></div>`;
+    html+=`<div class="slbtns"><button type="button" class="pr" id="hSave">${t('saveRoomBtn')}</button>${state.house.length?`<button type="button" class="cl" id="hShop">${t('houseShop')}</button>`:''}<button type="button" class="cl" id="hX2">${t('slClose')}</button></div>
+      <div class="backup-row"><button type="button" class="linkbtn" id="hExport" ${state.house.length?'':'disabled'}>${t('backupExport')}</button><label class="linkbtn" tabindex="0" role="button" id="hImportLbl">${t('backupImport')}<input type="file" id="hImport" accept="application/json,.json" hidden></label><span id="hMsg" role="status" aria-live="polite"></span></div></div>`;
     ov.innerHTML=html; ov.style.display='flex';
     ov.querySelector('#hX').onclick=closeHouse; ov.querySelector('#hX2').onclick=closeHouse; ov.onclick=e=>{ if(e.target===ov) closeHouse(); };
     ov.querySelector('#hSave').onclick=saveRoom; const sh=ov.querySelector('#hShop'); if(sh) sh.onclick=printHouseShopping;
     ov.querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{ const r=state.house.find(x=>x.id===b.dataset.load); if(r) loadRoom(r); });
     ov.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{ state.house=state.house.filter(x=>x.id!==b.dataset.del); saveHouse(); openHouse(); });
-    ov.querySelectorAll('.hname').forEach(inp=>inp.onchange=()=>{ const r=state.house.find(x=>x.id===inp.dataset.id); if(r){ r.name=inp.value; saveHouse(); } });
+    ov.querySelectorAll('.hname').forEach(inp=>inp.onchange=()=>{ const r=state.house.find(x=>x.id===inp.dataset.id); if(r){ r.name=inp.value.slice(0,80); saveHouse(); } });
+    ov.querySelector('#hExport').onclick=exportBackup;
+    const imp=ov.querySelector('#hImport'), lbl=ov.querySelector('#hImportLbl');
+    lbl.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); imp.click(); } });
+    imp.onchange=()=>{ if(imp.files&&imp.files[0]) importBackup(imp.files[0]); };
     const hb=document.getElementById('houseBtn'); if(hb) hb.textContent=t('houseBtn')+' ('+state.house.length+')';
   }
+  // S04: biztonsági mentés — fiók nélkül ez a módja, hogy a terv másik eszközre vagy böngészőre átkerüljön
+  function exportBackup(){
+    const data={format:'dreamr-house-backup/1',exportedAt:new Date().toISOString(),rooms:state.house};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));
+    const a=document.createElement('a'); a.href=url; a.download='dreamr-hazam-'+new Date().toISOString().slice(0,10)+'.json';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),2000);
+  }
+  function importBackup(file){
+    const msg=m=>{ const e=document.getElementById('hMsg'); if(e) e.textContent=m; };
+    if(file.size>5*1024*1024){ msg(t('backupTooBig')); return; }
+    file.text().then(txt=>{
+      const d=JSON.parse(txt);   // S06: a fájl nem megbízható — csak a tisztított rekordok kerülnek be
+      if(!d||d.format!=='dreamr-house-backup/1'||!Array.isArray(d.rooms)) throw new Error('format');
+      const ids=new Set(state.house.map(r=>r.id)), clean=d.rooms.slice(0,200).map(sanitizeHouseRecord).filter(Boolean), add=clean.filter(r=>!ids.has(r.id));
+      state.house.push(...add); const ok=saveHouse(); openHouse();
+      msg(t('backupImported').replace('{n}',add.length).replace('{skip}',d.rooms.length-add.length)+(ok?'':' '+t('saveFailLocal')));
+    }).catch(()=>msg(t('backupBad')));
+  }
   document.getElementById('saveRoomBtn').addEventListener('click',saveRoom);
+  // ---- S05: „Adatkezelés és helyi adatok” — mi marad az eszközön, ki mit kap, és a törlés ----
+  const LOCAL_KEYS=k=>/^(dreamr|homevision)/.test(k)||/^sb-[a-z0-9]+-auth-token/.test(k);
+  function openPrivacy(){
+    let keys=[]; try{ keys=Object.keys(localStorage).filter(LOCAL_KEYS); }catch(e){}
+    const ov=document.getElementById('slOverlay');
+    ov.innerHTML=`<div class="slbox privacy-box"><div class="slhead"><h3>${t('privTitle')}</h3><button type="button" class="slclose" id="pvX" aria-label="${t('slClose')}">✕</button></div>
+      <p class="detail-lead">${t('privLead')}</p>
+      <h4>${t('privLocalH')}</h4><p>${t('privLocal')}</p>
+      <h4>${t('privShareH')}</h4><p>${t('privShare')}</p>
+      <h4>${t('privThirdH')}</h4><ul>${['privGh','privFonts','privCdn','privStores'].map(k=>`<li>${t(k)}</li>`).join('')}</ul>
+      <h4>${t('privNoneH')}</h4><p>${t('privNone')}</p>
+      <h4>${t('privDeleteH')}</h4><p>${t('privDelete').replace('{n}',keys.length)}</p>
+      <div class="slbtns"><button type="button" class="pr danger" id="pvDel" ${keys.length?'':'disabled'}>${t('privDeleteBtn')}</button><button type="button" class="cl" id="pvX2">${t('slClose')}</button></div>
+      <p class="muted" id="pvMsg" role="status" aria-live="polite"></p></div>`;
+    ov.style.display='flex';
+    const close=()=>{ ov.style.display='none'; }; ov.querySelector('#pvX').onclick=close; ov.querySelector('#pvX2').onclick=close; ov.onclick=e=>{ if(e.target===ov) close(); };
+    ov.querySelector('#pvDel').onclick=()=>{
+      if(!confirm(t('privDeleteConfirm'))) return;
+      clearTimeout(draftTimer); window.__dreamrWiping=true;
+      try{ Object.keys(localStorage).filter(LOCAL_KEYS).forEach(k=>localStorage.removeItem(k)); }catch(e){}
+      location.hash=''; location.reload();
+    };
+  }
+  document.querySelectorAll('[data-open="privacy"]').forEach(b=>b.addEventListener('click',openPrivacy));
+  document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.goto)?.scrollIntoView({behavior:M.reduced()?'auto':'smooth'})));
   document.getElementById('houseBtn').addEventListener('click',openHouse);
 
   // ---- MEGOSZTHATÓ LINK (a szoba állapota a URL #c= részébe kódolva) ----
@@ -1451,7 +1565,10 @@
   function loadFromHash(){
     const m=location.hash.match(/^#c=(.+)$/); if(!m||typeof LZString==='undefined') return;
     try{
-      const c=JSON.parse(LZString.decompressFromEncodedURIComponent(m[1]));
+      // S06: túl hosszú vagy túl nagyra kibomló link nem dolgozódik fel
+      if(m[1].length>20000) throw new Error('túl hosszú link');
+      const txt=LZString.decompressFromEncodedURIComponent(m[1]); if(!txt||txt.length>200000) throw new Error('értelmezhetetlen link');
+      const c=JSON.parse(txt);
       if(c&&c.room&&c.style) loadRoom({config:c}); // a meglévő betöltő újrahasznosítva
       else throw new Error('hiányos terv');
     }catch(e){ console.warn('DREAMR megosztott link:',e); restoreNotes=[{code:'brokenLink'}]; } // C06: érthető üzenet, az app alaphelyzetből indul

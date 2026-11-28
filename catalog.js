@@ -64,8 +64,43 @@
       const {selKeys,...rest}=c;
       return {config:{...rest,format:'dreamr-plan/2',sel},notes,migrated:!isV2};
     }
+    // S06: kívülről érkező terv (megosztott link, helyi vagy felhős mentés, fájl) tisztítása — csak ismert mező,
+    // ismert érték és ésszerű tartomány marad; minden szöveg sima szöveg, minden szín #rrggbb, minden link https.
+    // Így egy rosszindulatú link sem juthat HTML-be, stílusba vagy URL-be. opts: {styles:[...], colors:[...]}
+    function sanitizePlan(c,opts={}){
+      const obj=v=>v&&typeof v==='object'&&!Array.isArray(v), num=(v,a,b,d)=>{ const n=+v; return Number.isFinite(n)&&n>=a&&n<=b?n:d; };
+      const str=(v,max=200)=>typeof v==='string'?v.replace(/[\u0000-\u001f\u007f]/g,'').slice(0,max):'';
+      const own=o=>obj(o)?Object.keys(o).filter(k=>k!=='__proto__'&&k!=='constructor'&&k!=='prototype'):[];
+      const rooms=Object.keys(catalog.rooms), cats=Object.keys(catalog.categories), styles=opts.styles||[], colors=opts.colors||[];
+      if(!obj(c)) throw new Error('a terv nem objektum');
+      const room=rooms.includes(c.room)?c.room:null, style=styles.length?(styles.includes(c.style)?c.style:null):(typeof c.style==='string'&&/^[a-z]{2,20}$/.test(c.style)?c.style:null);
+      if(!room||!style) throw new Error('ismeretlen szoba vagy stílus');
+      const KEY=/^[a-z]{2,20}:[a-z]{2,20}:[a-z~0-9]{2,30}$/, HEX=/^#[0-9a-fA-F]{6}$/, https=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/.test(u)?u.slice(0,600):null;
+      const out={format:c.format==='dreamr-plan/2'?'dreamr-plan/2':(typeof c.format==='string'?str(c.format,30):undefined),room,style,
+        len:num(c.len,1,30,4),wid:num(c.wid,1,30,5),hei:num(c.hei,2,6,2.7),
+        color:(colors.length?colors.concat('none').includes(c.color):/^[a-z]{2,12}$/.test(String(c.color)))?c.color:'white',
+        budget:Math.round(num(c.budget,0,100000000,600000)),
+        tvPlacement:c.tvPlacement==='wall'||c.tvPlacement==='stand'?c.tvPlacement:null,
+        fulfillment:c.fulfillment==='pickup'?'pickup':'delivery', zone:c.zone==='A'||c.zone==='B'?c.zone:null};
+      out.quantity={}; own(c.quantity).forEach(k=>{ const n=+c.quantity[k]; if(cats.includes(k)&&Number.isFinite(n)) out.quantity[k]=Math.min(8,Math.max(1,Math.round(n))); });
+      out.itemColors={}; own(c.itemColors).forEach(k=>{ if(cats.includes(k)&&HEX.test(c.itemColors[k])) out.itemColors[k]=c.itemColors[k]; });
+      // választás: v2-ben azonosító, v1-ben sorszám (a migratePlan fordítja) — más nem
+      out.sel={}; own(c.sel).forEach(k=>{ const v=c.sel[k]; if(KEY.test(k)&&((typeof v==='string'&&variants.has(v))||(Number.isInteger(v)&&v>=0&&v<1000))) out.sel[k]=v; });
+      if(obj(c.selKeys)){ out.selKeys={}; own(c.selKeys).forEach(k=>{ if(KEY.test(k)&&typeof c.selKeys[k]==='string') out.selKeys[k]=str(c.selKeys[k],120); }); }
+      out.off=(Array.isArray(c.off)?c.off:[]).filter(x=>cats.includes(x)).slice(0,60);
+      out.locked=(Array.isArray(c.locked)?c.locked:[]).filter(x=>typeof x==='string'&&KEY.test(x)).slice(0,200);
+      out.pos={}; own(c.pos).slice(0,400).forEach(k=>{ const p=c.pos[k]; if(KEY.test(k)&&obj(p)) { const x=num(p.x,-100,5000,null), y=num(p.y,-100,5000,null); if(x!=null&&y!=null) out.pos[k]={x,y}; } });
+      out.rot={}; own(c.rot).slice(0,400).forEach(k=>{ const r=c.rot[k]; if(KEY.test(k)&&[0,90,180,270].includes(r)) out.rot[k]=r; });
+      const d=obj(c.door)?c.door:{}; out.door={wall:['bottom','top','left','right'].includes(d.wall)?d.wall:'bottom',offset:num(d.offset,0,5000,40),width:num(d.width,60,120,80)};
+      const pick=o=>obj(o)?{vid:typeof o.vid==='string'&&variants.has(o.vid)?o.vid:null,key:str(o.key,120),name:str(o.name),store:str(o.store,30),price:num(o.price,0,1e8,null),url:https(o.url)}:null;
+      out.replaced={}; own(c.replaced).forEach(k=>{ const r=c.replaced[k]; if(KEY.test(k)&&obj(r)&&obj(r.from)&&obj(r.to)) out.replaced[k]={from:pick(r.from),to:pick(r.to),reason:r.reason==='gone'?'gone':'other',at:str(r.at,40)}; });
+      out.picked={}; own(c.picked).forEach(k=>{ const p=c.picked[k]; if(KEY.test(k)&&obj(p)&&['user','search','budget','cheap'].includes(p.how)) out.picked[k]={how:p.how,from:typeof p.from==='string'&&variants.has(p.from)?p.from:null,at:str(p.at,40)}; });
+      if(obj(c.snap)){ const s=c.snap; out.snap={at:str(s.at,40),priceDate:str(s.priceDate,20),mode:s.mode==='pickup'?'pickup':'delivery',zone:s.zone==='A'||s.zone==='B'?s.zone:null,known:num(s.known,0,1e9,0),
+        lines:(Array.isArray(s.lines)?s.lines:[]).slice(0,100).filter(obj).map(l=>({id:cats.includes(l.id)?l.id:null,url:https(l.url),units:num(l.units,0,1000,0),unitPrice:num(l.unitPrice,0,1e8,null),total:num(l.total,0,1e9,null)})).filter(l=>l.id)}; }
+      return out;
+    }
     return {
-      raw:catalog, legacy, migratePlan,
+      raw:catalog, legacy, migratePlan, sanitizePlan,
       categories:catalog.categories, rooms:catalog.rooms,
       variant:id=>variants.get(id)||null, product:id=>products.get(id)||null,
       byUrl:url=>byUrl.get(url)||null, byLegacyKey:key=>byLegacy.get(key)||[],

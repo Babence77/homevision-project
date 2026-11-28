@@ -35,6 +35,8 @@ export function toVariant(raw, cfg, catalog, now) {
   const cat = mapCategory(raw.categoryText, cfg.categoryMap);
   if (!raw.itemId) reasons.push('hiányzó ITEM_ID');
   if (!raw.productName && !raw.product) reasons.push('hiányzó terméknév');
+  // S06: a feed szövege adat, nem jelölés — HTML-szerű tartalom (pl. <script>, <img onerror=…>) nem kerülhet a katalógusba
+  if ([raw.productName, raw.product, raw.categoryText].some(v => v && /[<>]|javascript:|&#|\bon[a-z]+\s*=/i.test(String(v)))) reasons.push('HTML-jelölés vagy szkript a szövegben');
   if (!raw.url || !/^https:\/\//.test(raw.url)) reasons.push('hiányzó vagy nem https termékoldal-link');
   const currency = raw.currency || cfg.currency;
   if (currency !== 'HUF') reasons.push(`nem forint ár (${currency})`);
