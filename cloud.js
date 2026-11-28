@@ -8,7 +8,14 @@ const SUPABASE_URL = 'https://bawqlphksmkgmwnmbcqi.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_oyzo5ne7tJxXUfRIeMQKsA_u1IRtL6W'; // publikus kulcs (a biztonságot az RLS adja)
 const GOOGLE_LOGIN = false; // true-ra állítani, ha a Supabase-ben már be van állítva a Google provider
 
+// 7–8. szakasz döntése (2026-11-28): az ELSŐ kiadás fiók, felhőmentés és AI-látványterv nélkül indul.
+// Kikapcsolt állapotban a modul semmit nem tölt be és semmit nem küld a Supabase-nek; a „Házam” helyben ment.
+// Bekapcsolás előtt: docs/adatkezeles/bekapcsolas.md (jogosultsági próba, levelek, tájékoztató, a supabase-js
+// rögzített verziójú betöltése az index.html-ben).
+window.DRFeatures = Object.freeze({ cloud: false, ai: false });
+
 (function(){
+  if (!window.DRFeatures.cloud) return;                                                     // kikapcsolva: alvó mód
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY || typeof supabase === 'undefined') return; // konfig nélkül: alvó mód
 
   const client = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY,{
@@ -74,7 +81,9 @@ const GOOGLE_LOGIN = false; // true-ra állítani, ha a Supabase-ben már be van
   function scheduleSave(houseArr) {
     if (!user) return;
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => pushHouse(houseArr).catch(reportError), 800);
+    saveTimer = setTimeout(() => pushHouse(houseArr)
+      .then(() => { if (window.HVCloud.onSaved) window.HVCloud.onSaved('cloud'); })
+      .catch(e => reportError(new Error('A felhőmentés nem sikerült — a terved ezen az eszközön mentve van. (' + (e.message || e) + ')'))), 800);
   }
 
   // --- AI-látványterv: a szerveroldali Edge Function hívása ---
