@@ -405,3 +405,113 @@ body.dr-intro .dreamr-hero-visual{animation:dr-visual 1.2s .2s var(--ease) both;
 .budget-log #logApply{margin-top:8px;}
 .doorrow input{width:72px;min-width:0;}
 .core-miss{color:var(--bad);}
+
+/* ---- 6. szakasz: érthető felület (U01–U06) ---- */
+/* a hidden attribútum mindig érvényes (egy osztály display-szabálya sem írhatja felül) */
+[hidden]{display:none!important;}
+/* U04: kontraszt — a világos mód állapotszínei legalább 4,5:1 a saját halvány hátterükön is */
+:root{--gold-ink:#7D5E32;--warn:#8A5913;--bad:#9C4430;--good:#4F6841;}
+/* U04: jól látható fókusz minden vezérlőn (billentyűzettel) */
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px;}
+svg.plan [data-drag]:focus{outline:none;}
+svg.plan [data-drag]:focus-visible rect{stroke:var(--gold)!important;stroke-width:8!important;stroke-dasharray:14 6;}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+/* gombbá alakított elemek alaphelyzete */
+button.tab,button.schip,button.cmprow{font:inherit;}
+button.tab{font-size:14px;font-weight:600;}
+button.swatch{background:none;border:0;padding:0;font:inherit;font-size:11px;color:var(--dream-muted);display:block;}
+button.swatch .chip{display:flex;align-items:center;justify-content:center;}
+.sw-check{font-weight:800;font-size:18px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);}
+button.cmprow{width:100%;text-align:left;border:0;border-top:1px solid var(--dream-line);color:inherit;}
+.compare button.cmprow:first-child{border-top:0;}
+figure.product-photo{margin:0;}
+.photo-src{position:absolute;left:6px;top:6px;padding:2px 7px;border-radius:999px;background:rgba(28,25,21,.72);color:#fff;font:700 10px var(--sans);letter-spacing:.02em;}
+
+/* U01: lépéssáv és útmutató */
+.steps{margin:18px 0 6px;position:sticky;top:76px;z-index:20;background:color-mix(in srgb,var(--dream-bg) 92%,transparent);backdrop-filter:blur(10px);padding:10px 0 8px;border-bottom:1px solid var(--dream-line);}
+.steps ol{display:flex;gap:6px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none;}
+.steps ol::-webkit-scrollbar{display:none;}
+.steps li{flex:1 0 auto;}
+.steps a{display:flex;align-items:center;gap:7px;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--dream-line);background:var(--dream-surface);color:var(--dream-muted);font:700 12.5px var(--sans);text-decoration:none;white-space:nowrap;}
+.steps .sn{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;font-size:11px;}
+.steps a.is-current{border-color:var(--dream-ink);color:var(--dream-ink);box-shadow:0 0 0 2px var(--gold-soft);}
+.steps a.is-current .sn{background:var(--dream-ink);color:var(--dream-surface);border-color:var(--dream-ink);}
+.steps a.is-done{color:var(--good);}
+.steps a.is-done .sn{background:var(--good-soft);}
+.step-guide:empty{display:none;}
+.guide-card{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:10px 0 4px;padding:12px 14px;border-radius:16px;background:var(--dream-surface);border:1px solid var(--gold);box-shadow:var(--luxe-shadow);}
+.guide-card>div:nth-child(2){flex:1 1 240px;}
+.guide-card b{display:block;font-size:14px;}
+.guide-card p{margin:3px 0 0;font-size:12.5px;line-height:1.5;color:var(--dream-muted);}
+.guide-no{font:800 12px var(--sans);color:var(--gold-ink);background:var(--gold-soft);border-radius:999px;padding:5px 10px;}
+.guide-btns{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+.guide-done,.draft-note{margin:8px 0 0;font-size:12.5px;color:var(--dream-muted);}
+.step-card{scroll-margin-top:150px;}
+#furnitureSection,#summarySection{scroll-margin-top:150px;}
+.step-no{display:inline-grid;place-items:center;width:24px;height:24px;margin-right:8px;border-radius:50%;background:var(--dream-ink);color:var(--dream-surface);font:800 12px var(--sans);vertical-align:3px;}
+#stepSize .selgroup{margin:4px 0 14px;}
+.field-msg{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--bad-soft);color:var(--bad);font-size:12.5px;line-height:1.5;}
+.field-msg::before{content:'⚠ ';}
+.field-msg.is-warn{background:var(--warn-soft);color:var(--warn);}
+input[aria-invalid="true"]{border-color:var(--bad)!important;box-shadow:0 0 0 3px var(--bad-soft)!important;}
+
+/* U01: TV-választás az alaprajzban */
+.tv-choice{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:0 0 12px;padding:12px 14px;border-radius:14px;background:var(--gold-soft);border:1px solid var(--gold);font-size:12.5px;color:var(--dream-ink);}
+.tv-choice>span{flex:1 1 220px;color:var(--dream-muted);}
+.tv-choice>div{display:flex;gap:8px;flex-wrap:wrap;}
+
+/* U02: termékkártya — változat, mennyiség, szín */
+.variant-line{margin-top:4px;font-size:12px;color:var(--dream-muted);line-height:1.45;}
+.variant-line b{color:var(--dream-ink);font-weight:600;}
+.buy-note.is-warn{color:var(--warn);}
+.viz-note{display:block;flex-basis:100%;font-size:11.5px;color:var(--dream-muted);}
+
+/* U03: érintés — kényelmes célterületek, gombos mozgatás */
+.nudge{display:inline-flex;gap:4px;}
+.nudge[hidden]{display:none;}
+@media (pointer:coarse){
+  .minibtn,.tab,.schip,.preset,.lock-btn,.detail-btn,.cmpbtn,.linkbtn,.replace-btn{min-height:44px;}
+  .qty-btn,.sbtn{min-width:40px;min-height:40px;}
+  .nudge .minibtn{min-width:44px;}
+  .item-color input[type=color]{width:40px;height:36px;}
+  button.cmprow{min-height:44px;}
+}
+@media (max-width:420px){
+  .nav-start{display:none;}
+  .nav-actions{gap:4px;}
+  .steps a{padding:6px 9px;font-size:12px;}
+  .steps a span:not(.sn){display:none;}
+  .steps a.is-current span:not(.sn){display:inline;}
+  .item .right{align-items:flex-start;}
+  .doorrow label{display:inline-flex;align-items:center;gap:6px;}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .steps{position:static;}
+  .nav{position:static;}
+}
+
+/* U05: hálózat, betöltés, üres állapot */
+.net-banner{position:sticky;top:0;z-index:60;padding:10px 4.5%;background:var(--warn-soft);color:var(--warn);border-bottom:1px solid var(--warn);font-size:13px;line-height:1.5;}
+.net-banner[data-kind="online"]{background:var(--good-soft);color:var(--good);border-color:var(--good);}
+.load-error{margin:10px 0;color:var(--bad);font-size:13.5px;}
+.empty-state{padding:14px;border:1px dashed var(--dream-line);border-radius:12px;color:var(--dream-muted);font-size:13px;}
+
+/* U06: bevásárlólista és megosztás */
+.slitem .in small{display:block;margin-top:2px;font-size:11.5px;color:var(--dream-muted);font-weight:400;}
+.share-what{margin:8px 0;padding-left:18px;font-size:13px;line-height:1.6;}
+.share-not{font-size:12.5px;color:var(--dream-muted);}
+.share-link{display:flex;flex-direction:column;gap:4px;font:700 11.5px var(--sans);color:var(--dream-muted);margin:10px 0;}
+.share-link input{width:100%;padding:10px;border:1px solid var(--dream-line);border-radius:10px;background:var(--dream-bg);color:var(--dream-ink);font:12px var(--sans);}
+#printArea .pa-sub{font-size:11px;color:#555;margin-top:2px;word-break:break-all;}
+#printArea .pa-sub a,#printArea .pa-link a{color:#5a4524;}
+#printArea .pa-store{padding-top:14px;font-weight:800;border-bottom:none;}
+#printArea .pa-cond{margin-top:14px;font-size:12px;color:#333;}
+#printArea .pa-cond ul{margin:6px 0 0;padding-left:18px;line-height:1.55;}
+#printArea .pa-box{font-size:14px;}
+@media print{
+  #netBanner,#welcomePage,.sloverlay,.steps{display:none!important;}
+  #printArea{font-size:12px;}
+  #printArea table{page-break-inside:auto;}
+  #printArea tr{page-break-inside:avoid;}
+  #printArea a{text-decoration:underline;}
+}

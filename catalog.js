@@ -86,12 +86,42 @@
   const api={fromJSON,toItem,ready,current:null};
   if(typeof document!=='undefined'&&typeof fetch!=='undefined'){
     const me=document.currentScript, v=me&&me.src.split('?v=')[1]?('?v='+me.src.split('?v=')[1]):'';
-    Promise.all([fetch('data/catalog.json'+v,{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error('data/catalog.json: HTTP '+r.status); return r.json(); }),
-                 fetch('data/legacy-v1.json'+v,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)])
+    // U05: nincs végtelen betöltés — 20 mp után vagy hibánál érthető üzenet és „Újrapróbálás”.
+    // Amíg az app nem indult el, a „Folytatás vendégként” gomb is ezt az üzenetet mutatja (nem némul el).
+    const en=()=>document.documentElement.lang==='en';
+    const MSG={load:['A tervező betöltése…','Loading the planner…'],
+      fail:['A termékkatalógus nem tölthető be','The product catalogue could not be loaded'],
+      offline:['Nincs internetkapcsolat — csatlakozz, majd próbáld újra.','You are offline — connect and try again.'],
+      slow:['A betöltés a szokásosnál tovább tart.','Loading is taking longer than usual.'],
+      retry:['Újrapróbálás','Try again']};
+    const m=k=>MSG[k][en()?1:0];
+    let started=false;
+    const showError=(err)=>{
+      const box=document.getElementById('welcomeStatus'); if(!box||started) return;
+      // a „Profil ellenőrzése…” sem marad végtelenül kint: a belépés is a betöltött apptól függ
+      const auth=document.getElementById('welcomeAuth'); if(auth) auth.innerHTML='';
+      box.innerHTML='';
+      const p=document.createElement('p'); p.className='load-error';
+      p.textContent=(navigator.onLine===false?m('offline'):m('fail')+(err?` (${err.message||err}).`:'. ')+' ');
+      const b=document.createElement('button'); b.type='button'; b.className='welcome-guest'; b.textContent=m('retry'); b.onclick=()=>location.reload();
+      box.append(p,b); b.focus();
+    };
+    const guest=document.getElementById('guestBtn');
+    let pendingGuest=false;
+    const waitGuest=()=>{ if(!started){ pendingGuest=true; const box=document.getElementById('welcomeStatus'); if(box&&!box.querySelector('.load-error')) box.textContent=m('load'); } };
+    if(guest) guest.addEventListener('click',waitGuest);
+    const slow=setTimeout(()=>showError(new Error(m('slow'))),20000);
+    const get=(url)=>fetch(url,{cache:'no-cache'});
+    Promise.all([get('data/catalog.json'+v).then(r=>{ if(!r.ok) throw new Error('data/catalog.json: HTTP '+r.status); return r.json(); }),
+                 get('data/legacy-v1.json'+v).then(r=>r.ok?r.json():null).catch(()=>null)])
       .then(([cat,leg])=>{ api.current=fromJSON(cat,leg); readyResolve(api.current);
-        const s=document.createElement('script'); s.src='app.js'+v; document.body.appendChild(s); })
-      .catch(err=>{ console.error('DREAMR katalógus:',err); readyReject(err);
-        const box=document.getElementById('welcomeStatus'); if(box) box.textContent='A termékkatalógus nem tölthető be. Frissítsd az oldalt. ('+err.message+')'; });
+        const s=document.createElement('script'); s.src='app.js'+v;
+        s.onload=()=>{ started=true; clearTimeout(slow); if(guest) guest.removeEventListener('click',waitGuest);
+          // ha betöltés közben már a vendég gombra kattintott, most továbbengedjük
+          if(pendingGuest&&guest){ const box=document.getElementById('welcomeStatus'); if(box) box.textContent=''; setTimeout(()=>guest.click(),0); } };
+        s.onerror=()=>{ clearTimeout(slow); showError(new Error('app.js')); };
+        document.body.appendChild(s); })
+      .catch(err=>{ console.error('DREAMR katalógus:',err); readyReject(err); clearTimeout(slow); showError(err); });
   }
   return api;
 });

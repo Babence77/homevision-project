@@ -32,7 +32,7 @@
   function productPhoto(it){
     // C05: a kép a katalógusból jön (a termék saját bolti oldaláról, elérhetőség-ellenőrzéssel); hiányzó vagy elérhetetlen kép helyett érthető jelzés
     const im=it.variant&&it.variant.image, image=im&&im.url&&(im.status==='verified'||im.status==='unchecked')?im.url:null, label=t('imgMissing');
-    return `<div class="product-photo">${image?`<img src="${escapeHtml(image)}" alt="${escapeHtml(it.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}<span class="photo-fallback" ${image?'hidden':''}>${it.icon}<small>${label}</small></span><span class="photo-store-logo ${it.store}">${STORE_LABEL[it.store]}</span></div>`;
+    return `<figure class="product-photo">${image?`<img src="${escapeHtml(image)}" alt="${escapeHtml(t('photoAlt').replace('{name}',it.name))}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}<span class="photo-fallback" ${image?'hidden':''}>${it.icon}<small>${label}</small></span><span class="photo-store-logo ${it.store}">${STORE_LABEL[it.store]||String(it.store).toUpperCase()}</span>${image?`<figcaption class="photo-src">${t('photoStore')}</figcaption>`:''}</figure>`;
   }
   // 4. szakasz: a boltok listája a katalógusból jön — új partner felvételéhez nem kell kódot módosítani
   const STORES=(()=>{ const known=['ikea','jysk','momax','mobelix'], inUse=new Set(CAT.allItems().map(i=>i.store)); return [...known.filter(s=>inUse.has(s)),...[...inUse].filter(s=>!known.includes(s)).sort()]; })();
@@ -226,6 +226,73 @@
     csCount:'{n} results',csFirst:'(first {n} shown)',csNotRoom:'not for this room',csLocked:'locked item',csPick:'Swap: {cat}',csNone:'No results with these filters.',
     doorLabel:'Door:',doorBottom:'bottom wall',doorTop:'top wall',doorLeft:'left wall',doorRight:'right wall',doorFrom:'cm from corner',doorWidthL:'width (cm)'
   });
+  // ---- 6. szakasz szövegei (végigvezetés, kártyák, mobil, billentyűzet, hibák, PDF és megosztás) ----
+  Object.assign(T.hu,{
+    plannerIntroText:'Öt lépés: a szoba mérete, a stílus, a keret, az összeállítás, végül a vásárlási lista. Bármikor visszaléphetsz.',
+    sizeH:'Szoba és méret',sizeP:'Válaszd ki a szobát, és add meg a két oldal hosszát és a belmagasságot (méterben).',styleP:'A stílus határozza meg az alapajánlatot; minden tétel később cserélhető.',budgetH:'Keret',
+    stepSize:'Szoba',stepStyle:'Stílus',stepBudget:'Keret',stepList:'Összeállítás',stepShop:'Vásárlás',stepDone:'kész',
+    guideT_size:'Add meg a szobát',guideP_size:'Válaszd ki a szoba típusát, és írd be a méreteket — vagy kattints egy mintára (Kicsi, Közepes, Nagy).',
+    guideT_style:'Válassz stílust',guideP_style:'A stílus szerint állítjuk össze az alapajánlatot valódi bolti termékekből.',
+    guideT_budget:'Állítsd be a keretet',guideP_budget:'Add meg, mennyit költenél. Ha túllépi, az „Igazítás a kerethez” olcsóbb változatokat keres — a szoba fő bútorát nem hagyja el.',
+    guideT_list:'Nézd át az összeállítást',guideP_list:'Minden tételnél látod a bolti változatot, a méretet, az árat és hogy mennyit kell venni. A ◀ ▶ nyilakkal cserélhetsz, a jelölőnégyzettel kihagyhatsz.',
+    guideT_shop:'Vásárlási lista',guideP_shop:'Boltonként összegyűjtjük, mit kell megvenni, linkekkel. Innen kinyomtathatod vagy PDF-be mentheted.',
+    guideNext:'Kész, tovább →',guideFinish:'Bevásárlólista megnyitása',guideHide:'Útmutató elrejtése',guideAllDone:'✓ Minden lépés kész — bármelyik lépéshez visszatérhetsz a fenti sávból.',
+    draftRestored:'Visszatöltöttük a legutóbbi tervedet erről az eszközről.',draftReset:'Új terv kezdése',draftResetConfirm:'Biztosan új tervet kezdesz? A jelenlegi, nem mentett terv törlődik erről az eszközről (a „Házam”-ba mentett szobák megmaradnak).',
+    sizeEmpty:'{f}: add meg a méretet. Addig az utolsó érvényes értékkel ({last}) számolunk.',sizeRange:'{f}: {a} és {b} között adj meg értéket (méterben). Addig az utolsó érvényes értékkel ({last}) számolunk.',
+    sizeSmall:'Nagyon kicsi szoba ({a} m²). Ellenőrizd, hogy méterben adtad-e meg; sok bútor nem fog elférni — a kimaradók okát az alaprajz alatt látod.',
+    tvChoiceTitle:'📺 Hol lesz a TV?',tvChoiceText:'Az alaprajz, a 3D és az AI-kép is ehhez igazodik — később is átállítható.',tvStand:'Állványon / polcon',tvWall:'Falra szerelve',
+    tvBtnStand:'TV: állványon (váltás)',tvBtnWall:'TV: falon (váltás)',tvBtnLabel:'TV elhelyezése — kattintásra vált az állvány és a fal között',
+    blockKeys:'Enter: kijelölés, nyilak: mozgatás 10 cm-rel (Shift: 1 cm), R: forgatás, Esc: elengedés',
+    nudge_m1_0:'Kijelölt bútor balra 10 cm',nudge_1_0:'Kijelölt bútor jobbra 10 cm',nudge_0_m1:'Kijelölt bútor fel 10 cm',nudge_0_1:'Kijelölt bútor le 10 cm',
+    planHint:'Húzd a bútort, vagy koppints rá és használd a ←↑↓→ és ↻ gombokat.',lastStore:'Legalább egy boltnak kiválasztva kell maradnia.',
+    photoAlt:'Bolti termékfotó: {name}',photoStore:'Bolti fotó',variantLbl:'Bolti változat:',skuLbl:'cikkszám',variantUnchecked:'a bolti név nincs ellenőrizve',
+    qtySimple:'Kért: {req} → megveendő: {units} {u}',qtyReq:'Kért: {req}',buyQty:'megveendő: {units} {u}',qtyPlaced:'Csak {p} fér el a {r} kért darabból — a költségben az elhelyezett darabok szerepelnek.',
+    vizColor:'Szín a tervben',vizColorTitle:'Csak az alaprajz és a 3D színe — nem változtatja meg, mit veszel meg',
+    vizColorNote:'Csak a terv színe. Megvehető: {c} (bolti adat).',vizColorNoteNone:'Csak a terv színe. A megvehető színt a termékoldalon nézd meg.',
+    buyAria:'{name} megnyitása a(z) {store} oldalán (új lapon)',prevAlt:'Előző alternatíva: {cat}',nextAlt:'Következő alternatíva: {cat}',includeAria:'Benne legyen az összeállításban — {name}',
+    exConditions:'Költségfeltételek',exMode:'Teljesítés',exPriceBasis:'Árak: a {date}-i ellenőrzés szerint, tájékoztató jelleggel — a vásárlás előtt a bolt oldalán ellenőrizd.',
+    exMade:'Készült',exDate:'árak dátuma',exPlanLink:'A terv megnyitása a DREAMR-ben:',exPlanLinkText:'megosztott terv (link)',
+    slLead:'Boltonként, a megveendő mennyiséggel · {mode} · árak: {date}. A linkek a termék bolti oldalát nyitják.',slEmpty:'Még nincs tétel az összeállításban — kapcsolj be legalább egy bútort a listában.',
+    shareTitle:'Megosztás linkkel',shareLead:'A link ezt a szobatervet nyitja meg, pontosan így:',shareItems:'{n} tétel termékazonosítóval',shareLayout:'az elrendezés (helyek, forgatás, ajtó), a darabszámok, a zárolások és a látványszínek',
+    shareBudget:'keret: {b} Ft · összeg a megosztáskor: {total} Ft (árak: {date}; a címzettnél jelezzük, ha azóta változott)',
+    shareNot:'Nem kerül bele: a neved, az e-mail-címed, a fiókod és a „Házam” többi szobája.',shareLinkLbl:'Link',shareCopy:'Link másolása',shareNative:'Megosztás…',
+    shareCopied:'✔ A link a vágólapon.',shareFail:'A másolás nem sikerült — a link ki van jelölve, másold ki kézzel (Ctrl+C / hosszú érintés).',
+    shareOffline:'A megosztáshoz szükséges könyvtár nem töltődött be (nincs internet?). Csatlakozz, majd töltsd újra az oldalt — a terved addig is megmarad ezen az eszközön.',
+    priceLoadFail:'Az élő árak most nem tölthetők be — a katalógus árait mutatjuk, „nem ellenőrzött” jelöléssel.',priceRetry:'Újrapróbálás'
+  });
+  Object.assign(T.en,{
+    plannerIntroText:'Five steps: room size, style, budget, the set of furniture, then the shopping list. You can go back any time.',
+    sizeH:'Room and size',sizeP:'Pick the room, then enter the two side lengths and the ceiling height (in metres).',styleP:'The style sets the default picks; every item can be swapped later.',budgetH:'Budget',
+    stepSize:'Room',stepStyle:'Style',stepBudget:'Budget',stepList:'Furniture',stepShop:'Shopping',stepDone:'done',
+    guideT_size:'Set up the room',guideP_size:'Choose the room type and enter the size — or click a preset (Small, Medium, Large).',
+    guideT_style:'Choose a style',guideP_style:'We build the default set from real store products in this style.',
+    guideT_budget:'Set your budget',guideP_budget:'Enter how much you would spend. If you are over, “Fit to budget” looks for cheaper variants — it never drops the room’s core piece.',
+    guideT_list:'Review the furniture',guideP_list:'Each item shows the store variant, size, price and how much to buy. Swap with ◀ ▶, leave out with the checkbox.',
+    guideT_shop:'Shopping list',guideP_shop:'Everything to buy, grouped by store, with links. Print it or save it as PDF.',
+    guideNext:'Done, next →',guideFinish:'Open the shopping list',guideHide:'Hide the guide',guideAllDone:'✓ All steps done — jump back to any step from the bar above.',
+    draftRestored:'We restored your last plan on this device.',draftReset:'Start a new plan',draftResetConfirm:'Start a new plan? The current unsaved plan will be removed from this device (rooms saved in “My home” stay).',
+    sizeEmpty:'{f}: enter a size. Until then we use the last valid value ({last}).',sizeRange:'{f}: enter a value between {a} and {b} (metres). Until then we use the last valid value ({last}).',
+    sizeSmall:'Very small room ({a} m²). Check that you entered metres; many pieces will not fit — see why under the plan.',
+    tvChoiceTitle:'📺 Where will the TV go?',tvChoiceText:'The plan, 3D view and AI image follow this — you can change it later.',tvStand:'On a stand / shelf',tvWall:'Wall mounted',
+    tvBtnStand:'TV: on stand (switch)',tvBtnWall:'TV: on wall (switch)',tvBtnLabel:'TV placement — click to switch between stand and wall',
+    blockKeys:'Enter: select, arrows: move 10 cm (Shift: 1 cm), R: rotate, Esc: release',
+    nudge_m1_0:'Move selected piece left 10 cm',nudge_1_0:'Move selected piece right 10 cm',nudge_0_m1:'Move selected piece up 10 cm',nudge_0_1:'Move selected piece down 10 cm',
+    planHint:'Drag a piece, or tap it and use the ←↑↓→ and ↻ buttons.',lastStore:'At least one store must stay selected.',
+    photoAlt:'Store product photo: {name}',photoStore:'Store photo',variantLbl:'Store variant:',skuLbl:'item no.',variantUnchecked:'store name not verified',
+    qtySimple:'Wanted: {req} → to buy: {units} {u}',qtyReq:'Wanted: {req}',buyQty:'to buy: {units} {u}',qtyPlaced:'Only {p} of the {r} wanted fit — the cost counts the placed pieces.',
+    vizColor:'Colour in the plan',vizColorTitle:'Only the colour in the plan and 3D view — it does not change what you buy',
+    vizColorNote:'Plan colour only. You can buy: {c} (store data).',vizColorNoteNone:'Plan colour only. Check the available colour on the product page.',
+    buyAria:'Open {name} on the {store} site (new tab)',prevAlt:'Previous alternative: {cat}',nextAlt:'Next alternative: {cat}',includeAria:'Include in the set — {name}',
+    exConditions:'Cost conditions',exMode:'Fulfilment',exPriceBasis:'Prices as checked on {date}, indicative — check them on the store site before buying.',
+    exMade:'Created',exDate:'prices as of',exPlanLink:'Open the plan in DREAMR:',exPlanLinkText:'shared plan (link)',
+    slLead:'By store, with the quantity to buy · {mode} · prices: {date}. Links open the product’s store page.',slEmpty:'Nothing in the set yet — switch on at least one piece in the list.',
+    shareTitle:'Share with a link',shareLead:'The link opens this room plan exactly like this:',shareItems:'{n} items with product IDs',shareLayout:'the layout (positions, rotation, door), quantities, locks and plan colours',
+    shareBudget:'budget: {b} Ft · total when shared: {total} Ft (prices: {date}; the recipient sees if they changed since)',
+    shareNot:'Not included: your name, e-mail, account or the other rooms in “My home”.',shareLinkLbl:'Link',shareCopy:'Copy link',shareNative:'Share…',
+    shareCopied:'✔ Link copied.',shareFail:'Copying failed — the link is selected, copy it manually (Ctrl+C / long press).',
+    shareOffline:'The library needed for sharing did not load (offline?). Connect and reload the page — your plan stays on this device meanwhile.',
+    priceLoadFail:'Live prices could not be loaded — showing catalogue prices marked “not verified”.',priceRetry:'Try again'
+  });
   const t=k=>T[state.lang][k];
   const M=window.DRMotion;
   const catName=id=>!META[id]?id:state.lang==='hu'?META[id].cat:(CAT.categories[id].label.en||META[id].cat);
@@ -329,13 +396,16 @@
   // Kártya: mennyit kell ténylegesen megvenni és miért, illetve mi nem tartozék (B01–B03).
   function costNotesHtml(l,acc){
     let h='';
+    // U02: a kért és a ténylegesen megveendő mennyiség mindig látszik (egyszerű esetben is)
+    if(l.units&&!(l.pack>1||l.extra>0)) h+=`<div class="buy-note">${t('qtySimple').replace('{req}',l.requested).replace('{units}',l.units).replace('{u}',unitWord(l.unit))}</div>`;
+    if(l.units&&l.placed!=null&&l.placed<l.requested) h+=`<div class="buy-note is-warn">${t('qtyPlaced').replace('{p}',l.placed).replace('{r}',l.requested)}</div>`;
     if(l.units&&(l.pack>1||l.extra>0)){
       const why=l.reasons.map(r=>r.code==='pack'?t('whyPack').replace('{n}',r.pack).replace('{u}',unitWord(r.unit))
         :r.code==='multiple'?(r.mode==='delivery'?t('whyDeliveryMultiple'):t('whyMultiple')).replace('{n}',r.multiple)
         :r.code==='min'?t('whyMin').replace('{n}',r.min):'').filter(Boolean).join('; ');
       let alt='';
       if(l.reasons.some(r=>r.code==='multiple'&&r.mode==='delivery')){ const p=DRPricing.purchase(l.requested,l.sale,'pickup'); alt=' '+t('whyPickupAlt').replace('{n}',p.units); }
-      h+=`<div class="buy-note">${t('buyQty').replace('{units}',l.units).replace('{u}',unitWord(l.unit))}${l.pack>1?` (${l.pieces} ${t('pieces')})`:''}`+
+      h+=`<div class="buy-note">${t('qtyReq').replace('{req}',l.requested)} → ${t('buyQty').replace('{units}',l.units).replace('{u}',unitWord(l.unit))}${l.pack>1?` (${l.pieces} ${t('pieces')})`:''}`+
         (l.extra>0?` · <b>${t('buyExtra').replace('{n}',l.extra)}</b> — ${why}.${alt}`:'')+`</div>`;
     }
     acc.forEach(a=>{
@@ -516,9 +586,23 @@
     return '#9a9993';
   }
   function finishForKind(kind,items){ const it=(items||[]).find(x=>x.id===kind); return it?finishFor(it):(kind==='rug'?'#c6b28f':'#9a9993'); }
-  const len=()=>parseFloat(document.getElementById('len').value)||0;
-  const wid=()=>parseFloat(document.getElementById('wid').value)||0;
-  const hei=()=>parseFloat(document.getElementById('hei').value)||0;
+  // U04–U05: a mérethiba nem üríti ki a tervet — az utolsó érvényes érték marad, a mező mellett üzenet áll.
+  const DIM_LIMIT={len:[1,30],wid:[1,30],hei:[2,6]}, lastDims={len:4,wid:5,hei:2.7};
+  function dimRead(id){ const raw=String(document.getElementById(id).value).replace(',','.').trim(), v=parseFloat(raw), [a,b]=DIM_LIMIT[id];
+    return {v,ok:raw!==''&&Number.isFinite(v)&&v>=a&&v<=b,empty:raw===''}; }
+  function dimVal(id){ const r=dimRead(id); if(r.ok) lastDims[id]=r.v; return lastDims[id]; }
+  const len=()=>dimVal('len');
+  const wid=()=>dimVal('wid');
+  const hei=()=>dimVal('hei');
+  function sizeCheck(){
+    const msgs=[], box=document.getElementById('sizeMsg'); let warn=false;
+    ['len','wid','hei'].forEach(id=>{ const r=dimRead(id), el=document.getElementById(id), [a,b]=DIM_LIMIT[id];
+      el.setAttribute('aria-invalid',String(!r.ok));
+      if(!r.ok) msgs.push(t(r.empty?'sizeEmpty':'sizeRange').replace('{f}',t(id).replace(/\s*\(m\)/,'')).replace('{a}',String(a).replace('.',',')).replace('{b}',b).replace('{last}',String(lastDims[id]).replace('.',','))); });
+    const L=len(),W=wid();
+    if(!msgs.length&&(L*W<4||Math.min(L,W)<1.6)){ warn=true; msgs.push(t('sizeSmall').replace('{a}',(L*W).toLocaleString(state.lang==='hu'?'hu-HU':'en-GB',{maximumFractionDigits:1}))); }
+    box.hidden=!msgs.length; box.textContent=msgs.join(' '); box.classList.toggle('is-warn',warn);
+  }
 
   function computePaint(L,W,H){
     if(state.color==='none'||L<=0||W<=0||H<=0) return {cost:0,html:`<div class="row"><span>${t('paintLabelNone')}</span><b>${t('paintNone')}</b></div>`};
@@ -610,8 +694,9 @@
     return `<div class="budget-log${log.ok||log.kind==='cheap'?'':' is-fail'}" role="status"><div class="log-head"><b>${head}</b>${log.changes.length&&!pending?`<button type="button" class="minibtn" id="logUndoAll">${t('undoAll')}</button>`:''}<button type="button" class="minibtn" id="logClose" aria-label="${t('slClose')}">✕</button></div>${why}${none}${offer}${rows?`<ul${pending?' class="is-pending"':''}>${rows}</ul>`:''}</div>`;
   }
 
-  function drawBlock(P,x,y,w,h,fill,stroke,icon,dragId,i,cls){
-    const dattr=dragId?` data-drag="${dragId}" data-x="${P+x}" data-y="${P+y}" style="cursor:grab"`:'';
+  function drawBlock(P,x,y,w,h,fill,stroke,icon,dragId,i,cls,label){
+    // U04: a mozgatható bútor billentyűzettel is elérhető (Tab), a képernyőolvasó a nevét és a kezelést mondja
+    const dattr=dragId?` data-drag="${dragId}" data-x="${P+x}" data-y="${P+y}" style="cursor:grab" tabindex="0" role="button" aria-pressed="${state.selBlock===dragId}" aria-label="${escapeHtml((label||'')+' — '+t('blockKeys'))}"`:'';
     // A belső .pb csoport animálható (beesés), a külső transform marad a pozícióé.
     return `<g transform="translate(${P+x},${P+y})"${dattr}${cls?` class="${cls}"`:''}><g class="pb" style="--i:${i||0}"><rect width="${w}" height="${h}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="3"/><text x="${w/2}" y="${h/2}" font-size="44" text-anchor="middle" dominant-baseline="central">${icon}</text></g></g>`;
   }
@@ -633,7 +718,7 @@
       const it=drawn.find(x=>x.id===b.productId)||drawn.find(x=>x.plan===b.kind);
       const icon=it?it.icon:(META[b.kind]||{}).icon||'▪';
       const color=it?finishFor(it):finishForKind(b.kind,drawn), isRug=!!b.rug;
-      blocks+=drawBlock(P,b.box.x,b.box.y,b.w,b.d,color,isRug?'#a08a5b':'#3a352d',icon,b.instanceId,n++,[state.selBlock===b.instanceId?'is-selected':'',b.wall?'is-wall':''].filter(Boolean).join(' '));
+      blocks+=drawBlock(P,b.box.x,b.box.y,b.w,b.d,color,isRug?'#a08a5b':'#3a352d',icon,b.instanceId,n++,[state.selBlock===b.instanceId?'is-selected':'',b.wall?'is-wall':''].filter(Boolean).join(' '),catName(b.productId)+(/~\d+$/.test(b.instanceId)?' '+b.instanceId.split('~')[1]:''));
       // R04: használati sáv (szék kihúzása, ajtó/fiók nyitása) — piros, ha kevés a hely
       if(b.clear){ const z=b.clear.zone; zones+=`<rect x="${P+z.x}" y="${P+z.y}" width="${z.w}" height="${z.d}" class="plan-clear${b.clear.have<b.clear.need?' is-short':''}"/>`; }
     });
@@ -668,6 +753,21 @@
     render();
     return true;
   }
+  // U03–U04: érintés nélküli mozgatás — a kijelölt bútor léptetése (gombok vagy nyilak), ugyanazzal a szabállyal
+  function nudgeSelected(dx,dy){
+    const id=state.selBlock; if(!id) return;
+    const p=runLayout(len(),wid(),drawnList()).placed.find(b=>b.instanceId===id); if(!p) return;
+    const status=document.getElementById('layoutStatus');
+    if(!commitPlacement({instanceId:id,cx:p.cx+dx,cy:p.cy+dy})){ status.textContent=blockText(lastBlock).replace(/ Visszaállt az eredeti helyére\.| Moved back\./,''); }
+    const g=document.querySelector(`svg.plan [data-drag="${CSS.escape(id)}"]`); if(g) g.focus({preventScroll:true});
+  }
+  function updateNudge(){
+    const n=document.getElementById('nudge'); if(!n) return;
+    const sel=!!(state.selBlock&&document.querySelector(`svg.plan [data-drag="${CSS.escape(state.selBlock)}"]`));
+    n.hidden=!sel;
+    n.querySelectorAll('[data-nudge]').forEach(b=>b.setAttribute('aria-label',t('nudge_'+b.dataset.nudge.replace(',','_').replace(/-/g,'m'))));
+  }
+  document.querySelectorAll('#nudge [data-nudge]').forEach(b=>b.addEventListener('click',()=>{ const [x,y]=b.dataset.nudge.split(',').map(Number); nudgeSelected(x*10,y*10); b.focus(); }));
   // Forgatás 90°-kal a középpont körül; ha így nem fér el, visszaáll és megmondja, miért.
   function rotateSelected(){
     const id=state.selBlock; if(!id) return;
@@ -680,7 +780,9 @@
     if(!canPlace(id,cx,cy,next)){ status.textContent=t('rotateBlocked').replace('{why}',t('rotWhy_'+lastBlock)||''); return; }
     freezeLayout(lay);
     state.rot[keyOf(id)]=next; state.pos[keyOf(id)]={x:cx-f.w/2,y:cy-f.d/2};
+    const had=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('svg.plan');
     render();
+    if(had){ const g=document.querySelector(`svg.plan [data-drag="${CSS.escape(id)}"]`); if(g) g.focus({preventScroll:true}); }
   }
   function attachDrag(){
     const svg=document.querySelector('svg.plan'); if(!svg) return;
@@ -712,17 +814,25 @@
         if(c.blocked) document.getElementById('layoutStatus').textContent=blockText(lastBlock);
       };
       g.addEventListener('pointerup',done);
+      g.addEventListener('keydown',e=>{
+        const id=g.getAttribute('data-drag'), step=e.shiftKey?1:10, dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); state.selBlock=state.selBlock===id?null:id; render(); }
+        else if(dir){ e.preventDefault(); state.selBlock=id; nudgeSelected(dir[0]*step,dir[1]*step); }
+        else if(e.key==='r'||e.key==='R'){ e.preventDefault(); state.selBlock=id; rotateSelected(); }
+        else if(e.key==='Escape'&&state.selBlock){ e.preventDefault(); state.selBlock=null; render(); }
+      });
       g.addEventListener('pointercancel',()=>{ if(cur) cur.nx=null; done(); render(); });
     });
   }
 
   function buildTabs(){
     const rt=document.getElementById('roomtabs');
-    rt.innerHTML=ROOMS.map(r=>`<div class="tab room ${state.room===r.id?'sel':''}" data-r="${r.id}">${ROOM_LABEL[r.id][li()]}</div>`).join('');
-    rt.querySelectorAll('.tab').forEach(el=>el.addEventListener('click',()=>{state.room=el.dataset.r;state.off=new Set();state.selBlock=null;state.budgetLog=null;state.compareSnap=null;restoreNotes=[];render();}));
+    // U04: valódi gombok, a kijelölés nem csak színnel (aria-pressed + ✓)
+    rt.innerHTML=ROOMS.map(r=>`<button type="button" class="tab room ${state.room===r.id?'sel':''}" data-r="${r.id}" aria-pressed="${state.room===r.id}">${state.room===r.id?'<span aria-hidden="true">✓ </span>':''}${ROOM_LABEL[r.id][li()]}</button>`).join('');
+    rt.querySelectorAll('.tab').forEach(el=>el.addEventListener('click',()=>{if(state.room===el.dataset.r) return;state.room=el.dataset.r;markStep('size');state.off=new Set();state.selBlock=null;state.budgetLog=null;state.compareSnap=null;restoreNotes=[];render();}));
     const stb=document.getElementById('styletabs');
-    stb.innerHTML=STYLES.map(s=>`<div class="tab ${state.style===s.id?'sel':''}" data-s="${s.id}">${STYLE_LABEL[s.id][li()]}</div>`).join('');
-    stb.querySelectorAll('.tab').forEach(el=>el.addEventListener('click',()=>{state.style=el.dataset.s;state.off=new Set();state.selBlock=null;state.budgetLog=null;state.compareSnap=null;restoreNotes=[];render();}));
+    stb.innerHTML=STYLES.map(s=>`<button type="button" class="tab ${state.style===s.id?'sel':''}" data-s="${s.id}" aria-pressed="${state.style===s.id}">${state.style===s.id?'<span aria-hidden="true">✓ </span>':''}${STYLE_LABEL[s.id][li()]}</button>`).join('');
+    stb.querySelectorAll('.tab').forEach(el=>el.addEventListener('click',()=>{markStep('style');if(state.style===el.dataset.s){render();return;}state.style=el.dataset.s;state.off=new Set();state.selBlock=null;state.budgetLog=null;state.compareSnap=null;restoreNotes=[];render();}));
   }
   function applyStatic(){
     document.documentElement.lang=state.lang;
@@ -736,8 +846,9 @@
   function buildPalette(){
     const el=document.getElementById('palette');
     const cls=id=>(state.color===id?'sel':'')+(justPicked===id?' just':'');
-    let html=COLORS.map(c=>`<div class="swatch ${cls(c.id)}" data-c="${c.id}"><div class="chip" style="background:${c.hex}"></div>${state.lang==='hu'?c.name:(COLOR_EN[c.id]||c.name)}</div>`).join('');
-    html+=`<div class="swatch none ${cls('none')}" data-c="none"><div class="chip">∅</div>${t('noneItem')}</div>`;
+    const mark=id=>state.color===id?'<span class="sw-check" aria-hidden="true">✓</span>':'';
+    let html=COLORS.map(c=>`<button type="button" class="swatch ${cls(c.id)}" data-c="${c.id}" aria-pressed="${state.color===c.id}"><span class="chip" style="background:${c.hex}">${mark(c.id)}</span>${state.lang==='hu'?c.name:(COLOR_EN[c.id]||c.name)}</button>`).join('');
+    html+=`<button type="button" class="swatch none ${cls('none')}" data-c="none" aria-pressed="${state.color==='none'}"><span class="chip">${state.color==='none'?'✓':'∅'}</span>${t('noneItem')}</button>`;
     el.innerHTML=html;
     el.querySelectorAll('.swatch').forEach(s=>s.addEventListener('click',()=>{ if(state.color===s.dataset.c) return; state.color=s.dataset.c; justPicked=s.dataset.c; render(); justPicked=null; }));
   }
@@ -745,11 +856,11 @@
   const wallHex=()=>{const c=COLORS.find(x=>x.id===state.color);return c?c.hex:'#ffffff';};
   function buildStoreChips(){
     const el=document.getElementById('storechips'); if(!el) return;
-    el.innerHTML=STORES.map(s=>`<span class="schip ${state.stores.has(s)?'on':''}" data-s="${s}">${STORE_LABEL[s]}</span>`).join('');
+    el.innerHTML=STORES.map(s=>`<button type="button" class="schip ${state.stores.has(s)?'on':''}" data-s="${s}" aria-pressed="${state.stores.has(s)}"${state.stores.has(s)&&state.stores.size===1?` title="${t('lastStore')}"`:''}>${state.stores.has(s)?'✓ ':''}${STORE_LABEL[s]||s.toUpperCase()}</button>`).join('');
     el.querySelectorAll('.schip').forEach(c=>c.addEventListener('click',()=>{ const s=c.dataset.s; if(state.stores.has(s)){ if(state.stores.size>1) state.stores.delete(s); } else state.stores.add(s); render(); }));
   }
 
-  function render(){
+  function renderCore(){
     updateTVUI();
     const L=len(),W=wid(),H=hei(),RL=Math.max(L,W)*100,RS=Math.min(L,W)*100,roomArea=(L*W)*10000;
     state.layoutOmit.clear();
@@ -777,12 +888,12 @@
       if(it.optCount>1){
         // R05: a „legolcsóbb” csak a vizsgált, megfelelő termékek közül értendő
         const cheap=it.isCheapest?`<span class="cheap best">${t('cheapestOf').replace('{n}',it.optCount)}</span>`:`<span class="cheap">${t('cheaperPreOf').replace('{n}',it.optCount)}<b>${fmt(it.minPrice)} Ft</b></span>`;
-        swap=`<div class="swap"><button class="sbtn" data-id="${it.id}" data-dir="-1">◀</button><span class="sidx">${it.optIndex+1} / ${it.optCount}</span><button class="sbtn" data-id="${it.id}" data-dir="1">▶</button>${cheap}<button class="cmpbtn" data-cmp="${it.id}">${t('prices')} (${it.optCount})</button></div>`;
+        swap=`<div class="swap"><button type="button" class="sbtn" data-id="${it.id}" data-dir="-1" aria-label="${escapeHtml(t('prevAlt').replace('{cat}',catName(it.id)))}">◀</button><span class="sidx">${it.optIndex+1} / ${it.optCount}</span><button type="button" class="sbtn" data-id="${it.id}" data-dir="1" aria-label="${escapeHtml(t('nextAlt').replace('{cat}',catName(it.id)))}">▶</button>${cheap}<button type="button" class="cmpbtn" data-cmp="${it.id}" aria-expanded="${state.openCmp.has(it.id)}">${t('prices')} (${it.optCount})</button></div>`;
         if(state.openCmp.has(it.id)){
           const rows=it.allowed.map(idx=>({o:it.options[idx],idx})).sort((a,b)=>a.o.price-b.o.price).map(({o,idx})=>{
             const isCur=idx===it.selFull, isBest=o.price===it.minPrice;
             const tag=isCur?`<span class="ct cur">${t('cmpSel')}</span>`:(isBest?`<span class="ct best">${t('cmpCheap')}</span>`:'');
-            return `<div class="cmprow ${isCur?'cur':''}" data-id="${it.id}" data-idx="${idx}">${storeBadge(o.store)}<span class="cn">${o.name}</span>${tag}<span class="cp">${fmt(o.price)} Ft</span></div>`;
+            return `<button type="button" class="cmprow ${isCur?'cur':''}" data-id="${it.id}" data-idx="${idx}" aria-pressed="${isCur}">${storeBadge(o.store)}<span class="cn">${escapeHtml(o.name)}</span>${tag}<span class="cp">${fmt(o.price)} Ft</span></button>`;
           }).join('');
           cmp=`<div class="compare">${rows}</div>`;
         }
@@ -792,14 +903,18 @@
       // C05: a színválasztó csak a látványterv színét állítja — nem ígér nem létező bolti változatot
       const colorLabel=t('vizColor'), quantityLabel=state.lang==='hu'?'Darab':'Qty';
       const realColor=it.variant&&it.variant.attributes.color.status==='verified'?it.variant.attributes.color.value:null;
-      const vizNote=it.plan&&state.itemColors[it.id]?`<span class="viz-note">${realColor?t('vizColorNote').replace('{c}',escapeHtml(realColor)):t('vizColorNoteNone')}</span>`:'';
+      // U02: a látványszín CSAK a terv és a 3D színe; mellette mindig ott a megvehető (bolti) szín vagy annak hiánya
+      const vizNote=it.plan?`<span class="viz-note">${realColor?t('vizColorNote').replace('{c}',escapeHtml(realColor)):t('vizColorNoteNone')}</span>`:'';
+      const sn=it.variant&&it.variant.storeName&&it.variant.storeName.value;
+      const variantLine=`<div class="variant-line"><span>${t('variantLbl')}</span> <b>${escapeHtml(sn||it.name)}</b>${it.sku?` · ${t('skuLbl')} ${escapeHtml(it.sku)}`:''}${sn?'':` <span class="muted">(${t('variantUnchecked')})</span>`}</div>`;
       // B01: a darabszám minden tételnél állítható (a bútoroknál a szín is); a megvásárolandó mennyiséget a költségszámítás adja.
       const colorCtl=it.plan?`<label class="item-color"><span>${colorLabel}</span><input class="furn-color" type="color" aria-label="${colorLabel}: ${it.name}" title="${t('vizColorTitle')}" value="${itemColor}" data-id="${it.id}"></label>${vizNote}`:'';
       const controls=`<div class="item-controls">${colorCtl}<div class="quantity-control"><span>${quantityLabel}</span><button type="button" class="qty-btn" data-id="${it.id}" data-step="-1" aria-label="Kevesebb">−</button><b class="qty-value" data-qty-for="${it.id}">${qty}</b><button type="button" class="qty-btn" data-id="${it.id}" data-step="1" aria-label="Több">+</button></div><button type="button" class="detail-btn" data-detail="${it.id}">${t('details')}</button>${lockBtn}</div>`;
-      el.innerHTML=`<input type="checkbox" class="chk" ${on?'checked':''} ${ok?'':'disabled'} data-id="${it.id}">${productPhoto(it)}<div class="info"><div class="name">${it.name}${roleTag}</div><div class="meta"><span class="dims">${dimsText(it)}</span> · ${catName(it.id)} ${storeBadge(it.store)}${badge}</div>${priceNoteHtml(it)}${replaceNoteHtml(it)}${whyHtml(it)}<div class="cost-notes" data-notes-for="${it.id}"></div>${controls}${swap}${cmp}</div><div class="right"><div class="price${isUncertain(it)?' is-uncertain':''}" data-price-for="${it.id}"${isUncertain(it)?` title="${t('pcUncertainTitle')}"`:''}>—</div><div class="unit-price" data-unit-for="${it.id}"></div><a class="buy" href="${it.url}" target="_blank" rel="noopener">${t('buy')}</a></div>`;
+      el.innerHTML=`<input type="checkbox" class="chk" ${on?'checked':''} ${ok?'':'disabled'} data-id="${it.id}" aria-label="${escapeHtml(t('includeAria').replace('{name}',catName(it.id)+': '+it.name))}">${productPhoto(it)}<div class="info"><div class="name">${it.name}${roleTag}</div><div class="meta"><span class="dims">${dimsText(it)}</span> · ${catName(it.id)} ${storeBadge(it.store)}${badge}</div>${variantLine}${priceNoteHtml(it)}${replaceNoteHtml(it)}${whyHtml(it)}<div class="cost-notes" data-notes-for="${it.id}"></div>${controls}${swap}${cmp}</div><div class="right"><div class="price${isUncertain(it)?' is-uncertain':''}" data-price-for="${it.id}"${isUncertain(it)?` title="${t('pcUncertainTitle')}"`:''}>—</div><div class="unit-price" data-unit-for="${it.id}"></div><a class="buy" href="${it.url}" target="_blank" rel="noopener" aria-label="${escapeHtml(t('buyAria').replace('{name}',it.name).replace('{store}',STORE_LABEL[it.store]||it.store))}">${t('buy')}</a></div>`;
       el.querySelector('.product-photo img')?.addEventListener('error',e=>{
         e.currentTarget.hidden=true;
         el.querySelector('.photo-fallback').hidden=false;
+        const cap=el.querySelector('.photo-src'); if(cap) cap.hidden=true;   // a „Bolti fotó” címke csak valódi képnél
         console.warn('DREAMR product image unavailable:',it.url);
       },{once:true});
       listEl.appendChild(el);
@@ -909,29 +1024,97 @@
     const fb=document.getElementById('fillBar'); fb.style.width=Math.min(pct,100)+'%'; fb.style.background=col;
   }
 
+  // U04: újrarajzoláskor a fókusz ugyanarra a vezérlőre kerül vissza (id vagy data-* attribútumok alapján)
+  function focusKey(){
+    const el=document.activeElement; if(!el||el===document.body||!el.closest('.wrap,.nav')) return null;
+    if(el.id) return '#'+CSS.escape(el.id);
+    const data=[...el.attributes].filter(a=>a.name.startsWith('data-')&&!['data-x','data-y'].includes(a.name)).map(a=>`[${a.name}="${CSS.escape(a.value)}"]`).join('');
+    return data?el.tagName.toLowerCase()+data:null;
+  }
+  let draftRestored=false, draftTimer=null;
+  function render(){
+    const fk=focusKey();
+    renderCore();
+    sizeCheck(); renderGuide(); updateNudge(); if(typeof priceLoadNote==='function') priceLoadNote();
+    if(fk&&(!document.activeElement||document.activeElement===document.body||!document.activeElement.isConnected)){ const el=document.querySelector(fk); if(el) el.focus({preventScroll:true}); }
+    // U05: piszkozat mentése (a bevitt adatok újratöltés után is megmaradnak)
+    if(!document.body.classList.contains('welcome-mode')){ clearTimeout(draftTimer); draftTimer=setTimeout(()=>{ try{ localStorage.setItem(DRAFT_KEY,JSON.stringify(currentConfig())); }catch(e){} },400); }
+  }
+  // ---- U01: végigvezetés (szoba → stílus → keret → összeállítás → vásárlás) ----
+  const STEPS=['size','style','budget','list','shop'], STEP_TARGET={size:'stepSize',style:'stepStyle',budget:'stepBudget',list:'furnitureSection',shop:'summarySection'};
+  let guide={done:{},hidden:false};
+  try{ guide={done:{},hidden:false,...JSON.parse(localStorage.getItem('dreamr-guide')||'{}')}; }catch(e){}
+  const saveGuide=()=>{ try{ localStorage.setItem('dreamr-guide',JSON.stringify(guide)); }catch(e){} };
+  function markStep(k){ if(!guide.done[k]){ guide.done[k]=true; saveGuide(); } }
+  function renderGuide(){
+    const cur=STEPS.find(k=>!guide.done[k]);
+    document.querySelectorAll('#steps [data-step]').forEach(a=>{ const k=a.dataset.step, done=!!guide.done[k];
+      a.classList.toggle('is-done',done); a.classList.toggle('is-current',k===cur);
+      if(k===cur) a.setAttribute('aria-current','step'); else a.removeAttribute('aria-current');
+      a.querySelector('.sn').textContent=done?'✓':String(STEPS.indexOf(k)+1);
+      a.setAttribute('aria-label',(STEPS.indexOf(k)+1)+'. '+t('step'+k[0].toUpperCase()+k.slice(1))+(done?' — '+t('stepDone'):'')); });
+    const g=document.getElementById('stepGuide');
+    const restored=draftRestored?`<p class="draft-note">${t('draftRestored')} <button type="button" class="linkbtn" id="draftReset">${t('draftReset')}</button></p>`:'';
+    if(guide.hidden||!cur){ g.innerHTML=restored+(cur||guide.hidden?'':`<p class="guide-done">${t('guideAllDone')}</p>`); }
+    else { const i=STEPS.indexOf(cur);
+      g.innerHTML=restored+`<div class="guide-card"><span class="guide-no">${i+1}/5</span><div><b>${t('guideT_'+cur)}</b><p>${t('guideP_'+cur)}</p></div><div class="guide-btns"><button type="button" class="minibtn dark" id="guideNext">${i<4?t('guideNext'):t('guideFinish')}</button><button type="button" class="linkbtn" id="guideHide">${t('guideHide')}</button></div></div>`; }
+    g.querySelector('#guideNext')?.addEventListener('click',()=>{ markStep(cur); const nx=STEPS.find(k=>!guide.done[k]);
+      if(cur==='shop'){ openShopping(); renderGuide(); return; }
+      renderGuide(); if(nx){ const el=document.getElementById(STEP_TARGET[nx]); el?.scrollIntoView({behavior:M.reduced()?'auto':'smooth',block:'start'}); setTimeout(()=>{ const f=el?.querySelector('button,input,select,a[href]'); f?.focus({preventScroll:true}); },M.reduced()?0:450); } });
+    g.querySelector('#guideHide')?.addEventListener('click',()=>{ guide.hidden=true; saveGuide(); renderGuide(); document.getElementById('steps').focus?.(); });
+    g.querySelector('#draftReset')?.addEventListener('click',()=>{ if(!confirm(t('draftResetConfirm'))) return; try{ localStorage.removeItem(DRAFT_KEY); }catch(e){} location.hash=''; location.reload(); });
+  }
+  document.querySelectorAll('#steps [data-step]').forEach(a=>a.addEventListener('click',e=>{ const el=document.getElementById(STEP_TARGET[a.dataset.step]); if(!el) return; e.preventDefault();
+    el.scrollIntoView({behavior:M.reduced()?'auto':'smooth',block:'start'}); setTimeout(()=>el.querySelector('button,input,select,a[href]')?.focus({preventScroll:true}),M.reduced()?0:450); }));
+  // Egy közös tételsor a PDF-hez, a bevásárlólistához és a megosztás összefoglalójához (ugyanabból a számításból).
+  function offerLines(cost){
+    const items=curItems();
+    return cost.lines.filter(l=>l.units).map(l=>{ const o=items.find(x=>x.id===l.id)||{}, v=o.variant||{};
+      return {id:l.id,cat:catName(l.id),name:l.name,variant:(v.storeName&&v.storeName.value)||l.name,sku:o.sku||null,store:l.store,url:l.url,
+        requested:l.requested,units:l.units,unit:l.unit,pieces:l.pieces,pack:l.pack,extra:l.extra,total:l.total,uncertain:!!(l.uncertain||l.total==null),icon:(META[l.id]||{}).icon||''}; });
+  }
+  const qtyText=x=>`${x.units} ${unitWord(x.unit)}${x.pack>1?` (${x.pieces} ${t('pieces')})`:''}${x.requested!==x.units*(x.pack||1)&&x.requested!=null?` — ${t('exPlanned')} ${x.requested}`:''}`;
+  const shortUrl=u=>{ try{ const x=new URL(u); return x.host.replace(/^www\./,'')+x.pathname.replace(/\/$/,'').slice(0,48)+(x.pathname.length>48?'…':''); }catch(e){ return u; } };
+  function conditionsHtml(cost){
+    const T=cost.totals, ship=cost.stores.filter(s=>cost.lines.some(l=>l.store===s.store&&l.units)).map(s=>`${STORE_LABEL[s.store]||s.store}: ${shipText(s.shipping)}`);
+    const zone=cost.mode==='delivery'?(state.zone?t(state.zone==='A'?'zoneA':'zoneB'):t('zoneUnknown')):null;
+    const open=[...cost.unknown.prices.map(p=>t('openPrice').replace('{name}',p.name)),...cost.unknown.accessories.map(a=>`${L10N(a.label)} — ${a.forName}`),
+      ...cost.unknown.shipping.map(s=>`${STORE_LABEL[s.store]}: ${t('openShipping')}`),...cost.extras.map(x=>t('openExtra').replace('{name}',x.name).replace('{n}',x.extra))];
+    return `<div class="pa-cond"><b>${t('exConditions')}</b><ul>
+      <li>${t('exMode')}: ${cost.mode==='pickup'?t('modePickup'):t('modeDelivery')}${zone?' · '+t('zoneLabel')+': '+zone:''}</li>
+      <li>${t('exShipping')}: ${ship.join(' · ')||'—'}</li>
+      <li>${t('exPriceBasis').replace('{date}',PRICE_DATE)}</li>
+      ${T.accessories?`<li>${t('brkAcc')}: ≈ ${fmt(T.accessories)} Ft</li>`:''}
+      ${T.paint?`<li>${t('openPaint')}</li>`:''}
+      ${open.length?`<li><b>${t('openTitle')}:</b> ${open.map(escapeHtml).join(' · ')}</li>`:''}
+    </ul></div>`;
+  }
+  function printMeta(){
+    const now=new Date().toLocaleString(state.lang==='hu'?'hu-HU':'en-GB',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});
+    let link=''; try{ if(typeof LZString!=='undefined') link=makeShareLink(); }catch(e){}
+    return {now,link};
+  }
+  const fmtM=n=>Number(n).toLocaleString(state.lang==='hu'?'hu-HU':'en-GB',{maximumFractionDigits:2});
   function exportOffer(){
-    const L=len(),W=wid(),H=hei(),RL=Math.max(L,W)*100,RS=Math.min(L,W)*100;
+    markStep('shop');
+    const L=len(),W=wid(),H=hei();
     const styleLabel=STYLE_LABEL[state.style][li()], roomLabel=ROOM_LABEL[state.room][li()];
     const colorName=state.color==='none'?t('exNone'):(state.lang==='hu'?(COLORS.find(c=>c.id===state.color)||{}).name:(COLOR_EN[state.color]||''));
     // B05: ugyanaz a számítás, mint a képernyőn (currentCost) — tételenként a megvásárolandó egységgel
-    const cost=lastCost||currentCost(); let rows='', unsure=0;
-    cost.lines.filter(l=>l.units).forEach(l=>{
-      const mark=l.uncertain||l.total==null?(unsure++,' *'):'';
-      const qty=`${l.units} ${unitWord(l.unit)}${l.extra>0?` (${t('exPlanned')} ${l.requested})`:''}`;
-      rows+=`<tr><td>${catName(l.id)}</td><td>${l.name}</td><td>${STORE_LABEL[l.store]||l.store.toUpperCase()}</td><td class="r">${qty}</td><td class="r">${l.total!=null?fmt(l.total)+' Ft':t('costNoPrice')}${mark}</td></tr>`; });
-    cost.accessories.forEach(a=>{ rows+=`<tr><td>${t('exAcc')}</td><td>${L10N(a.label)}${a.note?` (${a.note})`:''}${a.known?' — '+a.ref.name:''}</td><td>${a.known?STORE_LABEL[a.ref.store]:'—'}</td><td class="r">${a.known?a.units+' '+unitWord(a.unit):a.need}</td><td class="r">${a.known?'≈ '+fmt(a.total)+' Ft':t('shipUnknown')}</td></tr>`; });
-    const ship=cost.stores.map(s=>`${STORE_LABEL[s.store]}: ${shipText(s.shipping)}`).join(' · ');
-    const open=[...cost.unknown.prices.map(p=>t('openPrice').replace('{name}',p.name)),...cost.unknown.accessories.map(a=>`${L10N(a.label)} — ${a.forName}`),
-      ...cost.unknown.shipping.map(s=>`${STORE_LABEL[s.store]}: ${t('openShipping')}`),...cost.extras.map(x=>t('openExtra').replace('{name}',x.name).replace('{n}',x.extra))];
+    const cost=lastCost||currentCost(), lines=offerLines(cost), {now,link}=printMeta(); let unsure=0;
+    let rows=lines.map(x=>{ const mark=x.uncertain?(unsure++,' *'):'';
+      return `<tr><td>${escapeHtml(x.cat)}</td><td><b>${escapeHtml(x.name)}</b><div class="pa-sub">${t('variantLbl')} ${escapeHtml(x.variant)}${x.sku?` · ${t('skuLbl')} ${escapeHtml(x.sku)}`:''}</div><div class="pa-sub"><a href="${escapeHtml(x.url)}">${escapeHtml(shortUrl(x.url))}</a></div></td><td>${STORE_LABEL[x.store]||String(x.store).toUpperCase()}</td><td class="r">${qtyText(x)}</td><td class="r">${x.total!=null?fmt(x.total)+' Ft':t('costNoPrice')}${mark}</td></tr>`; }).join('');
+    cost.accessories.forEach(a=>{ rows+=`<tr><td>${t('exAcc')}</td><td>${L10N(a.label)}${a.note?` (${a.note})`:''}${a.known?' — '+escapeHtml(a.ref.name)+`<div class="pa-sub"><a href="${escapeHtml(a.ref.url)}">${escapeHtml(shortUrl(a.ref.url))}</a></div>`:''}</td><td>${a.known?STORE_LABEL[a.ref.store]:'—'}</td><td class="r">${a.known?a.units+' '+unitWord(a.unit):a.need}</td><td class="r">${a.known?'≈ '+fmt(a.total)+' Ft':t('shipUnknown')}</td></tr>`; });
     const T=cost.totals;
     const svg=document.querySelector('#plan svg') ? document.querySelector('#plan').innerHTML : '';
     document.getElementById('printArea').innerHTML=
       `<div class="pa-h">${t('exTitle')}</div>
-       <div class="pa-meta">${roomLabel} · ${styleLabel} ${t('exStyle')} · ${L} × ${W} m (${t('belm')} ${H} m) · ${t('exWall')}: ${colorName} · ${t('exDate')}: ${PRICE_DATE} · ${cost.mode==='pickup'?t('modePickup'):t('modeDelivery')}</div>
+       <div class="pa-meta">${roomLabel} · ${styleLabel} ${t('exStyle')} · ${fmtM(L)} × ${fmtM(W)} m (${t('belm')} ${fmtM(H)} m) · ${t('exWall')}: ${colorName}<br>${t('exMade')}: ${now} · ${t('exDate')}: ${PRICE_DATE}</div>
        <div class="pa-plan">${svg}</div>
        <table><thead><tr><th>${t('exCat')}</th><th>${t('exProd')}</th><th>${t('exStore')}</th><th class="r">${t('exQty')}</th><th class="r">${t('exPrice')}</th></tr></thead><tbody>${rows}</tbody></table>
-       <div class="pa-tot">${t('exFurn')}: <b>${fmt(T.products)} Ft</b>${T.accessories?` &nbsp;·&nbsp; ${t('brkAcc')}: <b>≈ ${fmt(T.accessories)} Ft</b>`:''} &nbsp;·&nbsp; ${t('exPaint')}: <b>≈ ${fmt(T.paint)} Ft</b><br>${t('exShipping')}: ${ship||'—'}<br><span class="g">${t('exTotal')}: ${fmt(T.known)} Ft${T.hasUnknown?' '+t('grandPlusUnknown'):''}</span></div>
-       ${open.length?`<div class="pa-meta" style="margin-top:10px;"><b>${t('openTitle')}:</b> ${open.join(' · ')}</div>`:''}
+       <div class="pa-tot">${t('exFurn')}: <b>${fmt(T.products)} Ft</b>${T.accessories?` &nbsp;·&nbsp; ${t('brkAcc')}: <b>≈ ${fmt(T.accessories)} Ft</b>`:''} &nbsp;·&nbsp; ${t('exPaint')}: <b>≈ ${fmt(T.paint)} Ft</b><br><span class="g">${t('exTotal')}: ${fmt(T.known)} Ft${T.hasUnknown?' '+t('grandPlusUnknown'):''}</span></div>
+       ${conditionsHtml(cost)}
+       ${link?`<div class="pa-meta pa-link">${t('exPlanLink')} <a href="${escapeHtml(link)}">${t('exPlanLinkText')}</a></div>`:''}
        <div class="pa-meta" style="margin-top:14px;">${unsure?t('pcExportNote')+'<br>':''}${t('exNote')}</div>`;
     window.print();
   }
@@ -942,6 +1125,12 @@
   bRange.addEventListener('input',()=>{state.budget=+bRange.value;bNum.value=bRange.value;render();});
   bNum.addEventListener('input',()=>{state.budget=+bNum.value||0;bRange.value=Math.min(Math.max(state.budget,+bRange.min),+bRange.max);render();});
   document.getElementById('autofit').addEventListener('click',autoFit);
+  // U01: a lépés magától „kész”, ha a felhasználó használja (méret, keret, lista)
+  document.getElementById('stepSize').addEventListener('change',()=>markStep('size'));
+  document.querySelectorAll('#stepSize .preset').forEach(b=>b.addEventListener('click',()=>{ markStep('size'); renderGuide(); }));
+  document.getElementById('stepBudget').addEventListener('change',()=>{ markStep('budget'); renderGuide(); });
+  document.getElementById('autofit').addEventListener('click',()=>{ markStep('budget'); renderGuide(); });
+  document.getElementById('list').addEventListener('click',e=>{ if(e.target.closest('button,input,a,summary')&&!guide.done.list){ markStep('list'); renderGuide(); } });
   document.getElementById('resetLayout').addEventListener('click',()=>{ const pre=state.room+':'+state.style+':'; [state.pos,state.rot].forEach(o=>Object.keys(o).forEach(k=>{ if(k.startsWith(pre)) delete o[k]; })); state.selBlock=null; render(); });
   document.getElementById('exportBtn').addEventListener('click',exportOffer);
   document.getElementById('exportBtn2').addEventListener('click',exportOffer);
@@ -949,22 +1138,23 @@
   function shoppingGroups(){
     // B05: a bevásárlólista a megvásárolandó egységeket mutatja (nem a tervezett darabot), kiegészítőkkel és szállítással.
     const cost=lastCost||currentCost(), g={};
-    cost.lines.filter(l=>l.units).forEach(l=>{ const it=curItems().find(x=>x.id===l.id)||{};
-      (g[l.store]=g[l.store]||[]).push({icon:it.icon||'',url:l.url,name:`${l.name} × ${l.units} ${unitWord(l.unit)}`,quantity:l.units,price:l.total||0,unknown:l.total==null}); });
-    cost.accessories.filter(a=>a.known).forEach(a=>{ (g[a.ref.store]=g[a.ref.store]||[]).push({icon:'+',url:a.ref.url,name:`${a.ref.name} × ${a.units} ${unitWord(a.unit)} (${L10N(a.label)})`,quantity:a.units,price:a.total}); });
-    const order=STORES;
+    offerLines(cost).forEach(x=>{ (g[x.store]=g[x.store]||[]).push({...x,price:x.total||0,unknown:x.total==null}); });
+    cost.accessories.filter(a=>a.known).forEach(a=>{ (g[a.ref.store]=g[a.ref.store]||[]).push({icon:'+',url:a.ref.url,name:a.ref.name,cat:L10N(a.label),variant:a.ref.name,sku:null,units:a.units,unit:a.unit,pack:a.pack,pieces:a.pieces,requested:null,price:a.total,acc:true}); });
+    const order=[...STORES,...Object.keys(g).filter(s=>!STORES.includes(s))];
     return {groups:order.filter(s=>g[s]).map(s=>({store:s,items:g[s],sub:g[s].reduce((a,x)=>a+x.price,0),shipping:(cost.stores.find(x=>x.store===s)||{}).shipping})), grand:cost.totals.known, cost};
   }
   function openShopping(){
+    markStep('shop');
     const {groups,grand,cost}=shoppingGroups();
-    let html=`<div class="slbox"><div class="slhead"><h3>${t('slTitle')}</h3><button class="slclose" id="slX">✕</button></div>`;
+    let html=`<div class="slbox"><div class="slhead"><h3>${t('slTitle')}</h3><button type="button" class="slclose" id="slX" aria-label="${t('slClose')}">✕</button></div><p class="detail-lead">${t('slLead').replace('{date}',PRICE_DATE).replace('{mode}',cost.mode==='pickup'?t('modePickup'):t('modeDelivery'))}</p>`;
+    if(!groups.length) html+=`<p class="empty-state">${t('slEmpty')}</p>`;
     groups.forEach(gr=>{
-      html+=`<div class="slstore"><div class="sst"><span>${storeBadge(gr.store)} <span style="color:var(--muted);font-size:12.5px;">${gr.items.length} ${t('slItems')}</span></span><span class="sub">${fmt(gr.sub)} Ft</span></div>`;
-      gr.items.forEach(it=>{ html+=`<div class="slitem"><span class="in">${it.icon} ${escapeHtml(it.name)}</span><span class="ip">${it.unknown?t('costNoPrice'):fmt(it.price)+' Ft'}</span><a href="${it.url}" target="_blank" rel="noopener">${t('slOpen')}</a></div>`; });
+      html+=`<div class="slstore"><div class="sst"><span>${storeBadge(gr.store)} <span class="muted" style="font-size:12.5px;">${gr.items.length} ${t('slItems')}</span></span><span class="sub">${fmt(gr.sub)} Ft</span></div>`;
+      gr.items.forEach(it=>{ html+=`<div class="slitem"><span class="in">${it.icon} <b>${escapeHtml(it.name)}</b><small>${it.acc?escapeHtml(it.cat)+' · ':''}${t('variantLbl')} ${escapeHtml(it.variant)}${it.sku?' · '+t('skuLbl')+' '+escapeHtml(it.sku):''} · ${qtyText(it)}</small></span><span class="ip">${it.unknown?t('costNoPrice'):fmt(it.price)+' Ft'}${it.uncertain&&!it.unknown?' *':''}</span><a href="${escapeHtml(it.url)}" target="_blank" rel="noopener" aria-label="${escapeHtml(t('buyAria').replace('{name}',it.name).replace('{store}',STORE_LABEL[gr.store]||gr.store))}">${t('slOpen')}</a></div>`; });
       if(gr.shipping) html+=`<div class="slitem sl-ship"><span class="in">${cost.mode==='pickup'?t('modePickup'):t('modeDelivery')}</span><span class="ip">${shipText(gr.shipping)}</span><span></span></div>`;
       html+=`</div>`;
     });
-    html+=`<div class="slgrand"><span>${t('slTotal')}</span><span>${fmt(grand)} Ft${cost.totals.hasUnknown?' '+t('grandPlusUnknown'):''}</span></div><div class="slbtns"><button class="pr" id="slPrint">${t('slPrint')}</button><button class="cl" id="slX2">${t('slClose')}</button></div></div>`;
+    html+=`<div class="slgrand"><span>${t('slTotal')}</span><span>${fmt(grand)} Ft${cost.totals.hasUnknown?' '+t('grandPlusUnknown'):''}</span></div>${cost.lines.some(l=>l.uncertain)?`<p class="muted" style="font-size:12px;">${t('pcExportNote')}</p>`:''}<div class="slbtns"><button type="button" class="pr" id="slPrint">${t('slPrint')}</button><button type="button" class="cl" id="slX2">${t('slClose')}</button></div></div>`;
     const ov=document.getElementById('slOverlay'); ov.innerHTML=html; ov.style.display='flex';
     document.getElementById('slX').onclick=closeShopping;
     document.getElementById('slX2').onclick=closeShopping;
@@ -973,11 +1163,11 @@
   }
   function closeShopping(){ document.getElementById('slOverlay').style.display='none'; }
   function printShopping(){
-    const {groups,grand}=shoppingGroups();
+    const {groups,grand,cost}=shoppingGroups(), {now,link}=printMeta();
     let rows='';
-    groups.forEach(gr=>{ rows+=`<tr><td colspan="2" style="padding-top:14px;font-weight:800;border-bottom:none;">${STORE_LABEL[gr.store]} — ${fmt(gr.sub)} Ft</td></tr>`;
-      gr.items.forEach(it=>{ rows+=`<tr><td>${it.name}</td><td class="r">${fmt(it.price)} Ft</td></tr>`; }); });
-    document.getElementById('printArea').innerHTML=`<div class="pa-h">${t('slTitle')}</div><div class="pa-meta">DREAMR · ${PRICE_DATE}</div><table><tbody>${rows}</tbody></table><div class="pa-tot"><span class="g">${t('slTotal')}: ${fmt(grand)} Ft</span></div>`;
+    groups.forEach(gr=>{ rows+=`<tr><td colspan="3" class="pa-store">${STORE_LABEL[gr.store]||gr.store} — ${fmt(gr.sub)} Ft${gr.shipping?' · '+(cost.mode==='pickup'?t('modePickup'):t('modeDelivery'))+': '+shipText(gr.shipping):''}</td></tr>`;
+      gr.items.forEach(it=>{ rows+=`<tr><td><span class="pa-box" aria-hidden="true">☐</span> <b>${escapeHtml(it.name)}</b><div class="pa-sub">${t('variantLbl')} ${escapeHtml(it.variant)}${it.sku?' · '+t('skuLbl')+' '+escapeHtml(it.sku):''}</div><div class="pa-sub"><a href="${escapeHtml(it.url)}">${escapeHtml(shortUrl(it.url))}</a></div></td><td class="r">${qtyText(it)}</td><td class="r">${it.unknown?t('costNoPrice'):fmt(it.price)+' Ft'}${it.uncertain&&!it.unknown?' *':''}</td></tr>`; }); });
+    document.getElementById('printArea').innerHTML=`<div class="pa-h">${t('slTitle')}</div><div class="pa-meta">DREAMR · ${ROOM_LABEL[state.room][li()]} · ${t('exMade')}: ${now} · ${t('exDate')}: ${PRICE_DATE}</div><table><thead><tr><th>${t('exProd')}</th><th class="r">${t('exQty')}</th><th class="r">${t('exPrice')}</th></tr></thead><tbody>${rows}</tbody></table><div class="pa-tot"><span class="g">${t('slTotal')}: ${fmt(grand)} Ft${cost.totals.hasUnknown?' '+t('grandPlusUnknown'):''}</span></div>${conditionsHtml(cost)}${link?`<div class="pa-meta pa-link">${t('exPlanLink')} <a href="${escapeHtml(link)}">${t('exPlanLinkText')}</a></div>`:''}`;
     window.print();
   }
   document.getElementById('shopBtn').addEventListener('click',openShopping);
@@ -1228,11 +1418,35 @@
     return location.origin+location.pathname+'#c='+encoded;
   }
   function shareRoom(){
-    if(typeof LZString==='undefined'){ alert(t('d3NoLib')); return; } // CDN nem töltött be (nincs net)
-    const link=makeShareLink(), btn=document.getElementById('shareBtn');
-    const done=()=>{ btn.textContent=t('shareCopied'); setTimeout(()=>{ btn.textContent=t('shareBtn'); },1800); };
-    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done,()=>prompt(t('shareFail'),link));
-    else prompt(t('shareFail'),link); // régi böngésző: kézzel másolható ablak
+    if(typeof LZString==='undefined'){ shareError(); return; } // a tömörítő könyvtár nem töltött be (nincs net)
+    const link=makeShareLink(), cost=lastCost||currentCost(), lines=offerLines(cost), L=len(), W=wid();
+    const colorName=state.color==='none'?t('exNone'):(state.lang==='hu'?(COLORS.find(c=>c.id===state.color)||{}).name:(COLOR_EN[state.color]||''));
+    const ov=document.getElementById('slOverlay');
+    ov.innerHTML=`<div class="slbox share-box"><div class="slhead"><h3>${t('shareTitle')}</h3><button type="button" class="slclose" id="shX" aria-label="${t('slClose')}">✕</button></div>
+      <p class="detail-lead">${t('shareLead')}</p>
+      <ul class="share-what">
+        <li>${ROOM_LABEL[state.room][li()]} · ${STYLE_LABEL[state.style][li()]} · ${fmtM(L)} × ${fmtM(W)} m · ${t('exWall')}: ${colorName}</li>
+        <li>${t('shareItems').replace('{n}',lines.length)}: ${lines.slice(0,6).map(x=>escapeHtml(x.cat)).join(', ')}${lines.length>6?'…':''}</li>
+        <li>${t('shareLayout')}</li>
+        <li>${t('shareBudget').replace('{b}',fmt(state.budget)).replace('{total}',fmt(cost.totals.known)).replace('{date}',PRICE_DATE)}</li>
+      </ul>
+      <p class="share-not">${t('shareNot')}</p>
+      <label class="share-link"><span>${t('shareLinkLbl')}</span><input id="shLink" type="text" readonly value="${escapeHtml(link)}"></label>
+      <div class="slbtns"><button type="button" class="pr" id="shCopy">${t('shareCopy')}</button>${navigator.share?`<button type="button" class="cl" id="shNative">${t('shareNative')}</button>`:''}<button type="button" class="cl" id="shX2">${t('slClose')}</button></div>
+      <p class="muted" id="shMsg" role="status" aria-live="polite"></p></div>`;
+    ov.style.display='flex';
+    const close=()=>{ ov.style.display='none'; }, msg=m=>{ ov.querySelector('#shMsg').textContent=m; };
+    ov.querySelector('#shX').onclick=close; ov.querySelector('#shX2').onclick=close; ov.onclick=e=>{ if(e.target===ov) close(); };
+    const input=ov.querySelector('#shLink'); input.addEventListener('focus',()=>input.select());
+    ov.querySelector('#shCopy').onclick=()=>{
+      const fallback=()=>{ input.focus(); input.select(); msg(t('shareFail')); };
+      if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(()=>msg(t('shareCopied')),fallback); else fallback(); };
+    ov.querySelector('#shNative')?.addEventListener('click',()=>navigator.share({title:'DREAMR — '+ROOM_LABEL[state.room][li()],url:link}).catch(()=>{}));
+  }
+  function shareError(){
+    const ov=document.getElementById('slOverlay');
+    ov.innerHTML=`<div class="slbox"><div class="slhead"><h3>${t('shareTitle')}</h3><button type="button" class="slclose" id="shX" aria-label="${t('slClose')}">✕</button></div><p class="empty-state">${t('shareOffline')}</p><div class="slbtns"><button type="button" class="cl" id="shX2">${t('slClose')}</button></div></div>`;
+    ov.style.display='flex'; const close=()=>{ ov.style.display='none'; }; ov.querySelector('#shX').onclick=close; ov.querySelector('#shX2').onclick=close;
   }
   function loadFromHash(){
     const m=location.hash.match(/^#c=(.+)$/); if(!m||typeof LZString==='undefined') return;
@@ -1425,27 +1639,21 @@
   }
 
   function updateTVUI(){
-    const ov=document.getElementById('tvPlacementOverlay');
-    const labels=['BEFORE PLANNING','Where should the TV go?','Used in the 2D, 3D and AI plan.','On a TV stand','On the first placed TV cabinet.','Wall mounted','The cabinet is optional.'];
-    const nodes=ov.querySelectorAll('.section-label,h2,p:not(.section-label),button b,button small');
-    nodes.forEach((n,i)=>{if(!n.dataset.hu) n.dataset.hu=n.textContent;n.textContent=state.lang==='hu'?n.dataset.hu:labels[i];});
-    const needsChoice=!document.body.classList.contains('welcome-mode')&&state.room==='nappali'&&!state.tvPlacement;
-    ov.style.display=needsChoice?'flex':'none'; if(needsChoice) ov.querySelector('button').focus();
-    document.querySelectorAll('.nav,.wrap').forEach(el=>el.inert=needsChoice);
+    const tvOn=state.room==='nappali'&&curItems().some(it=>it.id==='tv'&&!state.off.has(it.id));
+    const box=document.getElementById('tvChoice');
+    box.hidden=!(tvOn&&!state.tvPlacement);
     const btn=document.getElementById('tvPlacementBtn');
-    btn.hidden=state.room!=='nappali';
-    btn.textContent=state.lang==='hu'
-      ? ('TV: '+(state.tvPlacement==='wall'?'falon':'bútoron'))
-      : ('TV: '+(state.tvPlacement==='wall'?'wall':'stand'));
+    btn.hidden=!(state.room==='nappali'&&state.tvPlacement);
+    btn.textContent=t(state.tvPlacement==='wall'?'tvBtnWall':'tvBtnStand');
+    btn.setAttribute('aria-label',t('tvBtnLabel'));
   }
-  document.querySelectorAll('[data-tv-placement]').forEach(b=>b.onclick=()=>{state.tvPlacement=b.dataset.tvPlacement;render();document.getElementById('tvPlacementBtn').focus();});
-  document.getElementById('tvPlacementBtn').onclick=()=>{document.getElementById('tvPlacementOverlay').style.display='flex';document.querySelectorAll('.nav,.wrap').forEach(el=>el.inert=true);document.querySelector('[data-tv-placement]').focus();};
-  document.getElementById('tvPlacementOverlay').addEventListener('keydown',e=>{
-    if(e.key!=='Tab') return;e.preventDefault();
-    const bs=[...document.querySelectorAll('[data-tv-placement]')];
-    bs[(bs.indexOf(document.activeElement)+1)%bs.length].focus();
-  });
+  document.querySelectorAll('[data-tv-placement]').forEach(b=>b.addEventListener('click',()=>{ state.tvPlacement=b.dataset.tvPlacement; render(); document.getElementById('tvPlacementBtn').focus(); }));
+  // a beállított TV-elhelyezés egy kattintással átváltható
+  document.getElementById('tvPlacementBtn').addEventListener('click',()=>{ state.tvPlacement=state.tvPlacement==='wall'?'stand':'wall'; render(); });
   loadHouse();
+  // U05: a legutóbbi (nem mentett) terv visszatöltése, ha nincs megosztott link — a bevitt adat nem vész el
+  const DRAFT_KEY='dreamr-draft';
+  if(!/^#c=/.test(location.hash)){ try{ const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null'); if(d&&d.room&&d.style){ loadRoom({config:d}); draftRestored=true; } }catch(e){ console.warn('DREAMR piszkozat:',e); } }
   loadFromHash();
   // Világos (krém-arany) az alap, a sötét luxus a sötét mód; a választás megmarad ezen a böngészőn.
   const MOON='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
@@ -1512,7 +1720,7 @@
         <label>${t('csMaxD')}<input id="csD" type="number" min="0" step="5" value="${SEARCH.maxD}" placeholder="cm"></label>
         <label>${t('csMinP')}<input id="csP0" type="number" min="0" step="1000" value="${SEARCH.minPrice}" placeholder="Ft"></label>
         <label>${t('csMaxP')}<input id="csP1" type="number" min="0" step="1000" value="${SEARCH.maxPrice}" placeholder="Ft"></label>
-        <div class="cs-stores"><span class="flabel">${t('storesLabel')}</span>${allowedStores.map(s=>`<span class="schip ${SEARCH.stores.has(s)?'on':''}" data-cs="${s}">${STORE_LABEL[s]||s}</span>`).join('')}</div>
+        <div class="cs-stores"><span class="flabel">${t('storesLabel')}</span>${allowedStores.map(s=>`<button type="button" class="schip ${SEARCH.stores.has(s)?'on':''}" data-cs="${s}" aria-pressed="${SEARCH.stores.has(s)}">${STORE_LABEL[s]||s}</button>`).join('')}</div>
       </div>
       <div id="csInfo" class="cs-info" role="status" aria-live="polite"></div><div id="csResults" class="cs-results"></div>
       <div class="slbtns"><button class="cl" id="csX2">${t('slClose')}</button></div></div>`;
@@ -1522,7 +1730,7 @@
     const bind=(id,k)=>ov.querySelector(id).addEventListener('input',e=>{ SEARCH[k]=e.target.value; draw(); });
     bind('#csQ','q'); bind('#csW','maxW'); bind('#csD','maxD'); bind('#csP0','minPrice'); bind('#csP1','maxPrice');
     ov.querySelector('#csCat').addEventListener('change',e=>{ SEARCH.category=e.target.value; draw(); });
-    ov.querySelectorAll('[data-cs]').forEach(c=>c.addEventListener('click',()=>{ const s=c.dataset.cs; if(SEARCH.stores.has(s)){ if(SEARCH.stores.size>1) SEARCH.stores.delete(s); } else SEARCH.stores.add(s); c.classList.toggle('on',SEARCH.stores.has(s)); draw(); }));
+    ov.querySelectorAll('[data-cs]').forEach(c=>c.addEventListener('click',()=>{ const s=c.dataset.cs; if(SEARCH.stores.has(s)){ if(SEARCH.stores.size>1) SEARCH.stores.delete(s); } else SEARCH.stores.add(s); c.classList.toggle('on',SEARCH.stores.has(s)); c.setAttribute('aria-pressed',SEARCH.stores.has(s)); draw(); }));
     function draw(){
       const hits=RECO.search(CAT.allItems(),{q:SEARCH.q,stores:SEARCH.stores,category:SEARCH.category,maxW:+SEARCH.maxW||0,maxD:+SEARCH.maxD||0,minPrice:+SEARCH.minPrice||0,maxPrice:+SEARCH.maxPrice||0},
         {categories:CAT.categories,categoryLabel:c=>catName(c)});
@@ -1598,4 +1806,15 @@
     render(); // friss árakkal, dátummal és ellenőrzési állapottal újrarajzolás
   }
   // Ha nincs prices.json vagy nem tölthető be, a beépített árak maradnak — de „nem ellenőrzött” jelzéssel.
-  fetch('prices.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(applyLivePrices).catch(()=>applyLivePrices(null));
+  // U05: ha az élő árak nem tölthetők be, érthető üzenet és újrapróbálás — nem csendes
+  var priceLoadFailed=false; // var: a korábbi render() hívások is olvashatják (nincs TDZ-hiba)
+  function loadPrices(){
+    return fetch('prices.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(d=>{ priceLoadFailed=false; applyLivePrices(d); }).catch(()=>{ priceLoadFailed=true; applyLivePrices(null); });
+  }
+  function priceLoadNote(){
+    const el=document.getElementById('priceLoadNote'); if(!el) return;
+    el.hidden=!priceLoadFailed;
+    if(priceLoadFailed){ el.innerHTML=`${t('priceLoadFail')} <button type="button" class="linkbtn" id="priceRetry">${t('priceRetry')}</button>`; el.querySelector('#priceRetry').onclick=()=>{ el.textContent='…'; loadPrices(); }; }
+  }
+  loadPrices();
