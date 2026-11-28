@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=dreamr-v12">
-<link rel="stylesheet" href="luxe.css?v=dreamr-v12">
+<link rel="stylesheet" href="styles.css?v=dreamr-v13">
+<link rel="stylesheet" href="luxe.css?v=dreamr-v13">
 </head>
 <body class="welcome-mode">
   <main id="welcomePage" class="welcome-page" aria-labelledby="welcomeTitle">
@@ -55,13 +55,14 @@
       <a href="#summarySection" data-i18n="navSummary">Összegzés</a>
     </div>
     <div class="nav-actions">
-      <button id="langBtn" class="themebtn" title="Nyelv / Language" style="font-size:12px;font-weight:800;">EN</button>
-      <button id="themeBtn" class="themebtn" title="Sötét / világos mód" aria-label="Sötét mód"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
-      <button id="accountBtn" class="themebtn" title="Fiók" aria-label="Fiók" style="display:none;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.2-3.6 3.9-5.4 7-5.4s5.8 1.8 7 5.4"/></svg></button>
+      <button id="langBtn" class="themebtn" type="button" title="Nyelv / Language" aria-label="Nyelv / Language" style="font-size:12px;font-weight:800;">EN</button>
+      <button id="themeBtn" type="button" class="themebtn" title="Sötét / világos mód" aria-label="Sötét mód"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button id="accountBtn" type="button" class="themebtn" title="Fiók" aria-label="Fiók" style="display:none;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.2-3.6 3.9-5.4 7-5.4s5.8 1.8 7 5.4"/></svg></button>
       <button id="navBagBtn" class="themebtn nav-bag" type="button" aria-label="Bevásárlólista"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="nav-bag-count" id="navBagCount">0</span></button>
       <button class="nav-start dr-shine dr-ripple" type="button" onclick="document.getElementById('planner').scrollIntoView({behavior:'smooth'})"><span data-i18n="startPlanning">Kezdj tervezni</span> <span aria-hidden="true">→</span></button>
     </div>
   </nav>
+  <div id="netBanner" class="net-banner" role="alert" hidden></div>
   <div class="wrap" id="top">
     <section class="dreamr-hero">
       <div class="dreamr-hero-copy">
@@ -91,37 +92,58 @@
       </div>
     </section>
 
-    <div class="herobadges">
-      <span data-i18n="b1">🛋️ 6 szobatípus</span><span data-i18n="b2">🎨 6 stílus</span><span data-i18n="b3">🏬 4 bolt</span><span data-i18n="b4">📐 méretre szabva</span><span data-i18n="b5">💰 büdzsére</span><span data-i18n="b6">🧾 PDF-ajánlat</span>
-    </div>
+    <nav class="steps" id="steps" aria-label="Tervezés lépései">
+      <ol>
+        <li><a href="#stepSize" data-step="size"><span class="sn">1</span><span data-i18n="stepSize">Szoba</span></a></li>
+        <li><a href="#stepStyle" data-step="style"><span class="sn">2</span><span data-i18n="stepStyle">Stílus</span></a></li>
+        <li><a href="#stepBudget" data-step="budget"><span class="sn">3</span><span data-i18n="stepBudget">Keret</span></a></li>
+        <li><a href="#furnitureSection" data-step="list"><span class="sn">4</span><span data-i18n="stepList">Összeállítás</span></a></li>
+        <li><a href="#summarySection" data-step="shop"><span class="sn">5</span><span data-i18n="stepShop">Vásárlás</span></a></li>
+      </ol>
+    </nav>
+    <div class="step-guide" id="stepGuide" role="status" aria-live="polite"></div>
 
-    <div class="selectors">
-      <div class="selgroup"><div class="sglabel" data-i18n="selRoom">Szobatípus</div><div class="tabs" id="roomtabs"></div></div>
-      <div class="selgroup"><div class="sglabel" data-i18n="selStyle">Stílus</div><div class="tabs" id="styletabs"></div></div>
-    </div>
-
-    <div class="cardbox">
-      <div class="chead"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></span><div><h3 data-i18n="sizeH">Szoba mérete</h3><p data-i18n="sizeP">A két oldal hossza és a belmagasság (méterben).</p></div></div>
+    <section class="cardbox step-card" id="stepSize" aria-labelledby="sizeTitle">
+      <div class="chead"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></span><div><h3 id="sizeTitle"><span class="step-no" aria-hidden="true">1</span><span data-i18n="sizeH">Szoba és méret</span></h3><p data-i18n="sizeP">A két oldal hossza és a belmagasság (méterben).</p></div></div>
+      <div class="selgroup"><div class="sglabel" id="roomLabel" data-i18n="selRoom">Szobatípus</div><div class="tabs" id="roomtabs" role="group" aria-labelledby="roomLabel"></div></div>
       <div class="fields">
-        <div class="field"><label for="len" data-i18n="len">Hossz (m)</label><input id="len" type="number" min="1" step="0.1" value="4.0"></div>
+        <div class="field"><label for="len" data-i18n="len">Hossz (m)</label><input id="len" type="number" min="1" max="30" step="0.1" value="4.0" inputmode="decimal" aria-describedby="sizeMsg"></div>
         <span class="times">×</span>
-        <div class="field"><label for="wid" data-i18n="wid">Szélesség (m)</label><input id="wid" type="number" min="1" step="0.1" value="5.0"></div>
-        <div class="field"><label for="hei" data-i18n="hei">Belmagasság (m)</label><input id="hei" type="number" min="2" step="0.1" value="2.7"></div>
+        <div class="field"><label for="wid" data-i18n="wid">Szélesség (m)</label><input id="wid" type="number" min="1" max="30" step="0.1" value="5.0" inputmode="decimal" aria-describedby="sizeMsg"></div>
+        <div class="field"><label for="hei" data-i18n="hei">Belmagasság (m)</label><input id="hei" type="number" min="2" max="6" step="0.1" value="2.7" inputmode="decimal" aria-describedby="sizeMsg"></div>
         <div class="presets">
           <button class="preset" data-l="2.5" data-w="3" data-i18n="pSmall">Kicsi · 2,5×3</button>
           <button class="preset" data-l="4" data-w="5" data-i18n="pMed">Közepes · 4×5</button>
           <button class="preset" data-l="5" data-w="6" data-i18n="pLarge">Nagy · 5×6</button>
         </div>
       </div>
-    </div>
+      <p id="sizeMsg" class="field-msg" role="alert" hidden></p>
+    </section>
+
+    <section class="cardbox step-card" id="stepStyle" aria-labelledby="styleTitle">
+      <div class="chead"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-.9 1.2-1.8-.5-1 .2-2.2 1.3-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg></span><div><h3 id="styleTitle"><span class="step-no" aria-hidden="true">2</span><span data-i18n="selStyle">Stílus</span></h3><p data-i18n="styleP">A stílus határozza meg az alapajánlatot; minden tétel később cserélhető.</p></div></div>
+      <div class="tabs" id="styletabs" role="group" aria-labelledby="styleTitle"></div>
+    </section>
+    <section class="cardbox step-card" id="stepBudget" aria-labelledby="budgetTitle">
+      <div class="chead"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15a1 1 0 0 1 1 1v11H5a1 1 0 0 1-1-1z"/><path d="M4 7l11-3v3"/><circle cx="16" cy="13.5" r="1.2"/></svg></span><div><h3 id="budgetTitle"><span class="step-no" aria-hidden="true">3</span><span data-i18n="budgetH">Keret</span></h3><p data-i18n="budgetP">Állítsd be a keretet — jelezzük, belefér-e, és egy kattintással hozzáigazítjuk.</p></div></div>
+      <div class="fields" style="align-items:center;gap:18px;">
+        <input id="budgetRange" type="range" aria-label="Keret (Ft)" min="100000" max="1200000" step="10000" value="600000" style="flex:1;min-width:180px;accent-color:var(--accent);">
+        <div class="field"><label for="budgetNum" data-i18n="budgetField">Keret (Ft)</label><input id="budgetNum" type="number" min="0" step="10000" value="600000" style="width:130px;"></div>
+        <button class="preset autofit dr-shine dr-ripple" id="autofit" data-i18n="autofit">Igazítás a kerethez</button>
+      </div>
+      <div class="note" id="budgetHint" style="margin-top:10px;font-size:13px;"></div>
+      <div id="budgetLog"></div>
+    </section>
+
 
     <div class="grid">
       <div>
         <div class="cardbox" style="margin-top:0;">
           <div class="chead"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M12 4v7h8M4 14h5"/></svg></span><div><h3 data-i18n="planH">Alaprajz (felülnézet)</h3><p data-i18n="planP">Húzd át a bútorokat! A be nem férő, kikapcsolt darabok nem látszanak.</p></div></div>
+          <div id="tvChoice" class="tv-choice" role="group" aria-labelledby="tvChoiceTitle" hidden><b id="tvChoiceTitle" data-i18n="tvChoiceTitle">📺 Hol lesz a TV?</b><span data-i18n="tvChoiceText">Az alaprajz, a 3D és az AI-kép is ehhez igazodik — később is átállítható.</span><div><button type="button" class="minibtn" data-tv-placement="stand" data-i18n="tvStand">Állványon / polcon</button><button type="button" class="minibtn" data-tv-placement="wall" data-i18n="tvWall">Falra szerelve</button></div></div>
           <div class="planwrap"><p class="precision-note" data-i18n="precisionNote"></p><p id="layoutStatus" role="status" aria-live="polite"></p><div id="plan"></div></div>
           <div class="plantools">
-            <button class="minibtn tv-placement-btn" id="tvPlacementBtn" type="button">TV</button><button class="minibtn" id="rotateBtn" type="button" disabled>↻ Forgatás</button><button class="minibtn" id="resetLayout" data-i18n="reset">↺ Elrendezés visszaállítása</button>
+            <button class="minibtn tv-placement-btn" id="tvPlacementBtn" type="button">TV</button><button class="minibtn" id="rotateBtn" type="button" disabled>↻ Forgatás</button><span class="nudge" id="nudge" role="group" aria-label="Kijelölt bútor mozgatása 10 cm-rel" hidden><button type="button" class="minibtn" data-nudge="-1,0" aria-label="Balra">←</button><button type="button" class="minibtn" data-nudge="0,-1" aria-label="Fel">↑</button><button type="button" class="minibtn" data-nudge="0,1" aria-label="Le">↓</button><button type="button" class="minibtn" data-nudge="1,0" aria-label="Jobbra">→</button></span><button class="minibtn" id="resetLayout" data-i18n="reset">↺ Elrendezés visszaállítása</button>
             <button class="minibtn" id="view3dBtn" data-i18n="view3d">🧊 3D nézet</button>
             <button class="minibtn dark dr-shine dr-ripple" id="exportBtn2" data-i18n="exportBtn">🧾 Ajánlat (PDF)</button>
             <span class="planhint" data-i18n="planHint">Fogd meg és húzd a bútort.</span>
@@ -142,16 +164,6 @@
           <div class="chead"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v5H4z"/><path d="M17 7.5h3v5.5h-8.5v3"/><path d="M10 16h3v5h-3z"/></svg></span><div><h3 data-i18n="paintH">Falszín (Héra Prémium beltéri falfesték)</h3><p data-i18n="paintP">Válassz színt — kiszámoljuk, hány doboz kell és mennyibe kerül.</p></div></div>
           <div class="palette" id="palette"></div>
           <div class="paintcalc" id="paintcalc"></div>
-        </div>
-        <div class="cardbox">
-          <div class="chead"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15a1 1 0 0 1 1 1v11H5a1 1 0 0 1-1-1z"/><path d="M4 7l11-3v3"/><circle cx="16" cy="13.5" r="1.2"/></svg></span><div><h3 data-i18n="budgetH">Büdzsé</h3><p data-i18n="budgetP">Állítsd be a keretet — jelezzük, belefér-e, és egy kattintással hozzáigazítjuk.</p></div></div>
-          <div class="fields" style="align-items:center;gap:18px;">
-            <input id="budgetRange" type="range" min="100000" max="1200000" step="10000" value="600000" style="flex:1;min-width:180px;accent-color:var(--accent);">
-            <div class="field"><label for="budgetNum" data-i18n="budgetField">Keret (Ft)</label><input id="budgetNum" type="number" min="0" step="10000" value="600000" style="width:130px;"></div>
-            <button class="preset autofit dr-shine dr-ripple" id="autofit" data-i18n="autofit">Igazítás a kerethez</button>
-          </div>
-          <div class="note" id="budgetHint" style="margin-top:10px;font-size:13px;"></div>
-          <div id="budgetLog"></div>
         </div>
         <div class="cardbox">
           <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
@@ -188,6 +200,7 @@
           <div id="shipRows"></div>
           <div class="brk uncertain-row" id="uncertainRow" role="note" hidden><span id="uncertainLabel"></span><span id="uncertainTotal"></span></div>
           <div class="price-change" id="priceChange" role="note" hidden></div>
+          <div class="price-change" id="priceLoadNote" role="alert" hidden></div>
           <div class="price-change restore-note" id="restoreNote" role="alert" hidden></div>
           <details class="cost-open" id="costOpen" hidden><summary data-i18n="openTitle">Nincs benne / a boltban pontosítandó</summary><ul id="costOpenList"></ul></details>
           <div class="divider"></div>
@@ -223,18 +236,6 @@
   <div id="authOverlay" class="authov" style="display:none"></div>
   <div id="houseOverlay" class="sloverlay" style="display:none"></div>
   <div id="searchOverlay" class="sloverlay" style="display:none"></div>
-  <div id="tvPlacementOverlay" class="tv-placement-overlay" role="dialog" aria-modal="true" aria-labelledby="tvPlacementTitle">
-    <div class="tv-placement-dialog">
-      <div class="tv-placement-mark">DREAM<span>R</span></div>
-      <p class="section-label">MÉG A TERVEZÉS ELŐTT</p>
-      <h2 id="tvPlacementTitle">Hogyan szeretnéd elhelyezni a TV-t?</h2>
-      <p>Ez alapján készül el a nappali alaprajza, 3D nézete és AI-látványterve.</p>
-      <div class="tv-placement-options">
-        <button type="button" data-tv-placement="stand"><span>▰</span><b>Polcra / TV-állványra</b><small>A képernyő bútoron áll; az állvány külön is kikapcsolható.</small></button>
-        <button type="button" data-tv-placement="wall"><span>▣</span><b>Falra szerelve</b><small>A képernyő a falra kerül, a konzol külön bútor marad.</small></button>
-      </div>
-    </div>
-  </div>
   <div id="printArea"></div>
 
 <script type="importmap">
@@ -243,16 +244,17 @@
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
 } }
 </script>
-<script type="module" src="viewer3d.js?v=dreamr-v8"></script>
+<script type="module" src="viewer3d.js?v=dreamr-v9"></script>
 <script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="cloud.js?v=dreamr-v12"></script>
-<script src="sales-data.js?v=dreamr-v12"></script>
-<script src="pricing.js?v=dreamr-v12"></script>
-<script src="motion.js?v=dreamr-v12"></script>
+<script src="cloud.js?v=dreamr-v13"></script>
+<script src="sales-data.js?v=dreamr-v13"></script>
+<script src="pricing.js?v=dreamr-v13"></script>
+<script src="motion.js?v=dreamr-v13"></script>
 <!-- A katalógust a catalog.js tölti be, és utána indítja az app.js-t (3. szakasz) -->
-<script src="recommendations.js?v=dreamr-v12"></script>
-<script src="layout.js?v=dreamr-v12"></script>
-<script src="catalog.js?v=dreamr-v12"></script>
+<script src="a11y.js?v=dreamr-v13"></script>
+<script src="recommendations.js?v=dreamr-v13"></script>
+<script src="layout.js?v=dreamr-v13"></script>
+<script src="catalog.js?v=dreamr-v13"></script>
 </body>
 </html>

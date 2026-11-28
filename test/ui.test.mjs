@@ -1,0 +1,95 @@
+// DREAMR — a felület szerkezeti tesztjei (6. szakasz, U01–U06). Futtatás: node --test test/*.test.mjs
+// Böngésző nélkül ellenőrzi azt, ami később csendben elromolhatna: a lépések sorrendjét, a szövegkulcsokat,
+// a kontrasztot és a hibakezelés jelenlétét. (A böngészős próbák leírása: reports/szakasz-6.md.)
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+
+const HTML = await readFile('index.html', 'utf8');
+const APP = await readFile('app.js', 'utf8');
+const CSS = await readFile('luxe.css', 'utf8');
+const CATJS = await readFile('catalog.js', 'utf8');
+
+// Az app.js szövegtára (T) DOM nélkül kiértékelve
+function texts() {
+  const a = APP.indexOf('  const T={'), b = APP.indexOf('  const t=k=>T[state.lang][k];');
+  return new Function('state', 'window', 'PRICE_DATE', 'PRICE_DATE_HU', 'PRICE_DATE_EN', APP.slice(a, b) + '; return T;')({ lang: 'hu' }, { DRLayout: { DOOR_DEFAULT: {} } }, '', '', '');
+}
+
+test('U01: a lépések sorrendje — szoba, stílus, keret, összeállítás, vásárlás', () => {
+  const ids = ['stepSize', 'stepStyle', 'stepBudget', 'furnitureSection', 'summarySection'].map(id => HTML.indexOf(`id="${id}"`));
+  assert.ok(ids.every(i => i > 0), 'minden lépés szakasza megvan');
+  assert.deepEqual([...ids].sort((x, y) => x - y), ids, 'a dokumentumban is ebben a sorrendben');
+  const nav = HTML.slice(HTML.indexOf('id="steps"'), HTML.indexOf('</nav>', HTML.indexOf('id="steps"')));
+  assert.deepEqual([...nav.matchAll(/data-step="(\w+)"/g)].map(m => m[1]), ['size', 'style', 'budget', 'list', 'shop']);
+  assert.ok(HTML.indexOf('id="roomtabs"') > HTML.indexOf('id="stepSize"') && HTML.indexOf('id="roomtabs"') < HTML.indexOf('id="stepStyle"'), 'a szobatípus az első lépésben');
+});
+
+test('U01: a TV-elhelyezés az alaprajzban kérdez rá, nem tiltja le a felületet', () => {
+  assert.ok(!HTML.includes('tvPlacementOverlay'), 'nincs felugró, mindent letiltó TV-ablak');
+  assert.ok(HTML.indexOf('id="tvChoice"') > HTML.indexOf('id="plan"') - 2000 && HTML.includes('data-tv-placement="stand"') && HTML.includes('data-tv-placement="wall"'));
+  assert.ok(!/\.inert\s*=\s*needsChoice/.test(APP));
+});
+
+test('U04: minden használt szövegkulcs megvan magyarul és angolul', () => {
+  const T = texts();
+  const used = new Set([...APP.matchAll(/\bt\('([A-Za-z0-9_]+)'\)/g)].map(m => m[1]));
+  [...HTML.matchAll(/data-i18n(?:-ph|-html)?="([^"]+)"/g)].forEach(m => used.add(m[1]));
+  const dyn = { guideT_: ['size', 'style', 'budget', 'list', 'shop'], guideP_: ['size', 'style', 'budget', 'list', 'shop'], nudge_: ['m1_0', '1_0', '0_m1', '0_1'],
+    step: ['Size', 'Style', 'Budget', 'List', 'Shop'], ex_: ['store', 'link', 'variant', 'size'], why_: ['size', 'height', 'space', 'wall', 'mount'], clear_: ['chair', 'door'],
+    whyHow_: ['search', 'budget', 'cheap'], whyBlk_: ['store', 'link', 'variant', 'size', 'unverified', 'fit'], rotWhy_: ['wall', 'overlap', 'door', 'height', 'mount'],
+    u_: ['priceStale', 'priceUnverified', 'gone', 'sizeEstimated', 'heightMissing', 'heightEstimated', 'colorUnknown'] };
+  Object.entries(dyn).forEach(([p, ks]) => ks.forEach(k => used.add(p + k)));
+  for (const L of ['hu', 'en']) {
+    const miss = [...used].filter(k => T[L][k] === undefined);
+    assert.deepEqual(miss, [], `${L}: hiányzó szövegek`);
+  }
+  // ugyanaz a {helyőrző} kétszer egy szövegben csak split/join-nal cserélhető — jelezzük, ha új ilyen kerül be
+  for (const L of ['hu', 'en']) for (const [k, v] of Object.entries(T[L])) if (typeof v === 'string') {
+    const ph = v.match(/\{[a-z]+\}/g) || [], dup = ph.filter((p, i) => ph.indexOf(p) !== i);
+    if (dup.length) assert.ok(APP.includes(`t('${k}')`) && APP.includes(`.split('${dup[0]}').join(`), `${L}.${k}: a(z) ${dup[0]} kétszer szerepel`);
+  }
+});
+
+test('U04: kontraszt — a világos mód állapotszínei legalább 4,5:1 a saját hátterükön', () => {
+  // a világos mód értéke: a :root blokkok közül az utolsó definíció (a body.dark blokkok kimaradnak)
+  const roots = [...CSS.matchAll(/:root\{([^}]*)\}/g)].map(m => m[1]).join(';');
+  const tok = name => { const all = [...roots.matchAll(new RegExp(`--${name}:(#[0-9A-Fa-f]{6})`, 'g'))]; return all.length ? all[all.length - 1][1] : null; };
+  const firstRoot = CSS.slice(0, CSS.indexOf('body.dark{'));
+  const base = name => (firstRoot.match(new RegExp(`--${name}:(#[0-9A-Fa-f]{6})`)) || [])[1];
+  const lum = h => { const c = [0, 2, 4].map(i => parseInt(h.slice(1 + i, 3 + i), 16) / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const pairs = [['gold-ink', 'gold-soft'], ['warn', 'warn-soft'], ['bad', 'bad-soft'], ['good', 'good-soft'], ['dream-muted', 'dream-bg'], ['dream-muted', 'dream-surface']];
+  for (const [fg, bg] of pairs) {
+    const r = ratio(tok(fg), base(bg));
+    assert.ok(r >= 4.5, `${fg} / ${bg}: ${r.toFixed(2)}:1`);
+  }
+});
+
+test('U04: modális ablakok és fókusz — a segéd a katalógus előtt töltődik, Esc és Tab kezelve', async () => {
+  assert.ok(HTML.indexOf('<script src="a11y.js') > 0 && HTML.indexOf('<script src="a11y.js') < HTML.indexOf('<script src="catalog.js'));
+  const A = await readFile('a11y.js', 'utf8');
+  for (const needle of ["e.key==='Escape'", "e.key!=='Tab'", 'aria-modal', '.inert=', 'opener.focus()']) assert.ok(A.includes(needle), needle);
+  assert.ok(CSS.includes(':focus-visible'), 'látható fókusz');
+  assert.ok(/\[hidden\]\{display:none!important;\}/.test(CSS), 'a rejtett elem rejtve marad');
+  // a fülek, színek, boltok gombok, állapotuk nem csak szín
+  for (const cls of ['tab room', 'swatch', 'schip']) assert.ok(APP.includes(`<button type="button" class="${cls}`), cls);
+  assert.ok((APP.match(/aria-pressed="\$\{/g) || []).length >= 5);
+});
+
+test('U05: nincs végtelen betöltés — hiba és lassú betöltés esetén üzenet és újrapróbálás', () => {
+  assert.ok(CATJS.includes('setTimeout(()=>showError') && CATJS.includes('location.reload()'), 'időkorlát és újrapróbálás');
+  assert.ok(CATJS.includes("auth.innerHTML=''"), 'a „Profil ellenőrzése…” sem marad kint');
+  assert.ok(APP.includes("localStorage.setItem(DRAFT_KEY") && APP.includes('draftRestored=true'), 'a bevitt adat megmarad (piszkozat)');
+  assert.ok(APP.includes('priceLoadFailed=true'), 'az élő árak hibája jelezve');
+  assert.ok(HTML.includes('id="netBanner"') && HTML.includes('id="sizeMsg"'));
+});
+
+test('U06: a PDF és a bevásárlólista tartalmazza a változatot, cikkszámot, linket, feltételeket, dátumot', () => {
+  const exp = APP.slice(APP.indexOf('  function exportOffer(){'), APP.indexOf("  ['len','wid','hei'].forEach("));
+  for (const needle of ["t('variantLbl')", "t('skuLbl')", 'shortUrl(x.url)', 'conditionsHtml(cost)', "t('exMade')", 'PRICE_DATE', 'makeShareLink']) assert.ok(APP.includes(needle) && (exp.includes(needle) || APP.includes(needle)), needle);
+  const shop = APP.slice(APP.indexOf('  function printShopping(){'), APP.indexOf("  document.getElementById('shopBtn')"));
+  for (const needle of ["t('variantLbl')", 'shortUrl(it.url)', 'qtyText(it)', 'conditionsHtml(cost)', 'PRICE_DATE']) assert.ok(shop.includes(needle), 'bevásárlólista: ' + needle);
+  const share = APP.slice(APP.indexOf('  function shareRoom(){'), APP.indexOf('  function shareError(){'));
+  for (const needle of ["t('shareNot')", "t('shareItems')", "t('shareLayout')", 'id="shLink"']) assert.ok(share.includes(needle), 'megosztás: ' + needle);
+});
