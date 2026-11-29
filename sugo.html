@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Súgó és kapcsolat — DREAMR</title>
+<meta name="description" content="A DREAMR lakberendező tervező használata, az árak és adatok jelentése, mentés, megosztás és kapcsolat.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23171717%27/%3E%3Ctext x=%2716%27 y=%2724%27 font-size=%2724%27 text-anchor=%27middle%27 fill=%27white%27%3ED%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#FAF7F1;--card:#FFFFFF;--ink:#1C1915;--muted:#5E574C;--line:#ECE4D6;--gold:#7D5E32;}
+  @media (prefers-color-scheme:dark){:root{--bg:#0C0B0A;--card:#15130F;--ink:#F3EEE5;--muted:#B8B0A3;--line:#2A2620;--gold:#D9BC86;}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 16px 60px;}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;}
+  .brand{font:600 26px/1 "Cormorant Garamond",Georgia,serif;color:var(--ink);text-decoration:none;letter-spacing:.5px;}
+  .beta{display:inline-block;margin-left:8px;padding:2px 8px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font:700 11px/1.4 Manrope,sans-serif;letter-spacing:1px;text-transform:uppercase;vertical-align:middle;}
+  .btn{display:inline-block;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;}
+  h1{font:500 40px/1.1 "Cormorant Garamond",Georgia,serif;margin:10px 0 8px;}
+  h2{font:600 24px/1.2 "Cormorant Garamond",Georgia,serif;margin:34px 0 8px;padding-top:14px;border-top:1px solid var(--line);}
+  p,li{color:var(--ink);} .lead{color:var(--muted);font-size:17px;}
+  ul,ol{padding-left:22px;} li{margin:4px 0;}
+  .note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;}
+  nav.toc a{color:var(--gold);margin-right:14px;white-space:nowrap;}
+  a{color:var(--gold);}
+  a:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  footer{margin-top:40px;color:var(--muted);font-size:14px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./">DREAMR<span class="beta">Béta</span></a>
+    <a class="btn" href="./">Vissza a tervezőhöz →</a>
+  </header>
+
+  <main>
+    <h1>Súgó és kapcsolat</h1>
+    <p class="lead">A DREAMR egy lakberendező tervező: megadod a szobád méretét, stílust és keretet választasz, és valódi, ma is kapható bútorokból összeállítunk egy tervet alaprajzzal, költséggel és bevásárlólistával.</p>
+    <nav class="toc" aria-label="Tartalom"><a href="#mit-tud">Mit tud</a> <a href="#hasznalat">Használat</a> <a href="#arak">Árak</a> <a href="#mentes">Mentés</a> <a href="#kerdesek">Kérdések</a> <a href="#kapcsolat">Kapcsolat</a></nav>
+
+    <h2 id="mit-tud">Mit tud — és mit nem</h2>
+    <ul>
+      <li><b>Tud:</b> hat szobatípus (nappali, hálószoba, étkező, konyha, dolgozószoba, gyerekszoba), hat stílus, méretre szabott alaprajz mozgatható bútorokkal, egyszerű 3D-nézet, költségösszesítés szállítással, bevásárlólista és PDF-ajánlat, mentés ezen az eszközön, megosztás linkkel.</li>
+      <li><b>Bútorok:</b> IKEA, JYSK, Mömax és Möbelix termékek, a bolt oldalára mutató linkkel. A DREAMR nem bolt: a vásárlás a bolt oldalán történik.</li>
+      <li><b>Nem tud (még):</b> fiók és felhőmentés, AI-látványterv, az ablakok és a teljes közlekedési útvonal ellenőrzése. A 3D-nézet tájékoztató jellegű, a bútorok mintamodellek — a pontos méret és megjelenés a termék adatlapján van.</li>
+    </ul>
+    <p class="note"><b>Béta:</b> a DREAMR meghívásos próbaidőszakban van. Hibák előfordulhatnak; a jelzéseidnek nagyon örülünk (lásd <a href="#kapcsolat">Kapcsolat</a>).</p>
+
+    <h2 id="hasznalat">Hogyan használd</h2>
+    <ol>
+      <li><b>Szoba:</b> válaszd ki a szobatípust, és add meg a hosszát, szélességét és belmagasságát méterben.</li>
+      <li><b>Stílus:</b> a stílus határozza meg az ajánlott bútorokat.</li>
+      <li><b>Keret:</b> add meg, mennyit szánsz rá. Az „Igazítás a kerethez” olcsóbb, de hasonló változatokat keres; a kötelező tételek (pl. kanapé, ágy) nem esnek ki.</li>
+      <li><b>Összeállítás:</b> tételenként cserélhetsz, kihagyhatsz, darabszámot állíthatsz, és kereshetsz a teljes kínálatban. Az alaprajzon a bútorok húzhatók, nyilakkal mozgathatók és forgathatók; ami nem fér el, azt jelezzük.</li>
+      <li><b>Vásárlás:</b> a bevásárlólista boltonként mutatja, mit és hány darabot kell ténylegesen megvenni, linkkel; a PDF ugyanezt nyomtatható formában tartalmazza.</li>
+    </ol>
+
+    <h2 id="arak">Mit jelentenek az árak?</h2>
+    <ul>
+      <li><b>IKEA és JYSK:</b> az árakat naponta automatikusan ellenőrizzük a bolt termékoldalán. Mellette látod, mikor volt az utolsó sikeres ellenőrzés; a régebbi árat „elavult”-ként jelöljük.</li>
+      <li><b>Mömax és Möbelix:</b> az oldaluk automatikusan nem ellenőrizhető, ezért ezek az árak <b>„nem ellenőrzött”</b> jelzést kapnak — a bolt oldalán nézd meg.</li>
+      <li><b>Végösszeg:</b> a termékek, a szükséges kiegészítők (pl. izzó, párnabelső), a falfesték becslése és az ismert szállítási díj összege. Ha valami nem ismert (pl. egy bolt szállítási díja), a végösszeg mellett <b>„+ ismeretlen tételek”</b> áll, és alul felsoroljuk, mi hiányzik — ezeket nem számoljuk nullának.</li>
+      <li><b>Mennyit kell venni:</b> ha egy termék csak párban, csomagban vagy többszörösében rendelhető, a tervezett darabszám mellett a ténylegesen megveendő mennyiséget is kiírjuk.</li>
+      <li>Az árak tájékoztató jellegűek; a vásárláskor a bolt aktuális ára és feltételei érvényesek.</li>
+    </ul>
+
+    <h2 id="mentes">Mentés és megosztás</h2>
+    <ul>
+      <li>A legutóbbi terved automatikusan megmarad ebben a böngészőben. A „Házam” gombbal több szobát is elmenthetsz.</li>
+      <li>A mentés <b>csak ezen az eszközön</b> van. Másik eszközre a „Házam” → „Biztonsági mentés letöltése” fájllal, vagy megosztott linkkel viheted át.</li>
+      <li>A megosztott link a tervet tartalmazza (szoba, méretek, bútorok, elrendezés, keret, boltok) — nevet vagy e-mail címet nem.</li>
+      <li>Hogy mi tárolódik és hogyan törölheted: <a href="./#adatkezeles">Adatkezelés és helyi adatok</a>.</li>
+    </ul>
+
+    <h2 id="kerdesek">Gyakori kérdések</h2>
+    <p><b>Miért más a szín a 3D-ben, mint a fotón?</b> A 3D és az alaprajz színe csak a tervhez tartozik; a megvásárolható színt a terméknél, „Bolti változat”-ként írjuk ki.</p>
+    <p><b>Miért nem fér el egy bútor?</b> A falak vastagságát, a bútorok átfedését, az ajtó nyitási területét és — ahol ismert — a magasságot ellenőrizzük. Ami nem fér el, kimarad a számításból, és jelezzük.</p>
+    <p><b>Eltűnt a tervem.</b> Ha a böngésző adatait törölted, vagy privát ablakban dolgoztál, a helyi mentés elveszik. Ezért érdemes biztonsági mentést letölteni vagy linket menteni.</p>
+    <p><b>Mi az, hogy „megszűnt”?</b> A bolt már nem árulja a terméket. Ilyenkor ellenőrzött cserét ajánlunk, és megmutatjuk, mi változott.</p>
+
+    <h2 id="kapcsolat">Kapcsolat</h2>
+    <p id="contact" role="status">A kapcsolati e-mail cím hamarosan itt lesz.</p>
+    <p>A DREAMR magánszemély által fejlesztett, független projekt; nem az IKEA, a JYSK, a Mömax vagy a Möbelix szolgáltatása, és nem kapcsolódik hozzájuk.</p>
+
+    <h2 id="english" lang="en">In English</h2>
+    <p lang="en">DREAMR is an interior planner using real IKEA, JYSK, Mömax and Möbelix products: floor plan, simple 3D view, cost and shopping list. It is in an invitation-only beta. IKEA and JYSK prices are checked daily; Mömax and Möbelix prices are marked as unverified. Plans are saved only in this browser — use the backup file or a share link to move them. Switch the planner to English with the “EN” button.</p>
+  </main>
+
+  <footer>© 2026 DREAMR · <a href="./#adatkezeles">Adatkezelés és helyi adatok</a> · <a href="./">Tervező</a></footer>
+</div>
+<script src="sugo.js"></script>
+</body>
+</html>

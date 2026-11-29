@@ -528,3 +528,7 @@ input[aria-invalid="true"]{border-color:var(--bad)!important;box-shadow:0 0 0 3p
 .slbtns .pr.danger{background:var(--bad);color:#fff;}
 .welcome-privacy{margin-top:6px;font-size:12px;}
 .foot .linkbtn{font-size:12px;}
+
+/* ---- 10. szakasz: béta jelölés (O06) ---- */
+.beta-tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;border:1px solid var(--gold);color:var(--gold-ink);font:700 10.5px/1.4 var(--sans);letter-spacing:1px;text-transform:uppercase;vertical-align:middle;}
+.welcome-privacy+.welcome-privacy{margin-top:4px;}

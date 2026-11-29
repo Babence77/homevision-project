@@ -1,0 +1,7 @@
+{
+ "version": "0.10.0",
+ "build": "dreamr-v15",
+ "catalogFormat": "dreamr-catalog/1",
+ "channel": "beta",
+ "note": "A tools/release.mjs kezeli; kézzel ne írd át. A böngésző ebből tudja, melyik kiadás fut most (O03)."
+}

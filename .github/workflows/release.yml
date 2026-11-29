@@ -1,0 +1,58 @@
+# DREAMR — kiadás (10. szakasz, O03 és O05)
+# Kézzel indítandó a main ágon, a jóváhagyott (beolvasztott) változatból:
+#   Actions → „Kiadás” → Run workflow
+# Lépések: tesztek → kiadás-ellenőrzés (tools/release.mjs --check) → verziójel (v<verzió> a release.json-ból)
+# → GitHub Release mentésként: a teljes oldal, a katalógus, az aktuális árak és a beállításleírás egy zip-ben.
+# Ugyanaz a verzió kétszer nem adható ki (a verziójel már létezik → hiba); új kiadáshoz: node tools/release.mjs <verzió>.
+name: Kiadás
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dreamr-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tesztek
+        run: node --test test/*.test.mjs
+      - name: Kiadás-ellenőrzés
+        run: node tools/release.mjs --check
+      - name: Verzió
+        id: v
+        run: |
+          echo "version=$(node -p "require('./release.json').version")" >> "$GITHUB_OUTPUT"
+          echo "build=$(node -p "require('./release.json').build")" >> "$GITHUB_OUTPUT"
+      - name: A verziójel még nem létezik
+        run: |
+          if git rev-parse "v${{ steps.v.outputs.version }}" >/dev/null 2>&1; then
+            echo "::error::A v${{ steps.v.outputs.version }} verziójel már létezik. Új kiadáshoz: node tools/release.mjs <új verzió>"; exit 1; fi
+      - name: Mentés összeállítása
+        run: |
+          NAME="dreamr-${{ steps.v.outputs.version }}"
+          git archive --format=zip --prefix="$NAME/" -o "$NAME-oldal.zip" HEAD
+          # a katalógus és az árak külön is (gyors adat-visszaállításhoz), a kiadás pillanatában
+          zip -j "$NAME-adatok.zip" data/catalog.json data/legacy-v1.json prices.json release.json supabase-setup.sql supabase-ai-setup.sql
+          sha256sum "$NAME-oldal.zip" "$NAME-adatok.zip" > "$NAME-sha256.txt"
+      - name: Verziójel és kiadás
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NAME="dreamr-${{ steps.v.outputs.version }}"
+          gh release create "v${{ steps.v.outputs.version }}" "$NAME-oldal.zip" "$NAME-adatok.zip" "$NAME-sha256.txt" \
+            --target "$GITHUB_SHA" --title "DREAMR ${{ steps.v.outputs.version }} (${{ steps.v.outputs.build }})" \
+            --notes "Kiadás a(z) $GITHUB_SHA változatból. Visszaállítás: docs/kiadas/eles.md → „Visszaállítás”."

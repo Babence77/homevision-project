@@ -11,6 +11,7 @@ A leltár a kódból és böngészős méréssel készült: a betöltött erőfo
 | A legutóbbi terv piszkozata | helyi tár (`dreamr-draft`) | csak az adott böngésző | felülíródik; törölhető | nem |
 | Útmutató állapota, téma, szállítási mód, díjzóna | helyi tár (`dreamr-guide`, `dreamr-theme`, `dreamr-fulfillment`, `dreamr-zone`) | csak az adott böngésző | törölhető | nem |
 | Korábbi bejelentkezés tokenje (ha valaki a felhős időszakban belépett) | helyi tár (`sb-…-auth-token`) | csak az adott böngésző | a „Helyi adataim törlése” ezt is törli | igen (fiókazonosító) — a felhő kikapcsolása után már nem használjuk |
+| Kiadásváltás jelzője (10. szakasz, O03) | munkamenet-tár (`sessionStorage`: `dreamr-reload`) — csak a kiadásazonosítók, pl. `html:dreamr-v15/…` | csak az adott böngészőlap | a lap bezárásáig | nem |
 | Biztonsági mentés fájlja | a felhasználó gépén (letöltés) | aki a fájlt birtokolja | a felhasználó dönt | a szobanév miatt lehet |
 | **Megosztott link** | a link `#c=` része — a böngésző nem küldi el a szervernek | aki a linket megkapja | ameddig a link létezik | **nem**: a tartalma rögzített mezőkből áll (szoba, stílus, méret, falszín, keret, darabszám, látványszín, termékazonosítók, elrendezés, ajtó, zárolás, csere-előzmény, árpillanatkép linkek nélkül); név, e-mail, szobanév **nincs** benne — teszt őrzi (`test/security.test.mjs`) |
 | PDF / bevásárlólista | a felhasználó nyomtatója / PDF-fájlja | a felhasználó | a felhasználó dönt | nem |
