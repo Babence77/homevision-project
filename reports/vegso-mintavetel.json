@@ -1,0 +1,3040 @@
+{
+ "checkedAt": "2026-11-28T17:41:07.202Z",
+ "pricesDate": "2026-11-28T04:08:13.375Z",
+ "total": 118,
+ "liveChecked": 106,
+ "starters": {
+  "distinct": 69,
+  "slots": 240
+ },
+ "counts": {
+  "critical": 0,
+  "major": 0,
+  "minor": 0,
+  "info": 12
+ },
+ "results": [
+  {
+   "id": "sofa.viskafors.szurke",
+   "name": "VISKAFORS 3 személyes kanapé, szürke",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/viskafors-3-szemelyes-kanape-lejde-szuerke-zoeld-nyir-s29443337/",
+   "starter": [],
+   "findings": [
+    {
+     "level": "info",
+     "what": "megszűnt (kategória- vagy gyűjtőoldalra irányít: https://www.ikea.com/hu/hu/cat/termekek-products/) — a kiadott adatban is megszűntként szerepel, a felület jelzi"
+    }
+   ],
+   "live": {
+    "sku": null,
+    "price": null,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null
+   },
+   "status": "gone"
+  },
+  {
+   "id": "sofa.ektorp.vilagosbezs",
+   "name": "EKTORP 3 személyes kanapé, világosbézs",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/ektorp-3-szemelyes-kanape-kilanda-vilagosbezs-s69509010/",
+   "starter": [
+    "nappali/skandinav/sofa"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "695.090.10",
+    "price": 179900,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 218,
+     "depth": 88,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "sofa.gedved.szurke",
+   "name": "GEDVED 3 személyes kanapé, szürke",
+   "store": "jysk",
+   "url": "https://jysk.hu/nappali/kanapek/kanape-gedved-3-szemelyes-szurke-szovet",
+   "starter": [
+    "nappali/minimalista/sofa"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "3600407",
+    "price": 107450,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null,
+    "dims": {
+     "width": 210,
+     "depth": 84,
+     "height": 85,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "sofa.egense.sotetszurke",
+   "name": "EGENSE 3 személyes kanapé, sötétszürke",
+   "store": "jysk",
+   "url": "https://jysk.hu/nappali/kanapek/kanape-egense-3-szemelyes-sotetszurke-szovet",
+   "starter": [
+    "nappali/ipari/sofa"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "3690340",
+    "price": 110000,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null,
+    "dims": {
+     "width": 200,
+     "depth": 80,
+     "height": 80,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "sofa.hellerup.bezs-tolgy",
+   "name": "HELLERUP 3 személyes kanapé, bézs/tölgy",
+   "store": "jysk",
+   "url": "https://jysk.hu/nappali/kanapek/kanape-hellerup-3-szemelyes-bezs-szovet-natur-tolgy",
+   "starter": [
+    "nappali/japandi/sofa"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "3690473",
+    "price": 135000,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null,
+    "dims": {
+     "width": 219,
+     "depth": 90,
+     "height": 82,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "sofa.applaryd.vilagosszurke",
+   "name": "ÄPPLARYD 3 személyes kanapé, világosszürke",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/aepplaryd-3-szemelyes-kanape-lejde-vilagosszuerke-30506239/",
+   "starter": [
+    "nappali/modern/sofa",
+    "nappali/luxus/sofa"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "305.062.39",
+    "price": 299900,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 231,
+     "depth": 93,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "sofa.trevo.alap",
+   "name": "Trevo 3 személyes kanapé",
+   "store": "mobelix",
+   "url": "https://www.moebelix.hu/p/haromueleses-kanape-trevo-002694005702",
+   "starter": [],
+   "findings": [
+    {
+     "level": "info",
+     "what": "robotszűrő — élőben nem ellenőrizhető; a felület „nem ellenőrzött” árként jelzi"
+    }
+   ],
+   "live": {},
+   "status": "blocked"
+  },
+  {
+   "id": "sofa.kiss.alap",
+   "name": "Kiss 3 személyes kanapé",
+   "store": "momax",
+   "url": "https://www.moemax.hu/p/kanape-kiss-000812011601",
+   "starter": [],
+   "findings": [
+    {
+     "level": "info",
+     "what": "robotszűrő — élőben nem ellenőrizhető; a felület „nem ellenőrzött” árként jelzi"
+    }
+   ],
+   "live": {},
+   "status": "blocked"
+  },
+  {
+   "id": "chair.strandmon.sotetszurke",
+   "name": "STRANDMON füles fotel, sötétszürke",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/strandmon-fueles-fotel-nordvalla-soetetszuerke-20343224/",
+   "starter": [
+    "nappali/modern/chair"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "203.432.24",
+    "price": 84990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 82,
+     "depth": 96,
+     "height": 101,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "chair.strandmon.melybezs",
+   "name": "STRANDMON füles fotel, mélybézs",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/strandmon-fueles-fotel-tommaboda-melybezs-50613163/",
+   "starter": [
+    "nappali/luxus/chair"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "506.131.63",
+    "price": 99990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 82,
+     "depth": 96,
+     "height": 101,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "chair.poang.nyir-vilagosbezs",
+   "name": "POÄNG fotel, nyír/világosbézs",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/poaeng-fotel-nyir-furner-knisa-vilagosbezs-s39240787/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "392.407.87",
+    "price": 29990,
+    "listPrice": 36990,
+    "saleUntil": "2026-12-29",
+    "availability": "InStock",
+    "dims": {
+     "width": 68,
+     "depth": 82,
+     "height": 100,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "chair.gedved.szurke-szovet",
+   "name": "GEDVED fotel, szürke szövet",
+   "store": "jysk",
+   "url": "https://jysk.hu/nappali/fotelek/fotel-gedved-szurke-szovet",
+   "starter": [
+    "nappali/minimalista/chair",
+    "nappali/japandi/chair",
+    "nappali/ipari/chair"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "3690331",
+    "price": 29950,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null,
+    "dims": {
+     "width": 69,
+     "depth": 76,
+     "height": 90,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "chair.arsunda.vilagosszurke",
+   "name": "ÅRSUNDA fotel, világosszürke",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/arsunda-fotel-knisa-vilagosszuerke-00535894/",
+   "starter": [
+    "nappali/skandinav/chair"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "005.358.94",
+    "price": 19990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 66,
+     "depth": 72,
+     "height": 100,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "chair.vejen.fekete-textilbor",
+   "name": "VEJEN fotel, fekete textilbőr",
+   "store": "jysk",
+   "url": "https://jysk.hu/nappali/fotelek/fotel-vejen-fekete-textilbor",
+   "starter": [],
+   "findings": [
+    {
+     "level": "info",
+     "what": "megszűnt (kategória- vagy gyűjtőoldalra irányít: https://jysk.hu/nappali/fotelek) — a kiadott adatban is megszűntként szerepel, a felület jelzi"
+    }
+   ],
+   "live": {
+    "sku": null,
+    "price": null,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null
+   },
+   "status": "gone"
+  },
+  {
+   "id": "coffee.lack.feher-90-55",
+   "name": "LACK dohányzóasztal, fehér, 90×55",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/lack-dohanyzoasztal-feher-90449905/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "904.499.05",
+    "price": 8990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 55,
+     "depth": 90,
+     "height": 45,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "coffee.lejre.feher-tolgy",
+   "name": "LEJRE dohányzóasztal, fehér/tölgy",
+   "store": "jysk",
+   "url": "https://jysk.hu/nappali/dohanyzoasztalok-es-kisasztalok/dohanyzoasztal-lejre-60x120-feher-natur-tolgy",
+   "starter": [
+    "nappali/japandi/coffee"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "3690456",
+    "price": 21450,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null,
+    "dims": {
+     "width": 60,
+     "depth": null,
+     "height": 45,
+     "length": 120,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "coffee.vedde.sotet-tolgy",
+   "name": "VEDDE dohányzóasztal, sötét tölgy",
+   "store": "jysk",
+   "url": "https://jysk.hu/nappali/dohanyzoasztalok-es-kisasztalok/dohanyzoasztal-vedde-60x110-1-polcos-artisan-sotet",
+   "starter": [
+    "nappali/modern/coffee"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "3690444",
+    "price": 34950,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null,
+    "dims": {
+     "width": 60,
+     "depth": null,
+     "height": 45,
+     "length": 110,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "coffee.jegind.atm80-feher-tolgy",
+   "name": "JEGIND dohányzóasztal, ÁTM80, fehér/tölgy",
+   "store": "jysk",
+   "url": "https://jysk.hu/nappali/dohanyzoasztalok-es-kisasztalok/dohanyzoasztal-jegind-atm80-polccal-feher-natur-tolgyszinu",
+   "starter": [
+    "nappali/minimalista/coffee"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "3640433",
+    "price": 19900,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null,
+    "dims": {
+     "width": 85,
+     "depth": null,
+     "height": 45,
+     "length": null,
+     "diameter": 80
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "coffee.frotorp.marvany-hatasu",
+   "name": "FRÖTORP dohányzóasztal, márvány hatású",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/froetorp-dohanyzoasztal-antracit-marvany-hatasu-fekete-ueveg-70497582/",
+   "starter": [
+    "nappali/luxus/coffee"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "704.975.82",
+    "price": 59990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": null,
+     "depth": null,
+     "height": 35,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "coffee.sandby.tolgy-fekete",
+   "name": "SANDBY dohányzóasztal, tölgy/fekete",
+   "store": "jysk",
+   "url": "https://jysk.hu/nappali/dohanyzoasztalok-es-kisasztalok/dohanyzoasztal-sandby-60x110-natur-tolgy-fekete",
+   "starter": [
+    "nappali/skandinav/coffee",
+    "nappali/ipari/coffee"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "3601296",
+    "price": 65000,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null,
+    "dims": {
+     "width": 60,
+     "depth": null,
+     "height": 45,
+     "length": 110,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "coffee.brava.kerek-70-cm",
+   "name": "Brava dohányzóasztal, kerek 70 cm",
+   "store": "momax",
+   "url": "https://www.moemax.hu/p/dohanyzoasztal-brava-008103019102",
+   "starter": [],
+   "findings": [
+    {
+     "level": "info",
+     "what": "robotszűrő — élőben nem ellenőrizhető; a felület „nem ellenőrzött” árként jelzi"
+    }
+   ],
+   "live": {},
+   "status": "blocked"
+  },
+  {
+   "id": "coffee.quattro.105-60",
+   "name": "Quattro dohányzóasztal, 105×60",
+   "store": "mobelix",
+   "url": "https://www.moebelix.hu/p/dohanyzoasztal-quattro-001803024706",
+   "starter": [],
+   "findings": [
+    {
+     "level": "info",
+     "what": "robotszűrő — élőben nem ellenőrizhető; a felület „nem ellenőrzött” árként jelzi"
+    }
+   ],
+   "live": {},
+   "status": "blocked"
+  },
+  {
+   "id": "tv.besta.feher",
+   "name": "BESTÅ TV-állvány, fehér",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/besta-tv-allvany-feher-80294503/",
+   "starter": [
+    "nappali/modern/tv"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "802.945.03",
+    "price": 20000,
+    "listPrice": 29990,
+    "saleUntil": "2026-12-29",
+    "availability": "InStock",
+    "dims": {
+     "width": 120,
+     "depth": 40,
+     "height": 38,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "tv.hemdrup.2-ajtos-tolgy-fekete",
+   "name": "HEMDRUP TV-állvány, 2 ajtós, tölgy/fekete",
+   "store": "jysk",
+   "url": "https://jysk.hu/nappali/tv-allvanyok/tv-allvany-hemdrup-2-ajtos-meleg-tolgyszinu-fekete",
+   "starter": [
+    "nappali/minimalista/tv"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "3670024",
+    "price": 42450,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null,
+    "dims": {
+     "width": 134,
+     "depth": 38,
+     "height": 50,
+     "length": 143,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "tv.evetofte.vilagos-tolgy",
+   "name": "EVETOFTE TV-állvány, világos tölgy",
+   "store": "jysk",
+   "url": "https://jysk.hu/nappali/tv-allvanyok/tv-allvany-evetofte-vilagos-tolgyszinu",
+   "starter": [
+    "nappali/skandinav/tv",
+    "nappali/japandi/tv"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "3696642",
+    "price": 44950,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null,
+    "dims": {
+     "width": 175,
+     "depth": 35,
+     "height": 85,
+     "length": 177,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "tv.fjallbo.fekete-fenyo",
+   "name": "FJÄLLBO TV-állvány, fekete/fenyő",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/fjaellbo-tv-allvany-fekete-90339290/",
+   "starter": [
+    "nappali/ipari/tv"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "903.392.90",
+    "price": 79990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 150,
+     "depth": 36,
+     "height": 54,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "tv.tonstad.tolgy-furner",
+   "name": "TONSTAD TV-állvány, tölgy furnér",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/tonstad-tv-allvany-toelgy-furner-00489302/",
+   "starter": [
+    "nappali/luxus/tv"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "004.893.02",
+    "price": 99990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 178,
+     "depth": 37,
+     "height": 55,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "tv.malta.185-42",
+   "name": "Malta TV-elem, 185×42",
+   "store": "mobelix",
+   "url": "https://www.moebelix.hu/p/tv-elem-malta-001803031864",
+   "starter": [],
+   "findings": [
+    {
+     "level": "info",
+     "what": "robotszűrő — élőben nem ellenőrizhető; a felület „nem ellenőrzött” árként jelzi"
+    }
+   ],
+   "live": {},
+   "status": "blocked"
+  },
+  {
+   "id": "tv.carlos.180-42",
+   "name": "Carlos TV-szekrény, 180×42",
+   "store": "momax",
+   "url": "https://www.moemax.hu/p/tv-szekreny-carlos-002798001801",
+   "starter": [],
+   "findings": [
+    {
+     "level": "info",
+     "what": "robotszűrő — élőben nem ellenőrizhető; a felület „nem ellenőrzött” árként jelzi"
+    }
+   ],
+   "live": {},
+   "status": "blocked"
+  },
+  {
+   "id": "rug.tiphede.155-220",
+   "name": "TIPHEDE szőnyeg, 155×220",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/tiphede-szonyeg-sikszoevoett-fekete-natur-20470047/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "204.700.47",
+    "price": 8490,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 155,
+     "depth": 220,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "rug.lohals.natur-200-300",
+   "name": "LOHALS szőnyeg, natúr, 200×300",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/lohals-szonyeg-sikszoevoett-natur-00277395/",
+   "starter": [
+    "nappali/japandi/rug",
+    "haloszoba/japandi/rug",
+    "etkezo/japandi/rug",
+    "dolgozo/japandi/rug",
+    "gyerek/japandi/rug"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "002.773.95",
+    "price": 49990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 200,
+     "depth": 300,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "rug.stoense.200-300",
+   "name": "STOENSE szőnyeg, 200×300",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/stoense-szonyeg-roevid-szalu-toertfeher-20426808/",
+   "starter": [
+    "nappali/modern/rug",
+    "nappali/skandinav/rug",
+    "nappali/minimalista/rug",
+    "nappali/luxus/rug",
+    "nappali/ipari/rug",
+    "haloszoba/modern/rug",
+    "haloszoba/skandinav/rug",
+    "haloszoba/minimalista/rug",
+    "haloszoba/luxus/rug",
+    "haloszoba/ipari/rug",
+    "etkezo/modern/rug",
+    "etkezo/skandinav/rug",
+    "etkezo/minimalista/rug",
+    "etkezo/luxus/rug",
+    "etkezo/ipari/rug",
+    "dolgozo/modern/rug",
+    "dolgozo/skandinav/rug",
+    "dolgozo/minimalista/rug",
+    "dolgozo/luxus/rug",
+    "dolgozo/ipari/rug",
+    "gyerek/modern/rug",
+    "gyerek/skandinav/rug",
+    "gyerek/minimalista/rug",
+    "gyerek/luxus/rug",
+    "gyerek/ipari/rug"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "204.268.08",
+    "price": 54990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 200,
+     "depth": 300,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "rug.morum.bezs-200-300",
+   "name": "MORUM síkszövött szőnyeg, bézs, 200×300",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/morum-szonyeg-sikszoevoett-bel-kuelteri-bezs-80198295/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "801.982.95",
+    "price": 29990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 200,
+     "depth": 300,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "rug.lucy.160-230",
+   "name": "Lucy szőtt szőnyeg, 160×230",
+   "store": "momax",
+   "url": "https://www.moemax.hu/p/modern-living-szott-szonyeg-lucy-160-230-004868025101",
+   "starter": [],
+   "findings": [
+    {
+     "level": "info",
+     "what": "robotszűrő — élőben nem ellenőrizhető; a felület „nem ellenőrzött” árként jelzi"
+    }
+   ],
+   "live": {},
+   "status": "blocked"
+  },
+  {
+   "id": "lamp.hansson.fekete-155-cm",
+   "name": "HANSSON állólámpa, fekete, 155 cm",
+   "store": "jysk",
+   "url": "https://jysk.hu/lakberendezes/vilagitas/lampak/allolampa-hansson-ma155cm-fekete",
+   "starter": [
+    "nappali/minimalista/lamp",
+    "nappali/ipari/lamp",
+    "haloszoba/minimalista/lamp",
+    "haloszoba/ipari/lamp",
+    "etkezo/minimalista/lamp",
+    "etkezo/ipari/lamp",
+    "konyha/minimalista/lamp",
+    "konyha/ipari/lamp",
+    "dolgozo/minimalista/lamp",
+    "dolgozo/ipari/lamp",
+    "gyerek/minimalista/lamp",
+    "gyerek/ipari/lamp"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "4911923",
+    "price": 7000,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null,
+    "dims": {
+     "width": null,
+     "depth": null,
+     "height": 155,
+     "length": null,
+     "diameter": 22
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "lamp.nymane.feher",
+   "name": "NYMÅNE állólámpa 3 spottal, fehér",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/nymane-allolampa-3-spottal-feher-80455483/",
+   "starter": [
+    "nappali/modern/lamp",
+    "haloszoba/modern/lamp",
+    "etkezo/modern/lamp",
+    "konyha/modern/lamp",
+    "dolgozo/modern/lamp",
+    "gyerek/modern/lamp"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "804.554.83",
+    "price": 19990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": null,
+     "depth": null,
+     "height": 160,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "lamp.lauters.koris-feher",
+   "name": "LAUTERS állólámpa, kőris/fehér",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/lauters-allolampa-koris-feher-30405042/",
+   "starter": [
+    "nappali/skandinav/lamp",
+    "nappali/japandi/lamp",
+    "haloszoba/skandinav/lamp",
+    "haloszoba/japandi/lamp",
+    "etkezo/skandinav/lamp",
+    "etkezo/japandi/lamp",
+    "konyha/skandinav/lamp",
+    "konyha/japandi/lamp",
+    "dolgozo/skandinav/lamp",
+    "dolgozo/japandi/lamp",
+    "gyerek/skandinav/lamp",
+    "gyerek/japandi/lamp"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "304.050.42",
+    "price": 24990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": null,
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "lamp.stockholm.sargarez-bev",
+   "name": "STOCKHOLM 2025 állólámpa, sárgaréz-bev.",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/stockholm-2025-allolampa-feher-textil-sargarez-bev-50585914/",
+   "starter": [
+    "nappali/luxus/lamp",
+    "haloszoba/luxus/lamp",
+    "etkezo/luxus/lamp",
+    "konyha/luxus/lamp",
+    "dolgozo/luxus/lamp",
+    "gyerek/luxus/lamp"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "505.859.14",
+    "price": 39990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": null,
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "lamp.barlast.fekete-feher-150-cm",
+   "name": "BARLAST állólámpa, fekete/fehér, 150 cm",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/barlast-allolampa-fekete-feher-10430368/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "104.303.68",
+    "price": 3990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": null,
+     "depth": null,
+     "height": 150,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "lamp.arstid.sargarez-feher",
+   "name": "ÅRSTID állólámpa, sárgaréz/fehér",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/arstid-allolampa-sargarez-feher-00321317/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "003.213.17",
+    "price": 21990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": null,
+     "depth": null,
+     "height": 155,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "bed.slattum.160-200",
+   "name": "SLATTUM kárpitozott ágykeret, 160×200",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/slattum-karpitozott-agykeret-vissle-soetetszuerke-40571248/",
+   "starter": [
+    "haloszoba/skandinav/bed",
+    "haloszoba/minimalista/bed"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "405.712.48",
+    "price": 54990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 164,
+     "depth": 206,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "bed.malm.magas-feher-160-200",
+   "name": "MALM ágykeret, magas, fehér, 160×200",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/malm-agykeret-magas-feher-luroey-s29002433/",
+   "starter": [],
+   "findings": [
+    {
+     "level": "info",
+     "what": "megszűnt (kategória- vagy gyűjtőoldalra irányít: https://www.ikea.com/hu/hu/cat/termekek-products/) — a kiadott adatban is megszűntként szerepel, a felület jelzi"
+    }
+   ],
+   "live": {
+    "sku": null,
+    "price": null,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null
+   },
+   "status": "gone"
+  },
+  {
+   "id": "bed.kongsberg.bezs-160-200",
+   "name": "KONGSBERG ágykeret, bézs, 160×200",
+   "store": "jysk",
+   "url": "https://jysk.hu/haloszoba/agyak/agyalapok-agyracsok-agykeretek/agykeretek/agykeret-kongsberg-160x200-bezs-szovet",
+   "starter": [
+    "haloszoba/modern/bed",
+    "haloszoba/japandi/bed",
+    "haloszoba/luxus/bed",
+    "haloszoba/ipari/bed"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "3640351",
+    "price": 69950,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null,
+    "dims": {
+     "width": 174,
+     "depth": null,
+     "height": 101,
+     "length": 216,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "bed.vihals.feher-160-200",
+   "name": "VIHALS ágykeret, fehér, 160×200",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/vihals-agykeret-feher-60602442/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "606.024.42",
+    "price": 44990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 166,
+     "depth": 206,
+     "height": 66,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "bed.kleppstad.feher-bezs-160-200",
+   "name": "KLEPPSTAD ágykeret, fehér/bézs, 160×200",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/kleppstad-agykeret-feher-vissle-bezs-10492672/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "104.926.72",
+    "price": 59990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 166,
+     "depth": 207,
+     "height": 86,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "wardrobe.kleppstad-2-ajtos.feher",
+   "name": "KLEPPSTAD gardrób 2 ajtóval, fehér",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/kleppstad-gardrob-2-ajtoval-feher-80437234/",
+   "starter": [
+    "haloszoba/skandinav/wardrobe",
+    "haloszoba/minimalista/wardrobe",
+    "gyerek/modern/wardrobe",
+    "gyerek/skandinav/wardrobe",
+    "gyerek/minimalista/wardrobe",
+    "gyerek/japandi/wardrobe",
+    "gyerek/ipari/wardrobe"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "804.372.34",
+    "price": 34990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 79,
+     "depth": 55,
+     "height": 176,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "wardrobe.kleppstad-3-ajtos.feher",
+   "name": "KLEPPSTAD gardrób 3 ajtóval, fehér",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/kleppstad-gardrobszekreny-3-ajtoval-feher-00441758/",
+   "starter": [
+    "haloszoba/modern/wardrobe",
+    "haloszoba/japandi/wardrobe",
+    "haloszoba/luxus/wardrobe",
+    "haloszoba/ipari/wardrobe",
+    "gyerek/luxus/wardrobe"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "004.417.58",
+    "price": 54990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 117,
+     "depth": 55,
+     "height": 176,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "wardrobe.brimnes.feher",
+   "name": "BRIMNES gardrób 3 ajtóval, fehér",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/brimnes-3-ajtos-gardrob-feher-40407922/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "404.079.22",
+    "price": 69990,
+    "listPrice": 79990,
+    "saleUntil": "2026-12-29",
+    "availability": "InStock",
+    "dims": {
+     "width": 117,
+     "depth": 50,
+     "height": 190,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "wardrobe.kleppstad-toloajtos.feher",
+   "name": "KLEPPSTAD tolóajtós gardrób, fehér",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/kleppstad-toloajtos-gardrobszekreny-feher-90437238/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "904.372.38",
+    "price": 59990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 117,
+     "depth": 55,
+     "height": 176,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "dtable.alling.tolgy",
+   "name": "ALLING kihúzható étkezőasztal, tölgy",
+   "store": "jysk",
+   "url": "https://jysk.hu/etkezo/etkezoasztalok/etkezoasztal-alling-80x100-163-meleg-tolgyszinu",
+   "starter": [
+    "etkezo/modern/dtable",
+    "etkezo/skandinav/dtable",
+    "etkezo/minimalista/dtable",
+    "etkezo/ipari/dtable"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "3670432",
+    "price": 25950,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null,
+    "dims": {
+     "width": 80,
+     "depth": null,
+     "height": 76,
+     "length": 163,
+     "diameter": null,
+     "lengthClosed": 100
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "dtable.nordviken.fekete",
+   "name": "NORDVIKEN meghosszabbítható asztal, fekete",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/nordviken-meghosszabbithato-asztal-fekete-20368714/",
+   "starter": [],
+   "findings": [
+    {
+     "level": "info",
+     "what": "megszűnt (kategória- vagy gyűjtőoldalra irányít: https://www.ikea.com/hu/hu/cat/termekek-products/) — a kiadott adatban is megszűntként szerepel, a felület jelzi"
+    }
+   ],
+   "live": {
+    "sku": null,
+    "price": null,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null
+   },
+   "status": "gone"
+  },
+  {
+   "id": "dtable.morbylanga.tolgy-furner",
+   "name": "MÖRBYLÅNGA asztal, tölgy furnér",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/moerbylanga-asztal-toelgy-furner-barna-pacolt-50386245/",
+   "starter": [
+    "etkezo/japandi/dtable",
+    "etkezo/luxus/dtable"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "503.862.45",
+    "price": 249900,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 85,
+     "depth": 140,
+     "height": 75,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "dtable.vihals.feher-125-74",
+   "name": "VIHALS asztal, fehér, 125×74",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/vihals-asztal-feher-feher-s39578509/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "395.785.09",
+    "price": 19990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 74,
+     "depth": 125,
+     "height": 75,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "dchair.jonstrup.szurke-tolgy",
+   "name": "JONSTRUP étkezőszék, szürke/tölgy",
+   "store": "jysk",
+   "url": "https://jysk.hu/etkezo/etkezoszekek/etkezoszek-jonstrup-szurke-szovet-natur-tolgyszinu",
+   "starter": [
+    "etkezo/modern/dchair",
+    "etkezo/skandinav/dchair",
+    "etkezo/minimalista/dchair",
+    "etkezo/ipari/dchair"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "3640080",
+    "price": 8500,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null,
+    "dims": {
+     "width": 45,
+     "depth": 53,
+     "height": 87,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": 4
+   },
+   "status": "ok"
+  },
+  {
+   "id": "dchair.bistrup.homok-tolgy",
+   "name": "BISTRUP étkezőszék, homok/tölgy",
+   "store": "jysk",
+   "url": "https://jysk.hu/etkezo/etkezoszekek/etkezoszek-bistrup-homok-natur-tolgyszinu",
+   "starter": [
+    "etkezo/japandi/dchair",
+    "etkezo/luxus/dchair"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "3640243",
+    "price": 13500,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null,
+    "dims": {
+     "width": 44,
+     "depth": 53,
+     "height": 87,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": 4
+   },
+   "status": "ok"
+  },
+  {
+   "id": "dchair.pinntorp.fenyo",
+   "name": "PINNTORP szék, fenyő",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/pinntorp-szek-vilagos-barnara-pacolt-fenyo-00590480/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "005.904.80",
+    "price": 12990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 42,
+     "depth": 49,
+     "height": 90,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "dchair.hauga.feher",
+   "name": "HAUGA szék, fehér",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/hauga-szek-feher-10576718/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "105.767.18",
+    "price": 9990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 40,
+     "depth": 49,
+     "height": 87,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "sideboard.havsta.feher",
+   "name": "HAVSTA tálalószekrény, fehér",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/havsta-talaloszekreny-feher-40529235/",
+   "starter": [
+    "etkezo/skandinav/sideboard",
+    "etkezo/minimalista/sideboard",
+    "etkezo/japandi/sideboard"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "405.292.35",
+    "price": 139900,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 121,
+     "depth": 47,
+     "height": 89,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "sideboard.idanas.feher",
+   "name": "IDANÄS tálalószekrény, fehér",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/idanaes-talaloszekreny-feher-80496025/",
+   "starter": [
+    "etkezo/modern/sideboard",
+    "etkezo/luxus/sideboard",
+    "etkezo/ipari/sideboard"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "804.960.25",
+    "price": 149900,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 124,
+     "depth": 50,
+     "height": 95,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "sideboard.skruvby.feher",
+   "name": "SKRUVBY tálalószekrény, fehér",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/skruvby-talaloszekreny-feher-60568725/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "605.687.25",
+    "price": 59990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 120,
+     "depth": 38,
+     "height": 90,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "sideboard.hauga.szurke",
+   "name": "HAUGA tálalószekrény, szürke",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/hauga-talaloszekreny-szuerke-60621488/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "606.214.88",
+    "price": 89990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 140,
+     "depth": 46,
+     "height": 84,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "island.raskog.feher",
+   "name": "RÅSKOG zsúrkocsi, fehér",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/raskog-zsurkocsi-feher-30586783/",
+   "starter": [
+    "konyha/skandinav/island",
+    "konyha/minimalista/island",
+    "konyha/japandi/island"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "305.867.83",
+    "price": 14990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 45,
+     "depth": 35,
+     "height": 77,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "island.vadholma.fekete-tolgy",
+   "name": "VADHOLMA konyhasziget, fekete/tölgy",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/vadholma-konyhasziget-fekete-toelgy-20359154/",
+   "starter": [
+    "konyha/modern/island",
+    "konyha/luxus/island",
+    "konyha/ipari/island"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "203.591.54",
+    "price": 249900,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 126,
+     "depth": 79,
+     "height": 90,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "island.tornviken.tortfeher-tolgy",
+   "name": "TORNVIKEN konyhasziget, törtfehér/tölgy",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/tornviken-konyhasziget-toertfeher-toelgy-40391657/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "403.916.57",
+    "price": 199900,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 77,
+     "depth": 126,
+     "height": 90,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "island.forhoja.nyir",
+   "name": "FÖRHÖJA konyhai zsúrkocsi, nyír",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/foerhoeja-konyhai-zsurkocsi-nyir-80035920/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "800.359.20",
+    "price": 49990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 43,
+     "depth": 100,
+     "height": 90,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "barstool.stig.fekete",
+   "name": "STIG bárszék, fekete",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/stig-barszek-hattamla-barpult-magassagu-fekete-fekete-30498418/",
+   "starter": [
+    "konyha/modern/barstool",
+    "konyha/skandinav/barstool",
+    "konyha/minimalista/barstool",
+    "konyha/ipari/barstool"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "304.984.18",
+    "price": 7990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 40,
+     "depth": 42,
+     "height": 90,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "barstool.dalfred.fekete",
+   "name": "DALFRED bárszék, fekete",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/dalfred-barszek-fekete-60155602/",
+   "starter": [
+    "konyha/japandi/barstool",
+    "konyha/luxus/barstool"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "601.556.02",
+    "price": 16990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 50,
+     "depth": 50,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "barstool.franklin.fekete",
+   "name": "FRANKLIN összecsukható bárszék, fekete",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/franklin-tamlas-barszek-oesszecsukhato-barpult-magassagu-fekete-fekete-50406465/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "504.064.65",
+    "price": 12990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 50,
+     "depth": 44,
+     "height": 95,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "barstool.bergmund.fekete",
+   "name": "BERGMUND bárszék háttámlával, fekete",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/bergmund-barszek-hattamla-barpult-magassagu-fekete-gunnared-koezepszuerke-s59384690/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "593.846.90",
+    "price": 39990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 45,
+     "depth": 48,
+     "height": 97,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "kcabinet.ivar.fekete-halo",
+   "name": "IVAR szekrény ajtókkal, fekete háló",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/ivar-szekreny-ajtok-fekete-halo-00531240/",
+   "starter": [
+    "konyha/modern/kcabinet",
+    "konyha/skandinav/kcabinet",
+    "konyha/minimalista/kcabinet",
+    "konyha/ipari/kcabinet"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "005.312.40",
+    "price": 34990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 80,
+     "depth": 30,
+     "height": 83,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "kcabinet.havsta.feher",
+   "name": "HAVSTA üvegajtós szekrény, fehér",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/havsta-uevegajtos-szekreny-feher-60529263/",
+   "starter": [
+    "konyha/japandi/kcabinet",
+    "konyha/luxus/kcabinet"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "605.292.63",
+    "price": 109900,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 81,
+     "depth": 35,
+     "height": 123,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "kcabinet.metod.vizszintesen-nyilo",
+   "name": "METOD faliszekrény, vízszintesen nyíló",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/metod-faliszekreny-vizszintesen-nyilo-feher-vallstena-feher-s39507277/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "395.072.77",
+    "price": 29000,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 80,
+     "depth": 39,
+     "height": 40,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "kcabinet.knoxhult.feher",
+   "name": "KNOXHULT faliszekrény ajtóval, fehér",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/knoxhult-faliszekreny-ajto-feher-10326791/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "103.267.91",
+    "price": 12000,
+    "listPrice": 15000,
+    "saleUntil": "2026-12-29",
+    "availability": "InStock",
+    "dims": {
+     "width": 60,
+     "depth": 31,
+     "height": 60,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "fridge.rakall.alap",
+   "name": "RÅKALL beépíthető hűtő/fagyasztó",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/rakall-hutoszekreny-fagyaszto-ikea-500-beepitett-80572868/",
+   "starter": [
+    "konyha/modern/fridge",
+    "konyha/skandinav/fridge",
+    "konyha/minimalista/fridge",
+    "konyha/japandi/fridge",
+    "konyha/luxus/fridge",
+    "konyha/ipari/fridge"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "805.728.68",
+    "price": 169900,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 54,
+     "depth": 55,
+     "height": 158,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "fridge.lagan.feher",
+   "name": "LAGAN szabadonálló hűtő/fagyasztó, fehér",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/lagan-hutoszekreny-fagyaszto-szabadon-allo-feher-50619457/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "506.194.57",
+    "price": 129900,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 47,
+     "depth": 52,
+     "height": 150,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "fridge.tinad.alap",
+   "name": "TINAD beépíthető hűtő/fagyasztó",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/tinad-hutoszekreny-fagyaszto-ikea-500-beepitett-00572872/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "005.728.72",
+    "price": 219900,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 54,
+     "depth": 55,
+     "height": 185,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "desk.lagkapten-adils.feher",
+   "name": "LAGKAPTEN/ADILS íróasztal, fehér",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/lagkapten-adils-iroasztal-feher-s29416758/",
+   "starter": [
+    "dolgozo/skandinav/desk",
+    "dolgozo/minimalista/desk"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "294.167.58",
+    "price": 21990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 60,
+     "depth": 120,
+     "height": 73,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "desk.pahl.allithato-magassagu",
+   "name": "PÅHL íróasztal, állítható magasságú",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/pahl-iroasztal-allithato-magassagu-feher-s49619340/",
+   "starter": [
+    "gyerek/modern/kdesk",
+    "gyerek/skandinav/kdesk",
+    "gyerek/minimalista/kdesk",
+    "gyerek/japandi/kdesk",
+    "gyerek/ipari/kdesk"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "496.193.40",
+    "price": 26990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 96,
+     "depth": 58,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "desk.stauning.feher-160-80",
+   "name": "STAUNING íróasztal, fehér, 160×80",
+   "store": "jysk",
+   "url": "https://jysk.hu/dolgozoszoba/iroasztalok/iroasztal-stauning-80x160-feher",
+   "starter": [
+    "dolgozo/ipari/desk"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "3601337",
+    "price": 34950,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null,
+    "dims": {
+     "width": 80,
+     "depth": null,
+     "height": 75,
+     "length": 160,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "desk.micke.feher-142-50",
+   "name": "MICKE íróasztal, fehér, 142×50",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/micke-iroasztal-feher-90214308/",
+   "starter": [
+    "dolgozo/modern/desk",
+    "dolgozo/japandi/desk",
+    "dolgozo/luxus/desk",
+    "gyerek/luxus/kdesk"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "902.143.08",
+    "price": 44990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 142,
+     "depth": 50,
+     "height": 75,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "ochair.flintan.fekete",
+   "name": "FLINTAN irodai szék, fekete",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/flintan-irodai-szek-fekete-10489028/",
+   "starter": [
+    "dolgozo/skandinav/ochair",
+    "dolgozo/minimalista/ochair",
+    "dolgozo/japandi/ochair",
+    "dolgozo/ipari/ochair"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "104.890.28",
+    "price": 24990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 71,
+     "depth": 71,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "ochair.millberget.fekete",
+   "name": "MILLBERGET forgószék, fekete",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/millberget-forgoszek-murum-fekete-70489394/",
+   "starter": [
+    "dolgozo/modern/ochair",
+    "dolgozo/luxus/ochair"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "704.893.94",
+    "price": 44990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 70,
+     "depth": 70,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "ochair.markus.sotetszurke",
+   "name": "MARKUS irodai szék, sötétszürke",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/markus-irodai-szek-vissle-soetetszuerke-70261150/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "702.611.50",
+    "price": 79990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 62,
+     "depth": 60,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "ochair.flintan-karfas.fekete",
+   "name": "FLINTAN irodai szék karfákkal, fekete",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/flintan-irodai-szek-karfakkal-fekete-s89424468/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "894.244.68",
+    "price": 32990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 71,
+     "depth": 71,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "shelf.kallax.feher-77-77",
+   "name": "KALLAX polcos elem, fehér, 77×77",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/kallax-polcos-elem-feher-20275814/",
+   "starter": [
+    "dolgozo/skandinav/shelf",
+    "dolgozo/minimalista/shelf",
+    "dolgozo/ipari/shelf",
+    "gyerek/modern/shelf",
+    "gyerek/skandinav/shelf",
+    "gyerek/minimalista/shelf",
+    "gyerek/japandi/shelf",
+    "gyerek/ipari/shelf"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "202.758.14",
+    "price": 15990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 77,
+     "depth": 39,
+     "height": 77,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "shelf.skals.feher",
+   "name": "SKALS könyvespolc-elem, fehér",
+   "store": "jysk",
+   "url": "https://jysk.hu/tarolas/polcok-es-terelvalasztok/polcos-elem-skals-konyvespolc-feher",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "3640399",
+    "price": 18500,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null,
+    "dims": {
+     "width": 71,
+     "depth": 35,
+     "height": 71,
+     "length": 83,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "shelf.billy.feher-80-28",
+   "name": "BILLY könyvespolc, fehér, 80×28",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/billy-koenyvespolc-feher-00263850/",
+   "starter": [
+    "dolgozo/modern/shelf",
+    "dolgozo/japandi/shelf",
+    "dolgozo/luxus/shelf",
+    "gyerek/luxus/shelf"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "002.638.50",
+    "price": 22990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 80,
+     "depth": 28,
+     "height": 202,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "kbed.slakt.feher-90-200",
+   "name": "SLÄKT ágykeret, fehér, 90×200",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/slaekt-agykeret-feher-00362746/",
+   "starter": [
+    "gyerek/modern/kbed",
+    "gyerek/skandinav/kbed",
+    "gyerek/minimalista/kbed"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "003.627.46",
+    "price": 33990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 96,
+     "depth": 206,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "kbed.kura.90-200",
+   "name": "KURA megfordítható ágy, 90×200",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/kura-megfordithato-agy-feher-fenyo-80253809/",
+   "starter": [
+    "gyerek/japandi/kbed",
+    "gyerek/luxus/kbed",
+    "gyerek/ipari/kbed"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "802.538.09",
+    "price": 79990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 99,
+     "depth": 209,
+     "height": 116,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "kbed.klippuggla.90-200",
+   "name": "KLIPPUGGLA tárolós gyerekágy, 90×200",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/klippuggla-agykeret-taroloval-feher-leesesgatloval-s09627827/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "096.278.27",
+    "price": 72480,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 96,
+     "depth": 206,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "curtain.stadsholmen.alap",
+   "name": "STADSHOLMEN fényzáró függöny",
+   "store": "jysk",
+   "url": "https://jysk.hu/fuggonyok/keszfuggonyok/fenyzaro-fuggonyok/fenyzaro-fuggony-stadsholmen-140x245-szurke",
+   "starter": [
+    "nappali/modern/curtain",
+    "nappali/minimalista/curtain",
+    "haloszoba/modern/curtain",
+    "haloszoba/minimalista/curtain",
+    "etkezo/modern/curtain",
+    "etkezo/minimalista/curtain",
+    "konyha/modern/curtain",
+    "konyha/minimalista/curtain",
+    "dolgozo/modern/curtain",
+    "dolgozo/minimalista/curtain"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "5098243",
+    "price": 5000,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null,
+    "dims": {
+     "width": 140,
+     "depth": null,
+     "height": 245,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "curtain.majgull.szurke-1-par",
+   "name": "MAJGULL fényzáró függöny, szürke (1 pár)",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/majgull-fenyzaro-fueggoeny-1-par-szuerke-fueggoenyrancolo-szalaggal-80417815/",
+   "starter": [
+    "nappali/ipari/curtain",
+    "haloszoba/ipari/curtain",
+    "etkezo/ipari/curtain",
+    "konyha/ipari/curtain",
+    "dolgozo/ipari/curtain"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "804.178.15",
+    "price": 14990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 145,
+     "depth": 300,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "curtain.amungen.szurke",
+   "name": "AMUNGEN dimout függöny, szürke",
+   "store": "jysk",
+   "url": "https://jysk.hu/fuggonyok/keszfuggonyok/fenyzaro-fuggonyok/dimout-fuggony-amungen-140x300-szurke",
+   "starter": [
+    "nappali/skandinav/curtain",
+    "haloszoba/skandinav/curtain",
+    "etkezo/skandinav/curtain",
+    "konyha/skandinav/curtain",
+    "dolgozo/skandinav/curtain"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "5080030",
+    "price": 7500,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null,
+    "dims": {
+     "width": 140,
+     "depth": null,
+     "height": 300,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "curtain.dytag.bezs-len-1-par",
+   "name": "DYTÅG függönypár, bézs len (1 pár)",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/dytag-fueggoenypar-bezs-fueggoenyrancolo-szalaggal-80607820/",
+   "starter": [
+    "nappali/japandi/curtain",
+    "haloszoba/japandi/curtain",
+    "etkezo/japandi/curtain",
+    "konyha/japandi/curtain",
+    "dolgozo/japandi/curtain"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "806.078.20",
+    "price": 34990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": null,
+     "depth": 300,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "curtain.vilborg.bezs-1-par",
+   "name": "VILBORG sötétítőfüggöny, bézs (1 pár)",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/vilborg-soetetitofueggoeny-1-par-bezs-fueggoenyrancolo-szalaggal-50297555/",
+   "starter": [
+    "nappali/luxus/curtain",
+    "haloszoba/luxus/curtain",
+    "etkezo/luxus/curtain",
+    "konyha/luxus/curtain",
+    "dolgozo/luxus/curtain"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "502.975.55",
+    "price": 29990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 145,
+     "depth": 300,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "cushion.sanela.sarga-barna",
+   "name": "SANELA díszpárnahuzat, sárga-barna",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/sanela-diszparnahuzat-sarga-barna-50635990/",
+   "starter": [
+    "nappali/luxus/cushion"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "506.359.90",
+    "price": 2490,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 50,
+     "depth": 50,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "cushion.myrfiol.topszin",
+   "name": "MYRFIOL díszpárna, topszín",
+   "store": "jysk",
+   "url": "https://jysk.hu/lakberendezes/diszparnak-es-diszparnahuzatok/diszparnak/diszparna-myrfiol-45x45-topszin",
+   "starter": [
+    "nappali/minimalista/cushion"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "6893175",
+    "price": 1500,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null,
+    "dims": {
+     "width": 45,
+     "depth": null,
+     "height": null,
+     "length": 45,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "cushion.gurli.sotetszurke",
+   "name": "GURLI díszpárnahuzat, sötétszürke",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/gurli-diszparnahuzat-soetetszuerke-50598737/",
+   "starter": [
+    "nappali/modern/cushion",
+    "nappali/ipari/cushion"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "505.987.37",
+    "price": 1490,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 50,
+     "depth": 50,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "cushion.hvidblomme.homok",
+   "name": "HVIDBLOMME díszpárna, homok",
+   "store": "jysk",
+   "url": "https://jysk.hu/lakberendezes/diszparnak-es-diszparnahuzatok/diszparnak/diszparna-hvidblomme-45x45-sotet-homokszinu",
+   "starter": [
+    "nappali/skandinav/cushion"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "6886207",
+    "price": 2500,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null,
+    "dims": {
+     "width": 45,
+     "depth": null,
+     "height": null,
+     "length": 45,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "cushion.svartho.bezs",
+   "name": "SVARTHÖ díszpárnahuzat, bézs",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/svarthoe-diszparnahuzat-bezs-70336594/",
+   "starter": [
+    "nappali/japandi/cushion"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "703.365.94",
+    "price": 5990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 50,
+     "depth": 50,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "vase.padrag.atlatszo-uveg-17-cm",
+   "name": "PÅDRAG váza, átlátszó üveg, 17 cm",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/padrag-vaza-atlatszo-ueveg-10470991/",
+   "starter": [
+    "nappali/modern/vase",
+    "nappali/japandi/vase"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "104.709.91",
+    "price": 495,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": null,
+     "depth": null,
+     "height": 17,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "vase.frovaxt.feher-20-cm",
+   "name": "FRÖVÄXT váza, fehér, 20 cm",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/froevaext-vaza-feher-60591919/",
+   "starter": [
+    "nappali/minimalista/vase"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "605.919.19",
+    "price": 2490,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": null,
+     "depth": null,
+     "height": 20,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "vase.fulltalig.3-db-fekete",
+   "name": "FULLTALIG gyertyatartó, 3 db, fekete",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/fulltalig-gyertyatarto-3-db-fekete-40342134/",
+   "starter": [
+    "nappali/ipari/vase"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "403.421.34",
+    "price": 3990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": null,
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "vase.stilren.feher-22-cm",
+   "name": "STILREN váza, fehér, 22 cm",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/stilren-vaza-feher-10442045/",
+   "starter": [
+    "nappali/skandinav/vase"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "104.420.45",
+    "price": 4490,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": null,
+     "depth": null,
+     "height": 22,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "vase.begarlig.uveg-29-cm",
+   "name": "BEGÄRLIG váza, üveg, 29 cm",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/begaerlig-vaza-atlatszo-ueveg-30309781/",
+   "starter": [
+    "nappali/luxus/vase"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "303.097.81",
+    "price": 7990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": null,
+     "depth": null,
+     "height": 29,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "nightstand.kullen.feher",
+   "name": "KULLEN éjjeliszekrény, fehér",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/kullen-2-fiokos-szekreny-feher-80309241/",
+   "starter": [],
+   "findings": [
+    {
+     "level": "info",
+     "what": "megszűnt (kategória- vagy gyűjtőoldalra irányít: https://www.ikea.com/hu/hu/cat/termekek-products/) — a kiadott adatban is megszűntként szerepel, a felület jelzi"
+    }
+   ],
+   "live": {
+    "sku": null,
+    "price": null,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": null
+   },
+   "status": "gone"
+  },
+  {
+   "id": "nightstand.brimnes.feher",
+   "name": "BRIMNES éjjeliszekrény, fehér",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/brimnes-ejjeliszekreny-feher-10234942/",
+   "starter": [
+    "haloszoba/modern/nightstand",
+    "haloszoba/skandinav/nightstand",
+    "haloszoba/minimalista/nightstand",
+    "haloszoba/japandi/nightstand",
+    "haloszoba/luxus/nightstand",
+    "haloszoba/ipari/nightstand"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "102.349.42",
+    "price": 11990,
+    "listPrice": 16990,
+    "saleUntil": "2026-12-29",
+    "availability": "InStock",
+    "dims": {
+     "width": 39,
+     "depth": 41,
+     "height": 53,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "bedding.angslilja.szurke",
+   "name": "ÄNGSLILJA ágyneműhuzat, szürke",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/aengslilja-paplanhuzat-parnahuzat-szuerke-70608882/",
+   "starter": [
+    "haloszoba/modern/bedding",
+    "haloszoba/skandinav/bedding",
+    "haloszoba/minimalista/bedding",
+    "haloszoba/japandi/bedding",
+    "haloszoba/luxus/bedding",
+    "haloszoba/ipari/bedding"
+   ],
+   "findings": [],
+   "live": {
+    "sku": "706.088.82",
+    "price": 6990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": null,
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "cushionInsert.fjadrar.50-50",
+   "name": "FJÄDRAR díszpárnabelső, 50×50",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/fjaedrar-diszparnabelso-toertfeher-80262187/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "802.621.87",
+    "price": 2500,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 50,
+     "depth": 50,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "cushionInsert.inner.50-50",
+   "name": "INNER díszpárnabelső, 50×50",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/inner-diszparnabelso-feher-bel-kuelter-50550702/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "505.507.02",
+    "price": 1200,
+    "listPrice": 1500,
+    "saleUntil": "2026-12-29",
+    "availability": "InStock",
+    "dims": {
+     "width": 50,
+     "depth": 50,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "bulb.solhetta-gu10.345-lm",
+   "name": "SOLHETTA LED-izzó GU10, 345 lm",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/solhetta-led-es-izzo-gu10-345-lumen-fenyereje-szabh-20584096/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "205.840.96",
+    "price": 1290,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": null,
+    "deliveryMultiple": 2
+   },
+   "status": "ok"
+  },
+  {
+   "id": "bulb.solhetta-e27-1521.1521-lm",
+   "name": "SOLHETTA LED-izzó E27, 1521 lm",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/solhetta-led-izzo-e27-1521-lumen-fenyereje-szabh-goemb-opalfeh-70591546/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "705.915.46",
+    "price": 2190,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": null,
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "bulb.solhetta-e27-806.806-lm-2-db-os-csomag",
+   "name": "SOLHETTA LED-izzó E27, 806 lm (2 db-os csomag)",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/solhetta-led-izzo-e27-806-lumen-fenyereje-szabh-kerek-opalfeh-60583924/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "605.839.24",
+    "price": 1990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": null,
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "mattress.vesteroy.160-200",
+   "name": "VESTERÖY zsákrugós matrac, 160×200",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/vesteroey-zsakrugos-matrac-kemeny-vilagoskek-40450618/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "404.506.18",
+    "price": 69990,
+    "listPrice": 79990,
+    "saleUntil": "2026-12-29",
+    "availability": "InStock",
+    "dims": {
+     "width": 160,
+     "depth": 200,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "mattress.afjall.160-200",
+   "name": "ÅFJÄLL habszivacs matrac, 160×200",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/afjaell-habszivacs-matrac-kemeny-feher-50569952/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "505.699.52",
+    "price": 59990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 160,
+     "depth": 200,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "mattress.afjall.kozepesen-kemeny-90-200",
+   "name": "ÅFJÄLL habszivacs matrac, közepesen kemény, 90×200",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/afjaell-habszivacs-matrac-koezepesen-kemeny-feher-40568646/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "405.686.46",
+    "price": 39990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 90,
+     "depth": 200,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "mattress.afjall.kemeny-90-200",
+   "name": "ÅFJÄLL habszivacs matrac, kemény, 90×200",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/afjaell-habszivacs-matrac-kemeny-feher-00568634/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "005.686.34",
+    "price": 39990,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 90,
+     "depth": 200,
+     "height": null,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  },
+  {
+   "id": "bedbase.luroy.90-200",
+   "name": "LURÖY ágyrács, 90×200",
+   "store": "ikea",
+   "url": "https://www.ikea.com/hu/hu/p/luroey-agyracs-90160211/",
+   "starter": [],
+   "findings": [],
+   "live": {
+    "sku": "901.602.11",
+    "price": 11000,
+    "listPrice": null,
+    "saleUntil": null,
+    "availability": "InStock",
+    "dims": {
+     "width": 90,
+     "depth": 200,
+     "height": 4,
+     "length": null,
+     "diameter": null
+    },
+    "deliveryMultiple": null
+   },
+   "status": "ok"
+  }
+ ]
+}

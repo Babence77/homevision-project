@@ -1,0 +1,37 @@
+{
+ "tool": "tools/journey-check.js (DRJourney.run)",
+ "at": "2026-11-28T17:37:24.701Z",
+ "browser": "Chromium 156 (Claude desktop beépített böngésző), Windows 11, 1280 px",
+ "mode": "vendég (fiók kikapcsolva — az első kiadás nem vállal fiókmódot)",
+ "checks": [
+  "az alaprajz csak bekapcsolt tételt mutat",
+  "a PDF végösszege = a képernyő végösszege",
+  "a bevásárlólista végösszege = a képernyő végösszege",
+  "a PDF és a bevásárlólista ugyanazokat a termékeket és kiegészítőket sorolja",
+  "tételenként ugyanaz az ár a PDF-ben és a listán",
+  "minden termékhez van https bolti link (PDF és lista)",
+  "a PDF-ben ott az alaprajz, ugyanannyi bútorral",
+  "a PDF tartalmazza a terv linkjét",
+  "a megosztott link ugyanazt a tervet nyitja meg (szoba, stílus, tételek, alaprajz, végösszeg)",
+  "a tervben csak engedélyezett bolt terméke van"
+ ],
+ "results": [
+  { "id": "J01", "room": "nappali", "style": "modern", "size": "4 × 5", "stores": "mind", "mode": "házhoz", "zone": "—", "grand": 550835, "items": 9, "planBlocks": 6, "passed": true },
+  { "id": "J02", "room": "haloszoba", "style": "skandinav", "size": "3,5 × 3", "stores": "mind", "mode": "házhoz", "zone": "A", "grand": 316580, "items": 7, "planBlocks": 6, "passed": true },
+  { "id": "J03", "room": "etkezo", "style": "japandi", "size": "4 × 3,5", "stores": "jysk", "mode": "házhoz", "zone": "B", "grand": 116930, "items": 4, "planBlocks": 6, "passed": true },
+  { "id": "J04", "room": "konyha", "style": "ipari", "size": "3 × 2,6", "stores": "ikea", "mode": "bolti átvétel", "zone": "—", "grand": 506720, "items": 6, "planBlocks": 6, "passed": true },
+  { "id": "J05", "room": "dolgozo", "style": "minimalista", "size": "3 × 2,8", "stores": "ikea, jysk", "mode": "bolti átvétel", "zone": "—", "grand": 103440, "items": 6, "planBlocks": 5, "passed": true },
+  { "id": "J06", "room": "gyerek", "style": "luxus", "size": "3,2 × 3", "stores": "mind", "mode": "házhoz", "zone": "A", "grand": 372970, "items": 6, "planBlocks": 6, "passed": true },
+  { "id": "J07", "room": "nappali", "style": "luxus", "size": "2,2 × 2,4 (kis szoba)", "stores": "mind", "mode": "házhoz", "zone": "A", "grand": 303890, "items": 6, "planBlocks": 3, "passed": true },
+  { "id": "J08", "room": "nappali", "style": "skandinav", "size": "6 × 7", "stores": "momax, mobelix (nem ellenőrzött árak)", "mode": "házhoz", "zone": "—", "grand": 420340, "items": 4, "planBlocks": 4, "passed": true },
+  { "id": "J09", "room": "haloszoba", "style": "modern", "size": "4 × 4", "stores": "mind", "mode": "házhoz", "zone": "B", "budget": 250000, "autofit": true, "grand": 245520, "items": 7, "planBlocks": 6, "passed": true },
+  { "id": "J10", "room": "etkezo", "style": "skandinav", "size": "5 × 4", "stores": "mind", "mode": "házhoz", "zone": "A", "grand": 325490, "items": 6, "planBlocks": 8, "passed": true }
+ ],
+ "manual": [
+  { "id": "J11", "what": "mentés a „Házam”-ba → újratöltés → piszkozat visszaáll (étkező, 325 490 Ft) → más szoba és boltszűrő → „Betöltés” → ugyanaz a terv, végösszeg és boltszűrő", "passed": true },
+  { "id": "J12", "what": "3D-nézet megnyitása: a könyvtár csak ekkor töltődik, a jelenet megjelenik, nincs konzolhiba", "passed": true }
+ ],
+ "foundAndFixed": [
+  "J03/J08 első futás: a megosztott link nem vitte a boltszűrőt — a címzett más termékeket és végösszeget látott (javítva: a terv része a boltszűrő)"
+ ]
+}

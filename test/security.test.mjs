@@ -46,7 +46,7 @@ test('S06: rosszindulatú megosztott terv — a tisztító csak ismert mezőt é
 test('S01: a megosztott link nem hordoz személyes adatot (a konfiguráció mezői rögzítettek)', () => {
   const fn = APP.slice(APP.indexOf('  function currentConfig(){'), APP.indexOf('  function makeShareLink(){'));
   const keys = [...fn.matchAll(/\b([a-zA-Z]+):/g)].map(m => m[1]);
-  const allowed = new Set(['format', 'room', 'style', 'len', 'wid', 'hei', 'color', 'budget', 'tvPlacement', 'fulfillment', 'zone', 'quantity', 'itemColors', 'sel', 'replaced', 'off', 'pos', 'rot', 'locked', 'door', 'picked']);
+  const allowed = new Set(['format', 'room', 'style', 'len', 'wid', 'hei', 'color', 'budget', 'tvPlacement', 'fulfillment', 'zone', 'stores', 'quantity', 'itemColors', 'sel', 'replaced', 'off', 'pos', 'rot', 'locked', 'door', 'picked']);
   assert.deepEqual(keys.filter(k => !allowed.has(k)), [], 'csak ismert tervmező');
   assert.ok(!/name|email|user/i.test(keys.join(',')));
   const share = APP.slice(APP.indexOf('  function makeShareLink(){'), APP.indexOf('  function shareRoom(){'));

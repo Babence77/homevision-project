@@ -87,6 +87,9 @@
       // választás: v2-ben azonosító, v1-ben sorszám (a migratePlan fordítja) — más nem
       out.sel={}; own(c.sel).forEach(k=>{ const v=c.sel[k]; if(KEY.test(k)&&((typeof v==='string'&&variants.has(v))||(Number.isInteger(v)&&v>=0&&v<1000))) out.sel[k]=v; });
       if(obj(c.selKeys)){ out.selKeys={}; own(c.selKeys).forEach(k=>{ if(KEY.test(k)&&typeof c.selKeys[k]==='string') out.selKeys[k]=str(c.selKeys[k],120); }); }
+      // T02: a boltszűrő is a terv része — nélküle a megosztott link a címzettnél más termékeket és végösszeget adna
+      const storeIds=[...new Set([...variants.values()].map(v=>v.store))];
+      if(Array.isArray(c.stores)){ const st=storeIds.filter(s=>c.stores.includes(s)); if(st.length) out.stores=st; }
       out.off=(Array.isArray(c.off)?c.off:[]).filter(x=>cats.includes(x)).slice(0,60);
       out.locked=(Array.isArray(c.locked)?c.locked:[]).filter(x=>typeof x==='string'&&KEY.test(x)).slice(0,200);
       out.pos={}; own(c.pos).slice(0,400).forEach(k=>{ const p=c.pos[k]; if(KEY.test(k)&&obj(p)) { const x=num(p.x,-100,5000,null), y=num(p.y,-100,5000,null); if(x!=null&&y!=null) out.pos[k]={x,y}; } });
