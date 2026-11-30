@@ -1,5 +1,9 @@
 {
- "note": "Nyilvános elérhetőség a súgóoldalon (sugo.html). Az e-mail címet Bence adja meg; üresen a súgó „hamarosan” szöveget mutat.",
+ "note": "Üzemeltetői beállítások — új kiadás nélkül, a GitHubon szerkeszthető (1–10 perc múlva él). Lásd docs/inditas/mukodtetes.md.",
  "contactEmail": "",
- "feedbackNote": "A béta alatt a meghívott tesztelők a meghívóban kapott csatornán jelezzenek."
+ "feedbackNote": "A béta alatt a meghívott tesztelők a meghívóban kapott csatornán jelezzenek.",
+ "disabled": [],
+ "disabledHelp": "Kikapcsolható funkciók hiba esetén: \"3d\", \"share\", \"pdf\", \"house\". Példa: \"disabled\": [\"3d\"]",
+ "notice": null,
+ "noticeHelp": "Rövid hirdetmény a tervező tetején (max. 300 karakter). Példa: \"notice\": {\"hu\": \"A 3D-nézet javítás alatt áll.\", \"en\": \"The 3D view is under repair.\"}"
 }

@@ -1,5 +1,5 @@
   // O03: ha ez a program más kiadásból jön, mint a HTML (gyorsítótár frissítés után), egyszer újratöltjük az oldalt
-  if(DRCatalog.staleBuild&&DRCatalog.staleBuild('dreamr-v15')) throw new Error('DREAMR: új kiadás — az oldal újratöltődik');
+  if(DRCatalog.staleBuild&&DRCatalog.staleBuild('dreamr-v16')) throw new Error('DREAMR: új kiadás — az oldal újratöltődik');
   // ---- KATALÓGUS (3. szakasz, C01) ----
   // A termékadat a data/catalog.json-ban él (séma: schemas/product.schema.json). A catalog.js tölti be,
   // és csak utána indítja ezt a fájlt. Termék felvétele vagy módosítása nem igényli az app logikájának módosítását.
@@ -1089,6 +1089,7 @@
     sizeCheck(); renderGuide(); updateNudge(); if(typeof priceLoadNote==='function') priceLoadNote();
     // T04: mérési pont — az első teljes kirajzolás (a tervező használható); a böngésző teljesítménymérője olvassa
     if(!render.marked){ render.marked=true; try{ performance.mark('dreamr-ready'); }catch(e){} }
+    if(typeof renderSiteNotice==='function') renderSiteNotice();   // nyelvváltáskor is a megfelelő nyelvű hirdetmény
     if(fk&&(!document.activeElement||document.activeElement===document.body||!document.activeElement.isConnected)){ const el=document.querySelector(fk); if(el) el.focus({preventScroll:true}); }
     // U05: piszkozat mentése (a bevitt adatok újratöltés után is megmaradnak)
     if(!document.body.classList.contains('welcome-mode')&&!window.__dreamrWiping){ clearTimeout(draftTimer); draftTimer=setTimeout(()=>{ if(window.__dreamrWiping) return; try{ localStorage.setItem(DRAFT_KEY,JSON.stringify(currentConfig())); }catch(e){} },400); }
@@ -1394,7 +1395,7 @@
   let lib3D=null;
   function load3D(){
     if(window.HV3D) return Promise.resolve(true);
-    if(!lib3D) lib3D=import('./viewer3d.js?v=dreamr-v15').then(()=>!!window.HV3D).catch(e=>{ console.warn('DREAMR 3D:',e); lib3D=null; return false; });
+    if(!lib3D) lib3D=import('./viewer3d.js?v=dreamr-v16').then(()=>!!window.HV3D).catch(e=>{ console.warn('DREAMR 3D:',e); lib3D=null; return false; });
     return lib3D;
   }
   const v3b=document.getElementById('view3dBtn');
@@ -1799,6 +1800,22 @@
   loadFromHash();
   // O06: a súgóoldal közvetlen linkje az adatkezelési ablakra (sugo.html → ./#adatkezeles)
   if(location.hash==='#adatkezeles') setTimeout(openPrivacy,0);
+  // P05: távoli vészkapcsolók és hirdetmény — a site.json-ban, kódmódosítás és új kiadás nélkül állítható
+  // (GitHubon a fájl szerkesztése → 1–10 perc múlva él). Hiba esetén egy funkció kikapcsolható:
+  //   "disabled": ["3d" | "share" | "pdf" | "house"], és rövid hirdetmény adható: "notice": {"hu": "…", "en": "…"}.
+  // Ha a fájl nem tölthető be, minden marad bekapcsolva (a kapcsoló nem okozhat kiesést).
+  const SWITCHES=['3d','share','pdf','house'];
+  var siteNotice=null;   // var: a render() ennél a sornál korábban is lefut (TDZ elkerülése)
+  function renderSiteNotice(){ const el=document.getElementById('siteNotice'); if(!el) return;
+    const txt=siteNotice&&typeof siteNotice==='object'?String(siteNotice[state.lang]||siteNotice.hu||'').slice(0,300):'';
+    el.textContent=txt; el.hidden=!txt; }
+  fetch('site.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(site=>{
+    if(!site||typeof site!=='object') return;
+    const off=Array.isArray(site.disabled)?site.disabled.filter(x=>SWITCHES.includes(x)):[];
+    SWITCHES.forEach(k=>document.body.classList.toggle('off-'+k,off.includes(k)));
+    if(off.length) console.info('DREAMR: kikapcsolt funkciók (site.json):',off.join(', '));
+    siteNotice=site.notice||null; renderSiteNotice();
+  });
   // Világos (krém-arany) az alap, a sötét luxus a sötét mód; a választás megmarad ezen a böngészőn.
   const MOON='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
   const SUN='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';

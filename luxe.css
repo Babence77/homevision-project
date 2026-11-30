@@ -532,3 +532,8 @@ input[aria-invalid="true"]{border-color:var(--bad)!important;box-shadow:0 0 0 3p
 /* ---- 10. szakasz: béta jelölés (O06) ---- */
 .beta-tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;border:1px solid var(--gold);color:var(--gold-ink);font:700 10.5px/1.4 var(--sans);letter-spacing:1px;text-transform:uppercase;vertical-align:middle;}
 .welcome-privacy+.welcome-privacy{margin-top:4px;}
+
+/* ---- 12. szakasz: üzemeltetői hirdetmény és vészkapcsolók (P05, site.json) ---- */
+.site-notice{position:static;background:var(--gold-soft);color:var(--dream-ink);border-color:var(--gold);}
+body.off-3d #view3dBtn,body.off-share #shareBtn,body.off-pdf #exportBtn,body.off-pdf #exportBtn2,body.off-pdf #slPrint,body.off-house #saveRoomBtn,body.off-house #houseBtn{display:none!important;}
+@media print{#siteNotice{display:none!important;}}
