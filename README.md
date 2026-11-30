@@ -2,6 +2,25 @@
 
 Interaktív lakberendező-tervező webalkalmazás magyar és angol nyelven: valós termékek és árak több boltból, méretre és büdzsére szabva, alaprajz + 3D nézet, PDF-ajánlat, bevásárlólista és „Házam” (mentett szobák egész házhoz).
 
+## Jelenlegi állapot (0.10.0, meghívásos béta)
+
+- **Cím:** https://babence77.github.io/homevision-project/ (keresők elől rejtve a béta alatt) · súgó: `sugo.html`
+- **Tudja:**
+  - 6 szobatípus és 6 stílus;
+  - IKEA, JYSK, Mömax és Möbelix termékek;
+  - alaprajz mozgatható bútorokkal, egyszerű 3D-nézet;
+  - költség szállítással és kiegészítőkkel, bevásárlólista, PDF;
+  - mentés ezen az eszközön, biztonsági mentés fájlba, megosztás linkkel.
+- **Árak:** az IKEA- és JYSK-árakat naponta automatikusan ellenőrizzük (`update-prices.mjs`). A Mömax/Möbelix árak „nem ellenőrzött” jelzést kapnak. Az ismeretlen összeget soha nem számoljuk nullának.
+- **Nincs benne (kikapcsolva):** fiók, felhőmentés, AI-látványterv — lásd `docs/adatkezeles/bekapcsolas.md`.
+- **Fejlesztői dokumentáció:**
+  - szakaszjelentések: `reports/szakasz-*.md`;
+  - kiadás, figyelés, visszaállítás: `docs/kiadas/eles.md`;
+  - hibajegyzék: `docs/kiadas/hibajegyzek.md`.
+- **Tesztek:** `node --test test/*.test.mjs` · kiadás-ellenőrzés: `node tools/release.mjs --check`
+
+> Az alábbi részek a korai fejlesztés naplója. Több állításuk már **nem érvényes**: AI-gomb, kötelező TV-választás, csomagár bontása, Supabase. Az aktuális működést a fenti összefoglaló és a `reports/` írja le.
+
 ---
 
 ## 📁 Mi van a projektben? (a 3 fő fájl)

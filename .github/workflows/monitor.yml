@@ -1,0 +1,63 @@
+# DREAMR — éles oldal figyelése (10. szakasz, O04)
+# Óránként ellenőrzi: elérhető-e az oldal, a legutóbbi kiadás fut-e, betölthető-e a katalógus,
+# frissek-e az árak és egészséges-e a napi árfrissítés (tools/monitor.mjs).
+# Hibánál „riasztás” címkéjű hibajegyet nyit (vagy a nyitotthoz hozzászól) — erről a GitHub
+# e-mailt küld a repó tulajdonosának. Helyreálláskor a hibajegyet megjegyzéssel lezárja.
+# A naplóban csak nyilvános URL, állapotkód és dátum szerepel — személyes adat és titok nem.
+# Próbariasztás: Actions → „Éles oldal figyelése” → Run workflow → simulate = site (vagy prices).
+name: Éles oldal figyelése
+
+on:
+  schedule:
+    - cron: '17 * * * *'      # óránként (a 17. percben, hogy ne az óra elején torlódjon)
+  workflow_dispatch:
+    inputs:
+      simulate:
+        description: 'Próbariasztás: none | site | prices'
+        required: false
+        default: 'none'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: dreamr-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Ellenőrzés
+        id: check
+        continue-on-error: true
+        env:
+          DREAMR_SIMULATE: ${{ github.event.inputs.simulate != 'none' && github.event.inputs.simulate || '' }}
+        run: node tools/monitor.mjs
+      - name: Riasztás vagy helyreállás jelzése
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # a lépés kimenetele számít (nem csak a kiírt jelző): ha maga a figyelő omlik össze, az is riasztás
+          FAILED: ${{ steps.check.outcome == 'failure' }}
+          SUMMARY: ${{ steps.check.outputs.summary || 'A figyelő szkript hibával leállt — lásd a futás naplóját.' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create riasztas --color B4533A --description "Automatikus figyelő" 2>/dev/null || true
+          OPEN=$(gh issue list --label riasztas --state open --json number -q '.[0].number')
+          BODY=$(printf '%s\n\nFutás: %s' "$SUMMARY" "$RUN_URL")
+          if [ "$FAILED" = "true" ]; then
+            if [ -n "$OPEN" ]; then gh issue comment "$OPEN" --body "$BODY"
+            else gh issue create --title "Riasztás: a DREAMR éles oldalán hiba van" --label riasztas --body "$BODY"; fi
+            echo "::error::A figyelő hibát talált — hibajegy nyitva/frissítve."
+            exit 1
+          elif [ -n "$OPEN" ]; then
+            gh issue close "$OPEN" --comment "$(printf 'Helyreállt.\n\n%s' "$BODY")"
+          fi

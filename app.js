@@ -1,3 +1,5 @@
+  // O03: ha ez a program más kiadásból jön, mint a HTML (gyorsítótár frissítés után), egyszer újratöltjük az oldalt
+  if(DRCatalog.staleBuild&&DRCatalog.staleBuild('dreamr-v15')) throw new Error('DREAMR: új kiadás — az oldal újratöltődik');
   // ---- KATALÓGUS (3. szakasz, C01) ----
   // A termékadat a data/catalog.json-ban él (séma: schemas/product.schema.json). A catalog.js tölti be,
   // és csak utána indítja ezt a fájlt. Termék felvétele vagy módosítása nem igényli az app logikájának módosítását.
@@ -336,6 +338,9 @@
   // ---- 9. szakasz szövegei (T05: lejárt akció) ----
   Object.assign(T.hu,{pcSaleExpired:'Az akció {until} után lejárt — az ár változhatott, a boltban ellenőrizd. Utoljára ellenőrizve:'});
   Object.assign(T.en,{pcSaleExpired:'The sale ended after {until} — the price may have changed, verify at the store. Last checked:'});
+  // ---- 10. szakasz szövegei (O06: béta, súgó; a bemutató csak elérhető funkciót ígér) ----
+  Object.assign(T.hu,{heroProof:'IKEA- és JYSK-árak naponta ellenőrizve · 3D nézet · PDF-ajánlat',footHelp:'Súgó és kapcsolat',betaTag:'Béta'});
+  Object.assign(T.en,{heroProof:'IKEA and JYSK prices checked daily · 3D view · PDF offer',footHelp:'Help and contact',betaTag:'Beta'});
   const t=k=>T[state.lang][k];
   const M=window.DRMotion;
   const catName=id=>!META[id]?id:state.lang==='hu'?META[id].cat:(CAT.categories[id].label.en||META[id].cat);
@@ -1389,7 +1394,7 @@
   let lib3D=null;
   function load3D(){
     if(window.HV3D) return Promise.resolve(true);
-    if(!lib3D) lib3D=import('./viewer3d.js?v=dreamr-v10').then(()=>!!window.HV3D).catch(e=>{ console.warn('DREAMR 3D:',e); lib3D=null; return false; });
+    if(!lib3D) lib3D=import('./viewer3d.js?v=dreamr-v15').then(()=>!!window.HV3D).catch(e=>{ console.warn('DREAMR 3D:',e); lib3D=null; return false; });
     return lib3D;
   }
   const v3b=document.getElementById('view3dBtn');
@@ -1792,6 +1797,8 @@
   const DRAFT_KEY='dreamr-draft';
   if(!/^#c=/.test(location.hash)){ try{ const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null'); if(d&&d.room&&d.style){ loadRoom({config:d}); draftRestored=true; } }catch(e){ console.warn('DREAMR piszkozat:',e); } }
   loadFromHash();
+  // O06: a súgóoldal közvetlen linkje az adatkezelési ablakra (sugo.html → ./#adatkezeles)
+  if(location.hash==='#adatkezeles') setTimeout(openPrivacy,0);
   // Világos (krém-arany) az alap, a sötét luxus a sötét mód; a választás megmarad ezen a böngészőn.
   const MOON='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
   const SUN='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';

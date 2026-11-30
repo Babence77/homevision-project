@@ -7,14 +7,30 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-UK9O+rbB3KhDsGQrE55qyNAJCpV7WHc47zV2U5f4bE4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DREAMR — lakberendező tervező</title>
+<meta name="dreamr-build" content="dreamr-v15">
+<!-- O06: meghívásos béta — keresők ne indexeljék (nyitás: a 12. szakasz döntésével, docs/kiadas/eles.md) -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Lakberendező tervező valódi IKEA, JYSK, Mömax és Möbelix bútorokkal: alaprajz, 3D nézet, költség és bevásárlólista egy helyen. Béta.">
+<meta name="theme-color" content="#FAF7F1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DREAMR">
+<meta property="og:title" content="DREAMR — lakberendező tervező (béta)">
+<meta property="og:description" content="Tervezd meg a szobád valódi bútorokból: alaprajz, 3D nézet, költség és bevásárlólista egy helyen.">
+<meta property="og:url" content="https://babence77.github.io/homevision-project/">
+<meta property="og:image" content="https://babence77.github.io/homevision-project/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A DREAMR tervező: alaprajz és terméklista">
+<meta property="og:locale" content="hu_HU">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23171717%27/%3E%3Ctext x=%2716%27 y=%2724%27 font-size=%2724%27 text-anchor=%27middle%27 fill=%27white%27%3ED%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=dreamr-v14">
-<link rel="stylesheet" href="luxe.css?v=dreamr-v14">
+<link rel="stylesheet" href="styles.css?v=dreamr-v15">
+<link rel="stylesheet" href="luxe.css?v=dreamr-v15">
 <!-- T04: az app.js a katalógus után indul, de a letöltése ne várjon rá -->
-<link rel="preload" href="app.js?v=dreamr-v14" as="script">
+<link rel="preload" href="app.js?v=dreamr-v15" as="script">
 </head>
 <body class="welcome-mode">
   <main id="welcomePage" class="welcome-page" aria-labelledby="welcomeTitle">
@@ -34,6 +50,7 @@
       <a class="brand" href="#top" aria-label="DREAMR">
         <span class="logo-mark" aria-hidden="true"><span></span></span>
         <span class="brand-word">DREAM<span class="brand-r">R</span></span>
+        <span class="beta-tag" data-i18n="betaTag">Béta</span>
       </a>
       <button id="welcomeLang" class="themebtn" type="button" aria-label="Nyelv / Language">EN</button>
     </header>
@@ -48,12 +65,14 @@
     <button id="guestBtn" class="welcome-guest" type="button" data-i18n="guestContinue">Folytatás vendégként →</button>
     <p class="welcome-promise" data-i18n="welcomePromise">A térből otthon lesz.</p>
     <button type="button" class="welcome-privacy linkbtn" data-open="privacy" data-i18n="footPrivacy">Adatkezelés és helyi adatok</button>
+    <a class="welcome-privacy linkbtn" href="sugo.html" data-i18n="footHelp">Súgó és kapcsolat</a>
     <div id="welcomeStatus" role="status" aria-live="polite"></div>
   </main>
   <nav class="nav">
     <a class="brand" href="#top" aria-label="DREAMR">
       <span class="logo-mark" aria-hidden="true"><span></span></span>
       <span class="brand-word">DREAM<span class="brand-r">R</span></span>
+      <span class="beta-tag" data-i18n="betaTag">Béta</span>
     </a>
     <div class="nav-center">
       <a href="#planner" data-i18n="navPlanner">Tervező</a>
@@ -234,7 +253,7 @@
     <div class="disclaimer"><span>💡</span>
       <div data-i18n-html="tips">Tippek…</div>
     </div>
-    <div class="foot"><span data-i18n="footL">© 2026 DREAMR — Lakberendező tervező</span><button type="button" class="linkbtn" data-open="privacy" data-i18n="footPrivacy">Adatkezelés és helyi adatok</button><span data-i18n="footR">Árak: ikea.com/hu, jysk.hu · 2026-08-29</span></div>
+    <div class="foot"><span data-i18n="footL">© 2026 DREAMR — Lakberendező tervező</span><button type="button" class="linkbtn" data-open="privacy" data-i18n="footPrivacy">Adatkezelés és helyi adatok</button><a class="linkbtn" href="sugo.html" data-i18n="footHelp">Súgó és kapcsolat</a><span data-i18n="footR">Árak: ikea.com/hu, jysk.hu · 2026-08-29</span></div>
   </div>
 
   <div id="slOverlay" class="sloverlay" style="display:none"></div>
@@ -246,14 +265,14 @@
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js" defer></script>
-<script src="cloud.js?v=dreamr-v14" defer></script>
-<script src="sales-data.js?v=dreamr-v14" defer></script>
-<script src="pricing.js?v=dreamr-v14" defer></script>
-<script src="motion.js?v=dreamr-v14" defer></script>
+<script src="cloud.js?v=dreamr-v15" defer></script>
+<script src="sales-data.js?v=dreamr-v15" defer></script>
+<script src="pricing.js?v=dreamr-v15" defer></script>
+<script src="motion.js?v=dreamr-v15" defer></script>
 <!-- A katalógust a catalog.js tölti be, és utána indítja az app.js-t (3. szakasz) -->
-<script src="a11y.js?v=dreamr-v14" defer></script>
-<script src="recommendations.js?v=dreamr-v14" defer></script>
-<script src="layout.js?v=dreamr-v14" defer></script>
-<script src="catalog.js?v=dreamr-v14" defer></script>
+<script src="a11y.js?v=dreamr-v15" defer></script>
+<script src="recommendations.js?v=dreamr-v15" defer></script>
+<script src="layout.js?v=dreamr-v15" defer></script>
+<script src="catalog.js?v=dreamr-v15" defer></script>
 </body>
 </html>

@@ -1,0 +1,42 @@
+// DREAMR — 10. szakasz (O03): kiadás és gyorsítótár. Futtatás: node --test test/*.test.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { check } from '../tools/release.mjs';
+
+test('O03: minden hivatkozás ugyanazt a kiadást mutatja (HTML, program, katalógus, release.json)', async () => {
+  const { rel, errors } = await check();
+  assert.deepEqual(errors, []);
+  assert.match(rel.build, /^dreamr-v\d+$/);
+});
+
+test('O03: régi HTML + új program vagy katalógus → egyszeri újratöltés, nem végtelen ciklus', async () => {
+  const cat = await readFile('catalog.js', 'utf8'), app = await readFile('app.js', 'utf8');
+  assert.match(cat, /fetch\('release\.json',\{cache:'no-store'\}\)/, 'az élő kiadást gyorsítótár nélkül kérdezi');
+  assert.match(cat, /if\(done===why\) \{ console\.warn/, 'ugyanarra az eltérésre csak egyszer tölt újra');
+  assert.ok(!/sessionStorage\.removeItem\(RELOAD_KEY\)/.test(cat), 'a jelzőt nem törli (különben ciklus lehetne)');
+  assert.match(cat, /cat\.format!==CATALOG_FORMAT/, 'ismeretlen katalógusformátumot nem tölt be csendben');
+  assert.match(app.split('\n').slice(0, 3).join('\n'), /DRCatalog\.staleBuild\('dreamr-v\d+'\)\) throw/, 'az app.js az első soraiban ellenőriz');
+});
+
+test('O06: a béta alatt egyik nyilvános oldal sincs nyitva a keresőknek; leírás, megosztási kép, súgólink megvan', async () => {
+  for (const f of ['index.html', 'sugo.html', '404.html']) assert.match(await readFile(f, 'utf8'), /<meta name="robots" content="noindex, nofollow">/, f);
+  const html = await readFile('index.html', 'utf8');
+  for (const p of ['og:title', 'og:description', 'og:image', 'og:url']) assert.match(html, new RegExp(`<meta property="${p}" content="[^"]+">`), p);
+  assert.match(html, /<meta name="description" content="[^"]{50,}">/);
+  assert.match(html, /<link rel="icon" href="data:image\/svg\+xml/);
+  assert.match(html, /href="sugo\.html"/);
+  const og = await readFile('og-image.jpg');
+  assert.equal(og[0], 0xFF); assert.ok(og.length < 300000, 'a megosztási kép kicsi');
+});
+
+test('O06: a bemutató csak elérhető funkciót ígér (nincs AI, fiók vagy felhő; Mömax/Möbelix ára nem „ellenőrzött”)', async () => {
+  const help = await readFile('sugo.html', 'utf8'), html = await readFile('index.html', 'utf8');
+  assert.match(help, /Nem tud \(még\):<\/b> fiók és felhőmentés, AI-látványterv/);
+  assert.match(help, /Mömax és Möbelix:<\/b>[^<]*<b>„nem ellenőrzött”<\/b>/);
+  assert.ok(!/AI|mesterséges intelligencia/i.test(html.replace(/<!--[\s\S]*?-->/g, '').match(/<meta[^>]+(description|og:)[^>]+>/g).join(' ')), 'a leírás nem ígér AI-t');
+  // az elérhetőség egy helyen (site.json), csak érvényes e-mail jelenik meg, máskülönben semleges szöveg
+  const site = JSON.parse(await readFile('site.json', 'utf8'));
+  assert.ok(site.contactEmail === '' || /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(site.contactEmail));
+  assert.match(await readFile('sugo.js', 'utf8'), /a\.href = 'mailto:' \+ email; a\.textContent = email;/);
+});

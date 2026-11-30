@@ -121,9 +121,22 @@
 
   // Böngésző: betöltés, majd az app indítása
   let readyResolve,readyReject; const ready=typeof Promise!=='undefined'?new Promise((res,rej)=>{readyResolve=res;readyReject=rej;}):null;
-  const api={fromJSON,toItem,ready,current:null};
+  // O03: kiadásazonosító — a tools/release.mjs írja át; a HTML <meta name="dreamr-build"> és a release.json is ezt hordozza.
+  // A GitHub Pages ~10 percig gyorsítótáraz: frissítés után régi HTML kerülhet új programmal vagy katalógussal egy oldalra.
+  // Eltérésnél EGYSZER újratöltjük az oldalt (így minden fájl ugyanabból a kiadásból jön); ha az sem segít, betöltünk, de jelezzük.
+  const BUILD='dreamr-v15', CATALOG_FORMAT='dreamr-catalog/1';
+  const api={fromJSON,toItem,ready,current:null,BUILD,CATALOG_FORMAT};
   if(typeof document!=='undefined'&&typeof fetch!=='undefined'){
     const me=document.currentScript, v=me&&me.src.split('?v=')[1]?('?v='+me.src.split('?v=')[1]):'';
+    const htmlBuild=(document.querySelector('meta[name="dreamr-build"]')||{}).content||null;
+    const RELOAD_KEY='dreamr-reload';
+    // true = az oldal újratöltődik, a hívó álljon meg
+    const reloadOnce=(why)=>{ let done=null; try{ done=sessionStorage.getItem(RELOAD_KEY); }catch(e){}
+      if(done===why) { console.warn('DREAMR: kiadáseltérés újratöltés után is:',why); return false; }
+      try{ sessionStorage.setItem(RELOAD_KEY,why); }catch(e){ return false; }
+      location.reload(); return true; };
+    // az app.js első sora hívja: a saját kiadásazonosítója egyezik-e a HTML-ével
+    api.staleBuild=(appBuild)=>!!htmlBuild&&appBuild!==htmlBuild&&reloadOnce('app:'+appBuild+'/'+htmlBuild);
     // U05: nincs végtelen betöltés — 20 mp után vagy hibánál érthető üzenet és „Újrapróbálás”.
     // Amíg az app nem indult el, a „Folytatás vendégként” gomb is ezt az üzenetet mutatja (nem némul el).
     const en=()=>document.documentElement.lang==='en';
@@ -151,8 +164,14 @@
     const slow=setTimeout(()=>showError(new Error(m('slow'))),20000);
     const get=(url)=>fetch(url,{cache:'no-cache'});
     Promise.all([get('data/catalog.json'+v).then(r=>{ if(!r.ok) throw new Error('data/catalog.json: HTTP '+r.status); return r.json(); }),
-                 get('data/legacy-v1.json'+v).then(r=>r.ok?r.json():null).catch(()=>null)])
-      .then(([cat,leg])=>{ api.current=fromJSON(cat,leg); readyResolve(api.current);
+                 get('data/legacy-v1.json'+v).then(r=>r.ok?r.json():null).catch(()=>null),
+                 fetch('release.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)])
+      .then(([cat,leg,rel])=>{
+        // O03: a HTML, ez a fájl és a kiszolgált kiadás ugyanaz-e; a katalógus formátuma ismert-e
+        const live=rel&&typeof rel.build==='string'?rel.build:null;
+        if(htmlBuild&&((BUILD!==htmlBuild)||(live&&live!==htmlBuild))&&reloadOnce('html:'+htmlBuild+'/'+BUILD+'/'+live)) return;
+        if(!cat||cat.format!==CATALOG_FORMAT){ if(reloadOnce('format:'+(cat&&cat.format))) return; throw new Error('ismeretlen katalógusformátum: '+(cat&&cat.format)); }
+        api.current=fromJSON(cat,leg); readyResolve(api.current);
         const s=document.createElement('script'); s.src='app.js'+v;
         s.onload=()=>{ started=true; clearTimeout(slow); if(guest) guest.removeEventListener('click',waitGuest);
           // ha betöltés közben már a vendég gombra kattintott, most továbbengedjük
