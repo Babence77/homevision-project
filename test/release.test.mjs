@@ -20,7 +20,10 @@ test('O03: régi HTML + új program vagy katalógus → egyszeri újratöltés, 
 });
 
 test('O06: a béta alatt egyik nyilvános oldal sincs nyitva a keresőknek; leírás, megosztási kép, súgólink megvan', async () => {
-  for (const f of ['index.html', 'sugo.html', '404.html']) assert.match(await readFile(f, 'utf8'), /<meta name="robots" content="noindex, nofollow">/, f);
+  // 12. szakasz: béta csatornán rejtve, nyilvánoson indexelhető; a 404 mindig rejtett (a --check is őrzi)
+  const channel = JSON.parse(await readFile('release.json', 'utf8')).channel;
+  for (const f of ['index.html', 'sugo.html']) assert.equal(/<meta name="robots" content="noindex, nofollow">/.test(await readFile(f, 'utf8')), channel === 'beta', f);
+  assert.match(await readFile('404.html', 'utf8'), /<meta name="robots" content="noindex, nofollow">/);
   const html = await readFile('index.html', 'utf8');
   for (const p of ['og:title', 'og:description', 'og:image', 'og:url']) assert.match(html, new RegExp(`<meta property="${p}" content="[^"]+">`), p);
   assert.match(html, /<meta name="description" content="[^"]{50,}">/);
@@ -39,4 +42,16 @@ test('O06: a bemutató csak elérhető funkciót ígér (nincs AI, fiók vagy fe
   const site = JSON.parse(await readFile('site.json', 'utf8'));
   assert.ok(site.contactEmail === '' || /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(site.contactEmail));
   assert.match(await readFile('sugo.js', 'utf8'), /a\.href = 'mailto:' \+ email; a\.textContent = email;/);
+});
+
+test('P05: a vészkapcsolók és a hirdetmény biztonságosak — csak ismert kapcsoló, sima szöveg, hiba esetén minden bekapcsolva', async () => {
+  const app = await readFile('app.js', 'utf8'), css = await readFile('luxe.css', 'utf8');
+  const site = JSON.parse(await readFile('site.json', 'utf8'));
+  assert.ok(Array.isArray(site.disabled), 'site.json: disabled lista');
+  assert.match(app, /const SWITCHES=\['3d','share','pdf','house'\];/);
+  assert.match(app, /off=Array\.isArray\(site\.disabled\)\?site\.disabled\.filter\(x=>SWITCHES\.includes\(x\)\):\[\]/, 'ismeretlen kapcsoló kimarad');
+  assert.match(app, /el\.textContent=txt;/, 'a hirdetmény sima szöveg (nem HTML)');
+  assert.match(app, /fetch\('site\.json',\{cache:'no-store'\}\)\.then\(r=>r\.ok\?r\.json\(\):null\)\.catch\(\(\)=>null\)/, 'hibás/elérhetetlen fájl → nincs kikapcsolás');
+  assert.match(app, /var siteNotice=null;/, 'TDZ ellen var');
+  for (const sel of ['body.off-3d #view3dBtn', 'body.off-share #shareBtn', 'body.off-pdf #exportBtn', 'body.off-pdf #slPrint', 'body.off-house #houseBtn']) assert.ok(css.includes(sel), sel);
 });

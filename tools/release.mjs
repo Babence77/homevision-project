@@ -10,6 +10,12 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
 const FILES = ['index.html', 'catalog.js', 'app.js'];
+// 12. szakasz: csatorna — „beta” (keresők elől rejtve) vagy „public” (nyilvános).
+//   node tools/release.mjs --channel public  → a noindex lekerül a tervezőről és a súgóról (a 404 mindig rejtett)
+//   node tools/release.mjs --channel beta    → vissza
+const PAGES = ['index.html', 'sugo.html'];
+const ROBOTS = '<meta name="robots" content="noindex, nofollow">';
+const CHANNELS = ['beta', 'public'];
 const read = async f => (await readFile(f, 'utf8'));
 export async function check() {
   const rel = JSON.parse(await read('release.json'));
@@ -28,6 +34,9 @@ export async function check() {
   const cat = JSON.parse(await read('data/catalog.json'));
   if (cat.format !== rel.catalogFormat) errors.push(`data/catalog.json formátuma ${cat.format} ≠ ${rel.catalogFormat}`);
   if (!(await read('catalog.js')).includes(`CATALOG_FORMAT='${rel.catalogFormat}'`)) errors.push('catalog.js: más katalógusformátumot vár');
+  if (!CHANNELS.includes(rel.channel)) errors.push(`release.json: ismeretlen csatorna: ${rel.channel}`);
+  for (const f of PAGES) if ((rel.channel === 'beta') !== (await read(f)).includes(ROBOTS)) errors.push(`${f}: a keresőtiltás nem illik a(z) „${rel.channel}” csatornához`);
+  if (!(await read('404.html')).includes(ROBOTS)) errors.push('404.html: a hibaoldal mindig legyen rejtve a keresők elől');
   return { rel, errors };
 }
 
@@ -37,6 +46,22 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const { rel, errors } = await check();
     if (errors.length) { console.error('Kiadás-ellenőrzés: HIBA\n- ' + errors.join('\n- ')); process.exit(1); }
     console.log(`Kiadás-ellenőrzés: rendben — ${rel.version} (${rel.build})`);
+  } else if (arg === '--channel') {
+    const ch = process.argv[3];
+    if (!CHANNELS.includes(ch)) { console.error('Használat: node tools/release.mjs --channel beta|public'); process.exit(1); }
+    for (const f of PAGES) {
+      let txt = await read(f);
+      const lines = txt.split(/\r?\n/), eol = txt.includes('\r\n') ? '\r\n' : '\n';
+      const out = ch === 'public'
+        ? lines.filter(l => l.trim() !== ROBOTS && !/^<!-- O06: meghívásos béta/.test(l.trim()))
+        : (lines.some(l => l.trim() === ROBOTS) ? lines : lines.flatMap(l => /^<meta name="referrer"/.test(l.trim()) ? [l, ROBOTS] : [l]));
+      await writeFile(f, out.join(eol));
+    }
+    const rel = JSON.parse(await read('release.json'));
+    await writeFile('release.json', JSON.stringify({ ...rel, channel: ch }, null, 1) + '\n');
+    const { errors } = await check();
+    if (errors.length) { console.error('- ' + errors.join('\n- ')); process.exit(1); }
+    console.log(`Csatorna: ${ch}. ${ch === 'public' ? 'A beolvasztás után a keresők indexelhetik az oldalt.' : 'A keresők elől ismét rejtve.'} Következő lépés: tesztek, commit, PR.`);
   } else {
     if (!/^\d+\.\d+\.\d+$/.test(arg)) { console.error('Használat: node tools/release.mjs <verzió, pl. 0.11.0> | --check'); process.exit(1); }
     const rel = JSON.parse(await read('release.json'));

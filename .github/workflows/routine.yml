@@ -1,0 +1,80 @@
+# DREAMR — rendszeres működtetés (12. szakasz, P05/P06)
+# Hogy a működtetés ne egy kézi emlékeztetőn múljon:
+#  - minden hétfőn: heti állapotjelentés hibajegyként (figyelő, riasztások, árfrissítés, költség) + kézi pontok
+#  - minden hónap 1-jén: adatmintavétel az élő boltokból (tools/final-sample.mjs); a jelentés letölthető, kritikus eltérésnél „adathiba” címke
+# Kézzel is indítható: Actions → „Rendszeres ellenőrzés” → Run workflow (kind = weekly | monthly | first-day).
+name: Rendszeres ellenőrzés
+
+on:
+  schedule:
+    - cron: '0 7 * * 1'     # hétfő 07:00 UTC — heti jelentés
+    - cron: '0 6 1 * *'     # minden hónap 1., 06:00 UTC — havi adatmintavétel
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: 'weekly | monthly | first-day'
+        required: false
+        default: 'weekly'
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+concurrency:
+  group: dreamr-routine
+  cancel-in-progress: false
+
+jobs:
+  routine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Melyik ellenőrzés?
+        id: kind
+        run: |
+          K="${{ github.event.inputs.kind }}"
+          if [ -z "$K" ]; then if [ "${{ github.event.schedule }}" = "0 6 1 * *" ]; then K=monthly; else K=weekly; fi; fi
+          echo "kind=$K" >> "$GITHUB_OUTPUT"
+      - name: Állapotjelentés (heti / első nap)
+        if: steps.kind.outputs.kind != 'monthly'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DAYS=7; TITLE="Heti ellenőrzés"
+          if [ "${{ steps.kind.outputs.kind }}" = "first-day" ]; then DAYS=1; TITLE="Első napi jelentés"; fi
+          node tools/status-report.mjs "$DAYS" report.md
+          gh label create rendszeres --color 7D5E32 --description "Rendszeres működtetés" 2>/dev/null || true
+          gh issue create --title "$TITLE — $(date -u +%F)" --label rendszeres --body-file report.md
+      - name: Havi adatmintavétel
+        if: steps.kind.outputs.kind == 'monthly'
+        id: sample
+        continue-on-error: true
+        run: node tools/final-sample.mjs
+      - name: Mintavételi jelentés mentése
+        if: steps.kind.outputs.kind == 'monthly'
+        uses: actions/upload-artifact@v4
+        with:
+          name: adatmintavetel-${{ github.run_id }}
+          path: reports/vegso-mintavetel.*
+      - name: Havi hibajegy
+        if: steps.kind.outputs.kind == 'monthly'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create rendszeres --color 7D5E32 --description "Rendszeres működtetés" 2>/dev/null || true
+          gh label create adathiba --color B4533A --description "Havi mintavétel: eltérés" 2>/dev/null || true
+          if [ "${{ steps.sample.outcome }}" != "success" ]; then
+            gh issue create --title "Havi adatmintavétel — HIBA ($(date -u +%F))" --label rendszeres --label adathiba --body "A mintavétel nem futott le. Futás: $RUN_URL"; exit 1; fi
+          C=$(node -p "require('./reports/vegso-mintavetel.json').counts.critical")
+          M=$(node -p "require('./reports/vegso-mintavetel.json').counts.major")
+          { echo "Havi adatmintavétel: kritikus eltérés **$C**, jelentős **$M**."; echo; sed -n '1,/^## Minden tétel/p' reports/vegso-mintavetel.md | head -n 120; echo; echo "Teljes jelentés (letölthető melléklet): $RUN_URL"; echo; echo "- [ ] Kritikus/jelentős eltérés kivizsgálva, a katalógus vagy a hibajegyzék frissítve"; } > sample.md
+          LABELS="--label rendszeres"; if [ "$C" != "0" ]; then LABELS="$LABELS --label adathiba"; fi
+          gh issue create --title "Havi adatmintavétel — $(date -u +%F)" $LABELS --body-file sample.md

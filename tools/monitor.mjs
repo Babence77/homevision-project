@@ -33,7 +33,7 @@ const repoRel = JSON.parse(await readFile('release.json', 'utf8'));
 let relAgeMin = Infinity;
 try { relAgeMin = (Date.now() / 1000 - +execSync('git log -1 --format=%ct').toString().trim()) / 60; } catch {}
 if (index.status === 200) ok('A kiszolgált kiadás a legutóbbi', liveBuild === repoRel.build || relAgeMin < DEPLOY_GRACE_MIN,
-  `élő: ${liveBuild || '—'}, repó: ${repoRel.build}${relAgeMin < DEPLOY_GRACE_MIN ? ' (friss kiadás, még települhet)' : ''}`);
+  `élő: ${liveBuild || '—'}, repó: ${repoRel.build}${liveBuild !== repoRel.build && relAgeMin < DEPLOY_GRACE_MIN ? ' (friss kiadás, még települhet)' : ''}`);
 const rel = await get('release.json', true);
 ok('release.json elérhető és egyezik a HTML-lel', rel.status === 200 && rel.body && rel.body.build === liveBuild, `HTTP ${rel.status}, ${rel.body && rel.body.build}`);
 

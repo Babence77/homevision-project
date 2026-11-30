@@ -2,7 +2,7 @@
 
 Interaktív lakberendező-tervező webalkalmazás magyar és angol nyelven: valós termékek és árak több boltból, méretre és büdzsére szabva, alaprajz + 3D nézet, PDF-ajánlat, bevásárlólista és „Házam” (mentett szobák egész házhoz).
 
-## Jelenlegi állapot (0.10.0, meghívásos béta)
+## Jelenlegi állapot (0.12.0, meghívásos béta)
 
 - **Cím:** https://babence77.github.io/homevision-project/ (keresők elől rejtve a béta alatt) · súgó: `sugo.html`
 - **Tudja:**
@@ -16,7 +16,8 @@ Interaktív lakberendező-tervező webalkalmazás magyar és angol nyelven: val�
 - **Fejlesztői dokumentáció:**
   - szakaszjelentések: `reports/szakasz-*.md`;
   - kiadás, figyelés, visszaállítás: `docs/kiadas/eles.md`;
-  - hibajegyzék: `docs/kiadas/hibajegyzek.md`.
+  - hibajegyzék: `docs/kiadas/hibajegyzek.md`;
+  - működtetés és vészhelyzet: `docs/inditas/mukodtetes.md`; indulás: `docs/inditas/ellenorzolap.md`.
 - **Tesztek:** `node --test test/*.test.mjs` · kiadás-ellenőrzés: `node tools/release.mjs --check`
 
 > Az alábbi részek a korai fejlesztés naplója. Több állításuk már **nem érvényes**: AI-gomb, kötelező TV-választás, csomagár bontása, Supabase. Az aktuális működést a fenti összefoglaló és a `reports/` írja le.
