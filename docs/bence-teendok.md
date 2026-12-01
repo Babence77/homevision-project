@@ -5,7 +5,7 @@
 ## A. Gyorsan, kattintással (≈ 30 perc)
 - [ ] **Beolvasztás:** a 12. szakasz PR-ja.
 - [x] **Próbariasztás** (10. szakasz, O04) — 2026-12-01: a #15-ös jegyről megjött az e-mail, a lezáró futás lezárta. Az első próbánál (#14) nem jött levél, mert a repó nincs figyelve (Watch); azóta a riasztás hozzárendeli és megemlíti a tulajdonost.
-- [x] **Értesítések:** az e-mail megérkezik. Javaslat: a repó oldalán „Watch” → „All Activity”, hogy minden jelzés biztosan eljusson.
+- [x] **Értesítések:** az e-mail megérkezik. A repó figyelése (Watch → All Activity) 2026-12-01 óta be van kapcsolva.
 - [x] **Első verziójel** (O03/O05) — 2026-12-01: `v0.12.0` kész. A GitHub Releases-ben ott az oldal, az adatok és az ellenőrzőösszeg; letöltve és ellenőrizve ép. Ez a visszaállítási pont a további fejlesztések előtt.
 - [ ] **Biztonság:** a GitHub-fiókon legyen kétlépcsős azonosítás, a helyreállító kódokat mentsd el (P02).
 - [ ] **Helyettes** megnevezése arra az esetre, ha 2 munkanapnál tovább nem vagy elérhető (`docs/inditas/mukodtetes.md`).
