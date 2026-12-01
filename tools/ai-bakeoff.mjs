@@ -49,6 +49,8 @@ const check = vid => PRICES.items[vid] || null;
 function planFor(cfg) {
   const items = [];
   for (const slot of CAT.slotsFor(cfg.room, cfg.style)) {
+    // "only": ha a fotón már megvan a berendezés egy része (pl. kész konyha), csak a felsorolt tételek kerülnek a képre
+    if (Array.isArray(cfg.only) && !cfg.only.includes(slot.id)) continue;
     const r = R.recommend(slot, { stores: new Set(STORES), category: RAW.categories[slot.category],
       verified: o => { const c = check(o.vid); return !!(c && c.checkedAt && c.status !== 'gone'); }, fits: () => true });
     if (r.idx < 0) continue;
@@ -70,7 +72,8 @@ function promptFor(cfg, items) {
   return [
     `Edit image 1, a photo of a real ${room}.`,
     'Keep the room exactly as it is: same walls, windows, doors, radiators, floor, ceiling, light direction, camera position, perspective and image framing.',
-    cfg.furnished ? 'First remove all existing furniture, rugs, decor and clutter from the room, then furnish it.' : 'Furnish the empty room.',
+    cfg.furnished ? 'First remove all existing furniture, rugs, decor and clutter from the room, then furnish it.'
+      : Array.isArray(cfg.only) ? 'Everything already in the photo stays exactly as it is; only add the pieces listed below.' : 'Furnish the empty room.',
     `Use ONLY the furniture shown in the reference images, in a ${style} style, and reproduce each piece faithfully: the same shape, proportions, colour, material, fabric, legs and details as in its reference image.`,
     `Reference furniture with real sizes: ${list}.`,
     `The room is ${cfg.len} m × ${cfg.wid} m with a ${cfg.hei} m ceiling (a standard door is about 205 cm high). Keep every piece at its real-world size relative to the room.`,
