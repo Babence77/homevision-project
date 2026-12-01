@@ -6,7 +6,7 @@
 - [ ] **Beolvasztás:** a 12. szakasz PR-ja.
 - [x] **Próbariasztás** (10. szakasz, O04) — 2026-12-01: a #15-ös jegyről megjött az e-mail, a lezáró futás lezárta. Az első próbánál (#14) nem jött levél, mert a repó nincs figyelve (Watch); azóta a riasztás hozzárendeli és megemlíti a tulajdonost.
 - [x] **Értesítések:** az e-mail megérkezik. Javaslat: a repó oldalán „Watch” → „All Activity”, hogy minden jelzés biztosan eljusson.
-- [ ] **Első verziójel** (O03/O05): Actions → „Kiadás” → Run workflow — a verziót a `release.json` adja (most `v0.12.0`).
+- [x] **Első verziójel** (O03/O05) — 2026-12-01: `v0.12.0` kész. A GitHub Releases-ben ott az oldal, az adatok és az ellenőrzőösszeg; letöltve és ellenőrizve ép. Ez a visszaállítási pont a további fejlesztések előtt.
 - [ ] **Biztonság:** a GitHub-fiókon legyen kétlépcsős azonosítás, a helyreállító kódokat mentsd el (P02).
 - [ ] **Helyettes** megnevezése arra az esetre, ha 2 munkanapnál tovább nem vagy elérhető (`docs/inditas/mukodtetes.md`).
 
@@ -25,7 +25,9 @@
 
 ## D. Szakértő és jog
 - [ ] **Adatkezelési tájékoztató** jóváhagyása (7. szakasz, S05): `docs/adatkezeles/tajekoztato-tervezet.md`, 6 kérdéssel. Ide tartozik a Google Fonts kérdése is, és a béta meghívójának átnézése.
-- [ ] **Védjegy- és névkeresés** (10. szakasz, O01): SZTNH és EUIPO, a 9. és 42. osztályban. Az USA-ban van élő „DREAMR” védjegy.
+- [~] **Védjegy- és névkeresés** (10. szakasz, O01)
+  - **Előzetes keresés kész (2026-12-01):** az EU-ban, Magyarországon és a nemzetközi rendszerben nincs azonos nevű „DREAMR”. Hasonló uniós nevek vannak (DREAMRY, DREAMROOM, DreamRig, Dreamrise), részletek: `docs/kiadas/eles.md` → O01.
+  - **Hátra van:** a szakértő értékelése (összetéveszthetőség), és ha kell, a bejelentés. A design és a logó előtt.
 - [ ] **Termékfotók felhasználása** (3. szakasz, C05): engedélykérés vagy elhagyás.
 
 ## E. Korábbi nyitott üzleti döntések (1–5. szakasz)
