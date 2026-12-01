@@ -51,7 +51,7 @@ jobs:
           if [ "${{ steps.kind.outputs.kind }}" = "first-day" ]; then DAYS=1; TITLE="Első napi jelentés"; fi
           node tools/status-report.mjs "$DAYS" report.md
           gh label create rendszeres --color 7D5E32 --description "Rendszeres működtetés" 2>/dev/null || true
-          gh issue create --title "$TITLE — $(date -u +%F)" --label rendszeres --body-file report.md
+          gh issue create --assignee "${{ github.repository_owner }}" --title "$TITLE — $(date -u +%F)" --label rendszeres --body-file report.md
       - name: Havi adatmintavétel
         if: steps.kind.outputs.kind == 'monthly'
         id: sample
@@ -72,9 +72,9 @@ jobs:
           gh label create rendszeres --color 7D5E32 --description "Rendszeres működtetés" 2>/dev/null || true
           gh label create adathiba --color B4533A --description "Havi mintavétel: eltérés" 2>/dev/null || true
           if [ "${{ steps.sample.outcome }}" != "success" ]; then
-            gh issue create --title "Havi adatmintavétel — HIBA ($(date -u +%F))" --label rendszeres --label adathiba --body "A mintavétel nem futott le. Futás: $RUN_URL"; exit 1; fi
+            gh issue create --assignee "${{ github.repository_owner }}" --title "Havi adatmintavétel — HIBA ($(date -u +%F))" --label rendszeres --label adathiba --body "A mintavétel nem futott le. Futás: $RUN_URL"; exit 1; fi
           C=$(node -p "require('./reports/vegso-mintavetel.json').counts.critical")
           M=$(node -p "require('./reports/vegso-mintavetel.json').counts.major")
-          { echo "Havi adatmintavétel: kritikus eltérés **$C**, jelentős **$M**."; echo; sed -n '1,/^## Minden tétel/p' reports/vegso-mintavetel.md | head -n 120; echo; echo "Teljes jelentés (letölthető melléklet): $RUN_URL"; echo; echo "- [ ] Kritikus/jelentős eltérés kivizsgálva, a katalógus vagy a hibajegyzék frissítve"; } > sample.md
+          { echo "@${{ github.repository_owner }}"; echo; echo "Havi adatmintavétel: kritikus eltérés **$C**, jelentős **$M**."; echo; sed -n '1,/^## Minden tétel/p' reports/vegso-mintavetel.md | head -n 120; echo; echo "Teljes jelentés (letölthető melléklet): $RUN_URL"; echo; echo "- [ ] Kritikus/jelentős eltérés kivizsgálva, a katalógus vagy a hibajegyzék frissítve"; } > sample.md
           LABELS="--label rendszeres"; if [ "$C" != "0" ]; then LABELS="$LABELS --label adathiba"; fi
-          gh issue create --title "Havi adatmintavétel — $(date -u +%F)" $LABELS --body-file sample.md
+          gh issue create --assignee "${{ github.repository_owner }}" --title "Havi adatmintavétel — $(date -u +%F)" $LABELS --body-file sample.md
