@@ -176,6 +176,7 @@ if (!TOKEN) { console.log('\nSzáraz futás: nincs REPLICATE_API_TOKEN. (Éles f
 console.log('\nModellek feloldása…');
 const models = [];
 for (const fam of WANT) { if (!FAMILIES[fam]) continue; const m = await resolveModel(fam); if (m) { models.push(m); console.log(`  ${FAMILIES[fam].label}: ${m.id} (képbemenet: ${m.imgField}${m.maxImages ? ', max ' + m.maxImages : ''}, ~${m.price} $/kép)`); } }
+if (!models.length) { console.log('\nEgyetlen modell sem érhető el (hibás kulcs vagy hálózati hiba — lásd fent). Nem indul el, semmi nem került pénzbe.'); process.exit(1); }
 const calls = cases.length * models.length, est = cases.length * models.reduce((a, m) => a + m.price, 0);
 console.log(`\nTervezett hívások: ${calls} · becsült költség: ~${est.toFixed(2)} $ (tájékoztató)`);
 if (!RUN) { console.log('Ez csak előnézet. Indítás: node tools/ai-bakeoff.mjs --run'); process.exit(0); }
