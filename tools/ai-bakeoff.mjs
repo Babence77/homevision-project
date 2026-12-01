@@ -222,5 +222,11 @@ ${[...new Set(results.map(r => r.file))].map(file => { const rs = results.filter
 <div class="row"><figure><figcaption>Eredeti</figcaption><img src="${esc(file)}" onclick="open(this.src)"></figure>${rs.map(r => `<figure><figcaption>${esc(r.model)}${r.seconds ? ` · ${r.seconds} mp` : ''}</figcaption>${r.output ? `<img src="${esc(r.output)}" onclick="open(this.src)">` : `<p class="err">${esc(r.error)}</p>`}
 <table>${CRIT.map((k, i) => `<tr><td>${esc(k)}</td><td><select data-k="${esc(file + '|' + r.model + '|' + i)}"><option></option>${[1, 2, 3, 4, 5].map(n => `<option>${n}</option>`).join('')}</select></td></tr>`).join('')}</table></figure>`).join('')}</div>`; }).join('')}
 <script>document.querySelectorAll('select[data-k]').forEach(s=>{const k='ai-proba:'+s.dataset.k;try{s.value=localStorage.getItem(k)||''}catch(e){} s.onchange=()=>{try{localStorage.setItem(k,s.value)}catch(e){}}});</script></html>`;
-await writeFile(join(OUT, 'index.html'), html);
+// „Pontszámok másolása” gomb: a kitöltött pontszámok szövegként a vágólapra (a chatbe illeszthető)
+const EXPORT = '<p><button id="exp" style="padding:8px 14px;font-weight:700;border-radius:8px;border:1px solid #7d5e32;background:#fff;cursor:pointer">📋 Pontszámok másolása</button> <span id="expMsg"></span></p><textarea id="expOut" style="width:100%;height:160px;display:none"></textarea>'
+  + '<script>document.getElementById("exp").onclick=async()=>{const crit=["Bútorhűség","Arányok","Szoba változatlan","Hibák","Összhatás"],rows={};'
+  + 'document.querySelectorAll("select[data-k]").forEach(s=>{const p=s.dataset.k.split("|");const k=p[0]+" | "+p[1];(rows[k]=rows[k]||[])[+p[2]]=s.value||"-";});'
+  + 'const txt=Object.entries(rows).map(([k,v])=>k+": "+crit.map((c,i)=>c+" "+(v[i]||"-")).join(", ")).join("\\n");const o=document.getElementById("expOut");o.value=txt;o.style.display="block";'
+  + 'try{await navigator.clipboard.writeText(txt);document.getElementById("expMsg").textContent="Vágólapra másolva — illeszd be a chatbe.";}catch(e){o.select();document.getElementById("expMsg").textContent="Jelöld ki a lenti szöveget (Ctrl+A, Ctrl+C), és illeszd be a chatbe.";}};</script>';
+await writeFile(join(OUT, 'index.html'), html.replace('</html>', EXPORT + '</html>'));
 console.log(`\nKész: ${join(OUT, 'index.html')}  (${results.filter(r => r.output).length}/${results.length} kép)`);
