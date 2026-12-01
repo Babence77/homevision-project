@@ -57,7 +57,8 @@ function planFor(cfg) {
     const plan = RAW.categories[slot.category] && RAW.categories[slot.category].plan;
     if (!plan && slot.category !== 'lamp') continue;                                   // díszek (párna, váza) most kimaradnak
     const cl = RAW.categories[slot.category].label || {};
-    items.push({ slot: slot.id, name: v.name.hu, kind: (cl.en || slot.category).toLowerCase(), store: o.store, image: v.image.url,
+    const qty = Math.max(1, RAW.categories[slot.category].planQty || 1);      // a tervező alapértéke (pl. 4 étkezőszék, 2 éjjeliszekrény)
+    items.push({ slot: slot.id, name: v.name.hu, qty, kind: (cl.en || slot.category).toLowerCase(), store: o.store, image: v.image.url,
       w: D.width && D.width.value, d: D.depth && D.depth.value, h: D.height && D.height.status === 'verified' ? D.height.value : null,
       area: (D.width && D.width.value || 0) * (D.depth && D.depth.value || 0) });
   }
@@ -65,7 +66,7 @@ function planFor(cfg) {
 }
 function promptFor(cfg, items) {
   const room = ROOMS_EN[cfg.room] || 'room', style = STYLES[cfg.style] || cfg.style;
-  const list = items.map((it, i) => `image ${i + 2}: ${it.kind} (${it.name}) — ${it.w} × ${it.d}${it.h ? ' × ' + it.h : ''} cm (width × depth${it.h ? ' × height' : ''})`).join('; ');
+  const list = items.map((it, i) => `image ${i + 2}: ${it.qty > 1 ? it.qty + ' × identical ' : ''}${it.kind} (${it.name}) — ${it.w} × ${it.d}${it.h ? ' × ' + it.h : ''} cm (width × depth${it.h ? ' × height' : ''})`).join('; ');
   return [
     `Edit image 1, a photo of a real ${room}.`,
     'Keep the room exactly as it is: same walls, windows, doors, radiators, floor, ceiling, light direction, camera position, perspective and image framing.',
@@ -74,8 +75,9 @@ function promptFor(cfg, items) {
     `Reference furniture with real sizes: ${list}.`,
     `The room is ${cfg.len} m × ${cfg.wid} m with a ${cfg.hei} m ceiling (a standard door is about 205 cm high). Keep every piece at its real-world size relative to the room.`,
     `Arrange the pieces as a practical, realistic ${room}; keep doors and walkways clear.`,
-    'Do not add any other furniture, plants, artwork, people, text or watermark. Photorealistic interior photograph.'
-  ].join(' ');
+    'Do not add any other furniture, plants, artwork, people, text or watermark. Photorealistic interior photograph.',
+    cfg.note ? String(cfg.note).slice(0, 400) : ''
+  ].filter(Boolean).join(' ');
 }
 
 // ---------- Replicate ----------
@@ -108,8 +110,30 @@ function inputFor(model, prompt, images) {
   if (P.safety_tolerance && typeof P.safety_tolerance.maximum === 'number') input.safety_tolerance = Math.min(2, P.safety_tolerance.maximum);
   return input;
 }
+// Adatvédelem: a JPEG metaadat-szegmenseinek (APP1: EXIF/GPS, XMP; APP13: IPTC) eltávolítása feltöltés előtt.
+// Ha az EXIF szerint a kép elforgatva tárolódik (Orientation ≠ 1), figyelmeztetünk (a törlés után elfordulhat).
+function stripJpegMeta(buf) {
+  if (buf[0] !== 0xFF || buf[1] !== 0xD8) return { buf, removed: 0 };
+  const parts = [buf.subarray(0, 2)]; let i = 2, removed = 0, rotated = false;
+  while (i + 4 <= buf.length && buf[i] === 0xFF) {
+    const m = buf[i + 1]; if (m === 0xDA || m === 0xD9) break;
+    const len = buf.readUInt16BE(i + 2), seg = buf.subarray(i, i + 2 + len);
+    if (m === 0xE1 || m === 0xED) {
+      removed++;
+      if (m === 0xE1 && seg.subarray(4, 8).toString() === 'Exif') {   // Orientation (0x0112) keresése az IFD0-ban
+        const t = seg.subarray(10), le = t.toString('latin1', 0, 2) === 'II', r16 = o => le ? t.readUInt16LE(o) : t.readUInt16BE(o), r32 = o => le ? t.readUInt32LE(o) : t.readUInt32BE(o);
+        try { const ifd = r32(4), n = r16(ifd); for (let k = 0; k < n; k++) { const e = ifd + 2 + k * 12; if (r16(e) === 0x0112 && r16(e + 8) !== 1) rotated = true; } } catch {}
+      }
+    } else parts.push(seg);
+    i += 2 + len;
+  }
+  parts.push(buf.subarray(i));
+  return { buf: Buffer.concat(parts), removed, rotated };
+}
 async function uploadFile(path) {
-  const buf = await readFile(path), ext = extname(path).slice(1).toLowerCase();
+  let buf = await readFile(path); const ext = extname(path).slice(1).toLowerCase();
+  if (ext === 'jpg' || ext === 'jpeg') { const s = stripJpegMeta(buf); buf = s.buf;
+    if (s.removed) console.log(`  ${basename(path)}: metaadat (EXIF/GPS) eltávolítva feltöltés előtt${s.rotated ? ' — FIGYELEM: a kép elforgatva tárolt, az eredmény elfordulhat; mentsd el egyenesen' : ''}`); }
   const fd = new FormData(); fd.append('content', new Blob([buf], { type: ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg' }), basename(path).replace(/[^a-z0-9._-]/gi, '_'));
   const f = await api('/files', { method: 'POST', body: fd });
   return { id: f.id, url: f.urls && f.urls.get };
@@ -144,7 +168,8 @@ for (const f of photos) {
 console.log(`\nFotók: ${cases.length}`);
 for (const c of cases) console.log(`- ${c.file}: ${c.cfg.room}/${c.cfg.style}, ${c.cfg.len}×${c.cfg.wid} m, ${c.cfg.furnished ? 'BERENDEZETT' : 'üres'} → ${c.items.map(i => i.name).join(' · ')}`);
 
-if (!TOKEN) { console.log('\nSzáraz futás: nincs REPLICATE_API_TOKEN. (Éles futáshoz lásd a fájl elején.)\nMinta-utasítás:\n' + (cases[0] ? cases[0].prompt : '')); process.exit(0); }
+if (args.includes('--prompts')) for (const c of cases) console.log(`\n[${c.file}]\n${c.prompt}`);
+if (!TOKEN) { console.log('\nSzáraz futás: nincs REPLICATE_API_TOKEN. (Éles futáshoz lásd a fájl elején.)' + (args.includes('--prompts') ? '' : '\nMinta-utasítás (mind: --prompts):\n' + (cases[0] ? cases[0].prompt : ''))); process.exit(0); }
 console.log('\nModellek feloldása…');
 const models = [];
 for (const fam of WANT) { if (!FAMILIES[fam]) continue; const m = await resolveModel(fam); if (m) { models.push(m); console.log(`  ${FAMILIES[fam].label}: ${m.id} (képbemenet: ${m.imgField}${m.maxImages ? ', max ' + m.maxImages : ''}, ~${m.price} $/kép)`); } }
