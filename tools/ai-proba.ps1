@@ -6,10 +6,21 @@ Set-Location (Split-Path -Parent $PSScriptRoot)
 
 Write-Host ''
 Write-Host 'DREAMR — AI-látvány próbakör' -ForegroundColor Yellow
-$sec = Read-Host 'Illeszd be a Replicate-kulcsot (nem látszik), majd Enter' -AsSecureString
-$bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec)
+# A kulcs a VÁGÓLAPRÓL jön (a Replicate oldalán a másolás gombbal másold ki, mielőtt elindítod ezt) — így nem kell
+# beilleszteni sehova, nem jelenik meg, és nem kerül a PowerShell előzményei közé. Utána a vágólapot kiürítjük.
+$bstr = [IntPtr]::Zero
+$clip = (Get-Clipboard -Raw -ErrorAction SilentlyContinue)
+if ($clip) { $clip = $clip.Trim() }
+if ($clip -and $clip -match '^r8_\S{20,}$') {
+  $tokFromClip = $clip
+  Set-Clipboard -Value ' '
+  Write-Host 'A kulcsot a vágólapról olvastam be (a vágólapot kiürítettem).'
+} else {
+  Write-Host 'A vágólapon nincs Replicate-kulcs (r8_ kezdetű). Másold ki a replicate.com → Account → API tokens oldalon a másolás gombbal, majd futtasd újra ezt a parancsot.' -ForegroundColor Red
+  exit 1
+}
 try {
-  $tok = ([Runtime.InteropServices.Marshal]::PtrToStringAuto($bstr)).Trim()
+  $tok = $tokFromClip; Remove-Variable tokFromClip, clip
   if (-not $tok) { Write-Host 'Nem adtál meg kulcsot. Kilépés.' -ForegroundColor Red; exit 1 }
   # a kulcs alakja (maga a kulcs nem jelenik meg): a Replicate-kulcsok „r8_” előtaggal kezdődnek, kb. 40 karakteresek
   $shape = "hossza: $($tok.Length) karakter, előtag: " + ($(if ($tok.StartsWith('r8_')) { 'r8_ (rendben)' } else { 'NEM r8_ — valószínűleg nem a teljes vagy nem a jó kulcs' }))
@@ -46,6 +57,6 @@ try {
   }
 } finally {
   Remove-Item Env:REPLICATE_API_TOKEN -ErrorAction SilentlyContinue
-  [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr)
+  if ($bstr -ne [IntPtr]::Zero) { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr) }
   Write-Host 'A kulcs törölve a memóriából.'
 }
