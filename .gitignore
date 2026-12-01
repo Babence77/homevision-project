@@ -11,3 +11,6 @@ dist/
 # Bolti feedek nyers adata és karanténrészletei — korlátozott partneri adat, NEM kerülhet nyilvános Gitbe (4. szakasz, F04)
 .feed-work/
 *.uj
+
+# AI-látványterv próbakör: szobafotók és eredmények (személyes adat lehet) — SOHA nem kerülhet a repóba
+.ai-proba/

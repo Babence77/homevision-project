@@ -1,0 +1,197 @@
+// DREAMR — AI-látványterv próbakör („bake-off”): melyik modell rakja be leghűebben a kiválasztott bútorokat egy szobafotóba?
+//
+// Előkészítés:
+//   1. Tedd a szobafotókat ide: .ai-proba/kepek/  (jpg/png/webp, egyenként legfeljebb ~8 MB; emberek és személyes tárgyak nélkül)
+//      Ez a mappa a .gitignore-ban van — a fotók SOHA nem kerülnek a repóba.
+//   2. Futtasd szárazon (pénzbe nem kerül):  node tools/ai-bakeoff.mjs
+//      → minden fotóhoz létrehoz egy azonos nevű .json-t (szoba, stílus, méret, berendezett-e) — ezt töltsd ki.
+//   3. A Replicate API-kulcs CSAK a saját terminálodban, környezeti változóként (nem fájlba, nem chatbe):
+//        PowerShell:  $env:REPLICATE_API_TOKEN = Read-Host "Replicate kulcs"
+//   4. Éles futás:  node tools/ai-bakeoff.mjs --run [--models nano,seedream,flux] [--max 30]
+//      → .ai-proba/eredmeny/<időpont>/index.html : eredeti fotó + modellenként a kép, pontozólappal.
+//
+// Biztonság és költség: a futás előtt kiírja a tervezett hívások számát és a becsült költséget; --max fölött nem indul.
+// A feltöltött szobafotókat a futás végén törli a Replicate-ről. A kulcsot sehol nem írja ki.
+import { readdir, readFile, writeFile, mkdir, stat } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { join, extname, basename } from 'node:path';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const DR = require('../catalog.js'), R = require('../recommendations.js');
+
+const args = process.argv.slice(2);
+const RUN = args.includes('--run');
+const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
+const MAX = +opt('--max', 30);
+const WANT = opt('--models', 'nano,seedream,flux').split(',').map(s => s.trim());
+const TOKEN = process.env.REPLICATE_API_TOKEN || '';
+const DIR = '.ai-proba/kepek', OUT_ROOT = '.ai-proba/eredmeny';
+const API = 'https://api.replicate.com/v1';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// Jelöltek: az első létező modellt használjuk a családból (a Replicate-en a nevek változhatnak).
+// Becsült ár / kép (USD, 2026. novemberi árlisták alapján — tájékoztató; a valós díj a Replicate számláján).
+const FAMILIES = {
+  nano: { label: 'Google Nano Banana', candidates: [['google/nano-banana-pro', 0.15], ['google/nano-banana-2', 0.05], ['google/nano-banana', 0.04]] },
+  seedream: { label: 'ByteDance Seedream', candidates: [['bytedance/seedream-5', 0.09], ['bytedance/seedream-4.5', 0.05], ['bytedance/seedream-4', 0.04]] },
+  flux: { label: 'Black Forest Labs FLUX', candidates: [['black-forest-labs/flux-2-pro', 0.08], ['black-forest-labs/flux-2-flex', 0.08], ['black-forest-labs/flux-2-dev', 0.04]] }
+};
+const MAX_PRODUCTS = 6;   // 1 szobafotó + legfeljebb 6 bútor referenciaképe
+
+// ---------- terv: ugyanazzal az ajánlóval, mint a tervező ----------
+const RAW = JSON.parse(await readFile('data/catalog.json', 'utf8'));
+const PRICES = JSON.parse(await readFile('prices.json', 'utf8'));
+const CAT = DR.fromJSON(RAW, JSON.parse(await readFile('data/legacy-v1.json', 'utf8')));
+const STORES = [...new Set(CAT.allItems().map(i => i.store))];
+const STYLES = { modern: 'modern', skandinav: 'Scandinavian', minimalista: 'minimalist', japandi: 'Japandi', luxus: 'luxury', ipari: 'industrial' };
+const ROOMS_EN = { nappali: 'living room', haloszoba: 'bedroom', etkezo: 'dining room', konyha: 'kitchen', dolgozo: 'home office', gyerek: "children's room" };
+const check = vid => PRICES.items[vid] || null;
+function planFor(cfg) {
+  const items = [];
+  for (const slot of CAT.slotsFor(cfg.room, cfg.style)) {
+    const r = R.recommend(slot, { stores: new Set(STORES), category: RAW.categories[slot.category],
+      verified: o => { const c = check(o.vid); return !!(c && c.checkedAt && c.status !== 'gone'); }, fits: () => true });
+    if (r.idx < 0) continue;
+    const o = slot.options[r.idx], v = o.variant, D = v.dimensions;
+    if (!v.image || !v.image.url || v.image.status !== 'verified') continue;           // csak ellenőrzött termékfotóval
+    const plan = RAW.categories[slot.category] && RAW.categories[slot.category].plan;
+    if (!plan && slot.category !== 'lamp') continue;                                   // díszek (párna, váza) most kimaradnak
+    const cl = RAW.categories[slot.category].label || {};
+    items.push({ slot: slot.id, name: v.name.hu, kind: (cl.en || slot.category).toLowerCase(), store: o.store, image: v.image.url,
+      w: D.width && D.width.value, d: D.depth && D.depth.value, h: D.height && D.height.status === 'verified' ? D.height.value : null,
+      area: (D.width && D.width.value || 0) * (D.depth && D.depth.value || 0) });
+  }
+  return items.sort((a, b) => b.area - a.area).slice(0, MAX_PRODUCTS);
+}
+function promptFor(cfg, items) {
+  const room = ROOMS_EN[cfg.room] || 'room', style = STYLES[cfg.style] || cfg.style;
+  const list = items.map((it, i) => `image ${i + 2}: ${it.kind} (${it.name}) — ${it.w} × ${it.d}${it.h ? ' × ' + it.h : ''} cm (width × depth${it.h ? ' × height' : ''})`).join('; ');
+  return [
+    `Edit image 1, a photo of a real ${room}.`,
+    'Keep the room exactly as it is: same walls, windows, doors, radiators, floor, ceiling, light direction, camera position, perspective and image framing.',
+    cfg.furnished ? 'First remove all existing furniture, rugs, decor and clutter from the room, then furnish it.' : 'Furnish the empty room.',
+    `Use ONLY the furniture shown in the reference images, in a ${style} style, and reproduce each piece faithfully: the same shape, proportions, colour, material, fabric, legs and details as in its reference image.`,
+    `Reference furniture with real sizes: ${list}.`,
+    `The room is ${cfg.len} m × ${cfg.wid} m with a ${cfg.hei} m ceiling (a standard door is about 205 cm high). Keep every piece at its real-world size relative to the room.`,
+    `Arrange the pieces as a practical, realistic ${room}; keep doors and walkways clear.`,
+    'Do not add any other furniture, plants, artwork, people, text or watermark. Photorealistic interior photograph.'
+  ].join(' ');
+}
+
+// ---------- Replicate ----------
+const H = () => ({ Authorization: `Bearer ${TOKEN}` });
+async function api(path, init = {}) {
+  const r = await fetch(API + path, { ...init, headers: { ...H(), ...(init.headers || {}) } });
+  const text = await r.text(); let body = null; try { body = JSON.parse(text); } catch { body = text; }
+  if (!r.ok) throw new Error(`${init.method || 'GET'} ${path}: HTTP ${r.status} ${typeof body === 'object' ? (body.detail || body.title || '') : String(body).slice(0, 200)}`);
+  return body;
+}
+async function resolveModel(fam) {
+  for (const [id, price] of FAMILIES[fam].candidates) {
+    try {
+      const m = await api(`/models/${id}`);
+      const props = m.latest_version && m.latest_version.openapi_schema && m.latest_version.openapi_schema.components.schemas.Input.properties || {};
+      const imgField = Object.entries(props).find(([k, p]) => p.type === 'array' && /image/i.test(k));
+      if (!imgField) { console.log(`  ${id}: nincs több referenciaképes bemenete — kihagyva`); continue; }
+      return { fam, id, price, props, imgField: imgField[0], maxImages: imgField[1].maxItems || null };
+    } catch (e) { console.log(`  ${id}: ${e.message.includes('404') ? 'nem létezik' : e.message}`); }
+  }
+  return null;
+}
+const enumHas = (p, v) => p && Array.isArray(p.enum) && p.enum.includes(v);
+function inputFor(model, prompt, images) {
+  const P = model.props, input = { prompt, [model.imgField]: model.maxImages ? images.slice(0, model.maxImages) : images };
+  if (enumHas(P.aspect_ratio, 'match_input_image')) input.aspect_ratio = 'match_input_image';
+  if (enumHas(P.resolution, '2K')) input.resolution = '2K';
+  if (enumHas(P.size, '2K')) input.size = '2K';
+  if (enumHas(P.output_format, 'jpg')) input.output_format = 'jpg';
+  if (P.safety_tolerance && typeof P.safety_tolerance.maximum === 'number') input.safety_tolerance = Math.min(2, P.safety_tolerance.maximum);
+  return input;
+}
+async function uploadFile(path) {
+  const buf = await readFile(path), ext = extname(path).slice(1).toLowerCase();
+  const fd = new FormData(); fd.append('content', new Blob([buf], { type: ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg' }), basename(path).replace(/[^a-z0-9._-]/gi, '_'));
+  const f = await api('/files', { method: 'POST', body: fd });
+  return { id: f.id, url: f.urls && f.urls.get };
+}
+async function predict(model, input) {
+  let p = await api(`/models/${model.id}/predictions`, { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'wait=60' }, body: JSON.stringify({ input }) });
+  const t0 = Date.now();
+  while (['starting', 'processing'].includes(p.status) && Date.now() - t0 < 300000) { await sleep(3000); p = await api(`/predictions/${p.id}`); }
+  if (p.status !== 'succeeded') throw new Error(`${p.status}: ${String(p.error || '').slice(0, 300)}`);
+  const url = Array.isArray(p.output) ? p.output[0] : p.output;
+  return { url, seconds: Math.round((Date.now() - t0) / 1000), predictTime: p.metrics && p.metrics.predict_time };
+}
+
+// ---------- főprogram ----------
+if (!existsSync(DIR)) await mkdir(DIR, { recursive: true });
+const photos = (await readdir(DIR)).filter(f => /\.(jpe?g|png|webp)$/i.test(f)).sort();
+if (!photos.length) { console.log(`Nincs fotó a ${DIR} mappában. Tedd ide a szobafotókat, majd futtasd újra.`); process.exit(0); }
+const cases = [];
+for (const f of photos) {
+  const jf = join(DIR, f.replace(/\.[^.]+$/, '.json'));
+  if (!existsSync(jf)) {
+    await writeFile(jf, JSON.stringify({ room: 'nappali', style: 'skandinav', len: 4.2, wid: 3.6, hei: 2.7, furnished: false,
+      _help: 'room: nappali|haloszoba|etkezo|konyha|dolgozo|gyerek · style: modern|skandinav|minimalista|japandi|luxus|ipari · méretek méterben · furnished: van-e már bútor a fotón' }, null, 1) + '\n');
+    console.log(`Létrehozva: ${jf} — töltsd ki (szoba, stílus, méret, berendezett-e).`);
+  }
+  const cfg = JSON.parse(await readFile(jf, 'utf8'));
+  const size = (await stat(join(DIR, f))).size;
+  if (size > 8e6) { console.log(`Kihagyva (túl nagy, ${(size / 1e6).toFixed(1)} MB): ${f}`); continue; }
+  const items = planFor(cfg);
+  cases.push({ file: f, cfg, items, prompt: promptFor(cfg, items) });
+}
+console.log(`\nFotók: ${cases.length}`);
+for (const c of cases) console.log(`- ${c.file}: ${c.cfg.room}/${c.cfg.style}, ${c.cfg.len}×${c.cfg.wid} m, ${c.cfg.furnished ? 'BERENDEZETT' : 'üres'} → ${c.items.map(i => i.name).join(' · ')}`);
+
+if (!TOKEN) { console.log('\nSzáraz futás: nincs REPLICATE_API_TOKEN. (Éles futáshoz lásd a fájl elején.)\nMinta-utasítás:\n' + (cases[0] ? cases[0].prompt : '')); process.exit(0); }
+console.log('\nModellek feloldása…');
+const models = [];
+for (const fam of WANT) { if (!FAMILIES[fam]) continue; const m = await resolveModel(fam); if (m) { models.push(m); console.log(`  ${FAMILIES[fam].label}: ${m.id} (képbemenet: ${m.imgField}${m.maxImages ? ', max ' + m.maxImages : ''}, ~${m.price} $/kép)`); } }
+const calls = cases.length * models.length, est = cases.length * models.reduce((a, m) => a + m.price, 0);
+console.log(`\nTervezett hívások: ${calls} · becsült költség: ~${est.toFixed(2)} $ (tájékoztató)`);
+if (!RUN) { console.log('Ez csak előnézet. Indítás: node tools/ai-bakeoff.mjs --run'); process.exit(0); }
+if (calls > MAX) { console.log(`Több hívás (${calls}), mint a --max (${MAX}). Nem indul.`); process.exit(1); }
+
+const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19), OUT = join(OUT_ROOT, stamp);
+await mkdir(OUT, { recursive: true });
+const results = [], uploaded = [];
+try {
+  for (const c of cases) {
+    const up = await uploadFile(join(DIR, c.file)); uploaded.push(up.id);
+    await writeFile(join(OUT, c.file), await readFile(join(DIR, c.file)));
+    const images = [up.url, ...c.items.map(i => i.image)];
+    for (const m of models) {
+      process.stdout.write(`${c.file} × ${m.id} … `);
+      const row = { file: c.file, model: m.id, family: m.fam, prompt: c.prompt, items: c.items };
+      try {
+        const r = await predict(m, inputFor(m, c.prompt, images));
+        const img = await fetch(r.url); const out = `${c.file.replace(/\.[^.]+$/, '')}__${m.fam}.jpg`;
+        await writeFile(join(OUT, out), Buffer.from(await img.arrayBuffer()));
+        Object.assign(row, { output: out, seconds: r.seconds, predictTime: r.predictTime }); console.log(`kész (${r.seconds} mp)`);
+      } catch (e) { row.error = e.message; console.log('HIBA: ' + e.message); }
+      results.push(row);
+      await writeFile(join(OUT, 'results.json'), JSON.stringify({ at: stamp, models: models.map(m => m.id), results }, null, 1));
+    }
+  }
+} finally {
+  for (const id of uploaded) { try { await api(`/files/${id}`, { method: 'DELETE' }); } catch (e) { console.log(`Figyelem: a feltöltött fotó (${id}) törlése nem sikerült: ${e.message}`); } }
+  if (uploaded.length) console.log(`A feltöltött szobafotók törölve a Replicate-ről (${uploaded.length}).`);
+}
+
+// összehasonlító oldal pontozólappal (helyi fájl; a pontszámok a böngészőben maradnak)
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+const CRIT = ['Bútorhűség (a választott termékek)', 'Méretarányok', 'A szoba szerkezete változatlan', 'Hibák (torzulás, plusz tárgy) — 5 = nincs', 'Összhatás'];
+const html = `<!doctype html><html lang="hu"><meta charset="utf-8"><title>AI-látvány próbakör ${stamp}</title>
+<style>body{font:14px/1.5 system-ui,sans-serif;margin:16px;background:#faf7f1;color:#1c1915}h2{margin-top:36px}.row{display:grid;grid-template-columns:repeat(${models.length + 1},1fr);gap:10px}
+figure{margin:0;background:#fff;border:1px solid #e5ddcf;border-radius:10px;padding:8px}img{width:100%;border-radius:6px;cursor:zoom-in}figcaption{font-weight:600;margin:4px 0}
+.refs img{width:72px;height:72px;object-fit:contain;background:#fff;border:1px solid #eee;margin:2px}table{border-collapse:collapse;margin-top:6px}td,th{border:1px solid #e5ddcf;padding:3px 6px;font-size:12px}select{font-size:12px}.err{color:#9c4430}</style>
+<h1>AI-látvány próbakör — ${stamp}</h1><p>Pontozás 1–5 (5 a legjobb). A pontszámok ebben a böngészőben maradnak; a végén töltsd ki a szakaszjelentés táblázatát.</p>
+${[...new Set(results.map(r => r.file))].map(file => { const rs = results.filter(r => r.file === file), c = cases.find(x => x.file === file);
+  return `<h2>${esc(file)} — ${esc(c.cfg.room)}/${esc(c.cfg.style)}, ${c.cfg.len}×${c.cfg.wid} m, ${c.cfg.furnished ? 'berendezett' : 'üres'}</h2>
+<div class="refs">${c.items.map(i => `<img src="${esc(i.image)}" title="${esc(i.name)} (${i.w}×${i.d} cm)" referrerpolicy="no-referrer">`).join('')}</div>
+<div class="row"><figure><figcaption>Eredeti</figcaption><img src="${esc(file)}" onclick="open(this.src)"></figure>${rs.map(r => `<figure><figcaption>${esc(r.model)}${r.seconds ? ` · ${r.seconds} mp` : ''}</figcaption>${r.output ? `<img src="${esc(r.output)}" onclick="open(this.src)">` : `<p class="err">${esc(r.error)}</p>`}
+<table>${CRIT.map((k, i) => `<tr><td>${esc(k)}</td><td><select data-k="${esc(file + '|' + r.model + '|' + i)}"><option></option>${[1, 2, 3, 4, 5].map(n => `<option>${n}</option>`).join('')}</select></td></tr>`).join('')}</table></figure>`).join('')}</div>`; }).join('')}
+<script>document.querySelectorAll('select[data-k]').forEach(s=>{const k='ai-proba:'+s.dataset.k;try{s.value=localStorage.getItem(k)||''}catch(e){} s.onchange=()=>{try{localStorage.setItem(k,s.value)}catch(e){}}});</script></html>`;
+await writeFile(join(OUT, 'index.html'), html);
+console.log(`\nKész: ${join(OUT, 'index.html')}  (${results.filter(r => r.output).length}/${results.length} kép)`);
