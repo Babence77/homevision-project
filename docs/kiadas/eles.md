@@ -16,7 +16,15 @@
 | dreamrterv.hu, dreamr-terv.hu | DNS szerint nincs bejegyezve → **regisztrátornál ellenőrizendő** |
 
 **Márkanév:** az USA-ban élő „DREAMR” védjegyek vannak, köztük egy mobilalkalmazásokra (9., 35., 36., 45. osztály, 2020) és egy ruházatira. Ez nem jogi vélemény, csak lelet.
-- **Teendő a nyilvános indulás vagy domainvásárlás előtt:** magyar (SZTNH) és uniós (EUIPO, TMview) védjegykeresés a 9. és 42. osztályban. Szükség esetén szakértő.
+- **Előzetes keresés (TMview, 2026-12-01)**
+  - **Hatókör:** a „DREAMR” keresés 411 találatából a 300 leghasonlóbb, az EU-s (EUIPO), a magyar (SZTNH) és a nemzetközi (WIPO) bejegyzéseket figyelve. Ez nem jogi vélemény.
+  - **Azonos nevű „DREAMR”:** az EU-ban, Magyarországon és a nemzetközi rendszerben **nem találtam**. Élő azonos nevű védjegy csak az USA-ban (9., 35., 36., 45. osztály; illetve ruházat), Kanadában (9., 41. osztály) és Ausztráliában (bútor és textil, benyújtva) van. Az Egyesült Királyságban egy szoftveres „Dreamr” lejárt.
+  - **Hasonló élő uniós nevek, értékelendők:**
+    - DREAMRY (EUIPO, 9. és 12. osztály);
+    - DREAMROOM (EUIPO, 9. és 11. osztály);
+    - DreamRig (EUIPO, 9., 35., 42. osztály);
+    - Dreamrise (EUIPO, benyújtva, többek között 9., 35., 42. osztály).
+  - **Teendő:** a szakértő értékelje, hogy egy lakberendező tervező szolgáltatásnál (9. és 42. osztály) fennáll-e az összetéveszthetőség veszélye. Ha a nevet le akarjuk védeni, ő adja be a bejelentést is. A design és a logó véglegesítése előtt.
 - Ha ütközés van, a név a 12. szakasz előtt még olcsón cserélhető: a kódban egy helyen van (`index.html`, `sugo.html`, megosztási kép).
 
 **Hozzáférések:**
