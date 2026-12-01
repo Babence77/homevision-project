@@ -49,13 +49,15 @@ jobs:
           FAILED: ${{ steps.check.outcome == 'failure' }}
           SUMMARY: ${{ steps.check.outputs.summary || 'A figyelő szkript hibával leállt — lásd a futás naplóját.' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          # a felelős (a repó tulajdonosa): említve és hozzárendelve — így akkor is kap e-mailt, ha nem figyeli (Watch) a repót
+          OWNER: ${{ github.repository_owner }}
         run: |
           gh label create riasztas --color B4533A --description "Automatikus figyelő" 2>/dev/null || true
           OPEN=$(gh issue list --label riasztas --state open --json number -q '.[0].number')
-          BODY=$(printf '%s\n\nFutás: %s' "$SUMMARY" "$RUN_URL")
+          BODY=$(printf '@%s\n\n%s\n\nFutás: %s' "$OWNER" "$SUMMARY" "$RUN_URL")
           if [ "$FAILED" = "true" ]; then
             if [ -n "$OPEN" ]; then gh issue comment "$OPEN" --body "$BODY"
-            else gh issue create --title "Riasztás: a DREAMR éles oldalán hiba van" --label riasztas --body "$BODY"; fi
+            else gh issue create --title "Riasztás: a DREAMR éles oldalán hiba van" --label riasztas --assignee "$OWNER" --body "$BODY"; fi
             echo "::error::A figyelő hibát talált — hibajegy nyitva/frissítve."
             exit 1
           elif [ -n "$OPEN" ]; then

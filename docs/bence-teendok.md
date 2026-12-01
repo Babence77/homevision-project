@@ -4,9 +4,8 @@
 
 ## A. Gyorsan, kattintással (≈ 30 perc)
 - [ ] **Beolvasztás:** a 12. szakasz PR-ja.
-- [ ] **Próbariasztás** (10. szakasz, O04): Actions → „Éles oldal figyelése” → Run workflow → `simulate = site`.
-  - Megjött az e-mail? Utána indítsd el `none`-nal is: ez lezárja a jegyet.
-- [ ] **Értesítések:** GitHub → Settings → Notifications → az „Actions” és „Issues” e-mail legyen bekapcsolva.
+- [x] **Próbariasztás** (10. szakasz, O04) — 2026-12-01: a #15-ös jegyről megjött az e-mail, a lezáró futás lezárta. Az első próbánál (#14) nem jött levél, mert a repó nincs figyelve (Watch); azóta a riasztás hozzárendeli és megemlíti a tulajdonost.
+- [x] **Értesítések:** az e-mail megérkezik. Javaslat: a repó oldalán „Watch” → „All Activity”, hogy minden jelzés biztosan eljusson.
 - [ ] **Első verziójel** (O03/O05): Actions → „Kiadás” → Run workflow — a verziót a `release.json` adja (most `v0.12.0`).
 - [ ] **Biztonság:** a GitHub-fiókon legyen kétlépcsős azonosítás, a helyreállító kódokat mentsd el (P02).
 - [ ] **Helyettes** megnevezése arra az esetre, ha 2 munkanapnál tovább nem vagy elérhető (`docs/inditas/mukodtetes.md`).

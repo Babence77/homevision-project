@@ -79,7 +79,7 @@
 | Belépés | **nincs**, mert a fiók ki van kapcsolva; bekapcsoláskor ide kerül |
 | Hibaarány a felhasználók böngészőjében | **szándékosan nincs**: nem gyűjtünk mérési adatot (adatkezelési döntés). Hibajelzés: a súgó kapcsolati címén és a béta visszajelzési csatornáján |
 
-**Riasztás:** hibánál a munkafolyamat „riasztas” címkéjű hibajegyet nyit („Riasztás: a DREAMR éles oldalán hiba van”), vagy a nyitotthoz hozzászól. Erről a **GitHub e-mailt küld Bence-nek**, mint a repó tulajdonosának; helyreálláskor a jegyet lezárja. A napi árfrissítés hibájáról a GitHub magától is e-mailt küld.
+**Riasztás:** hibánál a munkafolyamat „riasztas” címkéjű hibajegyet nyit („Riasztás: a DREAMR éles oldalán hiba van”), vagy a nyitotthoz hozzászól. A jegyet a repó tulajdonosához (Bence) rendeli és megemlíti, így a **GitHub akkor is e-mailt küld**, ha a repó nincs figyelve; helyreálláskor a jegyet lezárja. **Próba (2026-12-01): az e-mail megérkezett.** A napi árfrissítés hibájáról a GitHub magától is e-mailt küld.
 - **Felelős:** Bence. Ha 24 órán belül nem tud foglalkozni vele, a béta tesztelőit a meghívó szerinti csatornán értesíti.
 - **Csatorna:** GitHub-értesítés e-mailben. A GitHub → Settings → Notifications → „Actions” és „Issues” értesítést be kell kapcsolni; ennek ellenőrzése Bence teendője.
 - **Napló:** csak nyilvános URL, HTTP-állapot, dátum és darabszám kerül bele. Felhasználói adat nincs; a munkafolyamat csak a beépített `GITHUB_TOKEN`-t használja, titok nincs.
