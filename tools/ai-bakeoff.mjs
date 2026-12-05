@@ -7,7 +7,7 @@
 //      → minden fotóhoz létrehoz egy azonos nevű .json-t (szoba, stílus, méret, berendezett-e) — ezt töltsd ki.
 //   3. A Replicate API-kulcs CSAK a saját terminálodban, környezeti változóként (nem fájlba, nem chatbe):
 //        PowerShell:  $env:REPLICATE_API_TOKEN = Read-Host "Replicate kulcs"
-//   4. Éles futás:  node tools/ai-bakeoff.mjs --run [--models nano,seedream,flux] [--max 30]
+//   4. Éles futás:  node tools/ai-bakeoff.mjs --run [--models nano,seedream,flux] [--max 30] [--photos 02,04]
 //      → .ai-proba/eredmeny/<időpont>/index.html : eredeti fotó + modellenként a kép, pontozólappal.
 //
 // Biztonság és költség: a futás előtt kiírja a tervezett hívások számát és a becsült költséget; --max fölött nem indul.
@@ -23,6 +23,7 @@ const args = process.argv.slice(2);
 const RUN = args.includes('--run');
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 const MAX = +opt('--max', 30);
+const ONLY = opt('--photos', '').split(',').map(x => x.trim()).filter(Boolean);
 const WANT = opt('--models', 'nano,seedream,flux').split(',').map(s => s.trim());
 const TOKEN = process.env.REPLICATE_API_TOKEN || '';
 const DIR = '.ai-proba/kepek', OUT_ROOT = '.ai-proba/eredmeny';
@@ -80,6 +81,7 @@ function promptFor(cfg, items) {
     `Arrange the pieces as a practical, realistic ${room}; keep doors and walkways clear.`,
     'Every piece stands on the floor in its own place: never put one piece of furniture on top of another (a TV unit stands on the floor against a wall, never on a sofa).',
     'The result must look like the same photograph taken from the same spot with the same lens: do not move the camera, do not redraw or restyle the room, the walls, the kitchen or the floor; only add the listed furniture.',
+    'Keep every wall exactly as it is in the photo, including its colour, texture and any dark or patterned accent wall; never repaint a wall. Keep the existing decorations, plants, light fittings and switches. Keep the same framing: what is at the edges of the photo stays at the edges, do not zoom out or extend the picture.',
     'Do not add any other furniture, plants, artwork, people, text or watermark. Photorealistic interior photograph.',
     cfg.note ? String(cfg.note).slice(0, 400) : ''
   ].filter(Boolean).join(' ');
@@ -175,7 +177,7 @@ async function predict(model, input) {
 
 // ---------- főprogram ----------
 if (!existsSync(DIR)) await mkdir(DIR, { recursive: true });
-const photos = (await readdir(DIR)).filter(f => /\.(jpe?g|png|webp)$/i.test(f)).sort();
+const photos = (await readdir(DIR)).filter(f => /\.(jpe?g|png|webp)$/i.test(f)).filter(f => !ONLY.length || ONLY.some(p => f.startsWith(p))).sort();
 if (!photos.length) { console.log(`Nincs fotó a ${DIR} mappában. Tedd ide a szobafotókat, majd futtasd újra.`); process.exit(0); }
 const cases = [];
 for (const f of photos) {
