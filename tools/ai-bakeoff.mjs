@@ -46,8 +46,16 @@ import { decodePng, encodePng, isPng, protectRoom } from './ai-kep.mjs';
 
 // ---------- Replicate ----------
 const H = () => ({ Authorization: `Bearer ${TOKEN}` });
+// 429 (túl sok kérés): a Replicate 5 $ egyenleg alatt percenként csak 6 indítást enged (egyszerre 1-et) — kivárjuk és újrapróbáljuk.
 async function api(path, init = {}) {
-  const r = await fetch(API + path, { ...init, headers: { ...H(), ...(init.headers || {}) } });
+  let r;
+  for (let k = 0; ; k++) {
+    r = await fetch(API + path, { ...init, headers: { ...H(), ...(init.headers || {}) } });
+    if (r.status !== 429 || k >= 8) break;
+    const t = await r.text(), sec = +((t.match(/resets in ~?(d+)/) || [])[1] || 10) + 2 + k * 3;
+    console.log(`    (a Replicate lassít: túl sok kérés — várok ${sec} mp-et${/less than $5/.test(t) ? '; 5 $ feletti egyenlegnél ez megszűnik' : ''})`);
+    await sleep(sec * 1000);
+  }
   const text = await r.text(); let body = null; try { body = JSON.parse(text); } catch { body = text; }
   if (!r.ok) throw new Error(`${init.method || 'GET'} ${path}: HTTP ${r.status} ${typeof body === 'object' ? (body.detail || body.title || '') : String(body).slice(0, 200)}`);
   return body;
@@ -195,15 +203,16 @@ function roomCheckPrompt(items) {
     'You are a strict quality inspector for furniture visualisations.',
     'Image 1 is the original photo of a real room. Image 2 is the same photo after furniture was added.',
     `The furniture that was meant to be added: ${items.map(it => `${it.qty > 1 ? it.qty + ' × ' : ''}${it.kind}`).join(', ')}.`,
-    'Ignore the added furniture and the parts of the room it naturally covers. List everything else that changed: walls (colour, texture, accent walls), doors, windows, radiators, floor, ceiling, kitchen units, appliances, light fittings, switches, existing decorations and plants, camera position, framing, zoom, perspective. Also list every object that is neither in the original photo nor in the list above, and any drawn boxes, lines, numbers, labels or text, and any visible seams or blurry patches.',
+    'Ignore the added furniture, its shadows and reflections, how well it is rendered, and the parts of the room it naturally covers (other checks judge the furniture). List everything else that changed: walls (colour, texture, accent walls), doors, windows, radiators, floor, ceiling, kitchen units, appliances, light fittings, switches, existing decorations and plants, camera position, framing, zoom, perspective. Also list every object that is neither in the original photo nor in the list above, and any drawn boxes, lines, numbers, labels or text, and any visible seams or blurry patches.',
     'Reply with JSON only: {"score": 1-5, "changes": ["short, concrete change", ...]}. Score 5 = nothing changed except the added furniture; 4 = only negligible changes; 3 or lower = a visible change to the room, an extra object, drawn marks or a visible seam.'
   ].join(' ');
 }
-function fixPrompt(it, diffs, mark) {
+function fixPrompt(it, diffs, mark, missing = false) {
   return [
     `Image 1 is a photo of a furnished room. Image 2 is the official product photo of a ${it.kind} (${it.name})${it.desc ? ': ' + it.desc : ''}.`,
     mark ? `Image 3 is a placement guide: the ${it.kind} belongs inside box ${it.no} (${it.color}), that is ${whereTxt(mark)}. Never draw boxes, lines, numbers or labels in the result.` : '',
-    `Replace ${it.qty > 1 ? `all ${it.qty} of the ${it.kind}s` : `only the ${it.kind}`} in image 1 with an exact copy of the product in image 2, ${mark ? 'standing on the floor inside its box' : 'in the same position'}, at its real size of ${sizeTxt(it)}.`,
+    missing ? `The ${it.kind} is missing from image 1: add ${it.qty > 1 ? `${it.qty} identical copies` : 'an exact copy'} of the product in image 2, ${mark ? 'standing on the floor inside its box' : 'standing on the floor against a free wall where it fits naturally, without blocking doors, appliances or walkways'}, at its real size of ${sizeTxt(it)}.`
+      : `Replace ${it.qty > 1 ? `all ${it.qty} of the ${it.kind}s` : `only the ${it.kind}`} in image 1 with an exact copy of the product in image 2, ${mark ? 'standing on the floor inside its box' : 'in the same position'}, at its real size of ${sizeTxt(it)}.`,
     diffs && diffs.length ? `Fix these differences from the product: ${diffs.slice(0, 6).join('; ')}.` : '',
     'Copy its construction exactly: legs or base, side panels, frame, stretchers, edges, colour, material, wood tone and grain.',
     'Keep everything else in image 1 exactly unchanged: the same camera, framing, walls, floor, all other furniture, lighting and shadows. Photorealistic interior photograph.'
@@ -251,8 +260,13 @@ async function generateChecked(m, c, upUrl, guideUrl, size, saveAs, log) {
   // 1) a szoba: ha megváltozott, egy teljes újragenerálás a talált hibák megnevezésével
   let room = await checkRoom();
   if ((+room.score || 0) < PASS && FIXES > 0) {
+    const prev = { cur, curImg, ext, room };
     await gen(c.prompt + ` The previous attempt wrongly changed the room: ${(room.changes || []).slice(0, 6).join('; ')}. Do not repeat these mistakes.`, images, 'ujra', allZones, c.origImg);
     room = await checkRoom();
+    if ((+room.score || 0) < (+prev.room.score || 0) || ((+room.score || 0) === (+prev.room.score || 0) && (room.changes || []).length >= (prev.room.changes || []).length)) {
+      ({ cur, curImg, ext, room } = prev);
+      log.push({ step: 'újragenerálás elvetve', notes: ['nem lett jobb az első változatnál — az első marad'] }); console.log('    az újragenerálás nem lett jobb — az első változat marad');
+    }
   }
   // 2) a termékek egyenként: ami nem felel meg, azt külön kicseréltetjük a bolti fotó alapján (termékenként legfeljebb FIXES-szer).
   //    Szobavédelemnél a javítás CSAK az adott termék keretében változtathat (a többi bútor és a szoba marad).
@@ -260,7 +274,7 @@ async function generateChecked(m, c, upUrl, guideUrl, size, saveAs, log) {
     let v = await checkItem(it);
     for (let k = 0; k < FIXES && !itemOk(it, v); k++) {
       const mk = c.protect ? markOf(c.cfg, it) : null;
-      await gen(fixPrompt(it, v.differences, mk), [cur, it.image, ...(mk && guideUrl ? [guideUrl] : [])], `javitas-${it.slot}`, mk && curImg ? [mk] : null, curImg);
+      await gen(fixPrompt(it, v.differences, mk, v.found === false || +v.count === 0), [cur, it.image, ...(mk && guideUrl ? [guideUrl] : [])], `javitas-${it.slot}`, mk && curImg ? [mk] : null, curImg);
       v = await checkItem(it);
     }
     it.final = v;
@@ -270,8 +284,8 @@ async function generateChecked(m, c, upUrl, guideUrl, size, saveAs, log) {
   return { output: await save(), spent, protected: !!c.protect, roomScore: roomFinal.score, itemScores: c.items.map(it => ({ name: it.name, score: it.final && it.final.score, ok: itemOk(it, it.final) })) };
   } catch (e) {
     // ha az ellenőrzés nem érhető el, a már elkészült kép akkor is megmarad (ellenőrizetlenként jelölve)
-    if (!e.judge) throw e;
-    log.push({ step: 'ellenőrzés megszakadt', notes: [e.message] }); console.log('    ' + e.message + ' — a kép ellenőrzés nélkül megmarad.');
+    if (!cur) throw e;
+    log.push({ step: e.judge ? 'ellenőrzés megszakadt' : 'megszakadt', notes: [e.message] }); console.log('    ' + e.message + ' — a kép ellenőrzés nélkül megmarad.');
     return { output: await save(), spent, protected: !!c.protect, unchecked: true, roomScore: '?', itemScores: c.items.map(it => ({ name: it.name, score: it.final ? it.final.score : '?', ok: !!it.final && itemOk(it, it.final) })) };
   }
 }
