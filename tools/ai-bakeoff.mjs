@@ -140,12 +140,19 @@ async function predict(model, input) {
 // Egy képfelismerő modell (bíráló) a kész képet termékenként összeveti a bolti fotóval (alkatrészről alkatrészre),
 // és külön a szobát is az eredeti fotóval. Ami nem felel meg, azt egyenként javíttatjuk (csak azt a terméket cseréljük),
 // majd újra ellenőrizzük. Lassabb és kicsit drágább, de a hibás részletek így nem maradnak a képen.
-const JUDGE = { id: 'google/gemini-3-flash', price: 0.01 };   // a Replicate szerint: nem tanít a bemenettel („Zero training”)
+const JUDGE = { id: 'google/gemini-3-flash', price: 0.01 };   // elsődleges bíráló (a becsléshez); a Replicate szerint nem tanít a bemenettel
 const PASS = 4;                                                // 5 = megkülönböztethetetlen, 4 = ugyanaz a termék apró eltérésekkel
-// A bíráló hívása újrapróbálással: ha a szolgáltató hibát ad (pl. HTTP 500) vagy a válasz nem értelmezhető,
-// egyre egyszerűbb beállításokkal újra (a beállítások egy részét nem minden modellváltozat fogadja el).
-// A 3. próbától a képeket nem linkként, hanem a kérésbe ágyazva (data URI) küldjük — ha a modell a linkeket nem tudta letölteni.
-const JUDGE_TRIES = [{ thinking_level: 'high', max_output_tokens: 8000 }, { thinking_level: 'low', max_output_tokens: 8000 }, { inline: true }, { inline: true }];
+// A bíráló hívása újrapróbálással és tartalék modellekkel. 2026-12-05: a gemini-3-flash nálunk minden próbára HTTP 500-at adott
+// (linkkel és beágyazott képpel is), ezért sorban: Gemini 3 Flash → GPT-5 mini → Gemini 3 Pro. Ami beválik, annál maradunk.
+// inline: a képeket nem linkként, hanem a kérésbe ágyazva (data URI) küldjük — ha a modell a linkeket nem tudta letölteni.
+const JUDGE_TRIES = [
+  { id: 'google/gemini-3-flash', field: 'images', opts: { thinking_level: 'high', max_output_tokens: 8000 } },
+  { id: 'google/gemini-3-flash', field: 'images', opts: {}, inline: true },
+  { id: 'openai/gpt-5-mini', field: 'image_input', opts: { reasoning_effort: 'medium', max_completion_tokens: 8000 } },
+  { id: 'openai/gpt-5-mini', field: 'image_input', opts: { reasoning_effort: 'medium', max_completion_tokens: 8000 }, inline: true },
+  { id: 'google/gemini-3-pro', field: 'images', opts: { thinking_level: 'high' } },
+  { id: 'google/gemini-3-pro', field: 'images', opts: {}, inline: true }
+];
 const JUDGE_WAIT = +(process.env.AI_JUDGE_WAIT_MS || 4000);
 async function inlineImage(url) {
   const r = await fetch(url, url.startsWith(API) ? { headers: H() } : {});
@@ -153,18 +160,20 @@ async function inlineImage(url) {
   const type = (r.headers.get('content-type') || 'image/jpeg').split(';')[0];
   return `data:${type};base64,${Buffer.from(await r.arrayBuffer()).toString('base64')}`;
 }
-let judgeFrom = 0;   // ha a beágyazott képek váltak be, a következő ellenőrzések rögtön azzal kezdenek
+let judgeFrom = 0, judgeSaid = -1;   // ami egyszer bevált, a következő ellenőrzések rögtön azzal kezdenek
 async function judge(prompt, images) {
   let last = '';
   for (let i = judgeFrom; i < JUDGE_TRIES.length; i++) {
+    const t = JUDGE_TRIES[i];
     try {
-      const { inline, ...opts } = JUDGE_TRIES[i];
-      const imgs = inline ? await Promise.all(images.map(inlineImage)) : images;
-      const r = await predict(JUDGE, { prompt, images: imgs, ...opts });
+      const imgs = t.inline ? await Promise.all(images.map(inlineImage)) : images;
+      const r = await predict({ id: t.id }, { prompt, [t.field]: imgs, ...t.opts });
       const txt = Array.isArray(r.output) ? r.output.join('') : String(r.output || '');
       const m = txt.match(/\{[\s\S]*\}/);
-      const v = JSON.parse(m ? m[0] : txt); if (JUDGE_TRIES[i].inline) judgeFrom = 2; return v;
-    } catch (e) { last = e.message; console.log(`    (ellenőrzés, ${i + 1}. próba sikertelen: ${String(last).slice(0, 120)})`); await sleep(JUDGE_WAIT * (i + 1)); }
+      const v = JSON.parse(m ? m[0] : txt);
+      judgeFrom = i; if (judgeSaid !== i) { judgeSaid = i; console.log(`    (ellenőrző modell: ${t.id}${t.inline ? ', beágyazott képekkel' : ''})`); }
+      return v;
+    } catch (e) { last = e.message; console.log(`    (ellenőrzés, ${i + 1}. próba — ${t.id}${t.inline ? ', beágyazva' : ''} — sikertelen: ${String(last).slice(0, 110)})`); await sleep(JUDGE_WAIT * (1 + (i % 2))); }
   }
   const err = new Error('Az ellenőrző modell nem válaszolt: ' + last); err.judge = true; throw err;
 }
