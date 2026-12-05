@@ -19,9 +19,13 @@ Milliméterpontosság nem cél (az alaprajz a pontos terv), de a méretarányok 
 2. **Szerveroldali szolgáltatás** (a kulcs nem lehet a weboldalban):
    - meghívókód, napi limit és havi plafon ellenőrzése;
    - a szobafotó és **minden kiválasztott bútor bolti fotója referenciaként**, plusz utasítás a valódi méretekkel → több referenciaképes képszerkesztő modell.
-3. **Automatikus minőség-ellenőrzés:**
-   - egy második AI-hívás összeveti a képet a referenciákkal: minden bútor rajta van-e, hasonlít-e, változatlan-e a szoba, nincs-e plusz tárgy vagy torzulás;
-   - hibánál legfeljebb 2 újragenerálás.
+3. **Automatikus minőség-ellenőrzés, minden termék egyenként** (Bence kérése, 2026-12-05: inkább tartson tovább, de a termékek részletei ne térjenek el):
+   - **szoba:** egy képfelismerő modell (Gemini 3 Flash, a Replicate-en „zero training”) összeveti az eredeti fotóval: fal (szín, díszfal), ajtó, ablak, konyha, lámpák, dísztárgyak, képkivágás, plusz tárgy. Hibánál egy teljes újragenerálás a talált hibák megnevezésével;
+   - **termékenként külön hívás:** a kész kép + az adott termék bolti fotója, alkatrészről alkatrészre (lábak, oldallapok, keret, élek, szín, anyag, erezet, darabszám, méret, padlón áll-e). Pontszám 1–5; legalább 4 kell;
+   - **célzott javítás:** ami nem felel meg, csak azt a terméket cseréltetjük ki a bolti fotó alapján, a talált eltérések felsorolásával, utána újra ellenőrizzük (termékenként legfeljebb 2-szer);
+   - a végén a szobát még egyszer ellenőrizzük; minden lépés és pontszám a naplóban marad.
+   - Termékleírások: minden termékhez rövid szerkezeti leírás (`tools/ai-leirasok.json`; élesben a bolti fotóból egyszer, automatikusan készül és a katalógusba kerül).
+   - Költség: ha minden elsőre jó, kb. 0,22 $ képenként (5 termékkel); legrosszabb esetben kb. 2 $.
 4. **Eredmény:**
    - az eredeti fotó és a látványterv egymás mellett, „AI-illusztráció” jelöléssel, a valódi terméklistával;
    - letöltés jelöléssel (ingatlanhirdetésben a virtuális berendezést jelölni kell);

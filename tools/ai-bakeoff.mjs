@@ -7,7 +7,7 @@
 //      → minden fotóhoz létrehoz egy azonos nevű .json-t (szoba, stílus, méret, berendezett-e) — ezt töltsd ki.
 //   3. A Replicate API-kulcs CSAK a saját terminálodban, környezeti változóként (nem fájlba, nem chatbe):
 //        PowerShell:  $env:REPLICATE_API_TOKEN = Read-Host "Replicate kulcs"
-//   4. Éles futás:  node tools/ai-bakeoff.mjs --run [--models nano,seedream,flux] [--max 30] [--photos 02,04]
+//   4. Éles futás:  node tools/ai-bakeoff.mjs --run [--models nano,seedream,flux] [--max 30] [--photos 02,04] [--fixes 2] [--no-check]
 //      → .ai-proba/eredmeny/<időpont>/index.html : eredeti fotó + modellenként a kép, pontozólappal.
 //
 // Biztonság és költség: a futás előtt kiírja a tervezett hívások számát és a becsült költséget; --max fölött nem indul.
@@ -23,6 +23,8 @@ const args = process.argv.slice(2);
 const RUN = args.includes('--run');
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 const MAX = +opt('--max', 30);
+const CHECK = !args.includes('--no-check');           // termékenkénti ellenőrzés + javítás (alapból BE)
+const FIXES = CHECK ? Math.max(0, +opt('--fixes', 2)) : 0;   // termékenként legfeljebb ennyi javítás
 const ONLY = opt('--photos', '').split(',').map(x => x.trim()).filter(Boolean);
 const WANT = opt('--models', 'nano,seedream,flux').split(',').map(s => s.trim());
 const TOKEN = process.env.REPLICATE_API_TOKEN || '';
@@ -176,7 +178,90 @@ async function predict(model, input) {
   while (['starting', 'processing'].includes(p.status) && Date.now() - t0 < 300000) { await sleep(3000); p = await api(`/predictions/${p.id}`); }
   if (p.status !== 'succeeded') throw new Error(`${p.status}: ${String(p.error || '').slice(0, 300)}`);
   const url = Array.isArray(p.output) ? p.output[0] : p.output;
-  return { url, seconds: Math.round((Date.now() - t0) / 1000), predictTime: p.metrics && p.metrics.predict_time };
+  return { url, output: p.output, seconds: Math.round((Date.now() - t0) / 1000), predictTime: p.metrics && p.metrics.predict_time };
+}
+
+// ---------- minőség-ellenőrzés: minden termék EGYENKÉNT, utána célzott javítás ----------
+// Egy képfelismerő modell (bíráló) a kész képet termékenként összeveti a bolti fotóval (alkatrészről alkatrészre),
+// és külön a szobát is az eredeti fotóval. Ami nem felel meg, azt egyenként javíttatjuk (csak azt a terméket cseréljük),
+// majd újra ellenőrizzük. Lassabb és kicsit drágább, de a hibás részletek így nem maradnak a képen.
+const JUDGE = { id: 'google/gemini-3-flash', price: 0.01 };   // a Replicate szerint: nem tanít a bemenettel („Zero training”)
+const PASS = 4;                                                // 5 = megkülönböztethetetlen, 4 = ugyanaz a termék apró eltérésekkel
+async function judge(prompt, images) {
+  const r = await predict(JUDGE, { prompt, images, thinking_level: 'high', temperature: 0, max_output_tokens: 4000 });
+  const txt = Array.isArray(r.output) ? r.output.join('') : String(r.output || '');
+  const m = txt.match(/\{[\s\S]*\}/);
+  try { return JSON.parse(m ? m[0] : txt); } catch { return { score: 0, parseError: true, raw: txt.slice(0, 500) }; }
+}
+const sizeTxt = it => `${it.w} × ${it.d}${it.h ? ' × ' + it.h : ''} cm`;
+function itemCheckPrompt(it) {
+  return [
+    'You are a strict quality inspector for furniture visualisations.',
+    `Image 1 is an AI-edited photo of a room. Image 2 is the official product photo of: ${it.kind} (${it.name})${it.desc ? ' — ' + it.desc : ''}.`,
+    `Expected in image 1: exactly ${it.qty} of this product, real size ${sizeTxt(it)} (width × depth${it.h ? ' × height' : ''}); a standard door is about 205 cm high.`,
+    'Find this product in image 1 and compare it with image 2 part by part: overall shape; legs, base and side panels; frame and stretchers; top, seat and back shape; edges and corners; drawers, doors, handles and knobs; colour; material, wood tone and grain, fabric texture; proportions and size relative to the room.',
+    'Also check that it stands on the floor (not on another piece of furniture) and is not cut off, melted or distorted.',
+    'Reply with JSON only: {"found": true|false, "count": n, "score": 1-5, "differences": ["short, concrete difference", ...]}.',
+    'Score 5 = indistinguishable from the product; 4 = clearly the same product, only tiny rendering differences; 3 or lower = a visibly different design, wrong part, wrong colour or material, or wrong count.'
+  ].join(' ');
+}
+function roomCheckPrompt(items) {
+  return [
+    'You are a strict quality inspector for furniture visualisations.',
+    'Image 1 is the original photo of a real room. Image 2 is the same photo after furniture was added.',
+    `The furniture that was meant to be added: ${items.map(it => `${it.qty > 1 ? it.qty + ' × ' : ''}${it.kind}`).join(', ')}.`,
+    'Ignore the added furniture and the parts of the room it naturally covers. List everything else that changed: walls (colour, texture, accent walls), doors, windows, radiators, floor, ceiling, kitchen units, appliances, light fittings, switches, existing decorations and plants, camera position, framing, zoom, perspective. Also list every object that is neither in the original photo nor in the list above.',
+    'Reply with JSON only: {"score": 1-5, "changes": ["short, concrete change", ...]}. Score 5 = nothing changed except the added furniture; 4 = only negligible changes; 3 or lower = a visible change to the room or an extra object.'
+  ].join(' ');
+}
+function fixPrompt(it, diffs) {
+  return [
+    `Image 1 is a photo of a furnished room. Image 2 is the official product photo of a ${it.kind} (${it.name})${it.desc ? ': ' + it.desc : ''}.`,
+    `Replace ${it.qty > 1 ? `all ${it.qty} of the ${it.kind}s` : `only the ${it.kind}`} in image 1 with an exact copy of the product in image 2, in the same position, at its real size of ${sizeTxt(it)}.`,
+    diffs && diffs.length ? `Fix these differences from the product: ${diffs.slice(0, 6).join('; ')}.` : '',
+    'Copy its construction exactly: legs or base, side panels, frame, stretchers, edges, colour, material, wood tone and grain.',
+    'Keep everything else in image 1 exactly unchanged: the same camera, framing, walls, floor, all other furniture, lighting and shadows. Photorealistic interior photograph.'
+  ].filter(Boolean).join(' ');
+}
+const itemOk = (it, v) => v && v.found !== false && (+v.score || 0) >= PASS && (v.count == null || +v.count === it.qty);
+// Egy fotó × modell teljes menete: generálás → szoba-ellenőrzés → termékenkénti ellenőrzés → célzott javítások.
+async function generateChecked(m, c, upUrl, size, saveAs, log) {
+  const images = [upUrl, ...c.items.map(i => i.image)];
+  let cur = null, step = 0, spent = 0;
+  const gen = async (prompt, imgs, label) => {
+    const r = await predict(m, inputFor(m, prompt, imgs, size)); spent += m.price;
+    const name = `${saveAs}__${String(++step).padStart(2, '0')}-${label}.jpg`;
+    await writeFile(join(OUT, name), Buffer.from(await (await fetch(r.url)).arrayBuffer()));
+    log.push({ step: label, image: name, seconds: r.seconds }); console.log(`    ${label}: kész (${r.seconds} mp)`);
+    return r.url;
+  };
+  const checkRoom = async () => { const v = await judge(roomCheckPrompt(c.items), [upUrl, cur]); spent += JUDGE.price;
+    log.push({ step: 'szoba-ellenőrzés', score: v.score, notes: v.changes || v.raw }); console.log(`    szoba: ${v.score}/5${(v.changes || []).length ? ' — ' + v.changes.join('; ') : ''}`); return v; };
+  const checkItem = async it => { const v = await judge(itemCheckPrompt(it), [cur, it.image]); spent += JUDGE.price;
+    log.push({ step: `ellenőrzés: ${it.name}`, score: v.score, count: v.count, found: v.found, notes: v.differences || v.raw });
+    console.log(`    ${it.name}: ${v.score}/5${v.count != null ? `, ${v.count} db` : ''}${(v.differences || []).length ? ' — ' + v.differences.join('; ') : ''}`); return v; };
+
+  cur = await gen(c.prompt, images, 'alap');
+  // 1) a szoba: ha megváltozott, egy teljes újragenerálás a talált hibák megnevezésével
+  let room = await checkRoom();
+  if ((+room.score || 0) < PASS && FIXES > 0) {
+    cur = await gen(c.prompt + ` The previous attempt wrongly changed the room: ${(room.changes || []).slice(0, 6).join('; ')}. Do not repeat these mistakes.`, images, 'ujra');
+    room = await checkRoom();
+  }
+  // 2) a termékek egyenként: ami nem felel meg, azt külön kicseréltetjük a bolti fotó alapján (termékenként legfeljebb FIXES-szer)
+  for (const it of c.items) {
+    let v = await checkItem(it);
+    for (let k = 0; k < FIXES && !itemOk(it, v); k++) {
+      cur = await gen(fixPrompt(it, v.differences), [cur, it.image], `javitas-${it.slot}`);
+      v = await checkItem(it);
+    }
+    it.final = v;
+  }
+  // 3) a javítások után a szoba még egyszer
+  const roomFinal = await checkRoom();
+  const final = `${saveAs}.jpg`;
+  await writeFile(join(OUT, final), Buffer.from(await (await fetch(cur)).arrayBuffer()));
+  return { output: final, spent, roomScore: roomFinal.score, itemScores: c.items.map(it => ({ name: it.name, score: it.final && it.final.score, ok: itemOk(it, it.final) })) };
 }
 
 // ---------- főprogram ----------
@@ -208,6 +293,13 @@ for (const fam of WANT) { if (!FAMILIES[fam]) continue; const m = await resolveM
 if (!models.length) { console.log('\nEgyetlen modell sem érhető el (hibás kulcs vagy hálózati hiba — lásd fent). Nem indul el, semmi nem került pénzbe.'); process.exit(1); }
 const calls = cases.length * models.length, est = cases.length * models.reduce((a, m) => a + m.price, 0);
 console.log(`\nTervezett hívások: ${calls} · becsült költség: ~${est.toFixed(2)} $ (tájékoztató)`);
+if (CHECK) {
+  try { await api(`/models/${JUDGE.id}`); console.log(`Ellenőrző modell: ${JUDGE.id} (minden termék egyenként; hibánál termékenként legfeljebb ${FIXES} javítás)`); }
+  catch (e) { console.log(`Az ellenőrző modell (${JUDGE.id}) nem érhető el: ${e.message}. Futtasd --no-check kapcsolóval, vagy szólj.`); process.exit(1); }
+  const best = cases.reduce((a, c) => a + models.reduce((b, m) => b + m.price + JUDGE.price * (2 + c.items.length), 0), 0);
+  const worst = cases.reduce((a, c) => a + models.reduce((b, m) => b + m.price * (1 + (FIXES ? 1 : 0) + c.items.length * FIXES) + JUDGE.price * (3 + c.items.length * (1 + FIXES)), 0), 0);
+  console.log(`Az ellenőrzéssel: ha minden elsőre jó, ~${best.toFixed(2)} $; legrosszabb esetben legfeljebb ~${worst.toFixed(2)} $`);
+}
 if (!RUN) { console.log('Ez csak előnézet. Indítás: node tools/ai-bakeoff.mjs --run'); process.exit(0); }
 if (calls > MAX) { console.log(`Több hívás (${calls}), mint a --max (${MAX}). Nem indul.`); process.exit(1); }
 
@@ -225,6 +317,15 @@ try {
       try {
         const size = imageSize(await readFile(join(DIR, c.file))), inp = inputFor(m, c.prompt, images, size);
         if (inp.aspect_ratio) process.stdout.write(`[arány ${inp.aspect_ratio}${size ? `, fotó ${size.w}×${size.h}` : ''}] `);
+        if (CHECK) {
+          console.log('');
+          const log = []; row.qa = log;
+          const g = await generateChecked(m, c, up.url, size, `${c.file.replace(/\.[^.]+$/, '')}__${m.fam}`, log);
+          Object.assign(row, g);
+          console.log(`  végeredmény: szoba ${g.roomScore}/5 · ${g.itemScores.map(x => `${x.ok ? 'OK' : 'HIBÁS'} ${x.name} ${x.score}/5`).join(' · ')} · ~${g.spent.toFixed(2)} $`);
+          results.push(row); await writeFile(join(OUT, 'results.json'), JSON.stringify({ at: stamp, models: models.map(m => m.id), results }, null, 1));
+          continue;
+        }
         const r = await predict(m, inp);
         const img = await fetch(r.url); const out = `${c.file.replace(/\.[^.]+$/, '')}__${m.fam}.jpg`;
         await writeFile(join(OUT, out), Buffer.from(await img.arrayBuffer()));
@@ -251,7 +352,7 @@ ${[...new Set(results.map(r => r.file))].map(file => { const rs = results.filter
   return `<h2>${esc(file)} — ${esc(c.cfg.room)}/${esc(c.cfg.style)}, ${c.cfg.len}×${c.cfg.wid} m, ${c.cfg.furnished ? 'berendezett' : 'üres'}</h2>
 <div class="refs">${c.items.map(i => `<img src="${esc(i.image)}" title="${esc(i.name)} (${i.w}×${i.d} cm)" referrerpolicy="no-referrer">`).join('')}</div>
 <div class="row"><figure><figcaption>Eredeti</figcaption><img src="${esc(file)}" onclick="open(this.src)"></figure>${rs.map(r => `<figure><figcaption>${esc(r.model)}${r.seconds ? ` · ${r.seconds} mp` : ''}</figcaption>${r.output ? `<img src="${esc(r.output)}" onclick="open(this.src)">` : `<p class="err">${esc(r.error)}</p>`}
-<table>${CRIT.map((k, i) => `<tr><td>${esc(k)}</td><td><select data-k="${esc(file + '|' + r.model + '|' + i)}"><option></option>${[1, 2, 3, 4, 5].map(n => `<option>${n}</option>`).join('')}</select></td></tr>`).join('')}</table></figure>`).join('')}</div>`; }).join('')}
+${r.qa ? `<details open><summary>Ellenőrzés: szoba ${esc(r.roomScore)}/5 · ${r.itemScores.map(x => `${x.ok ? '✓' : '✗'} ${esc(x.name)} ${esc(x.score)}/5`).join(' · ')}</summary><ol>${r.qa.map(q => `<li><b>${esc(q.step)}</b>${q.score != null ? ` — ${esc(q.score)}/5` : ''}${q.image ? ` <a href="${esc(q.image)}" target="_blank">kép</a>` : ''}${q.notes && q.notes.length ? `<br><small>${esc([].concat(q.notes).join('; '))}</small>` : ''}</li>`).join('')}</ol></details>` : ''}<table>${CRIT.map((k, i) => `<tr><td>${esc(k)}</td><td><select data-k="${esc(file + '|' + r.model + '|' + i)}"><option></option>${[1, 2, 3, 4, 5].map(n => `<option>${n}</option>`).join('')}</select></td></tr>`).join('')}</table></figure>`).join('')}</div>`; }).join('')}
 <script>document.querySelectorAll('select[data-k]').forEach(s=>{const k='ai-proba:'+s.dataset.k;try{s.value=localStorage.getItem(k)||''}catch(e){} s.onchange=()=>{try{localStorage.setItem(k,s.value)}catch(e){}}});</script></html>`;
 // „Pontszámok másolása” gomb: a kitöltött pontszámok szövegként a vágólapra (a chatbe illeszthető)
 const EXPORT = '<p><button id="exp" style="padding:8px 14px;font-weight:700;border-radius:8px;border:1px solid #7d5e32;background:#fff;cursor:pointer">📋 Pontszámok másolása</button> <span id="expMsg"></span></p><textarea id="expOut" style="width:100%;height:160px;display:none"></textarea>'
