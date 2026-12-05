@@ -19,6 +19,10 @@ Milliméterpontosság nem cél (az alaprajz a pontos terv), de a méretarányok 
 2. **Szerveroldali szolgáltatás** (a kulcs nem lehet a weboldalban):
    - meghívókód, napi limit és havi plafon ellenőrzése;
    - a szobafotó és **minden kiválasztott bútor bolti fotója referenciaként**, plusz utasítás a valódi méretekkel → több referenciaképes képszerkesztő modell.
+2b. **Elhelyezés és szobavédelem** (Bence döntése, 2026-12-05: az 1–2. javaslat):
+   - **jelölés:** a felhasználó a fotón minden bútornak keretet rajzol (a padlótól a bútor tetejéig). Ebből elhelyezési vázlat készül (színes, számozott keretek), ezt a modell 2. képként kapja; az ellenőrzés a helyet is nézi;
+   - **szobavédelem:** ha minden bútor jelölve van, a kész képen csak a keretekben változhat valami: a modell képéből csak a keretben megváltozott képpontok (bútor, árnyék) kerülnek át, minden más az eredeti fotóé. Javításnál csak az adott termék kerete változhat. Ezzel a fal, díszfal, konyha, lámpák garantáltan változatlanok;
+   - próbakör: `node tools/ai-jelolo.mjs` (helyi oldal), képfeldolgozás külső csomag nélkül: `tools/ai-kep.mjs`.
 3. **Automatikus minőség-ellenőrzés, minden termék egyenként** (Bence kérése, 2026-12-05: inkább tartson tovább, de a termékek részletei ne térjenek el):
    - **szoba:** egy képfelismerő modell (Gemini 3 Flash, a Replicate-en „zero training”) összeveti az eredeti fotóval: fal (szín, díszfal), ajtó, ablak, konyha, lámpák, dísztárgyak, képkivágás, plusz tárgy. Hibánál egy teljes újragenerálás a talált hibák megnevezésével;
    - **termékenként külön hívás:** a kész kép + az adott termék bolti fotója, alkatrészről alkatrészre (lábak, oldallapok, keret, élek, szín, anyag, erezet, darabszám, méret, padlón áll-e). Pontszám 1–5; legalább 4 kell;

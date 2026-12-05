@@ -7,6 +7,9 @@
 //      → minden fotóhoz létrehoz egy azonos nevű .json-t (szoba, stílus, méret, berendezett-e) — ezt töltsd ki.
 //   3. A Replicate API-kulcs CSAK a saját terminálodban, környezeti változóként (nem fájlba, nem chatbe):
 //        PowerShell:  $env:REPLICATE_API_TOKEN = Read-Host "Replicate kulcs"
+//   3b. (ajánlott) Elhelyezés megjelölése:  node tools/ai-jelolo.mjs  → a böngészőben minden bútornak keretet rajzolsz a fotón.
+//      Ha MINDEN bútor meg van jelölve, BE kapcsol a szobavédelem: a kész képen csak a keretekben változhat valami,
+//      minden más képpont az eredeti fotóé (tools/ai-kep.mjs). A modell az elhelyezési vázlatot is megkapja.
 //   4. Éles futás:  node tools/ai-bakeoff.mjs --run [--models nano,seedream,flux] [--max 30] [--photos 02,04] [--fixes 2] [--no-check]
 //      → .ai-proba/eredmeny/<időpont>/index.html : eredeti fotó + modellenként a kép, pontozólappal.
 //
@@ -17,7 +20,6 @@ import { existsSync } from 'node:fs';
 import { join, extname, basename } from 'node:path';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const DR = require('../catalog.js'), R = require('../recommendations.js');
 
 const args = process.argv.slice(2);
 const RUN = args.includes('--run');
@@ -39,59 +41,8 @@ const FAMILIES = {
   seedream: { label: 'ByteDance Seedream', candidates: [['bytedance/seedream-5', 0.09], ['bytedance/seedream-4.5', 0.05], ['bytedance/seedream-4', 0.04]] },
   flux: { label: 'Black Forest Labs FLUX', candidates: [['black-forest-labs/flux-2-pro', 0.08], ['black-forest-labs/flux-2-flex', 0.08], ['black-forest-labs/flux-2-dev', 0.04]] }
 };
-const MAX_PRODUCTS = 6;   // 1 szobafotó + legfeljebb 6 bútor referenciaképe
-
-// ---------- terv: ugyanazzal az ajánlóval, mint a tervező ----------
-const RAW = JSON.parse(await readFile('data/catalog.json', 'utf8'));
-const PRICES = JSON.parse(await readFile('prices.json', 'utf8'));
-const CAT = DR.fromJSON(RAW, JSON.parse(await readFile('data/legacy-v1.json', 'utf8')));
-const STORES = [...new Set(CAT.allItems().map(i => i.store))];
-const STYLES = { modern: 'modern', skandinav: 'Scandinavian', minimalista: 'minimalist', japandi: 'Japandi', luxus: 'luxury', ipari: 'industrial' };
-const ROOMS_EN = { nappali: 'living room', haloszoba: 'bedroom', etkezo: 'dining room', konyha: 'kitchen', dolgozo: 'home office', gyerek: "children's room" };
-const DESC = JSON.parse(await readFile('tools/ai-leirasok.json', 'utf8'));
-// a nagyobb referenciakép részletgazdagabb (JYSK: medium 600 px → large 1024 px)
-const bigImage = u => String(u).replace('/getimage/wd3.medium/', '/getimage/wd3.large/');
-const check = vid => PRICES.items[vid] || null;
-function planFor(cfg) {
-  const items = [];
-  for (const slot of CAT.slotsFor(cfg.room, cfg.style)) {
-    // "only": ha a fotón már megvan a berendezés egy része (pl. kész konyha), csak a felsorolt tételek kerülnek a képre
-    if (Array.isArray(cfg.only) && !cfg.only.includes(slot.id)) continue;
-    const r = R.recommend(slot, { stores: new Set(STORES), category: RAW.categories[slot.category],
-      verified: o => { const c = check(o.vid); return !!(c && c.checkedAt && c.status !== 'gone'); }, fits: () => true });
-    if (r.idx < 0) continue;
-    const o = slot.options[r.idx], v = o.variant, D = v.dimensions;
-    if (!v.image || !v.image.url || v.image.status !== 'verified') continue;           // csak ellenőrzött termékfotóval
-    const plan = RAW.categories[slot.category] && RAW.categories[slot.category].plan;
-    if (!plan && slot.category !== 'lamp') continue;                                   // díszek (párna, váza) most kimaradnak
-    const cl = RAW.categories[slot.category].label || {};
-    const qty = Math.max(1, RAW.categories[slot.category].planQty || 1);      // a tervező alapértéke (pl. 4 étkezőszék, 2 éjjeliszekrény)
-    items.push({ slot: slot.id, name: v.name.hu, qty, kind: (cl.en || slot.category).toLowerCase(), store: o.store, image: bigImage(v.image.url), desc: DESC[o.vid] || '',
-      w: D.width && D.width.value, d: D.depth && D.depth.value, h: D.height && D.height.status === 'verified' ? D.height.value : null,
-      area: (D.width && D.width.value || 0) * (D.depth && D.depth.value || 0) });
-  }
-  return items.sort((a, b) => b.area - a.area).slice(0, MAX_PRODUCTS);
-}
-function promptFor(cfg, items) {
-  const room = ROOMS_EN[cfg.room] || 'room', style = STYLES[cfg.style] || cfg.style;
-  const list = items.map((it, i) => `image ${i + 2}: ${it.qty > 1 ? it.qty + ' × identical ' : ''}${it.kind} (${it.name}${it.desc ? ': ' + it.desc : ''}) — ${it.w} × ${it.d}${it.h ? ' × ' + it.h : ''} cm (width × depth${it.h ? ' × height' : ''})`).join('; ');
-  return [
-    `Edit image 1, a photo of a real ${room}.`,
-    'Keep the room exactly as it is: same walls, windows, doors, radiators, floor, ceiling, light direction, camera position, perspective and image framing.',
-    cfg.furnished ? 'First remove all existing furniture, rugs, decor and clutter from the room, then furnish it.'
-      : Array.isArray(cfg.only) ? 'Everything already in the photo stays exactly as it is; only add the pieces listed below.' : 'Furnish the empty room.',
-    `Use ONLY the furniture shown in the reference images, in a ${style} style, and reproduce each piece faithfully: the same shape, proportions, colour, material, fabric, legs and details as in its reference image.`,
-    'Copy the construction of each piece exactly as in its reference image: the type and shape of the legs or base, side panels, frame, stretchers and edges, and the wood tone and grain. Do not simplify or replace them with generic parts.',
-    `Reference furniture with real sizes: ${list}.`,
-    `The room is ${cfg.len} m × ${cfg.wid} m with a ${cfg.hei} m ceiling (a standard door is about 205 cm high). Keep every piece at its real-world size relative to the room.`,
-    `Arrange the pieces as a practical, realistic ${room}; keep doors and walkways clear.`,
-    'Every piece stands on the floor in its own place: never put one piece of furniture on top of another (a TV unit stands on the floor against a wall, never on a sofa).',
-    'The result must look like the same photograph taken from the same spot with the same lens: do not move the camera, do not redraw or restyle the room, the walls, the kitchen or the floor; only add the listed furniture.',
-    'Keep every wall exactly as it is in the photo, including its colour, texture and any dark or patterned accent wall; never repaint a wall. Keep the existing decorations, plants, light fittings and switches. Keep the same framing: what is at the edges of the photo stays at the edges, do not zoom out or extend the picture.',
-    'Do not add any other furniture, plants, artwork, people, text or watermark. Photorealistic interior photograph.',
-    cfg.note ? String(cfg.note).slice(0, 400) : ''
-  ].filter(Boolean).join(' ');
-}
+import { planFor, promptFor, markOf, whereTxt } from './ai-terv.mjs';
+import { decodePng, encodePng, isPng, protectRoom } from './ai-kep.mjs';
 
 // ---------- Replicate ----------
 const H = () => ({ Authorization: `Bearer ${TOKEN}` });
@@ -135,12 +86,13 @@ function aspectFor(P, size) {
   if (opts.length) return opts[0].v;
   return enumHas(p, 'match_input_image') ? 'match_input_image' : null;
 }
-function inputFor(model, prompt, images, size) {
+function inputFor(model, prompt, images, size, png = false) {
   const P = model.props, input = { prompt, [model.imgField]: model.maxImages ? images.slice(0, model.maxImages) : images };
   const ar = aspectFor(P, size); if (ar) input.aspect_ratio = ar;
   if (enumHas(P.resolution, '2K')) input.resolution = '2K';
   if (enumHas(P.size, '2K')) input.size = '2K';
-  if (enumHas(P.output_format, 'jpg')) input.output_format = 'jpg';
+  if (png && enumHas(P.output_format, 'png')) input.output_format = 'png';          // szobavédelemhez veszteségmentes kép kell
+  else if (enumHas(P.output_format, 'jpg')) input.output_format = 'jpg';
   if (P.safety_tolerance && typeof P.safety_tolerance.maximum === 'number') input.safety_tolerance = Math.min(2, P.safety_tolerance.maximum);
   return input;
 }
@@ -168,7 +120,10 @@ async function uploadFile(path) {
   let buf = await readFile(path); const ext = extname(path).slice(1).toLowerCase();
   if (ext === 'jpg' || ext === 'jpeg') { const s = stripJpegMeta(buf); buf = s.buf;
     if (s.removed) console.log(`  ${basename(path)}: metaadat (EXIF/GPS) eltávolítva feltöltés előtt${s.rotated ? ' — FIGYELEM: a kép elforgatva tárolt, az eredmény elfordulhat; mentsd el egyenesen' : ''}`); }
-  const fd = new FormData(); fd.append('content', new Blob([buf], { type: ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg' }), basename(path).replace(/[^a-z0-9._-]/gi, '_'));
+  return uploadBuffer(buf, basename(path), ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg');
+}
+async function uploadBuffer(buf, name, type) {
+  const fd = new FormData(); fd.append('content', new Blob([buf], { type }), String(name).replace(/[^a-z0-9._-]/gi, '_'));
   const f = await api('/files', { method: 'POST', body: fd });
   return { id: f.id, url: f.urls && f.urls.get };
 }
@@ -214,83 +169,101 @@ async function judge(prompt, images) {
   const err = new Error('Az ellenőrző modell nem válaszolt: ' + last); err.judge = true; throw err;
 }
 const sizeTxt = it => `${it.w} × ${it.d}${it.h ? ' × ' + it.h : ''} cm`;
-function itemCheckPrompt(it) {
+function itemCheckPrompt(it, mark) {
   return [
     'You are a strict quality inspector for furniture visualisations.',
     `Image 1 is an AI-edited photo of a room. Image 2 is the official product photo of: ${it.kind} (${it.name})${it.desc ? ' — ' + it.desc : ''}.`,
     `Expected in image 1: exactly ${it.qty} of this product, real size ${sizeTxt(it)} (width × depth${it.h ? ' × height' : ''}); a standard door is about 205 cm high.`,
+    mark ? `It should stand in the area ${whereTxt(mark)}; report it as a difference if it is clearly elsewhere.` : '',
     'Find this product in image 1 and compare it with image 2 part by part: overall shape; legs, base and side panels; frame and stretchers; top, seat and back shape; edges and corners; drawers, doors, handles and knobs; colour; material, wood tone and grain, fabric texture; proportions and size relative to the room.',
     'Also check that it stands on the floor (not on another piece of furniture) and is not cut off, melted or distorted.',
     'Reply with JSON only: {"found": true|false, "count": n, "score": 1-5, "differences": ["short, concrete difference", ...]}.',
-    'Score 5 = indistinguishable from the product; 4 = clearly the same product, only tiny rendering differences; 3 or lower = a visibly different design, wrong part, wrong colour or material, or wrong count.'
-  ].join(' ');
+    'Score 5 = indistinguishable from the product; 4 = clearly the same product, only tiny rendering differences; 3 or lower = a visibly different design, wrong part, wrong colour or material, wrong count or wrong place.'
+  ].filter(Boolean).join(' ');
 }
 function roomCheckPrompt(items) {
   return [
     'You are a strict quality inspector for furniture visualisations.',
     'Image 1 is the original photo of a real room. Image 2 is the same photo after furniture was added.',
     `The furniture that was meant to be added: ${items.map(it => `${it.qty > 1 ? it.qty + ' × ' : ''}${it.kind}`).join(', ')}.`,
-    'Ignore the added furniture and the parts of the room it naturally covers. List everything else that changed: walls (colour, texture, accent walls), doors, windows, radiators, floor, ceiling, kitchen units, appliances, light fittings, switches, existing decorations and plants, camera position, framing, zoom, perspective. Also list every object that is neither in the original photo nor in the list above.',
-    'Reply with JSON only: {"score": 1-5, "changes": ["short, concrete change", ...]}. Score 5 = nothing changed except the added furniture; 4 = only negligible changes; 3 or lower = a visible change to the room or an extra object.'
+    'Ignore the added furniture and the parts of the room it naturally covers. List everything else that changed: walls (colour, texture, accent walls), doors, windows, radiators, floor, ceiling, kitchen units, appliances, light fittings, switches, existing decorations and plants, camera position, framing, zoom, perspective. Also list every object that is neither in the original photo nor in the list above, and any drawn boxes, lines, numbers, labels or text, and any visible seams or blurry patches.',
+    'Reply with JSON only: {"score": 1-5, "changes": ["short, concrete change", ...]}. Score 5 = nothing changed except the added furniture; 4 = only negligible changes; 3 or lower = a visible change to the room, an extra object, drawn marks or a visible seam.'
   ].join(' ');
 }
-function fixPrompt(it, diffs) {
+function fixPrompt(it, diffs, mark) {
   return [
     `Image 1 is a photo of a furnished room. Image 2 is the official product photo of a ${it.kind} (${it.name})${it.desc ? ': ' + it.desc : ''}.`,
-    `Replace ${it.qty > 1 ? `all ${it.qty} of the ${it.kind}s` : `only the ${it.kind}`} in image 1 with an exact copy of the product in image 2, in the same position, at its real size of ${sizeTxt(it)}.`,
+    mark ? `Image 3 is a placement guide: the ${it.kind} belongs inside box ${it.no} (${it.color}), that is ${whereTxt(mark)}. Never draw boxes, lines, numbers or labels in the result.` : '',
+    `Replace ${it.qty > 1 ? `all ${it.qty} of the ${it.kind}s` : `only the ${it.kind}`} in image 1 with an exact copy of the product in image 2, ${mark ? 'standing on the floor inside its box' : 'in the same position'}, at its real size of ${sizeTxt(it)}.`,
     diffs && diffs.length ? `Fix these differences from the product: ${diffs.slice(0, 6).join('; ')}.` : '',
     'Copy its construction exactly: legs or base, side panels, frame, stretchers, edges, colour, material, wood tone and grain.',
     'Keep everything else in image 1 exactly unchanged: the same camera, framing, walls, floor, all other furniture, lighting and shadows. Photorealistic interior photograph.'
   ].filter(Boolean).join(' ');
 }
 const itemOk = (it, v) => v && v.found !== false && (+v.score || 0) >= PASS && (v.count == null || +v.count === it.qty);
-// Egy fotó × modell teljes menete: generálás → szoba-ellenőrzés → termékenkénti ellenőrzés → célzott javítások.
-async function generateChecked(m, c, upUrl, size, saveAs, log) {
-  const images = [upUrl, ...c.items.map(i => i.image)];
-  let cur = null, step = 0, spent = 0;
-  const gen = async (prompt, imgs, label) => {
-    const r = await predict(m, inputFor(m, prompt, imgs, size)); spent += m.price;
-    const name = `${saveAs}__${String(++step).padStart(2, '0')}-${label}.jpg`;
-    await writeFile(join(OUT, name), Buffer.from(await (await fetch(r.url)).arrayBuffer()));
-    log.push({ step: label, image: name, seconds: r.seconds }); console.log(`    ${label}: kész (${r.seconds} mp)`);
-    return r.url;
+
+// Egy fotó × modell teljes menete: generálás → (szobavédelem) → szoba-ellenőrzés → termékenkénti ellenőrzés → célzott javítások.
+// c.protect: minden bútor meg van jelölve a fotón → a kész képen CSAK a keretekben változhat valami (ai-kep.mjs: protectRoom).
+async function generateChecked(m, c, upUrl, guideUrl, size, saveAs, log) {
+  const images = [upUrl, ...(guideUrl ? [guideUrl] : []), ...c.items.map(i => i.image)];
+  let cur = null, curImg = null, step = 0, spent = 0, ext = 'jpg';
+  // gen: a modell képe; zones: hol változhat (null = sehol nincs védelem); base: mire illesztünk vissza
+  const gen = async (prompt, imgs, label, zones, base) => {
+    const r = await predict(m, inputFor(m, prompt, imgs, size, !!zones)); spent += m.price;
+    const buf = Buffer.from(await (await fetch(r.url)).arrayBuffer());
+    const raw = `${saveAs}__${String(++step).padStart(2, '0')}-${label}.${isPng(buf) ? 'png' : 'jpg'}`;
+    await writeFile(join(OUT, raw), buf);
+    const entry = { step: label, image: raw, seconds: r.seconds }; log.push(entry);
+    if (zones && base && isPng(buf)) {
+      const p = protectRoom(base, decodePng(buf), zones);
+      if (!p.aspectOk) { entry.notes = ['a modell képének aránya eltér a fotóétól — szobavédelem kihagyva']; console.log(`    ${label}: kész (${r.seconds} mp) — FIGYELEM: eltérő képarány, szobavédelem kihagyva`); ext = 'png'; cur = r.url; curImg = null; return; }
+      const outBuf = encodePng(p.img), name = `${saveAs}__${String(step).padStart(2, '0')}-${label}-vedett.png`;
+      await writeFile(join(OUT, name), outBuf);
+      const upd = await uploadBuffer(outBuf, name, 'image/png'); uploaded.push(upd.id);
+      entry.protected = name; entry.notes = [`szobavédelem: a kereteken kívül a modell a kép ${(p.outsideChanged * 100).toFixed(0)}%-át változtatta volna meg — ezt visszaállítottuk az eredetire`];
+      console.log(`    ${label}: kész (${r.seconds} mp) · szobavédelem: kereteken kívüli változás ${(p.outsideChanged * 100).toFixed(0)}% → visszaállítva`);
+      cur = upd.url; curImg = p.img; ext = 'png'; return;
+    }
+    if (zones) console.log(`    ${label}: FIGYELEM — a modell nem PNG-t adott, szobavédelem kihagyva`);
+    console.log(`    ${label}: kész (${r.seconds} mp)`);
+    cur = r.url; curImg = null; ext = isPng(buf) ? 'png' : 'jpg';
   };
   const checkRoom = async () => { const v = await judge(roomCheckPrompt(c.items), [upUrl, cur]); spent += JUDGE.price;
     log.push({ step: 'szoba-ellenőrzés', score: v.score, notes: v.changes || v.raw }); console.log(`    szoba: ${v.score}/5${(v.changes || []).length ? ' — ' + v.changes.join('; ') : ''}`); return v; };
-  const checkItem = async it => { const v = await judge(itemCheckPrompt(it), [cur, it.image]); spent += JUDGE.price;
+  const checkItem = async it => { const v = await judge(itemCheckPrompt(it, c.protect ? markOf(c.cfg, it) : null), [cur, it.image]); spent += JUDGE.price;
     log.push({ step: `ellenőrzés: ${it.name}`, score: v.score, count: v.count, found: v.found, notes: v.differences || v.raw });
     console.log(`    ${it.name}: ${v.score}/5${v.count != null ? `, ${v.count} db` : ''}${(v.differences || []).length ? ' — ' + v.differences.join('; ') : ''}`); return v; };
+  const allZones = c.protect ? c.items.map(it => markOf(c.cfg, it)) : null;
+  const save = async () => { const final = `${saveAs}.${ext}`; await writeFile(join(OUT, final), curImg ? encodePng(curImg) : Buffer.from(await (await fetch(cur)).arrayBuffer())); return final; };
 
   c.items.forEach(it => { delete it.final; });
-  cur = await gen(c.prompt, images, 'alap');
+  await gen(c.prompt, images, 'alap', allZones, c.origImg);
   try {
   // 1) a szoba: ha megváltozott, egy teljes újragenerálás a talált hibák megnevezésével
   let room = await checkRoom();
   if ((+room.score || 0) < PASS && FIXES > 0) {
-    cur = await gen(c.prompt + ` The previous attempt wrongly changed the room: ${(room.changes || []).slice(0, 6).join('; ')}. Do not repeat these mistakes.`, images, 'ujra');
+    await gen(c.prompt + ` The previous attempt wrongly changed the room: ${(room.changes || []).slice(0, 6).join('; ')}. Do not repeat these mistakes.`, images, 'ujra', allZones, c.origImg);
     room = await checkRoom();
   }
-  // 2) a termékek egyenként: ami nem felel meg, azt külön kicseréltetjük a bolti fotó alapján (termékenként legfeljebb FIXES-szer)
+  // 2) a termékek egyenként: ami nem felel meg, azt külön kicseréltetjük a bolti fotó alapján (termékenként legfeljebb FIXES-szer).
+  //    Szobavédelemnél a javítás CSAK az adott termék keretében változtathat (a többi bútor és a szoba marad).
   for (const it of c.items) {
     let v = await checkItem(it);
     for (let k = 0; k < FIXES && !itemOk(it, v); k++) {
-      cur = await gen(fixPrompt(it, v.differences), [cur, it.image], `javitas-${it.slot}`);
+      const mk = c.protect ? markOf(c.cfg, it) : null;
+      await gen(fixPrompt(it, v.differences, mk), [cur, it.image, ...(mk && guideUrl ? [guideUrl] : [])], `javitas-${it.slot}`, mk && curImg ? [mk] : null, curImg);
       v = await checkItem(it);
     }
     it.final = v;
   }
   // 3) a javítások után a szoba még egyszer
   const roomFinal = await checkRoom();
-  const final = `${saveAs}.jpg`;
-  await writeFile(join(OUT, final), Buffer.from(await (await fetch(cur)).arrayBuffer()));
-  return { output: final, spent, roomScore: roomFinal.score, itemScores: c.items.map(it => ({ name: it.name, score: it.final && it.final.score, ok: itemOk(it, it.final) })) };
+  return { output: await save(), spent, protected: !!c.protect, roomScore: roomFinal.score, itemScores: c.items.map(it => ({ name: it.name, score: it.final && it.final.score, ok: itemOk(it, it.final) })) };
   } catch (e) {
     // ha az ellenőrzés nem érhető el, a már elkészült kép akkor is megmarad (ellenőrizetlenként jelölve)
     if (!e.judge) throw e;
     log.push({ step: 'ellenőrzés megszakadt', notes: [e.message] }); console.log('    ' + e.message + ' — a kép ellenőrzés nélkül megmarad.');
-    const final = `${saveAs}.jpg`;
-    await writeFile(join(OUT, final), Buffer.from(await (await fetch(cur)).arrayBuffer()));
-    return { output: final, spent, unchecked: true, roomScore: '?', itemScores: c.items.map(it => ({ name: it.name, score: it.final ? it.final.score : '?', ok: !!it.final && itemOk(it, it.final) })) };
+    return { output: await save(), spent, protected: !!c.protect, unchecked: true, roomScore: '?', itemScores: c.items.map(it => ({ name: it.name, score: it.final ? it.final.score : '?', ok: !!it.final && itemOk(it, it.final) })) };
   }
 }
 
@@ -310,10 +283,14 @@ for (const f of photos) {
   const size = (await stat(join(DIR, f))).size;
   if (size > 8e6) { console.log(`Kihagyva (túl nagy, ${(size / 1e6).toFixed(1)} MB): ${f}`); continue; }
   const items = planFor(cfg);
-  cases.push({ file: f, cfg, items, prompt: promptFor(cfg, items) });
+  // jelölés (tools/ai-jelolo.mjs): a keretek a .json-ban, a vázlat és a helyesen forgatott, metaadat nélküli fotó a jeloles/ mappában
+  const jb = join(DIR, 'jeloles', f.replace(/\.[^.]+$/, '')), guidePath = jb + '.guide.jpg', origPath = jb + '.orig.png';
+  const marked = items.filter(it => markOf(cfg, it)).length, hasGuide = marked > 0 && existsSync(guidePath) && existsSync(origPath);
+  const protect = hasGuide && marked === items.length;   // szobavédelem csak ha MINDEN bútornak van helye (különben a jelöletlent kitörölné)
+  cases.push({ file: f, cfg, items, marked, protect, guidePath: hasGuide ? guidePath : null, origPath: hasGuide ? origPath : null, prompt: promptFor(cfg, items, hasGuide) });
 }
 console.log(`\nFotók: ${cases.length}`);
-for (const c of cases) console.log(`- ${c.file}: ${c.cfg.room}/${c.cfg.style}, ${c.cfg.len}×${c.cfg.wid} m, ${c.cfg.furnished ? 'BERENDEZETT' : 'üres'} → ${c.items.map(i => i.name).join(' · ')}`);
+for (const c of cases) console.log(`- ${c.file}: ${c.cfg.room}/${c.cfg.style}, ${c.cfg.len}×${c.cfg.wid} m, ${c.cfg.furnished ? 'BERENDEZETT' : 'üres'} → ${c.items.map(i => i.name).join(' · ')}\n    jelölés: ${c.guidePath ? `${c.marked}/${c.items.length} bútor megjelölve` : 'nincs (az AI választ helyet)'} · szobavédelem: ${c.protect ? 'BE' : 'KI' + (c.guidePath ? ' — ehhez minden bútort jelölj meg' : '')}`);
 
 if (args.includes('--prompts')) for (const c of cases) console.log(`\n[${c.file}]\n${c.prompt}`);
 if (!TOKEN) { console.log('\nSzáraz futás: nincs REPLICATE_API_TOKEN. (Éles futáshoz lásd a fájl elején.)' + (args.includes('--prompts') ? '' : '\nMinta-utasítás (mind: --prompts):\n' + (cases[0] ? cases[0].prompt : ''))); process.exit(0); }
@@ -338,19 +315,22 @@ await mkdir(OUT, { recursive: true });
 const results = [], uploaded = [];
 try {
   for (const c of cases) {
-    const up = await uploadFile(join(DIR, c.file)); uploaded.push(up.id);
+    const up = await uploadFile(c.origPath || join(DIR, c.file)); uploaded.push(up.id);
+    let guideUrl = null;
+    if (c.guidePath) { const g = await uploadFile(c.guidePath); uploaded.push(g.id); guideUrl = g.url; }
+    if (c.protect) c.origImg = decodePng(await readFile(c.origPath));
     await writeFile(join(OUT, c.file), await readFile(join(DIR, c.file)));
-    const images = [up.url, ...c.items.map(i => i.image)];
+    const images = [up.url, ...(guideUrl ? [guideUrl] : []), ...c.items.map(i => i.image)];
     for (const m of models) {
       process.stdout.write(`${c.file} × ${m.id} … `);
       const row = { file: c.file, model: m.id, family: m.fam, prompt: c.prompt, items: c.items };
       try {
-        const size = imageSize(await readFile(join(DIR, c.file))), inp = inputFor(m, c.prompt, images, size);
+        const size = imageSize(await readFile(c.origPath || join(DIR, c.file))), inp = inputFor(m, c.prompt, images, size);
         if (inp.aspect_ratio) process.stdout.write(`[arány ${inp.aspect_ratio}${size ? `, fotó ${size.w}×${size.h}` : ''}] `);
         if (CHECK) {
           console.log('');
           const log = []; row.qa = log;
-          const g = await generateChecked(m, c, up.url, size, `${c.file.replace(/\.[^.]+$/, '')}__${m.fam}`, log);
+          const g = await generateChecked(m, c, up.url, guideUrl, size, `${c.file.replace(/\.[^.]+$/, '')}__${m.fam}`, log);
           Object.assign(row, g);
           console.log(`  végeredmény: szoba ${g.roomScore}/5 · ${g.itemScores.map(x => `${x.ok ? 'OK' : x.score === '?' ? 'NINCS ELLENŐRIZVE' : 'HIBÁS'} ${x.name} ${x.score}/5`).join(' · ')} · ~${g.spent.toFixed(2)} $`);
           results.push(row); await writeFile(join(OUT, 'results.json'), JSON.stringify({ at: stamp, models: models.map(m => m.id), results }, null, 1));
