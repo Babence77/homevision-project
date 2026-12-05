@@ -46,6 +46,9 @@ const CAT = DR.fromJSON(RAW, JSON.parse(await readFile('data/legacy-v1.json', 'u
 const STORES = [...new Set(CAT.allItems().map(i => i.store))];
 const STYLES = { modern: 'modern', skandinav: 'Scandinavian', minimalista: 'minimalist', japandi: 'Japandi', luxus: 'luxury', ipari: 'industrial' };
 const ROOMS_EN = { nappali: 'living room', haloszoba: 'bedroom', etkezo: 'dining room', konyha: 'kitchen', dolgozo: 'home office', gyerek: "children's room" };
+const DESC = JSON.parse(await readFile('tools/ai-leirasok.json', 'utf8'));
+// a nagyobb referenciakép részletgazdagabb (JYSK: medium 600 px → large 1024 px)
+const bigImage = u => String(u).replace('/getimage/wd3.medium/', '/getimage/wd3.large/');
 const check = vid => PRICES.items[vid] || null;
 function planFor(cfg) {
   const items = [];
@@ -61,7 +64,7 @@ function planFor(cfg) {
     if (!plan && slot.category !== 'lamp') continue;                                   // díszek (párna, váza) most kimaradnak
     const cl = RAW.categories[slot.category].label || {};
     const qty = Math.max(1, RAW.categories[slot.category].planQty || 1);      // a tervező alapértéke (pl. 4 étkezőszék, 2 éjjeliszekrény)
-    items.push({ slot: slot.id, name: v.name.hu, qty, kind: (cl.en || slot.category).toLowerCase(), store: o.store, image: v.image.url,
+    items.push({ slot: slot.id, name: v.name.hu, qty, kind: (cl.en || slot.category).toLowerCase(), store: o.store, image: bigImage(v.image.url), desc: DESC[o.vid] || '',
       w: D.width && D.width.value, d: D.depth && D.depth.value, h: D.height && D.height.status === 'verified' ? D.height.value : null,
       area: (D.width && D.width.value || 0) * (D.depth && D.depth.value || 0) });
   }
@@ -69,13 +72,14 @@ function planFor(cfg) {
 }
 function promptFor(cfg, items) {
   const room = ROOMS_EN[cfg.room] || 'room', style = STYLES[cfg.style] || cfg.style;
-  const list = items.map((it, i) => `image ${i + 2}: ${it.qty > 1 ? it.qty + ' × identical ' : ''}${it.kind} (${it.name}) — ${it.w} × ${it.d}${it.h ? ' × ' + it.h : ''} cm (width × depth${it.h ? ' × height' : ''})`).join('; ');
+  const list = items.map((it, i) => `image ${i + 2}: ${it.qty > 1 ? it.qty + ' × identical ' : ''}${it.kind} (${it.name}${it.desc ? ': ' + it.desc : ''}) — ${it.w} × ${it.d}${it.h ? ' × ' + it.h : ''} cm (width × depth${it.h ? ' × height' : ''})`).join('; ');
   return [
     `Edit image 1, a photo of a real ${room}.`,
     'Keep the room exactly as it is: same walls, windows, doors, radiators, floor, ceiling, light direction, camera position, perspective and image framing.',
     cfg.furnished ? 'First remove all existing furniture, rugs, decor and clutter from the room, then furnish it.'
       : Array.isArray(cfg.only) ? 'Everything already in the photo stays exactly as it is; only add the pieces listed below.' : 'Furnish the empty room.',
     `Use ONLY the furniture shown in the reference images, in a ${style} style, and reproduce each piece faithfully: the same shape, proportions, colour, material, fabric, legs and details as in its reference image.`,
+    'Copy the construction of each piece exactly as in its reference image: the type and shape of the legs or base, side panels, frame, stretchers and edges, and the wood tone and grain. Do not simplify or replace them with generic parts.',
     `Reference furniture with real sizes: ${list}.`,
     `The room is ${cfg.len} m × ${cfg.wid} m with a ${cfg.hei} m ceiling (a standard door is about 205 cm high). Keep every piece at its real-world size relative to the room.`,
     `Arrange the pieces as a practical, realistic ${room}; keep doors and walkways clear.`,
