@@ -78,6 +78,8 @@ function promptFor(cfg, items) {
     `Reference furniture with real sizes: ${list}.`,
     `The room is ${cfg.len} m × ${cfg.wid} m with a ${cfg.hei} m ceiling (a standard door is about 205 cm high). Keep every piece at its real-world size relative to the room.`,
     `Arrange the pieces as a practical, realistic ${room}; keep doors and walkways clear.`,
+    'Every piece stands on the floor in its own place: never put one piece of furniture on top of another (a TV unit stands on the floor against a wall, never on a sofa).',
+    'The result must look like the same photograph taken from the same spot with the same lens: do not move the camera, do not redraw or restyle the room, the walls, the kitchen or the floor; only add the listed furniture.',
     'Do not add any other furniture, plants, artwork, people, text or watermark. Photorealistic interior photograph.',
     cfg.note ? String(cfg.note).slice(0, 400) : ''
   ].filter(Boolean).join(' ');
@@ -104,9 +106,25 @@ async function resolveModel(fam) {
   return null;
 }
 const enumHas = (p, v) => p && Array.isArray(p.enum) && p.enum.includes(v);
-function inputFor(model, prompt, images) {
+// A fotó képaránya (JPEG SOF vagy PNG IHDR alapján) — a modell ugyanilyen arányú képet adjon, ne vágja négyzetesre
+function imageSize(buf) {
+  if (buf[0] === 0x89 && buf.toString('latin1', 1, 4) === 'PNG') return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
+  let i = 2;
+  while (i + 9 < buf.length && buf[i] === 0xFF) { const m = buf[i + 1], len = buf.readUInt16BE(i + 2);
+    if (m >= 0xC0 && m <= 0xC3) return { h: buf.readUInt16BE(i + 5), w: buf.readUInt16BE(i + 7) }; i += 2 + len; }
+  return null;
+}
+// a modell által elfogadott „W:H” értékek közül a fotóhoz legközelebbi; ha nincs ilyen lista, a „match_input_image”
+function aspectFor(P, size) {
+  const p = P.aspect_ratio; if (!p || !Array.isArray(p.enum) || !size) return null;
+  const want = size.w / size.h;
+  const opts = p.enum.filter(v => /^\d+:\d+$/.test(v)).map(v => { const [a, b] = v.split(':').map(Number); return { v, d: Math.abs(Math.log((a / b) / want)) }; }).sort((x, y) => x.d - y.d);
+  if (opts.length) return opts[0].v;
+  return enumHas(p, 'match_input_image') ? 'match_input_image' : null;
+}
+function inputFor(model, prompt, images, size) {
   const P = model.props, input = { prompt, [model.imgField]: model.maxImages ? images.slice(0, model.maxImages) : images };
-  if (enumHas(P.aspect_ratio, 'match_input_image')) input.aspect_ratio = 'match_input_image';
+  const ar = aspectFor(P, size); if (ar) input.aspect_ratio = ar;
   if (enumHas(P.resolution, '2K')) input.resolution = '2K';
   if (enumHas(P.size, '2K')) input.size = '2K';
   if (enumHas(P.output_format, 'jpg')) input.output_format = 'jpg';
@@ -194,7 +212,9 @@ try {
       process.stdout.write(`${c.file} × ${m.id} … `);
       const row = { file: c.file, model: m.id, family: m.fam, prompt: c.prompt, items: c.items };
       try {
-        const r = await predict(m, inputFor(m, c.prompt, images));
+        const size = imageSize(await readFile(join(DIR, c.file))), inp = inputFor(m, c.prompt, images, size);
+        if (inp.aspect_ratio) process.stdout.write(`[arány ${inp.aspect_ratio}${size ? `, fotó ${size.w}×${size.h}` : ''}] `);
+        const r = await predict(m, inp);
         const img = await fetch(r.url); const out = `${c.file.replace(/\.[^.]+$/, '')}__${m.fam}.jpg`;
         await writeFile(join(OUT, out), Buffer.from(await img.arrayBuffer()));
         Object.assign(row, { output: out, seconds: r.seconds, predictTime: r.predictTime }); console.log(`kész (${r.seconds} mp)`);

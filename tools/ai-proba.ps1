@@ -1,5 +1,5 @@
 ﻿# DREAMR — AI-látvány próbakör egy lépésben (Windows PowerShell).
-# Futtatás a projekt mappájából:  powershell -ExecutionPolicy Bypass -File tools\ai-proba.ps1
+# Futtatás a projekt mappájából:  powershell -ExecutionPolicy Bypass -File tools\ai-proba.ps1 [--models nano,seedream]
 # A kulcsot rejtve kéri be, csak ennek a futásnak a memóriájában él, a végén törlődik. Fájlba és naplóba nem kerül.
 $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path -Parent $PSScriptRoot)
@@ -39,7 +39,7 @@ try {
 
   Write-Host ''
   Write-Host '1/2 Előnézet (még nem kerül pénzbe):' -ForegroundColor Yellow
-  node tools/ai-bakeoff.mjs
+  node tools/ai-bakeoff.mjs @args
   if ($LASTEXITCODE -ne 0) { Write-Host 'Az előnézet hibával állt le — másold be a fenti üzenetet a chatbe.' -ForegroundColor Red; exit 1 }
 
   Write-Host ''
@@ -48,7 +48,7 @@ try {
 
   Write-Host ''
   Write-Host '2/2 Generálás (képenként fél-egy perc is lehet)...' -ForegroundColor Yellow
-  node tools/ai-bakeoff.mjs --run
+  node tools/ai-bakeoff.mjs --run @args
   if ($LASTEXITCODE -ne 0) { Write-Host 'A generálás hibával állt le — másold be a fenti üzenetet a chatbe.' -ForegroundColor Red; exit 1 }
   $latest = Get-ChildItem '.ai-proba\eredmeny' -Directory -ErrorAction SilentlyContinue | Where-Object { Test-Path (Join-Path $_.FullName 'index.html') } | Sort-Object Name | Select-Object -Last 1
   if ($latest) {
