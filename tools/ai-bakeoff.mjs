@@ -187,11 +187,31 @@ async function predict(model, input) {
 // majd újra ellenőrizzük. Lassabb és kicsit drágább, de a hibás részletek így nem maradnak a képen.
 const JUDGE = { id: 'google/gemini-3-flash', price: 0.01 };   // a Replicate szerint: nem tanít a bemenettel („Zero training”)
 const PASS = 4;                                                // 5 = megkülönböztethetetlen, 4 = ugyanaz a termék apró eltérésekkel
+// A bíráló hívása újrapróbálással: ha a szolgáltató hibát ad (pl. HTTP 500) vagy a válasz nem értelmezhető,
+// egyre egyszerűbb beállításokkal újra (a beállítások egy részét nem minden modellváltozat fogadja el).
+// A 3. próbától a képeket nem linkként, hanem a kérésbe ágyazva (data URI) küldjük — ha a modell a linkeket nem tudta letölteni.
+const JUDGE_TRIES = [{ thinking_level: 'high', max_output_tokens: 8000 }, { thinking_level: 'low', max_output_tokens: 8000 }, { inline: true }, { inline: true }];
+const JUDGE_WAIT = +(process.env.AI_JUDGE_WAIT_MS || 4000);
+async function inlineImage(url) {
+  const r = await fetch(url, url.startsWith(API) ? { headers: H() } : {});
+  if (!r.ok) throw new Error(`kép letöltése (${r.status}): ${url.slice(0, 80)}`);
+  const type = (r.headers.get('content-type') || 'image/jpeg').split(';')[0];
+  return `data:${type};base64,${Buffer.from(await r.arrayBuffer()).toString('base64')}`;
+}
+let judgeFrom = 0;   // ha a beágyazott képek váltak be, a következő ellenőrzések rögtön azzal kezdenek
 async function judge(prompt, images) {
-  const r = await predict(JUDGE, { prompt, images, thinking_level: 'high', temperature: 0, max_output_tokens: 4000 });
-  const txt = Array.isArray(r.output) ? r.output.join('') : String(r.output || '');
-  const m = txt.match(/\{[\s\S]*\}/);
-  try { return JSON.parse(m ? m[0] : txt); } catch { return { score: 0, parseError: true, raw: txt.slice(0, 500) }; }
+  let last = '';
+  for (let i = judgeFrom; i < JUDGE_TRIES.length; i++) {
+    try {
+      const { inline, ...opts } = JUDGE_TRIES[i];
+      const imgs = inline ? await Promise.all(images.map(inlineImage)) : images;
+      const r = await predict(JUDGE, { prompt, images: imgs, ...opts });
+      const txt = Array.isArray(r.output) ? r.output.join('') : String(r.output || '');
+      const m = txt.match(/\{[\s\S]*\}/);
+      const v = JSON.parse(m ? m[0] : txt); if (JUDGE_TRIES[i].inline) judgeFrom = 2; return v;
+    } catch (e) { last = e.message; console.log(`    (ellenőrzés, ${i + 1}. próba sikertelen: ${String(last).slice(0, 120)})`); await sleep(JUDGE_WAIT * (i + 1)); }
+  }
+  const err = new Error('Az ellenőrző modell nem válaszolt: ' + last); err.judge = true; throw err;
 }
 const sizeTxt = it => `${it.w} × ${it.d}${it.h ? ' × ' + it.h : ''} cm`;
 function itemCheckPrompt(it) {
@@ -241,7 +261,9 @@ async function generateChecked(m, c, upUrl, size, saveAs, log) {
     log.push({ step: `ellenőrzés: ${it.name}`, score: v.score, count: v.count, found: v.found, notes: v.differences || v.raw });
     console.log(`    ${it.name}: ${v.score}/5${v.count != null ? `, ${v.count} db` : ''}${(v.differences || []).length ? ' — ' + v.differences.join('; ') : ''}`); return v; };
 
+  c.items.forEach(it => { delete it.final; });
   cur = await gen(c.prompt, images, 'alap');
+  try {
   // 1) a szoba: ha megváltozott, egy teljes újragenerálás a talált hibák megnevezésével
   let room = await checkRoom();
   if ((+room.score || 0) < PASS && FIXES > 0) {
@@ -262,6 +284,14 @@ async function generateChecked(m, c, upUrl, size, saveAs, log) {
   const final = `${saveAs}.jpg`;
   await writeFile(join(OUT, final), Buffer.from(await (await fetch(cur)).arrayBuffer()));
   return { output: final, spent, roomScore: roomFinal.score, itemScores: c.items.map(it => ({ name: it.name, score: it.final && it.final.score, ok: itemOk(it, it.final) })) };
+  } catch (e) {
+    // ha az ellenőrzés nem érhető el, a már elkészült kép akkor is megmarad (ellenőrizetlenként jelölve)
+    if (!e.judge) throw e;
+    log.push({ step: 'ellenőrzés megszakadt', notes: [e.message] }); console.log('    ' + e.message + ' — a kép ellenőrzés nélkül megmarad.');
+    const final = `${saveAs}.jpg`;
+    await writeFile(join(OUT, final), Buffer.from(await (await fetch(cur)).arrayBuffer()));
+    return { output: final, spent, unchecked: true, roomScore: '?', itemScores: c.items.map(it => ({ name: it.name, score: it.final ? it.final.score : '?', ok: !!it.final && itemOk(it, it.final) })) };
+  }
 }
 
 // ---------- főprogram ----------
@@ -322,7 +352,7 @@ try {
           const log = []; row.qa = log;
           const g = await generateChecked(m, c, up.url, size, `${c.file.replace(/\.[^.]+$/, '')}__${m.fam}`, log);
           Object.assign(row, g);
-          console.log(`  végeredmény: szoba ${g.roomScore}/5 · ${g.itemScores.map(x => `${x.ok ? 'OK' : 'HIBÁS'} ${x.name} ${x.score}/5`).join(' · ')} · ~${g.spent.toFixed(2)} $`);
+          console.log(`  végeredmény: szoba ${g.roomScore}/5 · ${g.itemScores.map(x => `${x.ok ? 'OK' : x.score === '?' ? 'NINCS ELLENŐRIZVE' : 'HIBÁS'} ${x.name} ${x.score}/5`).join(' · ')} · ~${g.spent.toFixed(2)} $`);
           results.push(row); await writeFile(join(OUT, 'results.json'), JSON.stringify({ at: stamp, models: models.map(m => m.id), results }, null, 1));
           continue;
         }
@@ -352,7 +382,7 @@ ${[...new Set(results.map(r => r.file))].map(file => { const rs = results.filter
   return `<h2>${esc(file)} — ${esc(c.cfg.room)}/${esc(c.cfg.style)}, ${c.cfg.len}×${c.cfg.wid} m, ${c.cfg.furnished ? 'berendezett' : 'üres'}</h2>
 <div class="refs">${c.items.map(i => `<img src="${esc(i.image)}" title="${esc(i.name)} (${i.w}×${i.d} cm)" referrerpolicy="no-referrer">`).join('')}</div>
 <div class="row"><figure><figcaption>Eredeti</figcaption><img src="${esc(file)}" onclick="open(this.src)"></figure>${rs.map(r => `<figure><figcaption>${esc(r.model)}${r.seconds ? ` · ${r.seconds} mp` : ''}</figcaption>${r.output ? `<img src="${esc(r.output)}" onclick="open(this.src)">` : `<p class="err">${esc(r.error)}</p>`}
-${r.qa ? `<details open><summary>Ellenőrzés: szoba ${esc(r.roomScore)}/5 · ${r.itemScores.map(x => `${x.ok ? '✓' : '✗'} ${esc(x.name)} ${esc(x.score)}/5`).join(' · ')}</summary><ol>${r.qa.map(q => `<li><b>${esc(q.step)}</b>${q.score != null ? ` — ${esc(q.score)}/5` : ''}${q.image ? ` <a href="${esc(q.image)}" target="_blank">kép</a>` : ''}${q.notes && q.notes.length ? `<br><small>${esc([].concat(q.notes).join('; '))}</small>` : ''}</li>`).join('')}</ol></details>` : ''}<table>${CRIT.map((k, i) => `<tr><td>${esc(k)}</td><td><select data-k="${esc(file + '|' + r.model + '|' + i)}"><option></option>${[1, 2, 3, 4, 5].map(n => `<option>${n}</option>`).join('')}</select></td></tr>`).join('')}</table></figure>`).join('')}</div>`; }).join('')}
+${r.qa ? `<details open><summary>Ellenőrzés: szoba ${esc(r.roomScore)}/5 · ${(r.itemScores || []).map(x => `${x.ok ? '✓' : '✗'} ${esc(x.name)} ${esc(x.score)}/5`).join(' · ')}</summary><ol>${r.qa.map(q => `<li><b>${esc(q.step)}</b>${q.score != null ? ` — ${esc(q.score)}/5` : ''}${q.image ? ` <a href="${esc(q.image)}" target="_blank">kép</a>` : ''}${q.notes && q.notes.length ? `<br><small>${esc([].concat(q.notes).join('; '))}</small>` : ''}</li>`).join('')}</ol></details>` : ''}<table>${CRIT.map((k, i) => `<tr><td>${esc(k)}</td><td><select data-k="${esc(file + '|' + r.model + '|' + i)}"><option></option>${[1, 2, 3, 4, 5].map(n => `<option>${n}</option>`).join('')}</select></td></tr>`).join('')}</table></figure>`).join('')}</div>`; }).join('')}
 <script>document.querySelectorAll('select[data-k]').forEach(s=>{const k='ai-proba:'+s.dataset.k;try{s.value=localStorage.getItem(k)||''}catch(e){} s.onchange=()=>{try{localStorage.setItem(k,s.value)}catch(e){}}});</script></html>`;
 // „Pontszámok másolása” gomb: a kitöltött pontszámok szövegként a vágólapra (a chatbe illeszthető)
 const EXPORT = '<p><button id="exp" style="padding:8px 14px;font-weight:700;border-radius:8px;border:1px solid #7d5e32;background:#fff;cursor:pointer">📋 Pontszámok másolása</button> <span id="expMsg"></span></p><textarea id="expOut" style="width:100%;height:160px;display:none"></textarea>'
