@@ -97,7 +97,12 @@ async function resolveModel(fam) {
   for (const [id, price] of FAMILIES[fam].candidates) {
     try {
       const m = await api(`/models/${id}`);
-      const props = m.latest_version && m.latest_version.openapi_schema && m.latest_version.openapi_schema.components.schemas.Input.properties || {};
+      const schemas = (m.latest_version && m.latest_version.openapi_schema && m.latest_version.openapi_schema.components.schemas) || {};
+      // A Cog-sémákban a felsorolások (pl. aspect_ratio értékei) gyakran hivatkozásként jönnek: {"allOf":[{"$ref":"#/components/schemas/aspect_ratio"}]}.
+      // Feloldjuk őket, különben a képarány-beállítás csendben kimarad (a Nano Banana így négyzetes képet adott).
+      const deref = p => { const r = p && ((p.allOf && p.allOf[0] && p.allOf[0].$ref) || p.$ref); if (!r) return p;
+        const tgt = schemas[String(r).split('/').pop()]; return tgt ? { ...tgt, ...p, enum: p.enum || tgt.enum } : p; };
+      const props = Object.fromEntries(Object.entries((schemas.Input && schemas.Input.properties) || {}).map(([k, p]) => [k, deref(p)]));
       const imgField = Object.entries(props).find(([k, p]) => p.type === 'array' && /image/i.test(k));
       if (!imgField) { console.log(`  ${id}: nincs több referenciaképes bemenete — kihagyva`); continue; }
       return { fam, id, price, props, imgField: imgField[0], maxImages: imgField[1].maxItems || null };
