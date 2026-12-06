@@ -325,6 +325,10 @@ for (const f of photos) {
 console.log(`\nFotók: ${cases.length}`);
 for (const c of cases) console.log(`- ${c.file}: ${c.cfg.room}/${c.cfg.style}, ${c.cfg.len}×${c.cfg.wid} m, ${c.cfg.furnished ? 'BERENDEZETT' : 'üres'} → ${c.items.map(i => i.name).join(' · ')}\n    jelölés: ${c.guidePath ? `${c.marked}/${c.items.length} bútor megjelölve` : 'nincs (az AI választ helyet)'} · szobavédelem: ${c.protect ? 'BE' : 'KI' + (c.guidePath ? ' — ehhez minden bútort jelölj meg' : '')}`);
 
+{ const jd = join(DIR, 'jeloles'), done = existsSync(jd) ? (await readdir(jd)).filter(f => f.endsWith('.guide.jpg')).map(f => f.replace('.guide.jpg', '')) : [];
+  const off = done.filter(b => !cases.some(c => c.file.startsWith(b + '.')));
+  if (cases.some(c => !c.guidePath) && off.length) console.log(`
+FIGYELEM: a jelölőoldalon ezeket a fotókat jelölted meg: ${off.join(', ')} — most viszont nem ezek futnak. Ha azokat akarod: --photos ${off.map(b => b.slice(0, 2)).join(',')}`); }
 if (args.includes('--prompts')) for (const c of cases) console.log(`\n[${c.file}]\n${c.prompt}`);
 if (!TOKEN) { console.log('\nSzáraz futás: nincs REPLICATE_API_TOKEN. (Éles futáshoz lásd a fájl elején.)' + (args.includes('--prompts') ? '' : '\nMinta-utasítás (mind: --prompts):\n' + (cases[0] ? cases[0].prompt : ''))); process.exit(0); }
 console.log('\nModellek feloldása…');

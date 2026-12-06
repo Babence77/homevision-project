@@ -66,6 +66,6 @@ export function promptFor(cfg, items, guide = false) {
     'The result must look like the same photograph taken from the same spot with the same lens: do not move the camera, do not redraw or restyle the room, the walls, the kitchen or the floor; only add the listed furniture.',
     'Keep every wall exactly as it is in the photo, including its colour, texture and any dark or patterned accent wall; never repaint a wall. Keep the existing decorations, plants, light fittings and switches. Keep the same framing: what is at the edges of the photo stays at the edges, do not zoom out or extend the picture.',
     'Do not add any other furniture, plants, artwork, people, text or watermark. Photorealistic interior photograph.',
-    cfg.note ? String(cfg.note).slice(0, 400) : ''
+    cfg.note ? (guide ? 'Note (where it describes placement, the boxes in image 2 take priority): ' : '') + String(cfg.note).slice(0, 400) : ''
   ].filter(Boolean).join(' ');
 }
