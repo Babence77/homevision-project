@@ -103,6 +103,13 @@ export function protectRoom(base, gen, zones, opts = {}) {
     const y0 = Math.max(0, Math.floor((z[1] - pad) * gh)), y1 = Math.min(gh, Math.ceil((z[3] + down) * gh));
     for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) zoneMask[y * gw + x] = 1;
   }
+  // opts.exclude: más bútorok keretei — oda nem nyúlhat. Az átfedésben alapból a saját, pontos kerete az erősebb;
+  // opts.excludeWins: a kizárt keret az erősebb (szőnyeg: a rajta álló bútorokhoz semmiképp nem nyúlhat)
+  const cells = z => [Math.max(0, Math.floor(z[0] * gw)), Math.max(0, Math.floor(z[1] * gh)), Math.min(gw, Math.ceil(z[2] * gw)), Math.min(gh, Math.ceil(z[3] * gh))];
+  for (const z of opts.exclude || []) { const [x0, y0, x1, y1] = cells(z);
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+      const u = (x + 0.5) / gw, v = (y + 0.5) / gh;
+      if (opts.excludeWins || !zones.some(o => u >= o[0] && u <= o[2] && v >= o[1] && v <= o[3])) zoneMask[y * gw + x] = 0; } }
   const T_LO = opts.lo ?? 10, T_HI = opts.hi ?? 28;
   let outside = 0, outsideCh = 0;
   const m = new Float32Array(gw * gh);

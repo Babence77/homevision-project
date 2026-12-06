@@ -30,9 +30,10 @@ Milliméterpontosság nem cél (az alaprajz a pontos terv), de a méretarányok 
    - a végén a szobát még egyszer ellenőrizzük; minden lépés és pontszám a naplóban marad.
    - **a javítás csak a termék helyén változtathat** (2026-12-06: jelölés nélkül a javítások az egész képet újrarajzolták, és lépésenként egyre vörösebb, telítettebb lett): a hely a jelölésből, vagy ha nincs, a bíráló által megadott keretből jön; minden lépés veszteségmentes PNG;
    - egy javítás vagy újragenerálás csak akkor marad, ha jobb pontot kap; különben az előző kép marad;
+   - **költségplafon** (Bence kérése, 2026-12-06: minél kevesebb generálás): előbb minden termék ellenőrzése (olcsó), aztán a javítás a leggyengébbel kezdve, termékenként 1, fotónként összesen legfeljebb 3 plusz generálás (`--fixes`, `--max-gen`). Egy javítás a többi bútor kereteihez nem nyúlhat, így azokat nem kell újra ellenőrizni. Szobavédelemnél nincs szoba miatti újragenerálás (a kereteken kívül úgysem változhat), csak ha a modell rárajzolta a kereteket. A szőnyeget nem javíttatjuk (a rajta álló bútorok körül illesztési hiba maradna), csak jelezzük;
    - bíráló: Gemini 3 Pro (a Gemini 3 Flash nálunk tartósan HTTP 500, a GPT-5 mini bemeneti hibát adott).
    - Termékleírások: minden termékhez rövid szerkezeti leírás (`tools/ai-leirasok.json`; élesben a bolti fotóból egyszer, automatikusan készül és a katalógusba kerül).
-   - Költség: ha minden elsőre jó, kb. 0,22 $ képenként (5 termékkel); legrosszabb esetben kb. 2 $.
+   - Költség (Gemini 3 Pro bírálóval, 6 termékkel): ha minden elsőre jó, kb. 0,40 $ képenként; a plafonnal legrosszabb esetben kb. 1 $.
 4. **Eredmény:**
    - az eredeti fotó és a látványterv egymás mellett, „AI-illusztráció” jelöléssel, a valódi terméklistával;
    - letöltés jelöléssel (ingatlanhirdetésben a virtuális berendezést jelölni kell);

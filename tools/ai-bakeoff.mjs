@@ -26,7 +26,8 @@ const RUN = args.includes('--run');
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 const MAX = +opt('--max', 30);
 const CHECK = !args.includes('--no-check');           // termékenkénti ellenőrzés + javítás (alapból BE)
-const FIXES = CHECK ? Math.max(0, +opt('--fixes', 2)) : 0;   // termékenként legfeljebb ennyi javítás
+const FIXES = CHECK ? Math.max(0, +opt('--fixes', 1)) : 0;
+const MAX_GEN = CHECK ? Math.max(0, +opt('--max-gen', 3)) : 0;   // költségplafon: az alapkép után fotónként legfeljebb ennyi generálás (újra + javítások)   // termékenként legfeljebb ennyi javítás
 const ONLY = opt('--photos', '').split(',').map(x => x.trim()).filter(Boolean);
 const WANT = opt('--models', 'nano,seedream,flux').split(',').map(s => s.trim());
 const TOKEN = process.env.REPLICATE_API_TOKEN || '';
@@ -228,15 +229,19 @@ async function generateChecked(m, c, upUrl, guideUrl, size, saveAs, log) {
   const images = [upUrl, ...(guideUrl ? [guideUrl] : []), ...c.items.map(i => i.image)];
   let cur = null, curImg = null, step = 0, spent = 0, ext = 'jpg';
   // gen: a modell képe; zones: hol változhat (null = sehol nincs védelem); base: mire illesztünk vissza
-  const gen = async (prompt, imgs, label, zones, base) => {
+  const png = buf => { try { return isPng(buf) ? decodePng(buf) : null; } catch (e) { console.log(`    (a PNG nem olvasható: ${e.message} — védelem nélkül megy tovább)`); return null; } };
+  let extra = 0;   // az alapkép utáni generálások száma (MAX_GEN)
+  const gen = async (prompt, imgs, label, zones, base, exclude, excludeWins = false) => {
+    if (label !== 'alap') extra++;
     const r = await predict(m, inputFor(m, prompt, imgs, size, true)); spent += m.price;
     const buf = Buffer.from(await (await fetch(r.url)).arrayBuffer());
     const raw = `${saveAs}__${String(++step).padStart(2, '0')}-${label}.${isPng(buf) ? 'png' : 'jpg'}`;
     await writeFile(join(OUT, raw), buf);
     const entry = { step: label, image: raw, seconds: r.seconds }; log.push(entry);
-    if (zones && base && isPng(buf)) {
-      const p = protectRoom(base, decodePng(buf), zones);
-      if (!p.aspectOk) { entry.notes = ['a modell képének aránya eltér a fotóétól — szobavédelem kihagyva']; console.log(`    ${label}: kész (${r.seconds} mp) — FIGYELEM: eltérő képarány, szobavédelem kihagyva`); ext = 'png'; cur = r.url; curImg = null; return; }
+    const genImg = png(buf);
+    if (zones && base && genImg) {
+      const p = protectRoom(base, genImg, zones, { exclude, excludeWins });
+      if (!p.aspectOk) { entry.notes = ['a modell képének aránya eltér a fotóétól — szobavédelem kihagyva']; console.log(`    ${label}: kész (${r.seconds} mp) — FIGYELEM: eltérő képarány, szobavédelem kihagyva`); ext = 'png'; cur = r.url; curImg = genImg; return; }
       const outBuf = encodePng(p.img), name = `${saveAs}__${String(step).padStart(2, '0')}-${label}-vedett.png`;
       await writeFile(join(OUT, name), outBuf);
       const upd = await uploadBuffer(outBuf, name, 'image/png'); uploaded.push(upd.id);
@@ -246,7 +251,7 @@ async function generateChecked(m, c, upUrl, guideUrl, size, saveAs, log) {
     }
     if (zones) console.log(`    ${label}: FIGYELEM — a modell nem PNG-t adott, szobavédelem kihagyva`);
     console.log(`    ${label}: kész (${r.seconds} mp)`);
-    cur = r.url; curImg = isPng(buf) ? decodePng(buf) : null; ext = isPng(buf) ? 'png' : 'jpg';
+    cur = r.url; curImg = genImg; ext = isPng(buf) ? 'png' : 'jpg';
   };
   const checkRoom = async () => { const v = await judge(roomCheckPrompt(c.items), [upUrl, cur]); spent += JUDGE.price;
     log.push({ step: 'szoba-ellenőrzés', score: v.score, notes: v.changes || v.raw }); console.log(`    szoba: ${v.score}/5${(v.changes || []).length ? ' — ' + v.changes.join('; ') : ''}`); return v; };
@@ -259,9 +264,11 @@ async function generateChecked(m, c, upUrl, guideUrl, size, saveAs, log) {
   c.items.forEach(it => { delete it.final; });
   await gen(c.prompt, images, 'alap', allZones, c.origImg);
   try {
-  // 1) a szoba: ha megváltozott, egy teljes újragenerálás a talált hibák megnevezésével
+  // 1) a szoba. Szobavédelemnél a kereteken kívül úgysem változhat semmi, ezért ott csak akkor generálunk újra,
+  //    ha a modell rárajzolta a kereteket/feliratokat; védelem nélkül a talált szobahibák megnevezésével.
   let room = await checkRoom();
-  if ((+room.score || 0) < PASS && FIXES > 0) {
+  const drawn = (room.changes || []).some(t => /\b(box|boxes|frame lines?|outline|label|number|text|lines?)\b/i.test(String(t)));
+  if ((+room.score || 0) < PASS && extra < MAX_GEN && (!c.protect || drawn)) {
     const prev = { cur, curImg, ext, room };
     await gen(c.prompt + ` The previous attempt wrongly changed the room: ${(room.changes || []).slice(0, 6).join('; ')}. Do not repeat these mistakes.`, images, 'ujra', allZones, c.origImg);
     room = await checkRoom();
@@ -270,24 +277,32 @@ async function generateChecked(m, c, upUrl, guideUrl, size, saveAs, log) {
       log.push({ step: 'újragenerálás elvetve', notes: ['nem lett jobb az első változatnál — az első marad'] }); console.log('    az újragenerálás nem lett jobb — az első változat marad');
     }
   }
-  // 2) a termékek egyenként: ami nem felel meg, azt külön kicseréltetjük a bolti fotó alapján (termékenként legfeljebb FIXES-szer).
-  //    Szobavédelemnél a javítás CSAK az adott termék keretében változtathat (a többi bútor és a szoba marad).
-  for (const it of c.items) {
-    let v = await checkItem(it);
-    for (let k = 0; k < FIXES && !itemOk(it, v); k++) {
-      const mk = c.protect ? markOf(c.cfg, it) : null;
-      // a javítás során a modell az EGÉSZ képet újrarajzolja (2026-12-06: lépésenként egyre vörösebb, telítettebb lett);
-      // ezért csak a termék kerete változhat: a jelölés, vagy ha nincs, a bíráló által megadott hely (kicsit tágabban)
-      const zone = mk || boxOf(v.box);
+  // 2) minden termék ellenőrzése (olcsó), utána a javítások a LEGGYENGÉBBEL kezdve, amíg a plafon (MAX_GEN) engedi.
+  //    A javítás csak a termék keretén belül változtathat (jelölés, különben a bíráló kerete), és a többi bútor kereteihez
+  //    nem nyúlhat — így a már rendben lévő bútorok nem romlanak el, és nem kell őket újra ellenőrizni.
+  for (const it of c.items) it.final = await checkItem(it);
+  const zoneOf = it => (c.protect ? markOf(c.cfg, it) : null) || boxOf(it.final && it.final.box);
+  const isRug = it => /rug|carpet/i.test(it.kind);
+  // a szőnyeget nem javíttatjuk: a rajta álló bútorok kereteihez nem nyúlhat, így körülöttük a régi szőnyeg csíkja maradna
+  //   (próbán kimérve) — a hibáját csak jelezzük; a méretét a jelölés úgyis megadja
+  for (const it of c.items) if (isRug(it) && !itemOk(it, it.final)) { log.push({ step: `nem javítjuk: ${it.name}`, notes: ['szőnyeg: a javítás a rajta álló bútorok körül illesztési hibát hagyna — csak jelezzük'] }); console.log(`    ${it.name}: csak jelzem, nem javítom (szőnyeg)`); }
+  const todo = c.items.filter(it => !isRug(it) && !itemOk(it, it.final)).sort((a, b) => (+a.final.score || 0) - (+b.final.score || 0));
+  for (const it of todo) {
+    for (let k = 0; k < FIXES && !itemOk(it, it.final); k++) {
+      if (extra >= MAX_GEN) { log.push({ step: `javítás kihagyva: ${it.name}`, notes: [`elérte a generálási plafont (${MAX_GEN})`] }); console.log(`    ${it.name}: nem javítom — elérte a plafont (${MAX_GEN} plusz generálás)`); break; }
+      const mk = c.protect ? markOf(c.cfg, it) : null, v = it.final;
+      const zone = zoneOf(it);
+      // más bútorok keretei: a szőnyegnél mind (ami rajta áll), a többinél a szőnyegen kívüliek
+      const exclude = c.items.filter(o => o !== it && (isRug(it) || !isRug(o))).map(zoneOf).filter(Boolean);
       const prev = { cur, curImg, ext, v };
-      await gen(fixPrompt(it, v.differences, mk, v.found === false || +v.count === 0), [cur, it.image, ...(mk && guideUrl ? [guideUrl] : [])], `javitas-${it.slot}`, zone && curImg ? [zone] : null, curImg);
-      v = await checkItem(it);
-      if (!itemOk(it, v) && (+v.score || 0) <= (+prev.v.score || 0)) {      // nem lett jobb → az előző kép marad
-        ({ cur, curImg, ext, v } = prev);
+      await gen(fixPrompt(it, v.differences, mk, v.found === false || +v.count === 0), [cur, it.image, ...(mk && guideUrl ? [guideUrl] : [])], `javitas-${it.slot}`, zone && curImg ? [zone] : null, curImg, exclude, isRug(it));
+      if (!zone || !curImg) console.log('    (FIGYELEM: ennél a javításnál nincs hely-keret — az egész kép változhatott)');
+      it.final = await checkItem(it);
+      if (!itemOk(it, it.final) && (+it.final.score || 0) <= (+v.score || 0)) {      // nem lett jobb → az előző kép marad
+        ({ cur, curImg, ext } = prev); it.final = v;
         log.push({ step: `javítás elvetve: ${it.name}`, notes: ['nem lett jobb — az előző kép marad'] }); console.log('    a javítás nem lett jobb — az előző kép marad');
       }
     }
-    it.final = v;
   }
   // 3) a javítások után a szoba még egyszer
   const roomFinal = await checkRoom();
@@ -338,10 +353,10 @@ if (!models.length) { console.log('\nEgyetlen modell sem érhető el (hibás kul
 const calls = cases.length * models.length, est = cases.length * models.reduce((a, m) => a + m.price, 0);
 console.log(`\nTervezett hívások: ${calls} · becsült költség: ~${est.toFixed(2)} $ (tájékoztató)`);
 if (CHECK) {
-  try { await api(`/models/${JUDGE.id}`); console.log(`Ellenőrző modell: ${JUDGE.id} (minden termék egyenként; hibánál termékenként legfeljebb ${FIXES} javítás)`); }
+  try { await api(`/models/${JUDGE.id}`); console.log(`Ellenőrző modell: ${JUDGE.id} (minden termék egyenként; javítás a leggyengébbel kezdve, termékenként legfeljebb ${FIXES}, fotónként összesen legfeljebb ${MAX_GEN} plusz generálás)`); }
   catch (e) { console.log(`Az ellenőrző modell (${JUDGE.id}) nem érhető el: ${e.message}. Futtasd --no-check kapcsolóval, vagy szólj.`); process.exit(1); }
   const best = cases.reduce((a, c) => a + models.reduce((b, m) => b + m.price + JUDGE.price * (2 + c.items.length), 0), 0);
-  const worst = cases.reduce((a, c) => a + models.reduce((b, m) => b + m.price * (1 + (FIXES ? 1 : 0) + c.items.length * FIXES) + JUDGE.price * (3 + c.items.length * (1 + FIXES)), 0), 0);
+  const worst = cases.reduce((a, c) => a + models.reduce((b, m) => b + m.price * (1 + MAX_GEN) + JUDGE.price * (3 + c.items.length + MAX_GEN), 0), 0);
   console.log(`Az ellenőrzéssel: ha minden elsőre jó, ~${best.toFixed(2)} $; legrosszabb esetben legfeljebb ~${worst.toFixed(2)} $`);
 }
 if (!RUN) { console.log('Ez csak előnézet. Indítás: node tools/ai-bakeoff.mjs --run'); process.exit(0); }
