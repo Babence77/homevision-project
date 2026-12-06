@@ -26,8 +26,8 @@ const RUN = args.includes('--run');
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 const MAX = +opt('--max', 30);
 const CHECK = !args.includes('--no-check');           // termékenkénti ellenőrzés + javítás (alapból BE)
-const FIXES = CHECK ? Math.max(0, +opt('--fixes', 1)) : 0;
-const MAX_GEN = CHECK ? Math.max(0, +opt('--max-gen', 3)) : 0;   // költségplafon: az alapkép után fotónként legfeljebb ennyi generálás (újra + javítások)   // termékenként legfeljebb ennyi javítás
+const FIXES = CHECK ? Math.max(0, +opt('--fixes', 1)) : 0;   // termékenként legfeljebb ennyi javítás
+const MAX_GEN = CHECK ? Math.max(0, +opt('--max-gen', 3)) : 0;   // költségplafon: az alapkép után fotónként legfeljebb ennyi generálás (újra + javítások)
 const ONLY = opt('--photos', '').split(',').map(x => x.trim()).filter(Boolean);
 const WANT = opt('--models', 'nano,seedream,flux').split(',').map(s => s.trim());
 const TOKEN = process.env.REPLICATE_API_TOKEN || '';
