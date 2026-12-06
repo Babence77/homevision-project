@@ -148,18 +148,16 @@ async function predict(model, input) {
 // Egy képfelismerő modell (bíráló) a kész képet termékenként összeveti a bolti fotóval (alkatrészről alkatrészre),
 // és külön a szobát is az eredeti fotóval. Ami nem felel meg, azt egyenként javíttatjuk (csak azt a terméket cseréljük),
 // majd újra ellenőrizzük. Lassabb és kicsit drágább, de a hibás részletek így nem maradnak a képen.
-const JUDGE = { id: 'google/gemini-3-flash', price: 0.01 };   // elsődleges bíráló (a becsléshez); a Replicate szerint nem tanít a bemenettel
+const JUDGE = { id: 'google/gemini-3-pro', price: 0.03 };   // elsődleges bíráló (a becsléshez); a Replicate szerint nem tanít a bemenettel
 const PASS = 4;                                                // 5 = megkülönböztethetetlen, 4 = ugyanaz a termék apró eltérésekkel
 // A bíráló hívása újrapróbálással és tartalék modellekkel. 2026-12-05: a gemini-3-flash nálunk minden próbára HTTP 500-at adott
 // (linkkel és beágyazott képpel is), ezért sorban: Gemini 3 Flash → GPT-5 mini → Gemini 3 Pro. Ami beválik, annál maradunk.
 // inline: a képeket nem linkként, hanem a kérésbe ágyazva (data URI) küldjük — ha a modell a linkeket nem tudta letölteni.
+// 2026-12-06: a 2. valódi futásban a GPT-5 mini "User Input Error"-t adott, a Gemini 3 Pro bevált → az lett az első.
 const JUDGE_TRIES = [
-  { id: 'google/gemini-3-flash', field: 'images', opts: { thinking_level: 'high', max_output_tokens: 8000 } },
-  { id: 'google/gemini-3-flash', field: 'images', opts: {}, inline: true },
-  { id: 'openai/gpt-5-mini', field: 'image_input', opts: { reasoning_effort: 'medium', max_completion_tokens: 8000 } },
-  { id: 'openai/gpt-5-mini', field: 'image_input', opts: { reasoning_effort: 'medium', max_completion_tokens: 8000 }, inline: true },
   { id: 'google/gemini-3-pro', field: 'images', opts: { thinking_level: 'high' } },
-  { id: 'google/gemini-3-pro', field: 'images', opts: {}, inline: true }
+  { id: 'google/gemini-3-pro', field: 'images', opts: {}, inline: true },
+  { id: 'google/gemini-3-flash', field: 'images', opts: { thinking_level: 'high', max_output_tokens: 8000 } }
 ];
 const JUDGE_WAIT = +(process.env.AI_JUDGE_WAIT_MS || 4000);
 async function inlineImage(url) {
@@ -194,7 +192,7 @@ function itemCheckPrompt(it, mark) {
     mark ? `It should stand in the area ${whereTxt(mark)}; report it as a difference if it is clearly elsewhere.` : '',
     'Find this product in image 1 and compare it with image 2 part by part: overall shape; legs, base and side panels; frame and stretchers; top, seat and back shape; edges and corners; drawers, doors, handles and knobs; colour; material, wood tone and grain, fabric texture; proportions and size relative to the room.',
     'Also check that it stands on the floor (not on another piece of furniture) and is not cut off, melted or distorted.',
-    'Reply with JSON only: {"found": true|false, "count": n, "score": 1-5, "differences": ["short, concrete difference", ...]}.',
+    'Reply with JSON only: {"found": true|false, "count": n, "box": [x0, y0, x1, y1], "score": 1-5, "differences": ["short, concrete difference", ...]}. box = the smallest rectangle around all copies of this product in image 1 (including legs), as fractions 0-1 of the image width and height from the top left; null if not found.',
     'Score 5 = indistinguishable from the product; 4 = clearly the same product, only tiny rendering differences; 3 or lower = a visibly different design, wrong part, wrong colour or material, wrong count or wrong place.'
   ].filter(Boolean).join(' ');
 }
@@ -218,6 +216,10 @@ function fixPrompt(it, diffs, mark, missing = false) {
     'Keep everything else in image 1 exactly unchanged: the same camera, framing, walls, floor, all other furniture, lighting and shadows. Photorealistic interior photograph.'
   ].filter(Boolean).join(' ');
 }
+// a bíráló kerete (0–1), kicsit tágítva (árnyék, lábak); hiányzó terméknél (nincs keret) a javítás nincs korlátozva
+const boxOf = b => { if (!Array.isArray(b) || b.length !== 4 || !b.every(Number.isFinite)) return null;
+  const [x0, y0, x1, y1] = b.map(Number); if (!(x1 > x0 && y1 > y0 && x0 >= -0.05 && y0 >= -0.05 && x1 <= 1.05 && y1 <= 1.05)) return null;
+  return [Math.max(0, x0 - 0.04), Math.max(0, y0 - 0.04), Math.min(1, x1 + 0.04), Math.min(1, y1 + 0.06)]; };
 const itemOk = (it, v) => v && v.found !== false && (+v.score || 0) >= PASS && (v.count == null || +v.count === it.qty);
 
 // Egy fotó × modell teljes menete: generálás → (szobavédelem) → szoba-ellenőrzés → termékenkénti ellenőrzés → célzott javítások.
@@ -227,7 +229,7 @@ async function generateChecked(m, c, upUrl, guideUrl, size, saveAs, log) {
   let cur = null, curImg = null, step = 0, spent = 0, ext = 'jpg';
   // gen: a modell képe; zones: hol változhat (null = sehol nincs védelem); base: mire illesztünk vissza
   const gen = async (prompt, imgs, label, zones, base) => {
-    const r = await predict(m, inputFor(m, prompt, imgs, size, !!zones)); spent += m.price;
+    const r = await predict(m, inputFor(m, prompt, imgs, size, true)); spent += m.price;
     const buf = Buffer.from(await (await fetch(r.url)).arrayBuffer());
     const raw = `${saveAs}__${String(++step).padStart(2, '0')}-${label}.${isPng(buf) ? 'png' : 'jpg'}`;
     await writeFile(join(OUT, raw), buf);
@@ -244,7 +246,7 @@ async function generateChecked(m, c, upUrl, guideUrl, size, saveAs, log) {
     }
     if (zones) console.log(`    ${label}: FIGYELEM — a modell nem PNG-t adott, szobavédelem kihagyva`);
     console.log(`    ${label}: kész (${r.seconds} mp)`);
-    cur = r.url; curImg = null; ext = isPng(buf) ? 'png' : 'jpg';
+    cur = r.url; curImg = isPng(buf) ? decodePng(buf) : null; ext = isPng(buf) ? 'png' : 'jpg';
   };
   const checkRoom = async () => { const v = await judge(roomCheckPrompt(c.items), [upUrl, cur]); spent += JUDGE.price;
     log.push({ step: 'szoba-ellenőrzés', score: v.score, notes: v.changes || v.raw }); console.log(`    szoba: ${v.score}/5${(v.changes || []).length ? ' — ' + v.changes.join('; ') : ''}`); return v; };
@@ -274,8 +276,16 @@ async function generateChecked(m, c, upUrl, guideUrl, size, saveAs, log) {
     let v = await checkItem(it);
     for (let k = 0; k < FIXES && !itemOk(it, v); k++) {
       const mk = c.protect ? markOf(c.cfg, it) : null;
-      await gen(fixPrompt(it, v.differences, mk, v.found === false || +v.count === 0), [cur, it.image, ...(mk && guideUrl ? [guideUrl] : [])], `javitas-${it.slot}`, mk && curImg ? [mk] : null, curImg);
+      // a javítás során a modell az EGÉSZ képet újrarajzolja (2026-12-06: lépésenként egyre vörösebb, telítettebb lett);
+      // ezért csak a termék kerete változhat: a jelölés, vagy ha nincs, a bíráló által megadott hely (kicsit tágabban)
+      const zone = mk || boxOf(v.box);
+      const prev = { cur, curImg, ext, v };
+      await gen(fixPrompt(it, v.differences, mk, v.found === false || +v.count === 0), [cur, it.image, ...(mk && guideUrl ? [guideUrl] : [])], `javitas-${it.slot}`, zone && curImg ? [zone] : null, curImg);
       v = await checkItem(it);
+      if (!itemOk(it, v) && (+v.score || 0) <= (+prev.v.score || 0)) {      // nem lett jobb → az előző kép marad
+        ({ cur, curImg, ext, v } = prev);
+        log.push({ step: `javítás elvetve: ${it.name}`, notes: ['nem lett jobb — az előző kép marad'] }); console.log('    a javítás nem lett jobb — az előző kép marad');
+      }
     }
     it.final = v;
   }

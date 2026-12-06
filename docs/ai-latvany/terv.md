@@ -24,10 +24,13 @@ Milliméterpontosság nem cél (az alaprajz a pontos terv), de a méretarányok 
    - **szobavédelem:** ha minden bútor jelölve van, a kész képen csak a keretekben változhat valami: a modell képéből csak a keretben megváltozott képpontok (bútor, árnyék) kerülnek át, minden más az eredeti fotóé. Javításnál csak az adott termék kerete változhat. Ezzel a fal, díszfal, konyha, lámpák garantáltan változatlanok;
    - próbakör: `node tools/ai-jelolo.mjs` (helyi oldal), képfeldolgozás külső csomag nélkül: `tools/ai-kep.mjs`.
 3. **Automatikus minőség-ellenőrzés, minden termék egyenként** (Bence kérése, 2026-12-05: inkább tartson tovább, de a termékek részletei ne térjenek el):
-   - **szoba:** egy képfelismerő modell (Gemini 3 Flash, a Replicate-en „zero training”) összeveti az eredeti fotóval: fal (szín, díszfal), ajtó, ablak, konyha, lámpák, dísztárgyak, képkivágás, plusz tárgy. Hibánál egy teljes újragenerálás a talált hibák megnevezésével;
+   - **szoba:** egy képfelismerő modell (Gemini 3 Pro, a Replicate-en „zero training”) összeveti az eredeti fotóval: fal (szín, díszfal), ajtó, ablak, konyha, lámpák, dísztárgyak, képkivágás, plusz tárgy. Hibánál egy teljes újragenerálás a talált hibák megnevezésével;
    - **termékenként külön hívás:** a kész kép + az adott termék bolti fotója, alkatrészről alkatrészre (lábak, oldallapok, keret, élek, szín, anyag, erezet, darabszám, méret, padlón áll-e). Pontszám 1–5; legalább 4 kell;
    - **célzott javítás:** ami nem felel meg, csak azt a terméket cseréltetjük ki a bolti fotó alapján, a talált eltérések felsorolásával, utána újra ellenőrizzük (termékenként legfeljebb 2-szer);
    - a végén a szobát még egyszer ellenőrizzük; minden lépés és pontszám a naplóban marad.
+   - **a javítás csak a termék helyén változtathat** (2026-12-06: jelölés nélkül a javítások az egész képet újrarajzolták, és lépésenként egyre vörösebb, telítettebb lett): a hely a jelölésből, vagy ha nincs, a bíráló által megadott keretből jön; minden lépés veszteségmentes PNG;
+   - egy javítás vagy újragenerálás csak akkor marad, ha jobb pontot kap; különben az előző kép marad;
+   - bíráló: Gemini 3 Pro (a Gemini 3 Flash nálunk tartósan HTTP 500, a GPT-5 mini bemeneti hibát adott).
    - Termékleírások: minden termékhez rövid szerkezeti leírás (`tools/ai-leirasok.json`; élesben a bolti fotóból egyszer, automatikusan készül és a katalógusba kerül).
    - Költség: ha minden elsőre jó, kb. 0,22 $ képenként (5 termékkel); legrosszabb esetben kb. 2 $.
 4. **Eredmény:**
