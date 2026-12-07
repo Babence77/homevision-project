@@ -47,8 +47,17 @@ export function planFor(cfg) {
 //                (box: a keret forgatás előtt, angle: forgatás a közepe körül képpontban, poly: a 4 sarok a forgatás után)
 const okBox = b => Array.isArray(b) && b.length === 4 && b.every(v => Number.isFinite(v) && v >= 0 && v <= 1) && b[2] > b[0] && b[3] > b[1];
 const rectPoly = b => [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]];
+//   3D forma:    marks: { <slot>: { box, poly: [[x, y] ×3–64], d3: { inst: [{ x, y, yaw } …] } } } — a bútor valódi méretű dobozként
+//                a padlón (x, y cm-ben a padló-rácson, yaw fokban); poly = a dobozok körvonala a fotón (a szobavédelemnek)
+const okPt = p => Array.isArray(p) && p.length === 2 && p.every(v => Number.isFinite(v) && v >= -0.5 && v <= 1.5);
 export function cleanMark(m) {
   if (okBox(m)) return { box: m.slice(), angle: 0, poly: rectPoly(m) };
+  if (m && typeof m === 'object' && m.d3) {
+    const inst = m.d3 && Array.isArray(m.d3.inst) ? m.d3.inst : [];
+    if (!okBox(m.box) || !Array.isArray(m.poly) || m.poly.length < 3 || m.poly.length > 64 || !m.poly.every(okPt)) return null;
+    if (!inst.length || inst.length > 12 || !inst.every(i => i && [i.x, i.y, i.yaw].every(Number.isFinite) && Math.abs(i.x) < 1e5 && Math.abs(i.y) < 1e5 && Math.abs(i.yaw) <= 360)) return null;
+    return { box: m.box.slice(), angle: 0, poly: m.poly.map(p => p.slice()), d3: { inst: inst.map(i => ({ x: +i.x, y: +i.y, yaw: +i.yaw })) } };
+  }
   if (!m || typeof m !== 'object' || !okBox(m.box) || !Number.isFinite(+m.angle) || Math.abs(+m.angle) > 180) return null;
   const angle = +m.angle;
   if (!angle) return { box: m.box.slice(), angle: 0, poly: rectPoly(m.box) };
@@ -61,7 +70,14 @@ export const markOf = (cfg, it) => { const s = shapeOf(cfg, it); if (!s) return 
   const xs = s.poly.map(p => p[0]), ys = s.poly.map(p => p[1]), c = v => Math.max(0, Math.min(1, v));
   const b = [c(Math.min(...xs)), c(Math.min(...ys)), c(Math.max(...xs)), c(Math.max(...ys))]; return b[2] > b[0] && b[3] > b[1] ? b : null; };
 // a szobavédelemnek: tengelyirányúnál a téglalap, elforgatottnál a sokszög
-export const zoneOfMark = (cfg, it) => { const s = shapeOf(cfg, it); return !s ? null : s.angle ? { poly: s.poly } : s.box; };
+export const zoneOfMark = (cfg, it) => { const s = shapeOf(cfg, it); return !s ? null : s.angle || s.d3 ? { poly: s.poly } : s.box; };
+// a padló beállítása (jelölőoldal): quad = a padló-rács 4 sarka a fotón (0–1), camH = kameramagasság cm, f = látószög (fókusz / a kép hosszabb oldala; null = automatikus)
+export function cleanFloor(fl) {
+  if (!fl || !Array.isArray(fl.quad) || fl.quad.length !== 4 || !fl.quad.every(okPt)) return null;
+  const camH = +fl.camH, fr = fl.f == null ? null : +fl.f;
+  if (!(camH >= 30 && camH <= 400) || (fr != null && !(fr >= 0.1 && fr <= 5))) return null;
+  return { quad: fl.quad.map(p => p.slice()), camH, f: fr };
+}
 const pct = v => Math.round(v * 100);
 export const whereTxt = m => `from ${pct(m[0])}% to ${pct(m[2])}% of the image width and from ${pct(m[1])}% to ${pct(m[3])}% of the image height (measured from the top left)`;
 
@@ -70,9 +86,11 @@ export function promptFor(cfg, items, guide = false) {
   const room = ROOMS_EN[cfg.room] || 'room', style = STYLES[cfg.style] || cfg.style, first = guide ? 3 : 2;
   const list = items.map((it, i) => `image ${i + first}: ${it.qty > 1 ? it.qty + ' × identical ' : ''}${it.kind} (${it.name}${it.desc ? ': ' + it.desc : ''}) — ${it.w} × ${it.d}${it.h ? ' × ' + it.h : ''} cm (width × depth${it.h ? ' × height' : ''})`).join('; ');
   const marked = guide ? items.filter(it => markOf(cfg, it)) : [];
+  const is3d = marked.some(it => { const s = shapeOf(cfg, it); return s && s.d3; });
   return [
     `Edit image 1, a photo of a real ${room}.`,
-    guide ? `Image 2 is a placement guide: the same photo with coloured, numbered boxes drawn on it. ${marked.map(it => `Box ${it.no} (${it.color}) is where ${it.qty > 1 ? `the ${it.qty} ${it.kind}s go` : `the ${it.kind} goes`}`).join('; ')}. Place each of these pieces on the floor inside its box, filling the box at a realistic size. A box drawn at an angle means the piece is turned the same way: its long side runs along the long side of the box. The boxes are only guides — never draw boxes, lines, numbers or labels in the result.${marked.length < items.length ? ' Pieces without a box go wherever they fit best.' : ''}` : '',
+    guide && is3d ? `Image 2 is a placement guide: the same photo with coloured, numbered 3D boxes drawn in the room's perspective. Each box shows the real size, the position on the floor and the orientation of one piece; the thick edge with the arrow on the floor is the FRONT of the piece (the seat side of a sofa or chair, the doors and drawers of a cabinet, the screen side of a TV unit). ${marked.map(it => `Box ${it.no} (${it.color}) is ${it.qty > 1 ? `the ${it.qty} ${it.kind}s (one box each)` : `the ${it.kind}`}`).join('; ')}. Place every piece exactly as its box shows: standing on the floor, filling its box, facing the arrow. The boxes are only guides — never draw boxes, lines, arrows, numbers or labels in the result.${marked.length < items.length ? ' Pieces without a box go wherever they fit best.' : ''}`
+    : guide ? `Image 2 is a placement guide: the same photo with coloured, numbered boxes drawn on it. ${marked.map(it => `Box ${it.no} (${it.color}) is where ${it.qty > 1 ? `the ${it.qty} ${it.kind}s go` : `the ${it.kind} goes`}`).join('; ')}. Place each of these pieces on the floor inside its box, filling the box at a realistic size. A box drawn at an angle means the piece is turned the same way: its long side runs along the long side of the box. The boxes are only guides — never draw boxes, lines, numbers or labels in the result.${marked.length < items.length ? ' Pieces without a box go wherever they fit best.' : ''}` : '',
     'Keep the room exactly as it is: same walls, windows, doors, radiators, floor, ceiling, light direction, camera position, perspective and image framing.',
     cfg.furnished ? 'First remove all existing furniture, rugs, decor and clutter from the room, then furnish it.'
       : Array.isArray(cfg.only) ? 'Everything already in the photo stays exactly as it is; only add the pieces listed below.' : 'Furnish the empty room.',
