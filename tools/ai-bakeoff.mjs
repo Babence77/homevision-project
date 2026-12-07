@@ -7,9 +7,10 @@
 //      → minden fotóhoz létrehoz egy azonos nevű .json-t (szoba, stílus, méret, berendezett-e) — ezt töltsd ki.
 //   3. A Replicate API-kulcs CSAK a saját terminálodban, környezeti változóként (nem fájlba, nem chatbe):
 //        PowerShell:  $env:REPLICATE_API_TOKEN = Read-Host "Replicate kulcs"
-//   3b. (ajánlott) Elhelyezés megjelölése:  node tools/ai-jelolo.mjs  → a böngészőben minden bútornak keretet rajzolsz a fotón.
-//      Ha MINDEN bútor meg van jelölve, BE kapcsol a szobavédelem: a kész képen csak a keretekben változhat valami,
-//      minden más képpont az eredeti fotóé (tools/ai-kep.mjs). A modell az elhelyezési vázlatot is megkapja.
+//   3b. (ajánlott) Elhelyezés megjelölése:  node tools/ai-jelolo.mjs  → a böngészőben a bútorokat jelölőkkel teszed a padlóra
+//      (hol álljon a közepe, merre nézzen az eleje). A modell ezt elhelyezési vázlatként és szövegesen is megkapja.
+//      Ilyenkor AUTOMATIKUS a szobavédelem: a bíráló megkeresi a képen a bútorokat, és ezeken a helyeken kívül minden képpont
+//      visszaáll az eredeti fotóra (tools/ai-kep.mjs) — a falak, a konyha, az ablak nem változhat meg.
 //   4. Éles futás:  node tools/ai-bakeoff.mjs --run [--models nano,seedream,flux] [--max 30] [--photos 02,04] [--fixes 2] [--no-check]
 //      → .ai-proba/eredmeny/<időpont>/index.html : eredeti fotó + modellenként a kép, pontozólappal.
 //
@@ -42,7 +43,7 @@ const FAMILIES = {
   seedream: { label: 'ByteDance Seedream', candidates: [['bytedance/seedream-5', 0.09], ['bytedance/seedream-4.5', 0.05], ['bytedance/seedream-4', 0.04]] },
   flux: { label: 'Black Forest Labs FLUX', candidates: [['black-forest-labs/flux-2-pro', 0.08], ['black-forest-labs/flux-2-flex', 0.08], ['black-forest-labs/flux-2-dev', 0.04]] }
 };
-import { planFor, promptFor, markOf, whereTxt, zoneOfMark } from './ai-terv.mjs';
+import { planFor, promptFor, markOf, whereTxt, zoneOfMark, pinsOf, pinTxt, facing } from './ai-terv.mjs';
 import { decodePng, encodePng, isPng, protectRoom } from './ai-kep.mjs';
 
 // ---------- Replicate ----------
@@ -185,15 +186,16 @@ async function judge(prompt, images) {
   const err = new Error('Az ellenőrző modell nem válaszolt: ' + last); err.judge = true; throw err;
 }
 const sizeTxt = it => `${it.w} × ${it.d}${it.h ? ' × ' + it.h : ''} cm`;
-function itemCheckPrompt(it, mark) {
+function itemCheckPrompt(it, mark, pins) {
   return [
     'You are a strict quality inspector for furniture visualisations.',
     `Image 1 is an AI-edited photo of a room. Image 2 is the official product photo of: ${it.kind} (${it.name})${it.desc ? ' — ' + it.desc : ''}.`,
     `Expected in image 1: exactly ${it.qty} of this product, real size ${sizeTxt(it)} (width × depth${it.h ? ' × height' : ''}); a standard door is about 205 cm high.`,
     mark ? `It should stand in the area ${whereTxt(mark)}; report it as a difference if it is clearly elsewhere.` : '',
+    pins ? `${it.qty > 1 ? 'The copies should stand' : 'It should stand'} on the floor centred at about ${pinTxt(pins)} of image 1; report it as a difference if it is clearly elsewhere (more than about 10% of the image away).` : '',
     'Find this product in image 1 and compare it with image 2 part by part: overall shape; legs, base and side panels; frame and stretchers; top, seat and back shape; edges and corners; drawers, doors, handles and knobs; colour; material, wood tone and grain, fabric texture; proportions and size relative to the room.',
     'Also check that it stands on the floor (not on another piece of furniture) and is not cut off, melted or distorted.',
-    'Reply with JSON only: {"found": true|false, "count": n, "box": [x0, y0, x1, y1], "score": 1-5, "differences": ["short, concrete difference", ...]}. box = the smallest rectangle around all copies of this product in image 1 (including legs), as fractions 0-1 of the image width and height from the top left; null if not found.',
+    'Reply with JSON only: {"found": true|false, "count": n, "box_2d": [ymin, xmin, ymax, xmax], "score": 1-5, "differences": ["short, concrete difference", ...]}. box_2d = the smallest box around all copies of this product in image 1 (including legs), normalised to 0-1000; null if not found.',
     'Score 5 = indistinguishable from the product; 4 = clearly the same product, only tiny rendering differences; 3 or lower = a visibly different design, wrong part, wrong colour or material, wrong count or wrong place.'
   ].filter(Boolean).join(' ');
 }
@@ -206,31 +208,47 @@ function roomCheckPrompt(items) {
     'Reply with JSON only: {"score": 1-5, "changes": ["short, concrete change", ...]}. Score 5 = nothing changed except the added furniture; 4 = only negligible changes; 3 or lower = a visible change to the room, an extra object, drawn marks or a visible seam.'
   ].join(' ');
 }
-function fixPrompt(it, diffs, mark, missing = false) {
+function fixPrompt(it, diffs, mark, missing = false, pinNote = '') {
   return [
     `Image 1 is a photo of a furnished room. Image 2 is the official product photo of a ${it.kind} (${it.name})${it.desc ? ': ' + it.desc : ''}.`,
     mark ? `Image 3 is a placement guide: the ${it.kind} belongs inside box ${it.no} (${it.color}), that is ${whereTxt(mark)}. Never draw boxes, lines, numbers or labels in the result.` : '',
-    missing ? `The ${it.kind} is missing from image 1: add ${it.qty > 1 ? `${it.qty} identical copies` : 'an exact copy'} of the product in image 2, ${mark ? 'standing on the floor inside its box' : 'standing on the floor against a free wall where it fits naturally, without blocking doors, appliances or walkways'}, at its real size of ${sizeTxt(it)}.`
-      : `Replace ${it.qty > 1 ? `all ${it.qty} of the ${it.kind}s` : `only the ${it.kind}`} in image 1 with an exact copy of the product in image 2, ${mark ? 'standing on the floor inside its box' : 'in the same position'}, at its real size of ${sizeTxt(it)}.`,
+    pinNote,
+    missing ? `The ${it.kind} is missing from image 1: add ${it.qty > 1 ? `${it.qty} identical copies` : 'an exact copy'} of the product in image 2, ${mark ? 'standing on the floor inside its box' : pinNote ? 'standing on the floor at its marker' : 'standing on the floor against a free wall where it fits naturally, without blocking doors, appliances or walkways'}, at its real size of ${sizeTxt(it)}.`
+      : `Replace ${it.qty > 1 ? `all ${it.qty} of the ${it.kind}s` : `only the ${it.kind}`} in image 1 with an exact copy of the product in image 2, ${mark ? 'standing on the floor inside its box' : pinNote ? 'standing on the floor at its marker' : 'in the same position'}, at its real size of ${sizeTxt(it)}.`,
     diffs && diffs.length ? `Fix these differences from the product: ${diffs.slice(0, 6).join('; ')}.` : '',
     'Copy its construction exactly: legs or base, side panels, frame, stretchers, edges, colour, material, wood tone and grain.',
     'Keep everything else in image 1 exactly unchanged: the same camera, framing, walls, floor, all other furniture, lighting and shadows. Photorealistic interior photograph.'
   ].filter(Boolean).join(' ');
 }
 // a bíráló kerete (0–1), kicsit tágítva (árnyék, lábak); hiányzó terméknél (nincs keret) a javítás nincs korlátozva
+const boxFrom = v => { if (!v) return null; const g = v.box_2d; if (Array.isArray(g) && g.length === 4 && g.every(Number.isFinite)) { const k = Math.max(...g) > 1.5 ? 1000 : 1; return [g[1] / k, g[0] / k, g[3] / k, g[2] / k]; } return v.box || null; };
 const boxOf = b => { if (!Array.isArray(b) || b.length !== 4 || !b.every(Number.isFinite)) return null;
   const [x0, y0, x1, y1] = b.map(Number); if (!(x1 > x0 && y1 > y0 && x0 >= -0.05 && y0 >= -0.05 && x1 <= 1.05 && y1 <= 1.05)) return null;
   return [Math.max(0, x0 - 0.04), Math.max(0, y0 - 0.04), Math.min(1, x1 + 0.04), Math.min(1, y1 + 0.06)]; };
 const itemOk = (it, v) => v && v.found !== false && (+v.score || 0) >= PASS && (v.count == null || +v.count === it.qty);
 
 // Egy fotó × modell teljes menete: generálás → (szobavédelem) → szoba-ellenőrzés → termékenkénti ellenőrzés → célzott javítások.
-// c.protect: minden bútor meg van jelölve a fotón → a kész képen CSAK a keretekben változhat valami (ai-kep.mjs: protectRoom).
+// Szobavédelem (ai-kep.mjs: protectRoom) — a kész képen csak a bútorok helyén változhat valami, minden más az eredeti fotóé:
+//   c.protect: régi, keretes jelölés (minden bútornak van kerete) → a keretek előre ismertek, generáláskor rögtön alkalmazzuk;
+//   c.auto:    jelölők (ai-jelolo.mjs) → a bíráló megkeresi a képen a bútorokat, és UTÓLAG ezeken a helyeken kívül állítunk vissza.
 async function generateChecked(m, c, upUrl, guideUrl, size, saveAs, log) {
   const images = [upUrl, ...(guideUrl ? [guideUrl] : []), ...c.items.map(i => i.image)];
   let cur = null, curImg = null, step = 0, spent = 0, ext = 'jpg';
-  // gen: a modell képe; zones: hol változhat (null = sehol nincs védelem); base: mire illesztünk vissza
   const png = buf => { try { return isPng(buf) ? decodePng(buf) : null; } catch (e) { console.log(`    (a PNG nem olvasható: ${e.message} — védelem nélkül megy tovább)`); return null; } };
+  const nn = () => String(step).padStart(2, '0');
   let extra = 0;   // az alapkép utáni generálások száma (MAX_GEN)
+  // védett kép: base-ből indul, a zones-ban a gen képe; elmentjük, feltöltjük, és ez lesz az aktuális kép
+  const protect = async (base, img, zones, opts, label, entry) => {
+    const p = protectRoom(base, img, zones, opts || {});
+    if (!p.aspectOk) { entry.notes = ['a modell képének aránya eltér a fotóétól — szobavédelem kihagyva']; console.log(`    ${label}: FIGYELEM — eltérő képarány, szobavédelem kihagyva`); return false; }
+    const outBuf = encodePng(p.img), name = `${saveAs}__${nn()}-${label}-vedett.png`;
+    await writeFile(join(OUT, name), outBuf);
+    const upd = await uploadBuffer(outBuf, name, 'image/png'); uploaded.push(upd.id);
+    entry.protected = name; entry.notes = [`szobavédelem: a bútorok helyén kívül a modell a kép ${(p.outsideChanged * 100).toFixed(0)}%-át változtatta volna meg — ezt visszaállítottuk`];
+    console.log(`    ${label}: szobavédelem — a bútorokon kívüli változás ${(p.outsideChanged * 100).toFixed(0)}% → visszaállítva`);
+    cur = upd.url; curImg = p.img; ext = 'png'; return true;
+  };
+  // gen: a modell képe; zones + base: azonnali védelem (régi keretes jelölés); különben a nyers kép lesz az aktuális
   const gen = async (prompt, imgs, label, zones, base, exclude, excludeWins = false) => {
     if (label !== 'alap') extra++;
     const r = await predict(m, inputFor(m, prompt, imgs, size, true)); spent += m.price;
@@ -239,79 +257,103 @@ async function generateChecked(m, c, upUrl, guideUrl, size, saveAs, log) {
     await writeFile(join(OUT, raw), buf);
     const entry = { step: label, image: raw, seconds: r.seconds }; log.push(entry);
     const genImg = png(buf);
-    if (zones && base && genImg) {
-      const p = protectRoom(base, genImg, zones, { exclude, excludeWins });
-      if (!p.aspectOk) { entry.notes = ['a modell képének aránya eltér a fotóétól — szobavédelem kihagyva']; console.log(`    ${label}: kész (${r.seconds} mp) — FIGYELEM: eltérő képarány, szobavédelem kihagyva`); ext = 'png'; cur = r.url; curImg = genImg; return; }
-      const outBuf = encodePng(p.img), name = `${saveAs}__${String(step).padStart(2, '0')}-${label}-vedett.png`;
-      await writeFile(join(OUT, name), outBuf);
-      const upd = await uploadBuffer(outBuf, name, 'image/png'); uploaded.push(upd.id);
-      entry.protected = name; entry.notes = [`szobavédelem: a kereteken kívül a modell a kép ${(p.outsideChanged * 100).toFixed(0)}%-át változtatta volna meg — ezt visszaállítottuk az eredetire`];
-      console.log(`    ${label}: kész (${r.seconds} mp) · szobavédelem: kereteken kívüli változás ${(p.outsideChanged * 100).toFixed(0)}% → visszaállítva`);
-      cur = upd.url; curImg = p.img; ext = 'png'; return;
-    }
-    if (zones) console.log(`    ${label}: FIGYELEM — a modell nem PNG-t adott, szobavédelem kihagyva`);
     console.log(`    ${label}: kész (${r.seconds} mp)`);
     cur = r.url; curImg = genImg; ext = isPng(buf) ? 'png' : 'jpg';
+    if (zones && base && genImg) await protect(base, genImg, zones, { exclude, excludeWins }, label, entry);
+    else if (zones) console.log(`    ${label}: FIGYELEM — a modell nem PNG-t adott, szobavédelem kihagyva`);
+    return genImg;
   };
   const checkRoom = async () => { const v = await judge(roomCheckPrompt(c.items), [upUrl, cur]); spent += JUDGE.price;
     log.push({ step: 'szoba-ellenőrzés', score: v.score, notes: v.changes || v.raw }); console.log(`    szoba: ${v.score}/5${(v.changes || []).length ? ' — ' + v.changes.join('; ') : ''}`); return v; };
-  const checkItem = async it => { const v = await judge(itemCheckPrompt(it, c.protect ? markOf(c.cfg, it) : null), [cur, it.image]); spent += JUDGE.price;
+  const checkItem = async it => { const v = await judge(itemCheckPrompt(it, c.protect ? markOf(c.cfg, it) : null, c.auto ? pinsOf(c.cfg, it) : null), [cur, it.image]); spent += JUDGE.price;
     log.push({ step: `ellenőrzés: ${it.name}`, score: v.score, count: v.count, found: v.found, notes: v.differences || v.raw });
     console.log(`    ${it.name}: ${v.score}/5${v.count != null ? `, ${v.count} db` : ''}${(v.differences || []).length ? ' — ' + v.differences.join('; ') : ''}`); return v; };
+  const checkAll = async () => { for (const it of c.items) it.final = await checkItem(it); };
   const allZones = c.protect ? c.items.map(it => zoneOfMark(c.cfg, it)) : null;
+  const foundBox = it => it.final && it.final.found !== false ? boxOf(boxFrom(it.final)) : null;
+  // automatikus védelem: a bútorok felismert helye (tágítva) maradhat a modell képéből, minden más az eredeti fotóé
+  const autoProtect = async label => {
+    const z = c.items.map(foundBox).filter(Boolean), entry = { step: `szobavédelem (${label})` }; log.push(entry);
+    if (!z.length || !curImg || !c.origImg) { entry.notes = ['a bútorok helye nem ismert — szobavédelem kihagyva']; console.log('    (a bútorok helye nem ismert — szobavédelem kihagyva)'); return; }
+    await protect(c.origImg, curImg, z, {}, label, entry);
+  };
   const save = async () => { const final = `${saveAs}.${ext}`; await writeFile(join(OUT, final), curImg ? encodePng(curImg) : Buffer.from(await (await fetch(cur)).arrayBuffer())); return final; };
+  const worse = (a, b) => (+a.score || 0) < (+b.score || 0) || ((+a.score || 0) === (+b.score || 0) && (a.changes || []).length >= (b.changes || []).length);
+  const drawnMarks = room => (room.changes || []).some(t => /\b(box|boxes|frame lines?|outline|label|number|text|lines?|markers?|dots?|arrows?|circles?)\b/i.test(String(t)));
 
   c.items.forEach(it => { delete it.final; });
   await gen(c.prompt, images, 'alap', allZones, c.origImg);
   try {
-  // 1) a szoba. Szobavédelemnél a kereteken kívül úgysem változhat semmi, ezért ott csak akkor generálunk újra,
-  //    ha a modell rárajzolta a kereteket/feliratokat; védelem nélkül a talált szobahibák megnevezésével.
-  let room = await checkRoom();
-  const drawn = (room.changes || []).some(t => /\b(box|boxes|frame lines?|outline|label|number|text|lines?)\b/i.test(String(t)));
-  if ((+room.score || 0) < PASS && extra < MAX_GEN && (!c.protect || drawn)) {
-    const prev = { cur, curImg, ext, room };
-    await gen(c.prompt + ` The previous attempt wrongly changed the room: ${(room.changes || []).slice(0, 6).join('; ')}. Do not repeat these mistakes.`, images, 'ujra', allZones, c.origImg);
-    room = await checkRoom();
-    if ((+room.score || 0) < (+prev.room.score || 0) || ((+room.score || 0) === (+prev.room.score || 0) && (room.changes || []).length >= (prev.room.changes || []).length)) {
-      ({ cur, curImg, ext, room } = prev);
-      log.push({ step: 'újragenerálás elvetve', notes: ['nem lett jobb az első változatnál — az első marad'] }); console.log('    az újragenerálás nem lett jobb — az első változat marad');
+  // 1) a szoba (és jelölőknél előbb a bútorok, mert a védelemhez kell a helyük). Szobavédelemnél a bútorokon kívül úgysem változhat
+  //    semmi, ezért ott csak akkor generálunk újra, ha a modell rárajzolta a jelöléseket; védelem nélkül a talált szobahibák megnevezésével.
+  const retry = room => c.prompt + ` The previous attempt wrongly changed the room: ${(room.changes || []).slice(0, 6).join('; ')}. Do not repeat these mistakes.`;
+  let room;
+  if (c.auto) {
+    await checkAll(); await autoProtect('alap'); room = await checkRoom();
+    if ((+room.score || 0) < PASS && extra < MAX_GEN && drawnMarks(room)) {
+      const prev = { cur, curImg, ext, room, finals: c.items.map(it => it.final) };
+      await gen(retry(room), images, 'ujra', null, null);
+      await checkAll(); await autoProtect('ujra'); room = await checkRoom();
+      if (worse(room, prev.room)) { ({ cur, curImg, ext, room } = prev); c.items.forEach((it, i) => { it.final = prev.finals[i]; });
+        log.push({ step: 'újragenerálás elvetve', notes: ['nem lett jobb az első változatnál — az első marad'] }); console.log('    az újragenerálás nem lett jobb — az első változat marad'); }
     }
+  } else {
+    room = await checkRoom();
+    if ((+room.score || 0) < PASS && extra < MAX_GEN && (!c.protect || drawnMarks(room))) {
+      const prev = { cur, curImg, ext, room };
+      await gen(retry(room), images, 'ujra', allZones, c.origImg);
+      room = await checkRoom();
+      if (worse(room, prev.room)) { ({ cur, curImg, ext, room } = prev);
+        log.push({ step: 'újragenerálás elvetve', notes: ['nem lett jobb az első változatnál — az első marad'] }); console.log('    az újragenerálás nem lett jobb — az első változat marad'); }
+    }
+    // 2) minden termék ellenőrzése (olcsó)
+    await checkAll();
   }
-  // 2) minden termék ellenőrzése (olcsó), utána a javítások a LEGGYENGÉBBEL kezdve, amíg a plafon (MAX_GEN) engedi.
-  //    A javítás csak a termék keretén belül változtathat (jelölés, különben a bíráló kerete), és a többi bútor kereteihez
-  //    nem nyúlhat — így a már rendben lévő bútorok nem romlanak el, és nem kell őket újra ellenőrizni.
-  for (const it of c.items) it.final = await checkItem(it);
-  const zoneOf = it => (c.protect ? zoneOfMark(c.cfg, it) : null) || boxOf(it.final && it.final.box);
+  // 3) javítások a LEGGYENGÉBBEL kezdve, amíg a plafon (MAX_GEN) engedi. A javítás csak a termék helyén változtathat
+  //    (régi keret, különben a bíráló kerete — jelölőknél a régi ÉS az új helye), és a többi bútor helyéhez nem nyúlhat.
+  const zoneOf = it => (c.protect ? zoneOfMark(c.cfg, it) : null) || foundBox(it);
   const isRug = it => /rug|carpet/i.test(it.kind);
-  // a szőnyeget nem javíttatjuk: a rajta álló bútorok kereteihez nem nyúlhat, így körülöttük a régi szőnyeg csíkja maradna
-  //   (próbán kimérve) — a hibáját csak jelezzük; a méretét a jelölés úgyis megadja
+  // a szőnyeget nem javíttatjuk: a rajta álló bútorok helyéhez nem nyúlhat, így körülöttük a régi szőnyeg csíkja maradna
+  //   (próbán kimérve) — a hibáját csak jelezzük
   for (const it of c.items) if (isRug(it) && !itemOk(it, it.final)) { log.push({ step: `nem javítjuk: ${it.name}`, notes: ['szőnyeg: a javítás a rajta álló bútorok körül illesztési hibát hagyna — csak jelezzük'] }); console.log(`    ${it.name}: csak jelzem, nem javítom (szőnyeg)`); }
   const todo = c.items.filter(it => !isRug(it) && !itemOk(it, it.final)).sort((a, b) => (+a.final.score || 0) - (+b.final.score || 0));
   for (const it of todo) {
     for (let k = 0; k < FIXES && !itemOk(it, it.final); k++) {
       if (extra >= MAX_GEN) { log.push({ step: `javítás kihagyva: ${it.name}`, notes: [`elérte a generálási plafont (${MAX_GEN})`] }); console.log(`    ${it.name}: nem javítom — elérte a plafont (${MAX_GEN} plusz generálás)`); break; }
-      const mk = c.protect ? markOf(c.cfg, it) : null, v = it.final;
+      const mk = c.protect ? markOf(c.cfg, it) : null, v = it.final, pins = c.auto ? pinsOf(c.cfg, it) : null;
+      const fc = pins ? facing(c.cfg, c.items, it) : '';
+      const pinNote = pins && guideUrl ? `Image 3 is the placement guide: marker ${it.no} (${it.color}) shows where the centre of the ${it.kind} stands on the floor${fc ? `, and ${fc}` : ''}. Never draw markers, dots, arrows, numbers or labels in the result.` : '';
       const zone = zoneOf(it);
-      // más bútorok keretei: a szőnyegnél mind (ami rajta áll), a többinél a szőnyegen kívüliek
+      // más bútorok helye: a szőnyegnél mind (ami rajta áll), a többinél a szőnyegen kívüliek
       const exclude = c.items.filter(o => o !== it && (isRug(it) || !isRug(o))).map(zoneOf).filter(Boolean);
-      const prev = { cur, curImg, ext, v };
-      await gen(fixPrompt(it, v.differences, mk, v.found === false || +v.count === 0), [cur, it.image, ...(mk && guideUrl ? [guideUrl] : [])], `javitas-${it.slot}`, zone && curImg ? [zone] : null, curImg, exclude, isRug(it));
-      if (!zone || !curImg) console.log('    (FIGYELEM: ennél a javításnál nincs hely-keret — az egész kép változhatott)');
-      it.final = await checkItem(it);
+      const prev = { cur, curImg, ext, v }, label = `javitas-${it.slot}`;
+      const missing = v.found === false || +v.count === 0, imgs = [cur, it.image, ...((mk || pinNote) && guideUrl ? [guideUrl] : [])];
+      if (c.auto) {
+        // nyers javítás → a bíráló megkeresi az új helyét → az előző képre csak a régi és az új helyét illesztjük vissza
+        const rawImg = await gen(fixPrompt(it, v.differences, null, missing, pinNote), imgs, label, null, null);
+        it.final = await checkItem(it);
+        const zones = [zone, foundBox(it)].filter(Boolean), entry = { step: `illesztés: ${it.name}` }; log.push(entry);
+        if (rawImg && prev.curImg && zones.length) await protect(prev.curImg, rawImg, zones, { exclude }, `${label}-illesztve`, entry);
+        else console.log('    (FIGYELEM: ennél a javításnál nincs hely-keret — az egész kép változhatott)');
+      } else {
+        await gen(fixPrompt(it, v.differences, mk, missing), imgs, label, zone && curImg ? [zone] : null, curImg, exclude, isRug(it));
+        if (!zone || !prev.curImg) console.log('    (FIGYELEM: ennél a javításnál nincs hely-keret — az egész kép változhatott)');
+        it.final = await checkItem(it);
+      }
       if (!itemOk(it, it.final) && (+it.final.score || 0) <= (+v.score || 0)) {      // nem lett jobb → az előző kép marad
         ({ cur, curImg, ext } = prev); it.final = v;
         log.push({ step: `javítás elvetve: ${it.name}`, notes: ['nem lett jobb — az előző kép marad'] }); console.log('    a javítás nem lett jobb — az előző kép marad');
       }
     }
   }
-  // 3) a javítások után a szoba még egyszer
+  // 4) a javítások után a szoba még egyszer
   const roomFinal = await checkRoom();
-  return { output: await save(), spent, protected: !!c.protect, roomScore: roomFinal.score, itemScores: c.items.map(it => ({ name: it.name, score: it.final && it.final.score, ok: itemOk(it, it.final) })) };
+  return { output: await save(), spent, protected: !!(c.protect || c.auto), roomScore: roomFinal.score, itemScores: c.items.map(it => ({ name: it.name, score: it.final && it.final.score, ok: itemOk(it, it.final) })) };
   } catch (e) {
     // ha az ellenőrzés nem érhető el, a már elkészült kép akkor is megmarad (ellenőrizetlenként jelölve)
     if (!cur) throw e;
     log.push({ step: e.judge ? 'ellenőrzés megszakadt' : 'megszakadt', notes: [e.message] }); console.log('    ' + e.message + ' — a kép ellenőrzés nélkül megmarad.');
-    return { output: await save(), spent, protected: !!c.protect, unchecked: true, roomScore: '?', itemScores: c.items.map(it => ({ name: it.name, score: it.final ? it.final.score : '?', ok: !!it.final && itemOk(it, it.final) })) };
+    return { output: await save(), spent, protected: !!(c.protect || c.auto), unchecked: true, roomScore: '?', itemScores: c.items.map(it => ({ name: it.name, score: it.final ? it.final.score : '?', ok: !!it.final && itemOk(it, it.final) })) };
   }
 }
 
@@ -333,12 +375,14 @@ for (const f of photos) {
   const items = planFor(cfg);
   // jelölés (tools/ai-jelolo.mjs): a keretek a .json-ban, a vázlat és a helyesen forgatott, metaadat nélküli fotó a jeloles/ mappában
   const jb = join(DIR, 'jeloles', f.replace(/\.[^.]+$/, '')), guidePath = jb + '.guide.jpg', origPath = jb + '.orig.png';
-  const marked = items.filter(it => markOf(cfg, it)).length, hasGuide = marked > 0 && existsSync(guidePath) && existsSync(origPath);
-  const protect = hasGuide && marked === items.length;   // szobavédelem csak ha MINDEN bútornak van helye (különben a jelöletlent kitörölné)
-  cases.push({ file: f, cfg, items, marked, protect, guidePath: hasGuide ? guidePath : null, origPath: hasGuide ? origPath : null, prompt: promptFor(cfg, items, hasGuide) });
+  const shaped = items.filter(it => markOf(cfg, it)).length, pinned = items.filter(it => pinsOf(cfg, it)).length, marked = shaped + pinned;
+  const hasGuide = marked > 0 && existsSync(guidePath) && existsSync(origPath);
+  const protect = hasGuide && shaped === items.length;   // régi keretek: előre védett, de csak ha MINDEN bútornak van kerete
+  const auto = hasGuide && pinned > 0 && !protect;        // jelölők: utólagos, automatikus szobavédelem a felismert bútorhelyekkel
+  cases.push({ file: f, cfg, items, marked, protect, auto, guidePath: hasGuide ? guidePath : null, origPath: hasGuide ? origPath : null, prompt: promptFor(cfg, items, hasGuide) });
 }
 console.log(`\nFotók: ${cases.length}`);
-for (const c of cases) console.log(`- ${c.file}: ${c.cfg.room}/${c.cfg.style}, ${c.cfg.len}×${c.cfg.wid} m, ${c.cfg.furnished ? 'BERENDEZETT' : 'üres'} → ${c.items.map(i => i.name).join(' · ')}\n    jelölés: ${c.guidePath ? `${c.marked}/${c.items.length} bútor megjelölve` : 'nincs (az AI választ helyet)'} · szobavédelem: ${c.protect ? 'BE' : 'KI' + (c.guidePath ? ' — ehhez minden bútort jelölj meg' : '')}`);
+for (const c of cases) console.log(`- ${c.file}: ${c.cfg.room}/${c.cfg.style}, ${c.cfg.len}×${c.cfg.wid} m, ${c.cfg.furnished ? 'BERENDEZETT' : 'üres'} → ${c.items.map(i => i.name).join(' · ')}\n    jelölés: ${c.guidePath ? `${c.marked}/${c.items.length} bútor megjelölve` : 'nincs (az AI választ helyet)'} · szobavédelem: ${c.protect ? 'BE (keretek)' : c.auto ? 'automatikus (a felismert bútorokon kívül minden az eredeti fotóé)' : 'KI' + (c.guidePath ? '' : ' — jelöld meg a bútorokat: node tools/ai-jelolo.mjs')}`);
 
 { const jd = join(DIR, 'jeloles'), done = existsSync(jd) ? (await readdir(jd)).filter(f => f.endsWith('.guide.jpg')).map(f => f.replace('.guide.jpg', '')) : [];
   const off = done.filter(b => !cases.some(c => c.file.startsWith(b + '.')));
@@ -356,7 +400,7 @@ if (CHECK) {
   try { await api(`/models/${JUDGE.id}`); console.log(`Ellenőrző modell: ${JUDGE.id} (minden termék egyenként; javítás a leggyengébbel kezdve, termékenként legfeljebb ${FIXES}, fotónként összesen legfeljebb ${MAX_GEN} plusz generálás)`); }
   catch (e) { console.log(`Az ellenőrző modell (${JUDGE.id}) nem érhető el: ${e.message}. Futtasd --no-check kapcsolóval, vagy szólj.`); process.exit(1); }
   const best = cases.reduce((a, c) => a + models.reduce((b, m) => b + m.price + JUDGE.price * (2 + c.items.length), 0), 0);
-  const worst = cases.reduce((a, c) => a + models.reduce((b, m) => b + m.price * (1 + MAX_GEN) + JUDGE.price * (3 + c.items.length + MAX_GEN), 0), 0);
+  const worst = cases.reduce((a, c) => a + models.reduce((b, m) => b + m.price * (1 + MAX_GEN) + JUDGE.price * (3 + c.items.length * (c.auto ? 2 : 1) + MAX_GEN), 0), 0);
   console.log(`Az ellenőrzéssel: ha minden elsőre jó, ~${best.toFixed(2)} $; legrosszabb esetben legfeljebb ~${worst.toFixed(2)} $`);
 }
 if (!RUN) { console.log('Ez csak előnézet. Indítás: node tools/ai-bakeoff.mjs --run'); process.exit(0); }
@@ -370,7 +414,7 @@ try {
     const up = await uploadFile(c.origPath || join(DIR, c.file)); uploaded.push(up.id);
     let guideUrl = null;
     if (c.guidePath) { const g = await uploadFile(c.guidePath); uploaded.push(g.id); guideUrl = g.url; }
-    if (c.protect) c.origImg = decodePng(await readFile(c.origPath));
+    if (c.protect || c.auto) c.origImg = decodePng(await readFile(c.origPath));
     await writeFile(join(OUT, c.file), await readFile(join(DIR, c.file)));
     const images = [up.url, ...(guideUrl ? [guideUrl] : []), ...c.items.map(i => i.image)];
     for (const m of models) {

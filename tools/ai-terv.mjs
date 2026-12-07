@@ -50,7 +50,11 @@ const rectPoly = b => [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]];
 //   3D forma:    marks: { <slot>: { box, poly: [[x, y] ×3–64], d3: { inst: [{ x, y, yaw } …] } } } — a bútor valódi méretű dobozként
 //                a padlón (x, y cm-ben a padló-rácson, yaw fokban); poly = a dobozok körvonala a fotón (a szobavédelemnek)
 const okPt = p => Array.isArray(p) && p.length === 2 && p.every(v => Number.isFinite(v) && v >= -0.5 && v <= 1.5);
+//   JELÖLŐ forma (2026-12-07 óta ez az alap): marks: { <slot>: { pins: [{ x, y, dir } …] } } — x, y: hol áll a bútor közepe a padlón
+//                (a kép arányában), dir: merre néz az eleje a képen (fok; 0 = jobbra, 90 = lefelé/a kamera felé, -90 = hátra)
+const okPin = p => p && Number.isFinite(+p.x) && Number.isFinite(+p.y) && Number.isFinite(+p.dir) && p.x >= 0 && p.x <= 1 && p.y >= 0 && p.y <= 1 && Math.abs(p.dir) <= 360;
 export function cleanMark(m) {
+  if (m && typeof m === 'object' && Array.isArray(m.pins)) return m.pins.length && m.pins.length <= 12 && m.pins.every(okPin) ? { pins: m.pins.map(p => ({ x: +p.x, y: +p.y, dir: +p.dir })) } : null;
   if (okBox(m)) return { box: m.slice(), angle: 0, poly: rectPoly(m) };
   if (m && typeof m === 'object' && m.d3) {
     const inst = m.d3 && Array.isArray(m.d3.inst) ? m.d3.inst : [];
@@ -64,7 +68,28 @@ export function cleanMark(m) {
   if (!Array.isArray(m.poly) || m.poly.length !== 4 || !m.poly.every(p => Array.isArray(p) && p.length === 2 && p.every(v => Number.isFinite(v) && v >= -0.5 && v <= 1.5))) return null;
   return { box: m.box.slice(), angle, poly: m.poly.map(p => p.slice()) };
 }
-export const shapeOf = (cfg, it) => cleanMark(cfg && cfg.marks && cfg.marks[it.slot]);
+const anyMark = (cfg, it) => cleanMark(cfg && cfg.marks && cfg.marks[it.slot]);
+export const shapeOf = (cfg, it) => { const s = anyMark(cfg, it); return s && !s.pins ? s : null; };     // keret (régi formák)
+export const pinsOf = (cfg, it) => { const s = anyMark(cfg, it); return s && s.pins ? s.pins : null; };  // jelölők
+const pc = v => Math.round(v * 100);
+export const pinTxt = pins => pins.map(p => `${pc(p.x)}% from the left and ${pc(p.y)}% from the top`).join('; ');
+// merre néz: ha a nyíl egy másik bútor jelölője felé mutat, azt mondjuk (a modellek ezt követik a legjobban); különben az irányt
+// elejük nincs (kerek/szimmetrikus): ezeknél nem mondunk irányt
+export const noFront = it => /rug|carpet|coffee|lamp|side table|dining table|^table/i.test(it.kind);
+export function facing(cfg, items, it) {
+  const ps = pinsOf(cfg, it); if (!ps || noFront(it)) return '';
+  const p = ps[0], a = p.dir * Math.PI / 180, d = [Math.cos(a), Math.sin(a)]; let best = null;
+  const weak = o => /coffee|side table|dining chair/i.test(o.kind);   // dohányzóasztal, étkezőszék: csak ha más nincs arra
+  for (const o of items) { if (o === it || /rug|carpet/i.test(o.kind)) continue; const qs = pinsOf(cfg, o); if (!qs) continue;
+    for (const q of qs) { const v = [q.x - p.x, q.y - p.y], L = Math.hypot(...v); if (L < 0.02) continue;
+      const ang = Math.acos(Math.max(-1, Math.min(1, (v[0] * d[0] + v[1] * d[1]) / L))) * 180 / Math.PI;
+      const sc = ang + (weak(o) ? 30 : 0); if (ang < 35 && (!best || sc < best.sc)) best = { o, ang, sc }; } }
+  const who = it.qty > 1 ? `the ${it.kind}s face` : `the ${it.kind} faces`;
+  if (best) return `${who} the ${best.o.kind}`;
+  const s2 = Math.sin(a), c2 = Math.cos(a);
+  return `${who} ${s2 > 0.7 ? 'the camera' : s2 < -0.7 ? 'away from the camera, towards the back of the room' : c2 > 0 ? 'the right side of the photo' : 'the left side of the photo'}`;
+}
+export const facingTxt = (cfg, items) => items.filter(it => pinsOf(cfg, it) && !noFront(it)).map(it => facing(cfg, items, it)).filter(Boolean).join('; ');
 // a keret befoglaló téglalapja (a képre vágva) — a szöveges helymegadáshoz és az ellenőrzéshez
 export const markOf = (cfg, it) => { const s = shapeOf(cfg, it); if (!s) return null;
   const xs = s.poly.map(p => p[0]), ys = s.poly.map(p => p[1]), c = v => Math.max(0, Math.min(1, v));
@@ -85,11 +110,13 @@ export const whereTxt = m => `from ${pct(m[0])}% to ${pct(m[2])}% of the image w
 export function promptFor(cfg, items, guide = false) {
   const room = ROOMS_EN[cfg.room] || 'room', style = STYLES[cfg.style] || cfg.style, first = guide ? 3 : 2;
   const list = items.map((it, i) => `image ${i + first}: ${it.qty > 1 ? it.qty + ' × identical ' : ''}${it.kind} (${it.name}${it.desc ? ': ' + it.desc : ''}) — ${it.w} × ${it.d}${it.h ? ' × ' + it.h : ''} cm (width × depth${it.h ? ' × height' : ''})`).join('; ');
+  const pinned = guide ? items.filter(it => pinsOf(cfg, it)) : [];
   const marked = guide ? items.filter(it => markOf(cfg, it)) : [];
   const is3d = marked.some(it => { const s = shapeOf(cfg, it); return s && s.d3; });
   return [
     `Edit image 1, a photo of a real ${room}.`,
-    guide && is3d ? `Image 2 is a placement guide: the same photo with coloured, numbered 3D boxes drawn in the room's perspective. Each box shows the real size, the position on the floor and the orientation of one piece; the thick edge with the arrow on the floor is the FRONT of the piece (the seat side of a sofa or chair, the doors and drawers of a cabinet, the screen side of a TV unit). ${marked.map(it => `Box ${it.no} (${it.color}) is ${it.qty > 1 ? `the ${it.qty} ${it.kind}s (one box each)` : `the ${it.kind}`}`).join('; ')}. Place every piece exactly as its box shows: standing on the floor, filling its box, facing the arrow. The boxes are only guides — never draw boxes, lines, arrows, numbers or labels in the result.${marked.length < items.length ? ' Pieces without a box go wherever they fit best.' : ''}`
+    guide && pinned.length ? `Image 2 is a placement guide: the same photo with numbered, coloured markers. Each marker's dot on the floor is where the centre of that piece stands, and its arrow points the way the FRONT of the piece faces (the seat side of a sofa or chair, the doors and drawers of a cabinet, the screen side of a TV unit). ${pinned.map(it => `Marker ${it.no} (${it.color}) is ${it.qty > 1 ? `the ${it.qty} ${it.kind}s (one marker each)` : `the ${it.kind}`}`).join('; ')}.${facingTxt(cfg, pinned) ? ' Orientation: ' + facingTxt(cfg, pinned) + '.' : ''} Stand every piece on the floor centred on its marker, at its real size, facing as described. The markers are only guides — never draw markers, dots, arrows, numbers or labels in the result.${pinned.length < items.length ? ' Pieces without a marker go wherever they fit best.' : ''}`
+    : guide && is3d ? `Image 2 is a placement guide: the same photo with coloured, numbered 3D boxes drawn in the room's perspective. Each box shows the real size, the position on the floor and the orientation of one piece; the thick edge with the arrow on the floor is the FRONT of the piece (the seat side of a sofa or chair, the doors and drawers of a cabinet, the screen side of a TV unit). ${marked.map(it => `Box ${it.no} (${it.color}) is ${it.qty > 1 ? `the ${it.qty} ${it.kind}s (one box each)` : `the ${it.kind}`}`).join('; ')}. Place every piece exactly as its box shows: standing on the floor, filling its box, facing the arrow. The boxes are only guides — never draw boxes, lines, arrows, numbers or labels in the result.${marked.length < items.length ? ' Pieces without a box go wherever they fit best.' : ''}`
     : guide ? `Image 2 is a placement guide: the same photo with coloured, numbered boxes drawn on it. ${marked.map(it => `Box ${it.no} (${it.color}) is where ${it.qty > 1 ? `the ${it.qty} ${it.kind}s go` : `the ${it.kind} goes`}`).join('; ')}. Place each of these pieces on the floor inside its box, filling the box at a realistic size. A box drawn at an angle means the piece is turned the same way: its long side runs along the long side of the box. The boxes are only guides — never draw boxes, lines, numbers or labels in the result.${marked.length < items.length ? ' Pieces without a box go wherever they fit best.' : ''}` : '',
     'Keep the room exactly as it is: same walls, windows, doors, radiators, floor, ceiling, light direction, camera position, perspective and image framing.',
     cfg.furnished ? 'First remove all existing furniture, rugs, decor and clutter from the room, then furnish it.'
@@ -103,6 +130,6 @@ export function promptFor(cfg, items, guide = false) {
     'The result must look like the same photograph taken from the same spot with the same lens: do not move the camera, do not redraw or restyle the room, the walls, the kitchen or the floor; only add the listed furniture.',
     'Keep every wall exactly as it is in the photo, including its colour, texture and any dark or patterned accent wall; never repaint a wall. Keep the existing decorations, plants, light fittings and switches. Keep the same framing: what is at the edges of the photo stays at the edges, do not zoom out or extend the picture.',
     'Do not add any other furniture, plants, artwork, people, text or watermark. Photorealistic interior photograph.',
-    cfg.note ? (guide ? 'Note (where it describes placement, the boxes in image 2 take priority): ' : '') + String(cfg.note).slice(0, 400) : ''
+    cfg.note ? (guide ? `Note (where it describes placement, the ${pinned.length ? 'markers' : 'boxes'} in image 2 take priority): ` : '') + String(cfg.note).slice(0, 400) : ''
   ].filter(Boolean).join(' ');
 }
