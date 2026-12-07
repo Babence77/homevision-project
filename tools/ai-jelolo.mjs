@@ -28,7 +28,7 @@ const readBody = req => new Promise((ok, bad) => { const parts = []; let n = 0;
 const dataUrl = (s, type) => { const p = `data:${type};base64,`; if (typeof s !== 'string' || !s.startsWith(p)) throw new Error('hibás kép'); return Buffer.from(s.slice(p.length), 'base64'); };
 const r3 = v => Math.round(v * 1000) / 1000, r1 = v => Math.round(v * 10) / 10;
 
-createServer(async (req, res) => {
+const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://x'), list = await photos();
     if (req.method === 'GET' && url.pathname === '/') return send(res, 200, PAGE, 'text/html; charset=utf-8');
@@ -63,8 +63,13 @@ createServer(async (req, res) => {
     }
     send(res, 404, '{"error":"nincs ilyen"}');
   } catch (e) { send(res, 500, JSON.stringify({ error: e.message })); }
-}).listen(PORT, '127.0.0.1', () => {
-  const u = `http://127.0.0.1:${PORT}`;
+});
+// ha a port foglalt (pl. még fut egy régebbi jelölőoldal), a következő szabad portot használjuk
+let port = PORT;
+server.on('error', e => { if (e.code === 'EADDRINUSE' && port < PORT + 10) { console.log(`Az ${port}-es port foglalt (valószínűleg még fut egy régebbi jelölőoldal egy másik terminálban — azt Ctrl+C-vel leállíthatod). Próbálom: ${port + 1}`); server.listen(++port, '127.0.0.1'); } else { console.error('Nem indul: ' + e.message); process.exit(1); } });
+server.listen(port, '127.0.0.1');
+server.on('listening', () => {
+  const u = `http://127.0.0.1:${port}`;
   console.log(`Jelölő oldal: ${u}   (leállítás: Ctrl+C)`);
   if (!process.argv.includes('--no-open') && process.platform === 'win32') exec(`start "" "${u}"`);
 });
