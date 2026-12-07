@@ -41,8 +41,27 @@ export function planFor(cfg) {
     .map((it, i) => ({ ...it, color: COLORS[i % COLORS.length][0], hex: COLORS[i % COLORS.length][1], no: i + 1 }));
 }
 
-// A jelölés (a fotón megrajzolt keret) a fotó .json-jában: marks: { <slot>: [x0, y0, x1, y1] } — a kép arányában (0–1).
-export const markOf = (cfg, it) => { const m = cfg && cfg.marks && cfg.marks[it.slot]; return Array.isArray(m) && m.length === 4 && m.every(Number.isFinite) && m[2] > m[0] && m[3] > m[1] ? m : null; };
+// A jelölés (a fotón megrajzolt keret) a fotó .json-jában, a kép arányában (0–1):
+//   régi forma:  marks: { <slot>: [x0, y0, x1, y1] }  — tengelyirányú keret
+//   új forma:    marks: { <slot>: { box: [x0, y0, x1, y1], angle: fok, poly: [[x, y] ×4] } } — elforgatott keret
+//                (box: a keret forgatás előtt, angle: forgatás a közepe körül képpontban, poly: a 4 sarok a forgatás után)
+const okBox = b => Array.isArray(b) && b.length === 4 && b.every(v => Number.isFinite(v) && v >= 0 && v <= 1) && b[2] > b[0] && b[3] > b[1];
+const rectPoly = b => [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]];
+export function cleanMark(m) {
+  if (okBox(m)) return { box: m.slice(), angle: 0, poly: rectPoly(m) };
+  if (!m || typeof m !== 'object' || !okBox(m.box) || !Number.isFinite(+m.angle) || Math.abs(+m.angle) > 180) return null;
+  const angle = +m.angle;
+  if (!angle) return { box: m.box.slice(), angle: 0, poly: rectPoly(m.box) };
+  if (!Array.isArray(m.poly) || m.poly.length !== 4 || !m.poly.every(p => Array.isArray(p) && p.length === 2 && p.every(v => Number.isFinite(v) && v >= -0.5 && v <= 1.5))) return null;
+  return { box: m.box.slice(), angle, poly: m.poly.map(p => p.slice()) };
+}
+export const shapeOf = (cfg, it) => cleanMark(cfg && cfg.marks && cfg.marks[it.slot]);
+// a keret befoglaló téglalapja (a képre vágva) — a szöveges helymegadáshoz és az ellenőrzéshez
+export const markOf = (cfg, it) => { const s = shapeOf(cfg, it); if (!s) return null;
+  const xs = s.poly.map(p => p[0]), ys = s.poly.map(p => p[1]), c = v => Math.max(0, Math.min(1, v));
+  const b = [c(Math.min(...xs)), c(Math.min(...ys)), c(Math.max(...xs)), c(Math.max(...ys))]; return b[2] > b[0] && b[3] > b[1] ? b : null; };
+// a szobavédelemnek: tengelyirányúnál a téglalap, elforgatottnál a sokszög
+export const zoneOfMark = (cfg, it) => { const s = shapeOf(cfg, it); return !s ? null : s.angle ? { poly: s.poly } : s.box; };
 const pct = v => Math.round(v * 100);
 export const whereTxt = m => `from ${pct(m[0])}% to ${pct(m[2])}% of the image width and from ${pct(m[1])}% to ${pct(m[3])}% of the image height (measured from the top left)`;
 
@@ -53,7 +72,7 @@ export function promptFor(cfg, items, guide = false) {
   const marked = guide ? items.filter(it => markOf(cfg, it)) : [];
   return [
     `Edit image 1, a photo of a real ${room}.`,
-    guide ? `Image 2 is a placement guide: the same photo with coloured, numbered boxes drawn on it. ${marked.map(it => `Box ${it.no} (${it.color}) is where ${it.qty > 1 ? `the ${it.qty} ${it.kind}s go` : `the ${it.kind} goes`}`).join('; ')}. Place each of these pieces on the floor inside its box, filling the box at a realistic size; the boxes are only guides — never draw boxes, lines, numbers or labels in the result.${marked.length < items.length ? ' Pieces without a box go wherever they fit best.' : ''}` : '',
+    guide ? `Image 2 is a placement guide: the same photo with coloured, numbered boxes drawn on it. ${marked.map(it => `Box ${it.no} (${it.color}) is where ${it.qty > 1 ? `the ${it.qty} ${it.kind}s go` : `the ${it.kind} goes`}`).join('; ')}. Place each of these pieces on the floor inside its box, filling the box at a realistic size. A box drawn at an angle means the piece is turned the same way: its long side runs along the long side of the box. The boxes are only guides — never draw boxes, lines, numbers or labels in the result.${marked.length < items.length ? ' Pieces without a box go wherever they fit best.' : ''}` : '',
     'Keep the room exactly as it is: same walls, windows, doors, radiators, floor, ceiling, light direction, camera position, perspective and image framing.',
     cfg.furnished ? 'First remove all existing furniture, rugs, decor and clutter from the room, then furnish it.'
       : Array.isArray(cfg.only) ? 'Everything already in the photo stays exactly as it is; only add the pieces listed below.' : 'Furnish the empty room.',

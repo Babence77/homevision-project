@@ -22,6 +22,7 @@ Milliméterpontosság nem cél (az alaprajz a pontos terv), de a méretarányok 
 2b. **Elhelyezés és szobavédelem** (Bence döntése, 2026-12-05: az 1–2. javaslat):
    - **jelölés:** a felhasználó a fotón minden bútornak keretet rajzol (a padlótól a bútor tetejéig). Ebből elhelyezési vázlat készül (színes, számozott keretek), ezt a modell 2. képként kapja; az ellenőrzés a helyet is nézi;
    - **szobavédelem:** ha minden bútor jelölve van, a kész képen csak a keretekben változhat valami: a modell képéből csak a keretben megváltozott képpontok (bútor, árnyék) kerülnek át, minden más az eredeti fotóé. Javításnál csak az adott termék kerete változhat. Ezzel a fal, díszfal, konyha, lámpák garantáltan változatlanok;
+   - **forgatás** (Bence kérése, 2026-12-07): a keret elforgatható (fogantyú, csúszka, Q/E) és áthelyezhető; ferde keret = a bútor is úgy áll. A szobavédelem a ferde keretet sokszögként kezeli;
    - próbakör: `node tools/ai-jelolo.mjs` (helyi oldal), képfeldolgozás külső csomag nélkül: `tools/ai-kep.mjs`.
 3. **Automatikus minőség-ellenőrzés, minden termék egyenként** (Bence kérése, 2026-12-05: inkább tartson tovább, de a termékek részletei ne térjenek el):
    - **szoba:** egy képfelismerő modell (Gemini 3 Pro, a Replicate-en „zero training”) összeveti az eredeti fotóval: fal (szín, díszfal), ajtó, ablak, konyha, lámpák, dísztárgyak, képkivágás, plusz tárgy. Hibánál egy teljes újragenerálás a talált hibák megnevezésével;

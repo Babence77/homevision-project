@@ -81,6 +81,17 @@ function half({ w, h, px }) {
 // zones: [[x0,y0,x1,y1], ...] a kép arányában — csak ezeken belül változhat a kép.
 // Vissza: { img, outsideChanged, aspectOk, keptShare }
 //   outsideChanged: a kereteken KÍVÜLI terület hányada, ahol a modell érdemben változtatott (pl. átfestett fal, elmozdult kamera)
+// keret → sokszög; pont a sokszögben; pont távolsága a sokszög széleitől (mind a kép arányában, 0–1)
+export const polyOf = z => Array.isArray(z) ? [[z[0], z[1]], [z[2], z[1]], [z[2], z[3]], [z[0], z[3]]] : z.poly;
+const bboxOf = P => [Math.min(...P.map(p => p[0])), Math.min(...P.map(p => p[1])), Math.max(...P.map(p => p[0])), Math.max(...P.map(p => p[1]))];
+export function inPoly(P, x, y) { let c = false;
+  for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, yi] = P[i], [xj, yj] = P[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; }
+  return c; }
+function distPoly(P, x, y) { let d = Infinity;
+  for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [ax, ay] = P[j], [bx, by] = P[i], dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy;
+    const t = L ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / L)) : 0; d = Math.min(d, Math.hypot(x - ax - t * dx, y - ay - t * dy)); }
+  return d; }
 export function protectRoom(base, gen, zones, opts = {}) {
   const { w, h } = base;
   const aspectOk = Math.abs(Math.log((gen.w / gen.h) / (w / h))) < 0.03;
@@ -95,21 +106,23 @@ export function protectRoom(base, gen, zones, opts = {}) {
     }
     diff[y * gw + x] = sum / n / 3;
   }
-  // a keretek (kicsit nagyobbra véve, lefelé többel — ott vannak a lábak és az árnyék)
+  // a keretek (kicsit nagyobbra véve, lefelé többel — ott vannak a lábak és az árnyék).
+  // Egy keret lehet [x0, y0, x1, y1] vagy { poly: [[x, y], ...] } (elforgatott keret).
   const pad = opts.pad ?? 0.025, down = opts.down ?? 0.04;
+  const Z = zones.map(polyOf), X = (opts.exclude || []).map(polyOf);
   const zoneMask = new Uint8Array(gw * gh);
-  for (const z of zones) {
-    const x0 = Math.max(0, Math.floor((z[0] - pad) * gw)), x1 = Math.min(gw, Math.ceil((z[2] + pad) * gw));
-    const y0 = Math.max(0, Math.floor((z[1] - pad) * gh)), y1 = Math.min(gh, Math.ceil((z[3] + down) * gh));
-    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) zoneMask[y * gw + x] = 1;
+  for (const P of Z) { const [bx0, by0, bx1, by1] = bboxOf(P);
+    const x0 = Math.max(0, Math.floor((bx0 - pad) * gw)), x1 = Math.min(gw, Math.ceil((bx1 + pad) * gw));
+    const y0 = Math.max(0, Math.floor((by0 - pad) * gh)), y1 = Math.min(gh, Math.ceil((by1 + down) * gh));
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const u = (x + 0.5) / gw, v = (y + 0.5) / gh;
+      if (inPoly(P, u, v) || inPoly(P, u, v - down) || distPoly(P, u, v) <= pad) zoneMask[y * gw + x] = 1; }
   }
   // opts.exclude: más bútorok keretei — oda nem nyúlhat. Az átfedésben alapból a saját, pontos kerete az erősebb;
   // opts.excludeWins: a kizárt keret az erősebb (szőnyeg: a rajta álló bútorokhoz semmiképp nem nyúlhat)
-  const cells = z => [Math.max(0, Math.floor(z[0] * gw)), Math.max(0, Math.floor(z[1] * gh)), Math.min(gw, Math.ceil(z[2] * gw)), Math.min(gh, Math.ceil(z[3] * gh))];
-  for (const z of opts.exclude || []) { const [x0, y0, x1, y1] = cells(z);
-    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+  for (const P of X) { const [bx0, by0, bx1, by1] = bboxOf(P);
+    for (let y = Math.max(0, Math.floor(by0 * gh)); y < Math.min(gh, Math.ceil(by1 * gh)); y++) for (let x = Math.max(0, Math.floor(bx0 * gw)); x < Math.min(gw, Math.ceil(bx1 * gw)); x++) {
       const u = (x + 0.5) / gw, v = (y + 0.5) / gh;
-      if (opts.excludeWins || !zones.some(o => u >= o[0] && u <= o[2] && v >= o[1] && v <= o[3])) zoneMask[y * gw + x] = 0; } }
+      if (inPoly(P, u, v) && (opts.excludeWins || !Z.some(o => inPoly(o, u, v)))) zoneMask[y * gw + x] = 0; } }
   const T_LO = opts.lo ?? 10, T_HI = opts.hi ?? 28;
   let outside = 0, outsideCh = 0;
   const m = new Float32Array(gw * gh);

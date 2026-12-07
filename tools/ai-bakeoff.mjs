@@ -42,7 +42,7 @@ const FAMILIES = {
   seedream: { label: 'ByteDance Seedream', candidates: [['bytedance/seedream-5', 0.09], ['bytedance/seedream-4.5', 0.05], ['bytedance/seedream-4', 0.04]] },
   flux: { label: 'Black Forest Labs FLUX', candidates: [['black-forest-labs/flux-2-pro', 0.08], ['black-forest-labs/flux-2-flex', 0.08], ['black-forest-labs/flux-2-dev', 0.04]] }
 };
-import { planFor, promptFor, markOf, whereTxt } from './ai-terv.mjs';
+import { planFor, promptFor, markOf, whereTxt, zoneOfMark } from './ai-terv.mjs';
 import { decodePng, encodePng, isPng, protectRoom } from './ai-kep.mjs';
 
 // ---------- Replicate ----------
@@ -258,7 +258,7 @@ async function generateChecked(m, c, upUrl, guideUrl, size, saveAs, log) {
   const checkItem = async it => { const v = await judge(itemCheckPrompt(it, c.protect ? markOf(c.cfg, it) : null), [cur, it.image]); spent += JUDGE.price;
     log.push({ step: `ellenőrzés: ${it.name}`, score: v.score, count: v.count, found: v.found, notes: v.differences || v.raw });
     console.log(`    ${it.name}: ${v.score}/5${v.count != null ? `, ${v.count} db` : ''}${(v.differences || []).length ? ' — ' + v.differences.join('; ') : ''}`); return v; };
-  const allZones = c.protect ? c.items.map(it => markOf(c.cfg, it)) : null;
+  const allZones = c.protect ? c.items.map(it => zoneOfMark(c.cfg, it)) : null;
   const save = async () => { const final = `${saveAs}.${ext}`; await writeFile(join(OUT, final), curImg ? encodePng(curImg) : Buffer.from(await (await fetch(cur)).arrayBuffer())); return final; };
 
   c.items.forEach(it => { delete it.final; });
@@ -281,7 +281,7 @@ async function generateChecked(m, c, upUrl, guideUrl, size, saveAs, log) {
   //    A javítás csak a termék keretén belül változtathat (jelölés, különben a bíráló kerete), és a többi bútor kereteihez
   //    nem nyúlhat — így a már rendben lévő bútorok nem romlanak el, és nem kell őket újra ellenőrizni.
   for (const it of c.items) it.final = await checkItem(it);
-  const zoneOf = it => (c.protect ? markOf(c.cfg, it) : null) || boxOf(it.final && it.final.box);
+  const zoneOf = it => (c.protect ? zoneOfMark(c.cfg, it) : null) || boxOf(it.final && it.final.box);
   const isRug = it => /rug|carpet/i.test(it.kind);
   // a szőnyeget nem javíttatjuk: a rajta álló bútorok kereteihez nem nyúlhat, így körülöttük a régi szőnyeg csíkja maradna
   //   (próbán kimérve) — a hibáját csak jelezzük; a méretét a jelölés úgyis megadja
