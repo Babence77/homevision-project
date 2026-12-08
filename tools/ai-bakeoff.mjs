@@ -43,7 +43,7 @@ const FAMILIES = {
   seedream: { label: 'ByteDance Seedream', candidates: [['bytedance/seedream-5', 0.09], ['bytedance/seedream-4.5', 0.05], ['bytedance/seedream-4', 0.04]] },
   flux: { label: 'Black Forest Labs FLUX', candidates: [['black-forest-labs/flux-2-pro', 0.08], ['black-forest-labs/flux-2-flex', 0.08], ['black-forest-labs/flux-2-dev', 0.04]] }
 };
-import { planFor, promptFor, markOf, whereTxt, zoneOfMark, pinsOf, pinTxt, facing } from './ai-terv.mjs';
+import { planFor, promptFor, markOf, whereTxt, zoneOfMark, pinsOf, pinTxt, facing, edgeOf } from './ai-terv.mjs';
 import { decodePng, encodePng, isPng, protectRoom } from './ai-kep.mjs';
 
 // ---------- Replicate ----------
@@ -195,7 +195,7 @@ function itemCheckPrompt(it, mark, pins) {
     pins ? `${it.qty > 1 ? 'The copies should stand' : 'It should stand'} on the floor centred at about ${pinTxt(pins)} of image 1; report it as a difference if it is clearly elsewhere (more than about 10% of the image away).` : '',
     'Find this product in image 1 and compare it with image 2 part by part: overall shape; legs, base and side panels; frame and stretchers; top, seat and back shape; edges and corners; drawers, doors, handles and knobs; colour; material, wood tone and grain, fabric texture; proportions and size relative to the room.',
     'COUNT every countable part in both images (spotlight heads, lamp arms, legs, shelves, compartments, drawers, doors, cushions, buttons) and report every count that differs, e.g. "4 spotlight heads instead of 3" — a wrong count means score 3 or lower.',
-    'Also check that it stands on the floor (not on another piece of furniture) and is not cut off, melted or distorted.',
+    pins && pins.some(edgeOf) ? `It is meant to stand at the ${pins.map(edgeOf).find(Boolean)} edge of the photo and to be partly cut off by the image frame — that is correct, not a difference; only judge the visible part. Also check that it stands on the floor (not on another piece of furniture) and is not melted or distorted.` : 'Also check that it stands on the floor (not on another piece of furniture) and is not cut off, melted or distorted.',
     'Reply with JSON only: {"found": true|false, "count": n, "box_2d": [ymin, xmin, ymax, xmax], "score": 1-5, "differences": ["short, concrete difference", ...]}. box_2d = the smallest box around all copies of this product in image 1 (including legs), normalised to 0-1000; null if not found.',
     'Score 5 = indistinguishable from the product; 4 = clearly the same product, only tiny rendering differences; 3 or lower = a visibly different design, wrong part, wrong colour or material, wrong count or wrong place.'
   ].filter(Boolean).join(' ');
@@ -323,7 +323,8 @@ async function generateChecked(m, c, upUrl, guideUrl, size, saveAs, log) {
       if (extra >= MAX_GEN) { log.push({ step: `javítás kihagyva: ${it.name}`, notes: [`elérte a generálási plafont (${MAX_GEN})`] }); console.log(`    ${it.name}: nem javítom — elérte a plafont (${MAX_GEN} plusz generálás)`); break; }
       const mk = c.protect ? markOf(c.cfg, it) : null, v = it.final, pins = c.auto ? pinsOf(c.cfg, it) : null;
       const fc = pins ? facing(c.cfg, c.items, it) : '';
-      const pinNote = pins && guideUrl ? `Image 3 is the placement guide: marker ${it.no} (${it.color}) shows where the centre of the ${it.kind} stands on the floor${fc ? `, and ${fc}` : ''}. Never draw markers, dots, arrows, numbers or labels in the result.` : '';
+      const eg = pins ? pins.map(edgeOf).find(Boolean) : null;
+      const pinNote = pins && guideUrl ? `Image 3 is the placement guide: marker ${it.no} (${it.color}) shows where the centre of the ${it.kind} stands on the floor${fc ? `, and ${fc}` : ''}.${eg ? ` It stands at the ${eg} edge of the photo and is partly cut off by the frame — keep it there, do not move it into the picture.` : ''} Never draw markers, dots, arrows, numbers or labels in the result.` : '';
       const zone = zoneOf(it);
       // más bútorok helye: a szőnyegnél mind (ami rajta áll), a többinél a szőnyegen kívüliek
       const exclude = c.items.filter(o => o !== it && (isRug(it) || !isRug(o))).map(zoneOf).filter(Boolean);
@@ -385,12 +386,10 @@ for (const f of photos) {
 console.log(`\nFotók: ${cases.length}`);
 for (const c of cases) console.log(`- ${c.file}: ${c.cfg.room}/${c.cfg.style}, ${c.cfg.len}×${c.cfg.wid} m, ${c.cfg.furnished ? 'BERENDEZETT' : 'üres'} → ${c.items.map(i => i.name).join(' · ')}\n    jelölés: ${c.guidePath ? `${c.marked}/${c.items.length} bútor megjelölve` : 'nincs (az AI választ helyet)'} · szobavédelem: ${c.protect ? 'BE (keretek)' : c.auto ? 'automatikus (a felismert bútorokon kívül minden az eredeti fotóé)' : 'KI' + (c.guidePath ? '' : ' — jelöld meg a bútorokat: node tools/ai-jelolo.mjs')}`);
 
-// ELŐZETES ELLENŐRZÉS (ingyenes, MINDEN fizetős lépés előtt): ha egy jelölő biztosan nem működhet, nem indulunk el.
-// 2026-12-08: a 231 cm-es kanapé jelölője a kép jobb szélén (95%) volt — a modell kétszer is máshova tette, a pénz elment.
-{ const bad = [];
-  for (const c of cases) if (c.auto) for (const it of c.items) { const ps = pinsOf(c.cfg, it); if (!ps || /rug|carpet/i.test(it.kind) || (it.w || 0) < 80) continue;
-    for (const p of ps) if (p.x < 0.1 || p.x > 0.9) bad.push(`${c.file}: ${it.name} — a jelölője a kép ${p.x < 0.1 ? 'bal' : 'jobb'} szélén van (${Math.round(p.x * 100)}%), egy ${it.w} cm széles bútor ott nem fér a képbe`); }
-  if (bad.length) { console.log('\nNEM INDUL — a jelölés így biztosan rossz képet adna (semmi nem került pénzbe):\n' + bad.map(b => '  - ' + b).join('\n') + '\nJavítás: node tools/ai-jelolo.mjs → húzd beljebb ezeket a jelölőket (a listában ⚠ jelzi őket), Mentés, majd futtasd újra.'); process.exit(1); } }
+// a kép szélére tett jelölő: a bútor szándékosan részben kilóg a képből — az utasítás ezt külön kimondja (ai-terv.mjs: edgeTxt)
+{ const edge = [];
+  for (const c of cases) if (c.auto) for (const it of c.items) { const e = (pinsOf(c.cfg, it) || []).map(edgeOf).find(Boolean); if (e && !/rug|carpet/i.test(it.kind)) edge.push(`${it.name} (${e === 'left' ? 'bal' : e === 'right' ? 'jobb' : 'alsó'} szélen)`); }
+  if (edge.length) console.log(`    a kép szélén, részben kilógva: ${edge.join(', ')} — a modell ezt külön utasításként kapja`); }
 
 { const jd = join(DIR, 'jeloles'), done = existsSync(jd) ? (await readdir(jd)).filter(f => f.endsWith('.guide.jpg')).map(f => f.replace('.guide.jpg', '')) : [];
   const off = done.filter(b => !cases.some(c => c.file.startsWith(b + '.')));
