@@ -93,8 +93,11 @@ function distPoly(P, x, y) { let d = Infinity;
     const t = L ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / L)) : 0; d = Math.min(d, Math.hypot(x - ax - t * dx, y - ay - t * dy)); }
   return d; }
 export function protectRoom(base, gen, zones, opts = {}) {
+  const aspectOk = Math.abs(Math.log((gen.w / gen.h) / (base.w / base.h))) < 0.03;
+  // a modell képe általában nagyobb felbontású, mint a fotó: a bútorok élessége ne vesszen el → a NAGYOBB méreten illesztünk
+  //   (2026-12-08: a 1792 px-es képet 844 px-re kicsinyítettük, a bútorok elmosódtak)
+  if (aspectOk && gen.w > base.w) base = resize(base, gen.w, gen.h);
   const { w, h } = base;
-  const aspectOk = Math.abs(Math.log((gen.w / gen.h) / (w / h))) < 0.03;
   const g = resize(gen, w, h);
   // a különbségtérkép kicsinyített rácson (zajtűrőbb és gyors): kb. 384 px széles
   const S = Math.max(1, Math.round(w / 384)), gw = Math.ceil(w / S), gh = Math.ceil(h / S);

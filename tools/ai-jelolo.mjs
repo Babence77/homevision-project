@@ -151,7 +151,10 @@ function defaultDir(it, x, y) { var want = /sofa|armchair|^chair|lounge/i.test(i
 // ---------- lista ----------
 function list() { var p = P();
   $('items').innerHTML = p.items.map(function (it, k) { var ps = pinsOfIt(it), m = p.marks[it.slot], n = ps ? ps.length : 0, q = it.qty || 1;
+    // a kép szélére tett nagy bútor nem fér a képbe → a modell máshova teszi (2026-12-08: a kanapé a 95%-on, a modell középre vitte)
+    var edge = n && !isRug(it) && (it.w || 0) >= 80 && ps.some(function (z) { return z.x < 0.1 || z.x > 0.9; });
     var st = n >= q ? '<span class="st ok">✓ elhelyezve</span>' + (it.noFront ? '' : '<br><small>' + facing(it, ps[0]) + '</small>')
+      + (edge ? '<br><span class="st old">⚠ a kép szélén van: ' + it.w + ' cm széles, itt nem fér a képbe — húzd beljebb</span>' : '')
       : n ? '<span class="st old">' + n + ' / ' + q + ' elhelyezve — kattints a padlóra a következőhöz</span>'
       : m && m.old ? '<span class="st old">régi keret — tegyél le új jelölőt (mentéskor a régi törlődik)</span>'
       : '<span class="st no-m">' + (k === sel ? 'most: kattints a padlóra a fotón' : 'nincs elhelyezve') + '</span>';
