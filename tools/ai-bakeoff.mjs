@@ -29,6 +29,7 @@ const MAX = +opt('--max', 30);
 const CHECK = !args.includes('--no-check');           // termékenkénti ellenőrzés + javítás (alapból BE)
 const FIXES = CHECK ? Math.max(0, +opt('--fixes', 1)) : 0;   // termékenként legfeljebb ennyi javítás
 const MAX_GEN = CHECK ? Math.max(0, +opt('--max-gen', 3)) : 0;   // költségplafon: az alapkép után fotónként legfeljebb ennyi generálás (újra + javítások)
+const MARKS_GEN = CHECK ? Math.max(MAX_GEN, 1) : 0;   // ha a modell rárajzolta a jelöléseket: legalább egy újragenerálás
 const ONLY = opt('--photos', '').split(',').map(x => x.trim()).filter(Boolean);
 const WANT = opt('--models', 'nano,seedream,flux').split(',').map(s => s.trim());
 const TOKEN = process.env.REPLICATE_API_TOKEN || '';
@@ -291,7 +292,9 @@ async function generateChecked(m, c, upUrl, guideUrl, size, saveAs, log) {
   let room;
   if (c.auto) {
     await checkAll(); await autoProtect('alap'); room = await checkRoom();
-    if ((+room.score || 0) < PASS && extra < MAX_GEN && drawnMarks(room)) {
+    // ha a modell a jelölőket (számozott karikákat) is belerajzolta, a kép használhatatlan → EGY újragenerálás akkor is jár,
+    //   ha a plafon 0 (2026-12-08: a jó elrendezésű képen ott maradtak a karikák)
+    if ((+room.score || 0) < PASS && extra < MARKS_GEN && drawnMarks(room)) {
       const prev = { cur, curImg, ext, room, finals: c.items.map(it => it.final) };
       await gen(retry(room), images, 'ujra', null, null);
       await checkAll(); await autoProtect('ujra'); room = await checkRoom();
@@ -300,7 +303,7 @@ async function generateChecked(m, c, upUrl, guideUrl, size, saveAs, log) {
     }
   } else {
     room = await checkRoom();
-    if ((+room.score || 0) < PASS && extra < MAX_GEN && (!c.protect || drawnMarks(room))) {
+    if ((+room.score || 0) < PASS && (drawnMarks(room) ? extra < MARKS_GEN : extra < MAX_GEN && !c.protect)) {
       const prev = { cur, curImg, ext, room };
       await gen(retry(room), images, 'ujra', allZones, c.origImg);
       room = await checkRoom();
@@ -407,7 +410,7 @@ if (CHECK) {
   try { await api(`/models/${JUDGE.id}`); console.log(`Ellenőrző modell: ${JUDGE.id} (minden termék egyenként; javítás a leggyengébbel kezdve, termékenként legfeljebb ${FIXES}, fotónként összesen legfeljebb ${MAX_GEN} plusz generálás)`); }
   catch (e) { console.log(`Az ellenőrző modell (${JUDGE.id}) nem érhető el: ${e.message}. Futtasd --no-check kapcsolóval, vagy szólj.`); process.exit(1); }
   const best = cases.reduce((a, c) => a + models.reduce((b, m) => b + m.price + JUDGE.price * (2 + c.items.length), 0), 0);
-  const worst = cases.reduce((a, c) => a + models.reduce((b, m) => b + m.price * (1 + MAX_GEN) + JUDGE.price * (3 + c.items.length * (c.auto ? 2 : 1) + MAX_GEN), 0), 0);
+  const worst = cases.reduce((a, c) => a + models.reduce((b, m) => b + m.price * (1 + MARKS_GEN) + JUDGE.price * (3 + c.items.length * (c.auto ? 2 : 1) * (MARKS_GEN > MAX_GEN ? 2 : 1) + MARKS_GEN), 0), 0);
   console.log(`Az ellenőrzéssel: ha minden elsőre jó, ~${best.toFixed(2)} $; legrosszabb esetben legfeljebb ~${worst.toFixed(2)} $`);
 }
 if (!RUN) { console.log('Ez csak előnézet. Indítás: node tools/ai-bakeoff.mjs --run'); process.exit(0); }
