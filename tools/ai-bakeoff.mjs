@@ -43,7 +43,7 @@ const FAMILIES = {
   seedream: { label: 'ByteDance Seedream', candidates: [['bytedance/seedream-5', 0.09], ['bytedance/seedream-4.5', 0.05], ['bytedance/seedream-4', 0.04]] },
   flux: { label: 'Black Forest Labs FLUX', candidates: [['black-forest-labs/flux-2-pro', 0.08], ['black-forest-labs/flux-2-flex', 0.08], ['black-forest-labs/flux-2-dev', 0.04]] }
 };
-import { planFor, promptFor, markOf, whereTxt, zoneOfMark, pinsOf, pinTxt, facing, edgeOf } from './ai-terv.mjs';
+import { planFor, promptFor, markOf, whereTxt, zoneOfMark, pinsOf, pinTxt, facing, edgeOf, sizeTxt, itemCheckPrompt, boxFrom, boxOf } from './ai-terv.mjs';
 import { decodePng, encodePng, isPng, protectRoom } from './ai-kep.mjs';
 
 // ---------- Replicate ----------
@@ -185,21 +185,6 @@ async function judge(prompt, images) {
   }
   const err = new Error('Az ellenőrző modell nem válaszolt: ' + last); err.judge = true; throw err;
 }
-const sizeTxt = it => `${it.w} × ${it.d}${it.h ? ' × ' + it.h : ''} cm`;
-function itemCheckPrompt(it, mark, pins) {
-  return [
-    'You are a strict quality inspector for furniture visualisations.',
-    `Image 1 is an AI-edited photo of a room. Image 2 is the official product photo of: ${it.kind} (${it.name})${it.desc ? ' — ' + it.desc : ''}.`,
-    `Expected in image 1: exactly ${it.qty} of this product, real size ${sizeTxt(it)} (width × depth${it.h ? ' × height' : ''}); a standard door is about 205 cm high.`,
-    mark ? `It should stand in the area ${whereTxt(mark)}; report it as a difference if it is clearly elsewhere.` : '',
-    pins ? `${it.qty > 1 ? 'The copies should stand' : 'It should stand'} on the floor centred at about ${pinTxt(pins)} of image 1; report it as a difference if it is clearly elsewhere (more than about 10% of the image away).` : '',
-    'Find this product in image 1 and compare it with image 2 part by part: overall shape; legs, base and side panels; frame and stretchers; top, seat and back shape; edges and corners; drawers, doors, handles and knobs; colour; material, wood tone and grain, fabric texture; proportions and size relative to the room.',
-    'COUNT every countable part in both images (spotlight heads, lamp arms, legs, shelves, compartments, drawers, doors, cushions, buttons) and report every count that differs, e.g. "4 spotlight heads instead of 3" — a wrong count means score 3 or lower.',
-    pins && pins.some(edgeOf) ? `It is meant to stand at the ${pins.map(edgeOf).find(Boolean)} edge of the photo and to be partly cut off by the image frame — that is correct, not a difference; only judge the visible part. Also check that it stands on the floor (not on another piece of furniture) and is not melted or distorted.` : 'Also check that it stands on the floor (not on another piece of furniture) and is not cut off, melted or distorted.',
-    'Reply with JSON only: {"found": true|false, "count": n, "box_2d": [ymin, xmin, ymax, xmax], "score": 1-5, "differences": ["short, concrete difference", ...]}. box_2d = the smallest box around all copies of this product in image 1 (including legs), normalised to 0-1000; null if not found.',
-    'Score 5 = indistinguishable from the product; 4 = clearly the same product, only tiny rendering differences; 3 or lower = a visibly different design, wrong part, wrong colour or material, wrong count or wrong place.'
-  ].filter(Boolean).join(' ');
-}
 function roomCheckPrompt(items) {
   return [
     'You are a strict quality inspector for furniture visualisations.',
@@ -222,10 +207,6 @@ function fixPrompt(it, diffs, mark, missing = false, pinNote = '') {
   ].filter(Boolean).join(' ');
 }
 // a bíráló kerete (0–1), kicsit tágítva (árnyék, lábak); hiányzó terméknél (nincs keret) a javítás nincs korlátozva
-const boxFrom = v => { if (!v) return null; const g = v.box_2d; if (Array.isArray(g) && g.length === 4 && g.every(Number.isFinite)) { const k = Math.max(...g) > 1.5 ? 1000 : 1; return [g[1] / k, g[0] / k, g[3] / k, g[2] / k]; } return v.box || null; };
-const boxOf = b => { if (!Array.isArray(b) || b.length !== 4 || !b.every(Number.isFinite)) return null;
-  const [x0, y0, x1, y1] = b.map(Number); if (!(x1 > x0 && y1 > y0 && x0 >= -0.05 && y0 >= -0.05 && x1 <= 1.05 && y1 <= 1.05)) return null;
-  return [Math.max(0, x0 - 0.04), Math.max(0, y0 - 0.04), Math.min(1, x1 + 0.04), Math.min(1, y1 + 0.06)]; };
 const itemOk = (it, v) => v && v.found !== false && (+v.score || 0) >= PASS && (v.count == null || +v.count === it.qty);
 
 // Egy fotó × modell teljes menete: generálás → (szobavédelem) → szoba-ellenőrzés → termékenkénti ellenőrzés → célzott javítások.
