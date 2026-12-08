@@ -13,6 +13,9 @@ const GOOGLE_LOGIN = false; // true-ra állítani, ha a Supabase-ben már be van
 // Bekapcsolás előtt: docs/adatkezeles/bekapcsolas.md (jogosultsági próba, levelek, tájékoztató, a supabase-js
 // rögzített verziójú betöltése az index.html-ben).
 window.DRFeatures = Object.freeze({ cloud: false, ai: false });
+// „Látványterv saját fotóból” (latvany.js): fiók nélkül, MEGHÍVÓKÓDDAL működik, a saját szerveroldali függvényén át (supabase/functions/latvany).
+// A gomb csak meghívókóddal jelenik meg; vészkapcsoló: site.json "disabled": ["latvany"]. Bekapcsolás: docs/ai-latvany/bekapcsolas.md.
+window.DRLatvanyEndpoint = SUPABASE_URL + '/functions/v1/latvany';
 
 (function(){
   if (!window.DRFeatures.cloud) return;                                                     // kikapcsolva: alvó mód

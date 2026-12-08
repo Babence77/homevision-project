@@ -48,7 +48,7 @@ test('P05: a vészkapcsolók és a hirdetmény biztonságosak — csak ismert ka
   const app = await readFile('app.js', 'utf8'), css = await readFile('luxe.css', 'utf8');
   const site = JSON.parse(await readFile('site.json', 'utf8'));
   assert.ok(Array.isArray(site.disabled), 'site.json: disabled lista');
-  assert.match(app, /const SWITCHES=\['3d','share','pdf','house'\];/);
+  assert.match(app, /const SWITCHES=\['3d','share','pdf','house','latvany'\];/);
   assert.match(app, /off=Array\.isArray\(site\.disabled\)\?site\.disabled\.filter\(x=>SWITCHES\.includes\(x\)\):\[\]/, 'ismeretlen kapcsoló kimarad');
   assert.match(app, /el\.textContent=txt;/, 'a hirdetmény sima szöveg (nem HTML)');
   assert.match(app, /fetch\('site\.json',\{cache:'no-store'\}\)\.then\(r=>r\.ok\?r\.json\(\):null\)\.catch\(\(\)=>null\)/, 'hibás/elérhetetlen fájl → nincs kikapcsolás');

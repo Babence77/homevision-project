@@ -10,7 +10,7 @@ const RAW = JSON.parse(await readFile('data/catalog.json', 'utf8'));
 const PRICES = JSON.parse(await readFile('prices.json', 'utf8'));
 const CAT = DR.fromJSON(RAW, JSON.parse(await readFile('data/legacy-v1.json', 'utf8')));
 const STORES = [...new Set(CAT.allItems().map(i => i.store))];
-const DESC = JSON.parse(await readFile('tools/ai-leirasok.json', 'utf8'));
+const DESC = JSON.parse(await readFile('supabase/functions/_shared/latvany-leirasok.json', 'utf8'));
 import { COLORS } from '../supabase/functions/_shared/latvany-prompt.js';
 export * from '../supabase/functions/_shared/latvany-prompt.js';
 // a nagyobb referenciakép részletgazdagabb (JYSK: medium 600 px → large 1024 px)

@@ -29,6 +29,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=dreamr-v16">
 <link rel="stylesheet" href="luxe.css?v=dreamr-v16">
+<link rel="stylesheet" href="latvany.css?v=dreamr-v16">
 <!-- T04: az app.js a katalógus után indul, de a letöltése ne várjon rá -->
 <link rel="preload" href="app.js?v=dreamr-v16" as="script">
 </head>
@@ -247,6 +248,7 @@
           <button class="exportbtn exportbtn-gold dr-ripple" id="saveRoomBtn" data-i18n="saveRoomBtn" style="margin-top:8px;">Mentés a házamba</button>
           <button class="exportbtn" id="houseBtn" style="background:var(--card);color:var(--ink);border:1px solid var(--line);margin-top:8px;">🏠 Házam</button>
           <button class="exportbtn" id="shareBtn" data-i18n="shareBtn" style="background:var(--card);color:var(--ink);border:1px solid var(--line);margin-top:8px;">🔗 Megosztás linkkel</button>
+          <button class="exportbtn exportbtn-gold dr-ripple" id="latvanyBtn" data-i18n="latvanyBtn" hidden style="margin-top:8px;">📷 Látványterv saját fotóból</button>
           <div class="note" style="margin-top:12px;" data-i18n-html="note">Az árak <strong>2026. augusztus 29-i</strong> tájékoztató árak. A pontos árat a termék oldalán ellenőrizd.</div>
         </div>
       </aside>
@@ -276,5 +278,6 @@
 <script src="recommendations.js?v=dreamr-v16" defer></script>
 <script src="layout.js?v=dreamr-v16" defer></script>
 <script src="catalog.js?v=dreamr-v16" defer></script>
+<script type="module" src="latvany.js?v=dreamr-v16"></script>
 </body>
 </html>

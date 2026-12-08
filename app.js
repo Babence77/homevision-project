@@ -126,7 +126,7 @@
     b1:'6 szobatípus',b2:'6 stílus',b3:'4 bolt',b4:'Méretre szabva',b5:'Büdzsére',b6:'PDF-ajánlat',
     reset:'Elrendezés visszaállítása',exportBtn:'Ajánlat (PDF)',autofit:'Igazítás a kerethez',cheapAll:'Legolcsóbb mindenhol',
     exportFull:'Ajánlat letöltése (PDF)',prices:'Árak',shoppingBtn:'Bevásárlólista',slPrint:'Nyomtatás / PDF',view3d:'3D nézet',
-    houseBtn:'Házam',saveRoomBtn:'Mentés a házamba',houseShop:'Teljes ház – bevásárlólista',shareBtn:'Megosztás linkkel',aiBtn:'AI látványterv',
+    houseBtn:'Házam',saveRoomBtn:'Mentés a házamba',houseShop:'Teljes ház – bevásárlólista',shareBtn:'Megosztás linkkel',latvanyBtn:'📷 Látványterv saját fotóból',aiBtn:'AI látványterv',
     heroProof:'Valós árak · 3D nézet · PDF-ajánlat',
     enterKicker:'ÜDVÖZLÜNK OTTHON',enterTitle:'Berendezzük',enterTitleAlt:'az álmodat.',signInTab:'Belépés',signUpTab:'Regisztráció',bagLabel:'Bevásárlólista',imgMissing:'Nincs ellenőrzött termékfotó',vizColor:'Látványszín',vizColorTitle:'Csak a terv és a 3D nézet színe — nem bolti változat',vizColorNote:'Szemléltető szín; a bolti termék színe: {c}',vizColorNoteNone:'Szemléltető szín; a bolti szín nincs ellenőrizve',details:'Részletek',detailLead:'Minden adat mellett látszik, honnan származik: bolti adat (az ellenőrzés napjával), DREAMR becslés (szemléltető) vagy hiányzik.',detailFoot:'A bolti adatok a termék saját oldaláról származnak.',srcStore:'Bolti adat',srcEstimate:'Becslés (szemléltető)',srcMissing:'Nincs adat',dStoreName:'Bolti név',dSku:'Cikkszám',dPrice:'Ár',dWidth:'Szélesség',dDepth:'Mélység',dHeight:'Magasság',dOpen:'Kinyitva',dClosed:'összecsukva',dWall:'Falra szerelhető',dPackage:'Csomagolás',dMaterial:'Anyag',dColor:'Szín',dCategory:'Kategória',dStock:'Készlet',dOffer:'Ajánlati időszak',dSale:'Kiszerelés',dImage:'Termékkép',yes:'igen',no:'nem',offerUntil:'akciós, {d}-ig',lic_own:'saját kép',lic_licensed:'licencelt',lic_permitted:'engedéllyel használt',lic_unsettled:'bolti fotó — felhasználási engedély nincs rendezve',restoreTitle:'A mentett terv helyreállítása',restoreMissing:'A mentett „{what}” termék már nem érhető el a katalógusban — helyette az alapajánlat látszik.',restoreBroken:'A megosztott link sérült vagy hiányos, ezért nem nyitható meg. Az alapértelmezett terv látszik — kérd el újra a linket.',
     pcChecked:'Ár ellenőrizve:',pcStale:'Elavult ár — utoljára ellenőrizve:',pcUnverified:'Nem ellenőrzött ár — még nem sikerült igazolni a boltban',
@@ -149,7 +149,7 @@
     b1:'6 room types',b2:'6 styles',b3:'4 stores',b4:'Fits your room',b5:'Fits your budget',b6:'PDF offer',
     reset:'Reset layout',exportBtn:'Offer (PDF)',autofit:'Fit to budget',cheapAll:'Cheapest everywhere',
     exportFull:'Download offer (PDF)',prices:'Prices',shoppingBtn:'Shopping list',slPrint:'Print / PDF',view3d:'3D view',
-    houseBtn:'My house',saveRoomBtn:'Save to my house',houseShop:'Whole-house shopping list',shareBtn:'Share link',aiBtn:'AI visualization',
+    houseBtn:'My house',saveRoomBtn:'Save to my house',houseShop:'Whole-house shopping list',shareBtn:'Share link',latvanyBtn:'📷 Visualize in your own photo',aiBtn:'AI visualization',
     heroProof:'Real prices · 3D view · PDF offer',
     enterKicker:'WELCOME HOME',enterTitle:'Let’s furnish',enterTitleAlt:'your dream.',signInTab:'Sign in',signUpTab:'Sign up',bagLabel:'Shopping list',imgMissing:'No verified product photo',vizColor:'Visual colour',vizColorTitle:'Only the colour in the plan and 3D view — not a store variant',vizColorNote:'Illustrative colour; the store product is: {c}',vizColorNoteNone:'Illustrative colour; store colour not verified',details:'Details',detailLead:'Each field shows its origin: store data (with check date), DREAMR estimate (illustrative) or missing.',detailFoot:'Store data comes from the product’s own page.',srcStore:'Store data',srcEstimate:'Estimate (illustrative)',srcMissing:'No data',dStoreName:'Store name',dSku:'Article no.',dPrice:'Price',dWidth:'Width',dDepth:'Depth',dHeight:'Height',dOpen:'Extended',dClosed:'closed',dWall:'Wall-mounted',dPackage:'Package',dMaterial:'Material',dColor:'Colour',dCategory:'Category',dStock:'Stock',dOffer:'Offer period',dSale:'Sales unit',dImage:'Product image',yes:'yes',no:'no',offerUntil:'on sale until {d}',lic_own:'own image',lic_licensed:'licensed',lic_permitted:'used with permission',lic_unsettled:'store photo — usage permission not settled',restoreTitle:'Restoring the saved plan',restoreMissing:'The saved “{what}” product is no longer in the catalogue — the default is shown instead.',restoreBroken:'The shared link is damaged or incomplete and cannot be opened. The default plan is shown — ask for the link again.',
     pcChecked:'Price checked:',pcStale:'Outdated price — last checked:',pcUnverified:'Unverified price — not yet confirmed at the store',
@@ -1605,6 +1605,21 @@
   });
 
   document.getElementById('shareBtn').addEventListener('click',shareRoom);
+  // Látványterv saját fotóból (latvany.js): a terv bútorai — ugyanazok a szabályok, mint a próbakörben (tools/ai-terv.mjs: planFor):
+  //   csak alaprajzon megjelenő bútor (+ lámpa), ellenőrzött termékfotóval; a sorrendet és a 6-os korlátot a latvany.js adja.
+  function latvanyInput(){
+    const items=curItems().filter(it=>fits(it)&&!state.off.has(it.id)).filter(it=>{
+      const c=CAT.categories[it.id], img=it.variant&&it.variant.image;
+      return c&&(c.plan||it.id==='lamp')&&img&&img.url&&img.status==='verified'&&it.w&&it.d;
+    }).map(it=>{ const D=it.variant.dimensions||{}, c=CAT.categories[it.id];
+      return {slot:it.id,vid:it.vid,name:it.name,cat:catName(it.id),kind:String((c.label&&c.label.en)||it.id).toLowerCase(),qty:qtyFor(it.id),
+        w:it.w,d:it.d,h:D.height&&D.height.status==='verified'?D.height.value:null,image:it.variant.image.url,price:it.price}; });
+    return {lang:state.lang,room:state.room,style:state.style,len:len(),wid:wid(),hei:hei(),items};
+  }
+  const lvBtn=document.getElementById('latvanyBtn');
+  const lvShow=()=>{ if(lvBtn) lvBtn.hidden=!(window.DRLatvany&&window.DRLatvany.available()); };
+  if(lvBtn){ lvBtn.addEventListener('click',()=>{ if(window.DRLatvany) window.DRLatvany.open(latvanyInput()); });
+    lvShow(); document.addEventListener('dreamr-latvany-ready',lvShow); }
 
   // Felhasználói belépéskor (űrlap vagy vendég) a belépőből átmeneti animáció vezet a tervezőbe.
   let celebrateFrom=null,entering=false;
@@ -1802,9 +1817,9 @@
   if(location.hash==='#adatkezeles') setTimeout(openPrivacy,0);
   // P05: távoli vészkapcsolók és hirdetmény — a site.json-ban, kódmódosítás és új kiadás nélkül állítható
   // (GitHubon a fájl szerkesztése → 1–10 perc múlva él). Hiba esetén egy funkció kikapcsolható:
-  //   "disabled": ["3d" | "share" | "pdf" | "house"], és rövid hirdetmény adható: "notice": {"hu": "…", "en": "…"}.
+  //   "disabled": ["3d" | "share" | "pdf" | "house" | "latvany"], és rövid hirdetmény adható: "notice": {"hu": "…", "en": "…"}.
   // Ha a fájl nem tölthető be, minden marad bekapcsolva (a kapcsoló nem okozhat kiesést).
-  const SWITCHES=['3d','share','pdf','house'];
+  const SWITCHES=['3d','share','pdf','house','latvany'];
   var siteNotice=null;   // var: a render() ennél a sornál korábban is lefut (TDZ elkerülése)
   function renderSiteNotice(){ const el=document.getElementById('siteNotice'); if(!el) return;
     const txt=siteNotice&&typeof siteNotice==='object'?String(siteNotice[state.lang]||siteNotice.hu||'').slice(0,300):'';
