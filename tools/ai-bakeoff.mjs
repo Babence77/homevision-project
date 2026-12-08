@@ -385,6 +385,13 @@ for (const f of photos) {
 console.log(`\nFotók: ${cases.length}`);
 for (const c of cases) console.log(`- ${c.file}: ${c.cfg.room}/${c.cfg.style}, ${c.cfg.len}×${c.cfg.wid} m, ${c.cfg.furnished ? 'BERENDEZETT' : 'üres'} → ${c.items.map(i => i.name).join(' · ')}\n    jelölés: ${c.guidePath ? `${c.marked}/${c.items.length} bútor megjelölve` : 'nincs (az AI választ helyet)'} · szobavédelem: ${c.protect ? 'BE (keretek)' : c.auto ? 'automatikus (a felismert bútorokon kívül minden az eredeti fotóé)' : 'KI' + (c.guidePath ? '' : ' — jelöld meg a bútorokat: node tools/ai-jelolo.mjs')}`);
 
+// ELŐZETES ELLENŐRZÉS (ingyenes, MINDEN fizetős lépés előtt): ha egy jelölő biztosan nem működhet, nem indulunk el.
+// 2026-12-08: a 231 cm-es kanapé jelölője a kép jobb szélén (95%) volt — a modell kétszer is máshova tette, a pénz elment.
+{ const bad = [];
+  for (const c of cases) if (c.auto) for (const it of c.items) { const ps = pinsOf(c.cfg, it); if (!ps || /rug|carpet/i.test(it.kind) || (it.w || 0) < 80) continue;
+    for (const p of ps) if (p.x < 0.1 || p.x > 0.9) bad.push(`${c.file}: ${it.name} — a jelölője a kép ${p.x < 0.1 ? 'bal' : 'jobb'} szélén van (${Math.round(p.x * 100)}%), egy ${it.w} cm széles bútor ott nem fér a képbe`); }
+  if (bad.length) { console.log('\nNEM INDUL — a jelölés így biztosan rossz képet adna (semmi nem került pénzbe):\n' + bad.map(b => '  - ' + b).join('\n') + '\nJavítás: node tools/ai-jelolo.mjs → húzd beljebb ezeket a jelölőket (a listában ⚠ jelzi őket), Mentés, majd futtasd újra.'); process.exit(1); } }
+
 { const jd = join(DIR, 'jeloles'), done = existsSync(jd) ? (await readdir(jd)).filter(f => f.endsWith('.guide.jpg')).map(f => f.replace('.guide.jpg', '')) : [];
   const off = done.filter(b => !cases.some(c => c.file.startsWith(b + '.')));
   if (cases.some(c => !c.guidePath) && off.length) console.log(`
