@@ -29,7 +29,6 @@ const MAX = +opt('--max', 30);
 const CHECK = !args.includes('--no-check');           // termékenkénti ellenőrzés + javítás (alapból BE)
 const FIXES = CHECK ? Math.max(0, +opt('--fixes', 1)) : 0;   // termékenként legfeljebb ennyi javítás
 const MAX_GEN = CHECK ? Math.max(0, +opt('--max-gen', 3)) : 0;   // költségplafon: az alapkép után fotónként legfeljebb ennyi generálás (újra + javítások)
-const MARKS_GEN = CHECK ? Math.max(MAX_GEN, 1) : 0;   // ha a modell rárajzolta a jelöléseket: legalább egy újragenerálás
 const ONLY = opt('--photos', '').split(',').map(x => x.trim()).filter(Boolean);
 const WANT = opt('--models', 'nano,seedream,flux').split(',').map(s => s.trim());
 const TOKEN = process.env.REPLICATE_API_TOKEN || '';
@@ -272,6 +271,7 @@ async function generateChecked(m, c, upUrl, guideUrl, size, saveAs, log) {
     console.log(`    ${it.name}: ${v.score}/5${v.count != null ? `, ${v.count} db` : ''}${(v.differences || []).length ? ' — ' + v.differences.join('; ') : ''}`); return v; };
   const checkAll = async () => { for (const it of c.items) it.final = await checkItem(it); };
   const allZones = c.protect ? c.items.map(it => zoneOfMark(c.cfg, it)) : null;
+  const foundBox0 = it => { const b = it.final && it.final.found !== false ? boxFrom(it.final) : null; return Array.isArray(b) && b.length === 4 && b.every(Number.isFinite) ? b.map(v => Math.max(0, Math.min(1, v))) : null; };
   const foundBox = it => it.final && it.final.found !== false ? boxOf(boxFrom(it.final)) : null;
   // automatikus védelem: a bútorok felismert helye (tágítva) maradhat a modell képéből, minden más az eredeti fotóé
   const autoProtect = async label => {
@@ -281,6 +281,8 @@ async function generateChecked(m, c, upUrl, guideUrl, size, saveAs, log) {
   };
   const save = async () => { const final = `${saveAs}.${ext}`; await writeFile(join(OUT, final), curImg ? encodePng(curImg) : Buffer.from(await (await fetch(cur)).arrayBuffer())); return final; };
   const worse = (a, b) => (+a.score || 0) < (+b.score || 0) || ((+a.score || 0) === (+b.score || 0) && (a.changes || []).length >= (b.changes || []).length);
+  const drawnBoxes = room => (room.changes || []).some(t => /(box|boxes|frame lines?|outline|labels?|text|lines?)/i.test(String(t)) && !/circle|dot|marker/i.test(String(t)));
+  const drawnCircles = room => (room.changes || []).some(t => /(circles?|dots?|markers?|numbered|numbers?)/i.test(String(t)));
   const drawnMarks = room => (room.changes || []).some(t => /\b(box|boxes|frame lines?|outline|label|number|text|lines?|markers?|dots?|arrows?|circles?)\b/i.test(String(t)));
 
   c.items.forEach(it => { delete it.final; });
@@ -292,9 +294,9 @@ async function generateChecked(m, c, upUrl, guideUrl, size, saveAs, log) {
   let room;
   if (c.auto) {
     await checkAll(); await autoProtect('alap'); room = await checkRoom();
-    // ha a modell a jelölőket (számozott karikákat) is belerajzolta, a kép használhatatlan → EGY újragenerálás akkor is jár,
-    //   ha a plafon 0 (2026-12-08: a jó elrendezésű képen ott maradtak a karikák)
-    if ((+room.score || 0) < PASS && extra < MARKS_GEN && drawnMarks(room)) {
+    // jelölőknél: újragenerálás csak keretek/feliratok miatt — a számozott karikák NEM hibák (a felhasználó kéri őket a képre,
+    //   2026-12-08); ha a modell nem rajzolta rá, az eredményoldal rakja rá a felismert bútorhelyekre
+    if ((+room.score || 0) < PASS && extra < MAX_GEN && drawnBoxes(room)) {
       const prev = { cur, curImg, ext, room, finals: c.items.map(it => it.final) };
       await gen(retry(room), images, 'ujra', null, null);
       await checkAll(); await autoProtect('ujra'); room = await checkRoom();
@@ -303,7 +305,7 @@ async function generateChecked(m, c, upUrl, guideUrl, size, saveAs, log) {
     }
   } else {
     room = await checkRoom();
-    if ((+room.score || 0) < PASS && (drawnMarks(room) ? extra < MARKS_GEN : extra < MAX_GEN && !c.protect)) {
+    if ((+room.score || 0) < PASS && extra < MAX_GEN && (!c.protect || drawnMarks(room))) {
       const prev = { cur, curImg, ext, room };
       await gen(retry(room), images, 'ujra', allZones, c.origImg);
       room = await checkRoom();
@@ -353,7 +355,7 @@ async function generateChecked(m, c, upUrl, guideUrl, size, saveAs, log) {
   }
   // 4) a javítások után a szoba még egyszer
   const roomFinal = await checkRoom();
-  return { output: await save(), spent, protected: !!(c.protect || c.auto), roomScore: roomFinal.score, itemScores: c.items.map(it => ({ name: it.name, score: it.final && it.final.score, ok: itemOk(it, it.final) })) };
+  return { output: await save(), spent, protected: !!(c.protect || c.auto), roomScore: roomFinal.score, circles: drawnCircles(roomFinal), itemScores: c.items.map(it => ({ name: it.name, no: it.no, hex: it.hex, box: foundBox0(it), score: it.final && it.final.score, ok: itemOk(it, it.final) })) };
   } catch (e) {
     // ha az ellenőrzés nem érhető el, a már elkészült kép akkor is megmarad (ellenőrizetlenként jelölve)
     if (!cur) throw e;
@@ -410,7 +412,7 @@ if (CHECK) {
   try { await api(`/models/${JUDGE.id}`); console.log(`Ellenőrző modell: ${JUDGE.id} (minden termék egyenként; javítás a leggyengébbel kezdve, termékenként legfeljebb ${FIXES}, fotónként összesen legfeljebb ${MAX_GEN} plusz generálás)`); }
   catch (e) { console.log(`Az ellenőrző modell (${JUDGE.id}) nem érhető el: ${e.message}. Futtasd --no-check kapcsolóval, vagy szólj.`); process.exit(1); }
   const best = cases.reduce((a, c) => a + models.reduce((b, m) => b + m.price + JUDGE.price * (2 + c.items.length), 0), 0);
-  const worst = cases.reduce((a, c) => a + models.reduce((b, m) => b + m.price * (1 + MARKS_GEN) + JUDGE.price * (3 + c.items.length * (c.auto ? 2 : 1) * (MARKS_GEN > MAX_GEN ? 2 : 1) + MARKS_GEN), 0), 0);
+  const worst = cases.reduce((a, c) => a + models.reduce((b, m) => b + m.price * (1 + MAX_GEN) + JUDGE.price * (3 + c.items.length * (c.auto ? 2 : 1) + MAX_GEN), 0), 0);
   console.log(`Az ellenőrzéssel: ha minden elsőre jó, ~${best.toFixed(2)} $; legrosszabb esetben legfeljebb ~${worst.toFixed(2)} $`);
 }
 if (!RUN) { console.log('Ez csak előnézet. Indítás: node tools/ai-bakeoff.mjs --run'); process.exit(0); }
@@ -462,12 +464,14 @@ const CRIT = ['Bútorhűség (a választott termékek)', 'Méretarányok', 'A sz
 const html = `<!doctype html><html lang="hu"><meta charset="utf-8"><title>AI-látvány próbakör ${stamp}</title>
 <style>body{font:14px/1.5 system-ui,sans-serif;margin:16px;background:#faf7f1;color:#1c1915}h2{margin-top:36px}.row{display:grid;grid-template-columns:repeat(${models.length + 1},1fr);gap:10px}
 figure{margin:0;background:#fff;border:1px solid #e5ddcf;border-radius:10px;padding:8px}img{width:100%;border-radius:6px;cursor:zoom-in}figcaption{font-weight:600;margin:4px 0}
-.refs img{width:72px;height:72px;object-fit:contain;background:#fff;border:1px solid #eee;margin:2px}table{border-collapse:collapse;margin-top:6px}td,th{border:1px solid #e5ddcf;padding:3px 6px;font-size:12px}select{font-size:12px}.err{color:#9c4430}</style>
-<h1>AI-látvány próbakör — ${stamp}</h1><p>Pontozás 1–5 (5 a legjobb). A pontszámok ebben a böngészőben maradnak; a végén töltsd ki a szakaszjelentés táblázatát.</p>
+.refs img{width:72px;height:72px;object-fit:contain;background:#fff;border:1px solid #eee;margin:2px}table{border-collapse:collapse;margin-top:6px}td,th{border:1px solid #e5ddcf;padding:3px 6px;font-size:12px}select{font-size:12px}.err{color:#9c4430}
+.pic{position:relative}.mk{position:absolute;transform:translate(-50%,-50%);min-width:26px;height:26px;border-radius:13px;color:#fff;font:800 14px/22px system-ui;text-align:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5);pointer-events:none}.nomk .mk{display:none}
+.leg{font-size:12px;margin:6px 0}.leg b{display:inline-block;min-width:18px;height:18px;border-radius:9px;color:#fff;text-align:center;font-size:11px;line-height:18px;margin-right:4px}</style>
+<h1>AI-látvány próbakör — ${stamp}</h1><label><input type="checkbox" checked onchange="document.body.classList.toggle('nomk', !this.checked)"> Számozott jelölők a képeken</label><p>Pontozás 1–5 (5 a legjobb). A pontszámok ebben a böngészőben maradnak; a végén töltsd ki a szakaszjelentés táblázatát.</p>
 ${[...new Set(results.map(r => r.file))].map(file => { const rs = results.filter(r => r.file === file), c = cases.find(x => x.file === file);
   return `<h2>${esc(file)} — ${esc(c.cfg.room)}/${esc(c.cfg.style)}, ${c.cfg.len}×${c.cfg.wid} m, ${c.cfg.furnished ? 'berendezett' : 'üres'}</h2>
 <div class="refs">${c.items.map(i => `<img src="${esc(i.image)}" title="${esc(i.name)} (${i.w}×${i.d} cm)" referrerpolicy="no-referrer">`).join('')}</div>
-<div class="row"><figure><figcaption>Eredeti</figcaption><img src="${esc(file)}" onclick="open(this.src)"></figure>${rs.map(r => `<figure><figcaption>${esc(r.model)}${r.seconds ? ` · ${r.seconds} mp` : ''}</figcaption>${r.output ? `<img src="${esc(r.output)}" onclick="open(this.src)">` : `<p class="err">${esc(r.error)}</p>`}
+<div class="row"><figure><figcaption>Eredeti</figcaption><img src="${esc(file)}" onclick="open(this.src)"></figure>${rs.map(r => `<figure><figcaption>${esc(r.model)}${r.seconds ? ` · ${r.seconds} mp` : ''}</figcaption>${r.output ? `<div class="pic"><img src="${esc(r.output)}" onclick="open(this.src)">${r.circles ? '' : (r.itemScores || []).filter(x => x.box && x.no).map(x => `<span class="mk" title="${esc(x.name)}" style="left:${((x.box[0] + x.box[2]) * 50).toFixed(1)}%;top:${((x.box[1] + x.box[3]) * 50).toFixed(1)}%;background:${esc(x.hex)}">${esc(x.no)}</span>`).join('')}</div>${(r.itemScores || []).some(x => x.no) ? `<p class="leg">${r.circles ? '<small>(a számozott karikákat a modell rajzolta a képre)</small><br>' : ''}${r.itemScores.filter(x => x.no).map(x => `<b style="background:${esc(x.hex)}">${esc(x.no)}</b> ${esc(x.name)}`).join('<br>')}</p>` : ''}` : `<p class="err">${esc(r.error)}</p>`}
 ${r.qa ? `<details open><summary>Ellenőrzés: szoba ${esc(r.roomScore)}/5 · ${(r.itemScores || []).map(x => `${x.ok ? '✓' : '✗'} ${esc(x.name)} ${esc(x.score)}/5`).join(' · ')}</summary><ol>${r.qa.map(q => `<li><b>${esc(q.step)}</b>${q.score != null ? ` — ${esc(q.score)}/5` : ''}${q.image ? ` <a href="${esc(q.image)}" target="_blank">kép</a>` : ''}${q.notes && q.notes.length ? `<br><small>${esc([].concat(q.notes).join('; '))}</small>` : ''}</li>`).join('')}</ol></details>` : ''}<table>${CRIT.map((k, i) => `<tr><td>${esc(k)}</td><td><select data-k="${esc(file + '|' + r.model + '|' + i)}"><option></option>${[1, 2, 3, 4, 5].map(n => `<option>${n}</option>`).join('')}</select></td></tr>`).join('')}</table></figure>`).join('')}</div>`; }).join('')}
 <script>document.querySelectorAll('select[data-k]').forEach(s=>{const k='ai-proba:'+s.dataset.k;try{s.value=localStorage.getItem(k)||''}catch(e){} s.onchange=()=>{try{localStorage.setItem(k,s.value)}catch(e){}}});</script></html>`;
 // „Pontszámok másolása” gomb: a kitöltött pontszámok szövegként a vágólapra (a chatbe illeszthető)
