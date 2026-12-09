@@ -55,3 +55,12 @@ test('P05: a vészkapcsolók és a hirdetmény biztonságosak — csak ismert ka
   assert.match(app, /var siteNotice=null;/, 'TDZ ellen var');
   for (const sel of ['body.off-3d #view3dBtn', 'body.off-share #shareBtn', 'body.off-pdf #exportBtn', 'body.off-pdf #slPrint', 'body.off-house #houseBtn']) assert.ok(css.includes(sel), sel);
 });
+
+// 2026-12-09: a Látványterv szerverhívását a CSP blokkolta („Nem sikerült elérni a szervert”) — a connect-src-ben benne kell lennie
+test('Látványterv: a CSP engedi a szerveroldali függvény hívását', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const html = await readFile('index.html', 'utf8'), cloud = await readFile('cloud.js', 'utf8');
+  const base = cloud.match(/SUPABASE_URL = '([^']+)'/)[1];
+  const csp = html.match(/connect-src ([^;"]+)/)[1].split(/\s+/);
+  assert.ok(csp.includes(base + '/functions/v1/latvany'), 'connect-src: ' + csp.join(' '));
+});
