@@ -3,7 +3,7 @@
  "contactEmail": "",
  "feedbackNote": "A béta alatt a meghívott tesztelők a meghívóban kapott csatornán jelezzenek.",
  "disabled": [],
- "disabledHelp": "Kikapcsolható funkciók hiba esetén: \"3d\", \"share\", \"pdf\", \"house\". Példa: \"disabled\": [\"3d\"]",
+ "disabledHelp": "Kikapcsolható funkciók hiba esetén: \"3d\", \"share\", \"pdf\", \"house\", \"latvany\" (Látványterv saját fotóból). Példa: \"disabled\": [\"3d\"]",
  "notice": null,
  "noticeHelp": "Rövid hirdetmény a tervező tetején (max. 300 karakter). Példa: \"notice\": {\"hu\": \"A 3D-nézet javítás alatt áll.\", \"en\": \"The 3D view is under repair.\"}"
 }
