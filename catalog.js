@@ -104,7 +104,7 @@
     }
     return {
       raw:catalog, legacy, migratePlan, sanitizePlan,
-      categories:catalog.categories, rooms:catalog.rooms,
+      categories:catalog.categories, rooms:catalog.rooms, roomTypes:catalog.roomTypes||{},
       variant:id=>variants.get(id)||null, product:id=>products.get(id)||null,
       byUrl:url=>byUrl.get(url)||null, byLegacyKey:key=>byLegacy.get(key)||[],
       allItems:()=>[...variants.values()],

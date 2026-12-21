@@ -57,7 +57,8 @@ test('R04: az ajtónyitás területére semmi nem kerül (minden szoba, alapajá
     const zone = r.door.zone;
     for (const p of r.placed) if (!p.rug) assert.ok(!overlaps(p.box, zone), `${roomType} ${size} ${wall}: ${p.instanceId}`);
     const any = r.placed.filter(p => !p.rug).sort((x, y) => x.w * x.d - y.w * y.d)[0];   // a legkisebb darab, hogy a falba ne ütközzön
-    if (any) assert.equal(LY.validateMove(r, any.instanceId, zone.x + zone.w / 2, zone.y + zone.d / 2, room, doorCfg), 'door');
+    // csak ha a darab egyáltalán elférne az ajtó négyzetében a faltávolsággal (pl. a spájz egyetlen polcrendszere nem)
+    if (any && Math.max(any.w, any.d) <= zone.w - 2 * LY.WALL) assert.equal(LY.validateMove(r, any.instanceId, zone.x + zone.w / 2, zone.y + zone.d / 2, room, doorCfg), 'door', `${roomType} ${size} ${wall}: ${any.instanceId}`);
   }
 });
 

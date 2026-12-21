@@ -44,8 +44,11 @@ async function imageOf(store, product) {
 }
 
 const catalog = JSON.parse(await readFile('data/catalog.json', 'utf8'));
+// DREAMR_ONLY=vanity.,shoecab. — csak a megadott azonosító-előtagú változatok (új termékek felvétele után)
+const ONLY = (process.env.DREAMR_ONLY || '').split(',').map(x => x.trim()).filter(Boolean);
 const report = { verifiedFootprint: 0, estimatedFootprint: [], mismatch: [], noStore: [], images: { ok: 0, bad: [] }, packages: 0 };
 for (const product of catalog.products) for (const v of product.variants) {
+  if (ONLY.length && !ONLY.some(p => v.id.startsWith(p))) continue;
   const url = v.urls.canonical;
   if (v.store !== 'ikea' && v.store !== 'jysk') { report.noStore.push(`${v.id} (${v.store}: robotszűrő)`); continue; }
   const page = await fetchWithRetry(url); const ev = evaluate(v.store, url, page);
@@ -96,7 +99,7 @@ for (const product of catalog.products) for (const v of product.variants) {
   console.log(`${v.id.padEnd(46)} méret: ${D.width.status}${D.height.status === 'verified' ? '+mag' : ''}  csomag: ${v.package.status}  kép: ${v.image.status}`);
   await sleep(500);
 }
-catalog.checked = TODAY;
+if (!ONLY.length) catalog.checked = TODAY;
 await writeFile('data/catalog.json', JSON.stringify(catalog, null, 1) + '\n');
 
 const md = `# Katalógus-ellenőrzés (C03–C05)\n\nEllenőrizve: ${TODAY}\n\n` +
@@ -105,5 +108,5 @@ const md = `# Katalógus-ellenőrzés (C03–C05)\n\nEllenőrizve: ${TODAY}\n\n`
   `## Nincs egyértelmű bolti méret (becslés marad)\n${report.estimatedFootprint.map(x => `- ${x}`).join('\n') || '- nincs'}\n\n` +
   `## Bolti adat nem elérhető\n${report.noStore.map(x => `- ${x}`).join('\n') || '- nincs'}\n\n` +
   `## Kép hiányzik vagy nem elérhető\n${report.images.bad.map(x => `- ${x}`).join('\n') || '- nincs'}\n`;
-await writeFile('reports/catalog-enrich.md', md);
+await writeFile(ONLY.length ? 'reports/catalog-enrich-uj.md' : 'reports/catalog-enrich.md', md);
 console.log('\n' + md);

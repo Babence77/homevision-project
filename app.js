@@ -19,8 +19,9 @@
   function getSlots(){ return getSlotsFor(state.room,state.style); }
 
   const STYLES=[{id:'modern',label:'Modern'},{id:'skandinav',label:'Skandináv'},{id:'minimalista',label:'Minimalista'},{id:'japandi',label:'Japandi'},{id:'luxus',label:'Luxus'},{id:'ipari',label:'Ipari'}];
-  const ROOMS=[{id:'nappali',label:'Nappali'},{id:'haloszoba',label:'Hálószoba'},{id:'etkezo',label:'Étkező'},{id:'konyha',label:'Konyha'},{id:'dolgozo',label:'Dolgozószoba'},{id:'gyerek',label:'Gyerekszoba'}];
-  const ROOM_NAME={nappali:'nappali',haloszoba:'hálószoba',etkezo:'étkező',konyha:'konyha',dolgozo:'dolgozószoba',gyerek:'gyerekszoba'};
+  // Béta: a helyiségtípusok (név, ikon, csoport) a katalógusból jönnek — új helyiség felvétele csak adatmódosítás.
+  const ROOM_TYPES=CAT.roomTypes||{};
+  const ROOMS=Object.keys(CAT.rooms).sort((a,b)=>{ const k=Object.keys(ROOM_TYPES); return (k.indexOf(a)+1||99)-(k.indexOf(b)+1||99); }).map(id=>({id,label:ROOM_TYPES[id]?.label?.hu||id,icon:ROOM_TYPES[id]?.icon||'',group:ROOM_TYPES[id]?.group||'living'}));
   const PAINT={name:"Héra Prémium",can:5,price:7490,coverage:9};
   const COATS=2, OPENINGS=5;
   const COLORS=[
@@ -55,7 +56,7 @@
   const T={
     hu:{precisionNote:'A szélesség és mélység katalógusadat; a magasság és szín részben becsült. Az ajtó-, ablak- és közlekedési helyigény nincs ellenőrizve. Az AI-kép illusztráció, nem méretezett terv.',layoutBlocked:'Ide nem helyezhető a bútor: fal vagy másik bútor akadályozza.',layoutOmitted:'Nincs szabad hely: {items}. Ezek nem szerepelnek az összegben.',transitionCaption:'A térből otthon lesz.',navPlanner:'Tervező',navFurniture:'Bútorok',navSummary:'Összegzés',startPlanning:'Kezdj tervezni',heroKicker:'AI lakberendezés · valódi termékek',heroProof:'✓ Valós árak · ✓ 3D nézet · ✓ PDF-ajánlat',heroBefore:'Előtte',heroAfter:'DREAMR terv',heroCompare:'Előtte–utána összehasonlítás',heroDemo:'Illusztráció · nem a jelenlegi szobaterv',plannerIntroTitle:'Építsd fel a szobád.',plannerIntroText:'Először a teret állítjuk be, utána jöhetnek a bútorok, a színek és a büdzsé.',try:'Próbáld ki',kicker:'Interaktív tervező · valódi árak',planner:'tervező',
       sub:'Töltsd ki a szobád adatait, válassz stílust, és építsd fel az otthonod valódi bútorokból. <strong>Árak, alternatívák és vásárlási lista</strong> egy helyen.',
-      b1:'🛋️ 6 szobatípus',b2:'🎨 6 stílus',b3:'🏬 4 bolt',b4:'📐 méretre szabva',b5:'💰 büdzsére',b6:'🧾 PDF-ajánlat',
+      b1:'🛋️ 14 helyiségtípus',b2:'🎨 6 stílus',b3:'🏬 4 bolt',b4:'📐 méretre szabva',b5:'💰 büdzsére',b6:'🧾 PDF-ajánlat',
       selRoom:'Szobatípus',selStyle:'Stílus',sizeH:'Szoba mérete',sizeP:'A két oldal hossza és a belmagasság (méterben).',
       len:'Hossz (m)',wid:'Szélesség (m)',hei:'Belmagasság (m)',pSmall:'Kicsi · 2,5×3',pMed:'Közepes · 4×5',pLarge:'Nagy · 5×6',
       planH:'Alaprajz (felülnézet)',planP:'Húzd át a bútorokat! A be nem férő, kikapcsolt darabok nem látszanak.',
@@ -80,7 +81,7 @@
       aiBtn:'✨ AI látványterv',authWelcome:'Üdvözöljük',authSub:'Jelentkezzen be a mentett szobáihoz',authCreate:'Fiók létrehozása',authCreateSub:'Mentse el terveit, bármely eszközön',authGoogle:'Folytatás Google-lel',authOr:'vagy',authName:'Név',authEmail:'E-mail cím',authPass:'Jelszó',authSignIn:'Belépés',authSignUp:'Regisztráció',authNew:'Még nincs fiókja?',authHave:'Már van fiókja?',authMagic:'Belépés jelszó nélkül, e-mailes linkkel',authFill:'Kérjük, töltse ki az e-mailt és a jelszót.',authShort:'A jelszó legalább 6 karakter legyen.',authConfirm:'Megerősítő e-mailt küldtünk — nyissa meg a levélben lévő linket.',aiWorking:'⏳ Készül… (kb. fél perc)',aiLogin:'Az AI-látványtervhez jelentkezz be a 👤 gombbal!',aiLimit:'Mára elfogyott az AI-képkereted (5 kép/nap). Holnap újra próbálhatod!',aiErr:'Hiba történt a kép készítése közben. Próbáld újra!',aiLeft:'Hátralévő képek ma:'},
     en:{precisionNote:'Width and depth use catalog data; height and colour are partly estimated. Door, window and circulation clearances are not checked. The AI image is an illustration, not a dimensioned plan.',layoutBlocked:'Cannot place furniture here: a wall or another item blocks it.',layoutOmitted:'No free space: {items}. These items are excluded from the total.',transitionCaption:'Turning your space into a home.',navPlanner:'Planner',navFurniture:'Furniture',navSummary:'Summary',startPlanning:'Start planning',heroKicker:'AI interior design · real products',heroProof:'✓ Real prices · ✓ 3D view · ✓ PDF offer',heroBefore:'Before',heroAfter:'DREAMR design',heroCompare:'Before and after comparison',heroDemo:'Illustration · not your current room design',plannerIntroTitle:'Build your room.',plannerIntroText:'Start with the space, then choose the furniture, colours and budget.',try:'Try it',kicker:'Interactive planner · real prices',planner:'planner',
       sub:'Enter your room details, choose a style, and build your home with real furniture. <strong>Prices, alternatives and a shopping list</strong> in one place.',
-      b1:'🛋️ 6 room types',b2:'🎨 6 styles',b3:'🏬 4 stores',b4:'📐 fits your room',b5:'💰 fits your budget',b6:'🧾 PDF offer',
+      b1:'🛋️ 14 room types',b2:'🎨 6 styles',b3:'🏬 4 stores',b4:'📐 fits your room',b5:'💰 fits your budget',b6:'🧾 PDF offer',
       selRoom:'Room type',selStyle:'Style',sizeH:'Room size',sizeP:'Length of the two sides and the ceiling height (in metres).',
       len:'Length (m)',wid:'Width (m)',hei:'Ceiling (m)',pSmall:'Small · 2.5×3',pMed:'Medium · 4×5',pLarge:'Large · 5×6',
       planH:'Floor plan (top view)',planP:'Drag the furniture! Items that don’t fit or are off are hidden.',
@@ -124,7 +125,7 @@
   });
   // Az új design ikon nélküli, letisztult feliratokat használ (emoji helyett).
   Object.assign(T.hu,{
-    b1:'6 szobatípus',b2:'6 stílus',b3:'4 bolt',b4:'Méretre szabva',b5:'Büdzsére',b6:'PDF-ajánlat',
+    b1:'14 helyiségtípus',b2:'6 stílus',b3:'4 bolt',b4:'Méretre szabva',b5:'Büdzsére',b6:'PDF-ajánlat',
     reset:'Elrendezés visszaállítása',exportBtn:'Ajánlat (PDF)',autofit:'Igazítás a kerethez',cheapAll:'Legolcsóbb mindenhol',
     exportFull:'Ajánlat letöltése (PDF)',prices:'Árak',shoppingBtn:'Bevásárlólista',slPrint:'Nyomtatás / PDF',view3d:'3D nézet',
     houseBtn:'Házam',saveRoomBtn:'Mentés a házamba',houseShop:'Teljes ház – bevásárlólista',shareBtn:'Megosztás linkkel',latvanyBtn:'📷 Látványterv saját fotóból',aiBtn:'AI látványterv',
@@ -147,7 +148,7 @@
     priceChange:'Mentéskor: {from} Ft → most: {to} Ft ({delta} Ft)',priceChangeItems:'Mentés óta változott ár ({delta} Ft):',exPlanned:'tervezve',exAcc:'Kiegészítő',exQty:'Mennyiség',exShipping:'Szállítás / átvétel'
   });
   Object.assign(T.en,{
-    b1:'6 room types',b2:'6 styles',b3:'4 stores',b4:'Fits your room',b5:'Fits your budget',b6:'PDF offer',
+    b1:'14 room types',b2:'6 styles',b3:'4 stores',b4:'Fits your room',b5:'Fits your budget',b6:'PDF offer',
     reset:'Reset layout',exportBtn:'Offer (PDF)',autofit:'Fit to budget',cheapAll:'Cheapest everywhere',
     exportFull:'Download offer (PDF)',prices:'Prices',shoppingBtn:'Shopping list',slPrint:'Print / PDF',view3d:'3D view',
     houseBtn:'My house',saveRoomBtn:'Save to my house',houseShop:'Whole-house shopping list',shareBtn:'Share link',latvanyBtn:'📷 Visualize in your own photo',aiBtn:'AI visualization',
@@ -345,8 +346,8 @@
   const t=k=>T[state.lang][k];
   const M=window.DRMotion;
   const catName=id=>!META[id]?id:state.lang==='hu'?META[id].cat:(CAT.categories[id].label.en||META[id].cat);
-  const ROOM_LABEL={nappali:['Nappali','Living room'],haloszoba:['Hálószoba','Bedroom'],etkezo:['Étkező','Dining'],konyha:['Konyha','Kitchen'],dolgozo:['Dolgozószoba','Home office'],gyerek:['Gyerekszoba','Kids room']};
-  const ROOM_LOWER={nappali:['nappali','living room'],haloszoba:['hálószoba','bedroom'],etkezo:['étkező','dining room'],konyha:['konyha','kitchen'],dolgozo:['dolgozószoba','home office'],gyerek:['gyerekszoba','kids room']};
+  const ROOM_LABEL=Object.fromEntries(ROOMS.map(r=>{ const t=ROOM_TYPES[r.id]||{}; return [r.id,[t.label?.hu||r.id,t.label?.en||t.label?.hu||r.id]]; }));
+  const ROOM_LOWER=Object.fromEntries(ROOMS.map(r=>{ const t=ROOM_TYPES[r.id]||{}; return [r.id,[t.lower?.hu||ROOM_LABEL[r.id][0].toLowerCase(),t.lower?.en||ROOM_LABEL[r.id][1].toLowerCase()]]; }));
   const STYLE_LABEL={modern:['Modern','Modern'],skandinav:['Skandináv','Scandinavian'],minimalista:['Minimalista','Minimalist'],japandi:['Japandi','Japandi'],luxus:['Luxus','Luxury'],ipari:['Ipari','Industrial']};
   const COLOR_EN={cream:'Cream white',travertine:'Travertine',white:'Pure white',greige:'Warm greige',grey:'Light grey',sage:'Sage green',blue:'Misty blue',sand:'Sand beige',terra:'Terracotta',char:'Anthracite'};
   const li=i=>state.lang==='hu'?0:1;
@@ -881,7 +882,10 @@
   function buildTabs(){
     const rt=document.getElementById('roomtabs');
     // U04: valódi gombok, a kijelölés nem csak színnel (aria-pressed + ✓)
-    rt.innerHTML=ROOMS.map(r=>`<button type="button" class="tab room ${state.room===r.id?'sel':''}" data-r="${r.id}" aria-pressed="${state.room===r.id}">${state.room===r.id?'<span aria-hidden="true">✓ </span>':''}${ROOM_LABEL[r.id][li()]}</button>`).join('');
+    // Béta: a helyiségek csoportosítva (lakótér · konyha és vizes helyiségek · közlekedő és tároló)
+    const RG={living:['Lakótér','Living spaces'],wet:['Konyha és vizes helyiségek','Kitchen & wet rooms'],utility:['Közlekedő és tároló','Hallway & storage']};
+    const btn=r=>`<button type="button" class="tab room ${state.room===r.id?'sel':''}" data-r="${r.id}" aria-pressed="${state.room===r.id}">${state.room===r.id?'<span aria-hidden="true">✓ </span>':(r.icon?`<span aria-hidden="true">${r.icon} </span>`:'')}${ROOM_LABEL[r.id][li()]}</button>`;
+    rt.innerHTML=Object.keys(RG).map(g=>{ const rs=ROOMS.filter(r=>(RG[r.group]?r.group:'living')===g); return rs.length?`<div class="rgroup"><div class="rglabel">${RG[g][li()]}</div><div class="rgtabs">${rs.map(btn).join('')}</div></div>`:''; }).join('');
     rt.querySelectorAll('.tab').forEach(el=>el.addEventListener('click',()=>{if(state.room===el.dataset.r) return;state.room=el.dataset.r;markStep('size');state.off=new Set();state.selBlock=null;state.budgetLog=null;state.compareSnap=null;restoreNotes=[];render();}));
     const stb=document.getElementById('styletabs');
     stb.innerHTML=STYLES.map(s=>`<button type="button" class="tab ${state.style===s.id?'sel':''}" data-s="${s.id}" aria-pressed="${state.style===s.id}">${state.style===s.id?'<span aria-hidden="true">✓ </span>':''}${STYLE_LABEL[s.id][li()]}</button>`).join('');

@@ -6,7 +6,7 @@ Interaktív lakberendező-tervező webalkalmazás magyar és angol nyelven: val�
 
 - **Cím:** https://babence77.github.io/homevision-project/ (keresők elől rejtve a béta alatt) · súgó: `sugo.html`
 - **Tudja:**
-  - 6 szobatípus és 6 stílus;
+  - 14 helyiségtípus (lakótér, konyha és vizes helyiségek, közlekedő és tároló) és 6 stílus;
   - IKEA, JYSK, Mömax és Möbelix termékek;
   - alaprajz mozgatható bútorokkal, egyszerű 3D-nézet;
   - költség szállítással és kiegészítőkkel, bevásárlólista, PDF;
