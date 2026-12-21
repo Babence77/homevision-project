@@ -917,7 +917,10 @@
     "sofa.hellerup.bezs-tolgy",
     "sofa.applaryd.vilagosszurke",
     "sofa.trevo.alap",
-    "sofa.kiss.alap"
+    "sofa.kiss.alap",
+    "sofa.stockholm-2025.bezs",
+    "sofa.saltsjobaden.barna",
+    "sofa.ekholma.bezs"
    ],
    "chair": [
     "chair.strandmon.sotetszurke",
@@ -925,7 +928,11 @@
     "chair.gedved.szurke-szovet",
     "chair.arsunda.vilagosszurke",
     "chair.vejen.fekete-textilbor",
-    "chair.strandmon.melybezs"
+    "chair.strandmon.melybezs",
+    "chair.stockholm-2025.bezs",
+    "chair.holmsta.bezs",
+    "chair.saltsjobaden.bezs",
+    "chair.veinge.bezs"
    ],
    "coffee": [
     "coffee.lack.feher-90-55",
@@ -935,7 +942,11 @@
     "coffee.frotorp.marvany-hatasu",
     "coffee.sandby.tolgy-fekete",
     "coffee.brava.kerek-70-cm",
-    "coffee.quattro.105-60"
+    "coffee.quattro.105-60",
+    "coffee.torsjo.aranyhatasu-88-cm",
+    "coffee.borgeby.bezs-70-cm",
+    "coffee.kragsta.fekete-90-cm",
+    "coffee.frotorp.fekete-48-cm"
    ],
    "tv": [
     "tv.besta.feher",
@@ -959,7 +970,8 @@
     "lamp.lauters.koris-feher",
     "lamp.stockholm.sargarez-bev",
     "lamp.barlast.fekete-feher-150-cm",
-    "lamp.arstid.sargarez-feher"
+    "lamp.arstid.sargarez-feher",
+    "lamp.vagsallat.ezustszinu-feher-211-cm"
    ],
    "bed": [
     "bed.slattum.160-200",
@@ -978,7 +990,10 @@
     "dtable.alling.tolgy",
     "dtable.nordviken.fekete",
     "dtable.morbylanga.tolgy-furner",
-    "dtable.vihals.feher-125-74"
+    "dtable.vihals.feher-125-74",
+    "dtable.norrmjole.fekete-105-cm",
+    "dtable.docksta.feher-103-cm",
+    "dtable.lisabo.bezs-105-cm"
    ],
    "dchair": [
     "dchair.jonstrup.szurke-tolgy",
@@ -1060,7 +1075,8 @@
    ],
    "nightstand": [
     "nightstand.kullen.feher",
-    "nightstand.brimnes.feher"
+    "nightstand.brimnes.feher",
+    "nightstand.tolkning.bezs-52-cm"
    ],
    "bedding": [
     "bedding.angslilja.szurke"
@@ -1074,7 +1090,9 @@
     "vanity.havback-orrsjon.42x34x69-cm",
     "vanity.angsjon-backsjon.60x48x69-cm",
     "vanity.tannforsen-orrsjon.82x49x69-cm",
-    "vanity.angsjon-orrsjon.102x49x69-cm"
+    "vanity.angsjon-orrsjon.102x49x69-cm",
+    "vanity.havback-orrsjon.82x49x71-cm",
+    "vanity.havback-orrsjon.102x49x71-cm"
    ],
    "bathmirror": [
     "bathmirror.enhet.feher-60x17x75-cm",
@@ -1129,7 +1147,10 @@
     "mirror.nyponbuske.bezs-szurke-40x135-cm",
     "mirror.lindbyn.fekete-40x130-cm",
     "mirror.lindbyn.aranyszinu-60x170-cm",
-    "mirror.songe.szurke-91x130-cm"
+    "mirror.songe.szurke-91x130-cm",
+    "mirror.stockholm.bezs-barna-80-cm",
+    "mirror.kvalmso.bezs-90-cm",
+    "mirror.edsgarn.barna-80-cm"
    ],
    "runner": [
     "runner.lydersholm.barna-80x150-cm",
@@ -1281,7 +1302,7 @@
       "lamp": "lamp.lauters.koris-feher"
      },
      "luxus": {
-      "dtable": "dtable.morbylanga.tolgy-furner",
+      "dtable": "dtable.norrmjole.fekete-105-cm",
       "dchair": "dchair.bistrup.homok-tolgy",
       "sideboard": "sideboard.idanas.feher",
       "rug": "rug.stoense.200-300",
@@ -1457,7 +1478,7 @@
       "hamper": "hamper.branas.bezs-80-l"
      },
      "luxus": {
-      "vanity": "vanity.tannforsen-orrsjon.82x49x69-cm",
+      "vanity": "vanity.havback-orrsjon.82x49x71-cm",
       "bathmirror": "bathmirror.karrsjon.60x80-cm",
       "bathcab": "bathcab.havback.feher-40x35x195-cm",
       "bathmat": "bathmat.almtjarn.szurke-60x90-cm",
@@ -3990,6 +4011,128 @@
       "status": "verified",
       "source": "https://www.ikea.com/hu/hu/p/froetorp-dohanyzoasztal-antracit-marvany-hatasu-fekete-ueveg-70497582/",
       "checkedAt": "2026-11-13"
+     }
+    },
+    {
+     "id": "coffee.frotorp.fekete-48-cm",
+     "legacyKeys": [],
+     "store": "ikea",
+     "sku": "104.922.76",
+     "name": {
+      "hu": "FRÖTORP dohányzóasztal, fekete, 48 cm"
+     },
+     "label": {
+      "hu": "fekete, 48 cm"
+     },
+     "urls": {
+      "canonical": "https://www.ikea.com/hu/hu/p/froetorp-dohanyzoasztal-antracit-marvany-hatasu-fekete-ueveg-10492276/",
+      "buy": "https://www.ikea.com/hu/hu/p/froetorp-dohanyzoasztal-antracit-marvany-hatasu-fekete-ueveg-10492276/"
+     },
+     "basePrice": {
+      "amount": 39990,
+      "currency": "HUF",
+      "basis": "salesUnit",
+      "status": "estimated",
+      "source": "IKEA kereső (cikkszám alapján), 2026-12-21 (az élő ár a prices.json-ból jön)"
+     },
+     "dimensions": {
+      "unit": "cm",
+      "width": {
+       "value": 48,
+       "status": "estimated",
+       "source": "IKEA kereső (cikkszám alapján), 2026-12-21"
+      },
+      "depth": {
+       "value": 48,
+       "status": "estimated",
+       "source": "IKEA kereső (cikkszám alapján), 2026-12-21"
+      },
+      "height": {
+       "value": 45,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/froetorp-dohanyzoasztal-antracit-marvany-hatasu-fekete-ueveg-10492276/",
+       "checkedAt": "2026-12-21"
+      },
+      "open": null,
+      "wallMounted": {
+       "value": false,
+       "status": "estimated",
+       "source": "DREAMR feltételezés (termékfajta)"
+      },
+      "store": {
+       "width": null,
+       "depth": null,
+       "height": 45,
+       "length": null,
+       "diameter": null,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/froetorp-dohanyzoasztal-antracit-marvany-hatasu-fekete-ueveg-10492276/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "package": {
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/froetorp-dohanyzoasztal-antracit-marvany-hatasu-fekete-ueveg-10492276/",
+      "checkedAt": "2026-12-21",
+      "parcels": [
+       {
+        "count": 1,
+        "name": "FRÖTORP Dohányzóasztal",
+        "width": 50,
+        "height": 7,
+        "length": 62,
+        "weightKg": 9.09
+       }
+      ]
+     },
+     "attributes": {
+      "material": {
+       "value": null,
+       "status": "missing"
+      },
+      "color": {
+       "value": "fekete",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/froetorp-dohanyzoasztal-antracit-marvany-hatasu-fekete-ueveg-10492276/",
+       "checkedAt": "2026-12-21"
+      },
+      "availability": {
+       "value": "InStock",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/froetorp-dohanyzoasztal-antracit-marvany-hatasu-fekete-ueveg-10492276/",
+       "checkedAt": "2026-12-21"
+      },
+      "offerPeriod": {
+       "value": null,
+       "status": "missing",
+       "note": "nincs akció"
+      },
+      "storeCategory": {
+       "value": "Tálalóasztalok",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/froetorp-dohanyzoasztal-antracit-marvany-hatasu-fekete-ueveg-10492276/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "image": {
+      "url": "https://www.ikea.com/hu/hu/images/products/froetorp-dohanyzoasztal-antracit-marvany-hatasu-fekete-ueveg__1022509_pe832777_s5.jpg",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/froetorp-dohanyzoasztal-antracit-marvany-hatasu-fekete-ueveg-10492276/",
+      "checkedAt": "2026-12-21",
+      "productMatch": true,
+      "license": {
+       "status": "unsettled",
+       "owner": "ikea",
+       "note": "Bolti termékfotó; felhasználási engedély nincs rögzítve."
+      }
+     },
+     "sale": null,
+     "requires": [],
+     "storeName": {
+      "value": "FRÖTORP Dohányzóasztal - antracit márvány hatású/fekete üveg 48 cm",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/froetorp-dohanyzoasztal-antracit-marvany-hatasu-fekete-ueveg-10492276/",
+      "checkedAt": "2026-12-21"
      }
     }
    ]
@@ -17273,6 +17416,304 @@
       "source": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-fiokokkal-mosdo-feher-s59629391/",
       "checkedAt": "2026-12-21"
      }
+    },
+    {
+     "id": "vanity.havback-orrsjon.82x49x71-cm",
+     "legacyKeys": [],
+     "store": "ikea",
+     "sku": "596.294.28",
+     "name": {
+      "hu": "HAVBÄCK / ORRSJÖN mosdóállvány ajtókkal/mosdó, 82x49x71 cm"
+     },
+     "label": {
+      "hu": "82x49x71 cm"
+     },
+     "urls": {
+      "canonical": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-ajtokkal-mosdo-feher-fekete-marvany-hatasu-s59629428/",
+      "buy": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-ajtokkal-mosdo-feher-fekete-marvany-hatasu-s59629428/"
+     },
+     "basePrice": {
+      "amount": 109990,
+      "currency": "HUF",
+      "basis": "salesUnit",
+      "status": "estimated",
+      "source": "IKEA kereső (cikkszám alapján), 2026-12-21 (az élő ár a prices.json-ból jön)"
+     },
+     "dimensions": {
+      "unit": "cm",
+      "width": {
+       "value": 82,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-ajtokkal-mosdo-feher-fekete-marvany-hatasu-s59629428/",
+       "checkedAt": "2026-12-21"
+      },
+      "depth": {
+       "value": 49,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-ajtokkal-mosdo-feher-fekete-marvany-hatasu-s59629428/",
+       "checkedAt": "2026-12-21"
+      },
+      "height": {
+       "value": 71,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-ajtokkal-mosdo-feher-fekete-marvany-hatasu-s59629428/",
+       "checkedAt": "2026-12-21"
+      },
+      "open": null,
+      "wallMounted": {
+       "value": false,
+       "status": "estimated",
+       "source": "DREAMR feltételezés (termékfajta)"
+      },
+      "store": {
+       "width": 82,
+       "depth": 49,
+       "height": 71,
+       "length": null,
+       "diameter": null,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-ajtokkal-mosdo-feher-fekete-marvany-hatasu-s59629428/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "package": {
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-ajtokkal-mosdo-feher-fekete-marvany-hatasu-s59629428/",
+      "checkedAt": "2026-12-21",
+      "parcels": [
+       {
+        "count": 1,
+        "name": "TOLKEN Munkalap",
+        "width": 50,
+        "height": 3,
+        "length": 94,
+        "weightKg": 6.33
+       },
+       {
+        "count": 1,
+        "name": "ORRSJÖN Félig süllyesztett mosdó",
+        "width": 50,
+        "height": 18,
+        "length": 53,
+        "weightKg": 13
+       },
+       {
+        "count": 1,
+        "name": "RÄNNILEN Szifon flexibilis csővel, szimpla",
+        "width": 31,
+        "height": 8,
+        "length": 45,
+        "weightKg": 0.47
+       }
+      ]
+     },
+     "attributes": {
+      "material": {
+       "value": null,
+       "status": "missing"
+      },
+      "color": {
+       "value": null,
+       "status": "missing"
+      },
+      "availability": {
+       "value": "InStock",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-ajtokkal-mosdo-feher-fekete-marvany-hatasu-s59629428/",
+       "checkedAt": "2026-12-21"
+      },
+      "offerPeriod": {
+       "value": null,
+       "status": "missing",
+       "note": "nincs akció"
+      },
+      "storeCategory": {
+       "value": "HAVBÄCK mosdószekrények mosdóval",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-ajtokkal-mosdo-feher-fekete-marvany-hatasu-s59629428/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "image": {
+      "url": "https://www.ikea.com/hu/hu/images/products/havbaeck-orrsjoen-mosdoallvany-ajtokkal-mosdo-feher-fekete-marvany-hatasu__1548991_pe1021647_s5.jpg",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-ajtokkal-mosdo-feher-fekete-marvany-hatasu-s59629428/",
+      "checkedAt": "2026-12-21",
+      "productMatch": true,
+      "license": {
+       "status": "unsettled",
+       "owner": "ikea",
+       "note": "Bolti termékfotó; felhasználási engedély nincs rögzítve."
+      }
+     },
+     "sale": null,
+     "requires": [
+      {
+       "id": "faucet",
+       "label": {
+        "hu": "Mosdócsaptelep",
+        "en": "Basin mixer tap"
+       },
+       "per": 1,
+       "note": "",
+       "ref": "faucet.sallsjon.kromozott"
+      }
+     ],
+     "storeName": {
+      "value": "HAVBÄCK / ORRSJÖN Mosdóállvány ajtókkal/mosdó - fehér/fekete márvány hatású 82x49x71 cm",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-ajtokkal-mosdo-feher-fekete-marvany-hatasu-s59629428/",
+      "checkedAt": "2026-12-21"
+     }
+    },
+    {
+     "id": "vanity.havback-orrsjon.102x49x71-cm",
+     "legacyKeys": [],
+     "store": "ikea",
+     "sku": "996.294.07",
+     "name": {
+      "hu": "HAVBÄCK / ORRSJÖN mosdóállvány fiókokkal/mosdó, 102x49x71 cm"
+     },
+     "label": {
+      "hu": "102x49x71 cm"
+     },
+     "urls": {
+      "canonical": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-fiokokkal-mosdo-soetetszuerke-fekete-marvany-hatasu-s99629407/",
+      "buy": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-fiokokkal-mosdo-soetetszuerke-fekete-marvany-hatasu-s99629407/"
+     },
+     "basePrice": {
+      "amount": 139990,
+      "currency": "HUF",
+      "basis": "salesUnit",
+      "status": "estimated",
+      "source": "IKEA kereső (cikkszám alapján), 2026-12-21 (az élő ár a prices.json-ból jön)"
+     },
+     "dimensions": {
+      "unit": "cm",
+      "width": {
+       "value": 102,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-fiokokkal-mosdo-soetetszuerke-fekete-marvany-hatasu-s99629407/",
+       "checkedAt": "2026-12-21"
+      },
+      "depth": {
+       "value": 49,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-fiokokkal-mosdo-soetetszuerke-fekete-marvany-hatasu-s99629407/",
+       "checkedAt": "2026-12-21"
+      },
+      "height": {
+       "value": 71,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-fiokokkal-mosdo-soetetszuerke-fekete-marvany-hatasu-s99629407/",
+       "checkedAt": "2026-12-21"
+      },
+      "open": null,
+      "wallMounted": {
+       "value": false,
+       "status": "estimated",
+       "source": "DREAMR feltételezés (termékfajta)"
+      },
+      "store": {
+       "width": 102,
+       "depth": 49,
+       "height": 71,
+       "length": null,
+       "diameter": null,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-fiokokkal-mosdo-soetetszuerke-fekete-marvany-hatasu-s99629407/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "package": {
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-fiokokkal-mosdo-soetetszuerke-fekete-marvany-hatasu-s99629407/",
+      "checkedAt": "2026-12-21",
+      "parcels": [
+       {
+        "count": 1,
+        "name": "TOLKEN Munkalap",
+        "width": 50,
+        "height": 3,
+        "length": 114,
+        "weightKg": 7.79
+       },
+       {
+        "count": 1,
+        "name": "ORRSJÖN Félig süllyesztett mosdó",
+        "width": 50,
+        "height": 18,
+        "length": 53,
+        "weightKg": 13
+       },
+       {
+        "count": 1,
+        "name": "RÄNNILEN Szifon flexibilis csővel, szimpla",
+        "width": 31,
+        "height": 8,
+        "length": 45,
+        "weightKg": 0.47
+       }
+      ]
+     },
+     "attributes": {
+      "material": {
+       "value": null,
+       "status": "missing"
+      },
+      "color": {
+       "value": null,
+       "status": "missing"
+      },
+      "availability": {
+       "value": "InStock",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-fiokokkal-mosdo-soetetszuerke-fekete-marvany-hatasu-s99629407/",
+       "checkedAt": "2026-12-21"
+      },
+      "offerPeriod": {
+       "value": null,
+       "status": "missing",
+       "note": "nincs akció"
+      },
+      "storeCategory": {
+       "value": "HAVBÄCK mosdószekrények mosdóval",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-fiokokkal-mosdo-soetetszuerke-fekete-marvany-hatasu-s99629407/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "image": {
+      "url": "https://www.ikea.com/hu/hu/images/products/havbaeck-orrsjoen-mosdoallvany-fiokokkal-mosdo-soetetszuerke-fekete-marvany-hatasu__1548583_pe1021296_s5.jpg",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-fiokokkal-mosdo-soetetszuerke-fekete-marvany-hatasu-s99629407/",
+      "checkedAt": "2026-12-21",
+      "productMatch": true,
+      "license": {
+       "status": "unsettled",
+       "owner": "ikea",
+       "note": "Bolti termékfotó; felhasználási engedély nincs rögzítve."
+      }
+     },
+     "sale": null,
+     "requires": [
+      {
+       "id": "faucet",
+       "label": {
+        "hu": "Mosdócsaptelep",
+        "en": "Basin mixer tap"
+       },
+       "per": 1,
+       "note": "",
+       "ref": "faucet.sallsjon.kromozott"
+      }
+     ],
+     "storeName": {
+      "value": "HAVBÄCK / ORRSJÖN Mosdóállvány fiókokkal/mosdó - sötétszürke/fekete márvány hatású 102x49x71 cm",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-fiokokkal-mosdo-soetetszuerke-fekete-marvany-hatasu-s99629407/",
+      "checkedAt": "2026-12-21"
+     }
     }
    ]
   },
@@ -25814,6 +26255,2396 @@
       "value": "ELVARLI Gardrób komb - fehér 135x51x222-350 cm",
       "status": "verified",
       "source": "https://www.ikea.com/hu/hu/p/elvarli-gardrob-komb-feher-s09158152/",
+      "checkedAt": "2026-12-21"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sofa.stockholm-2025",
+   "category": "sofa",
+   "family": "STOCKHOLM 2025",
+   "name": {
+    "hu": "STOCKHOLM 2025 3 személyes kanapé"
+   },
+   "variants": [
+    {
+     "id": "sofa.stockholm-2025.bezs",
+     "legacyKeys": [],
+     "store": "ikea",
+     "sku": "905.860.92",
+     "name": {
+      "hu": "STOCKHOLM 2025 3 személyes kanapé, bézs"
+     },
+     "label": {
+      "hu": "bézs"
+     },
+     "urls": {
+      "canonical": "https://www.ikea.com/hu/hu/p/stockholm-2025-3-szemelyes-kanape-sundhamn-bezs-90586092/",
+      "buy": "https://www.ikea.com/hu/hu/p/stockholm-2025-3-szemelyes-kanape-sundhamn-bezs-90586092/"
+     },
+     "basePrice": {
+      "amount": 549900,
+      "currency": "HUF",
+      "basis": "salesUnit",
+      "status": "estimated",
+      "source": "IKEA kereső (cikkszám alapján), 2026-12-21 (az élő ár a prices.json-ból jön)"
+     },
+     "dimensions": {
+      "unit": "cm",
+      "width": {
+       "value": 233,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/stockholm-2025-3-szemelyes-kanape-sundhamn-bezs-90586092/",
+       "checkedAt": "2026-12-21"
+      },
+      "depth": {
+       "value": 103,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/stockholm-2025-3-szemelyes-kanape-sundhamn-bezs-90586092/",
+       "checkedAt": "2026-12-21"
+      },
+      "height": {
+       "value": null,
+       "status": "missing"
+      },
+      "open": null,
+      "wallMounted": {
+       "value": false,
+       "status": "estimated",
+       "source": "DREAMR feltételezés (termékfajta)"
+      },
+      "store": {
+       "width": 233,
+       "depth": 103,
+       "height": null,
+       "length": null,
+       "diameter": null,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/stockholm-2025-3-szemelyes-kanape-sundhamn-bezs-90586092/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "package": {
+      "status": "missing"
+     },
+     "attributes": {
+      "material": {
+       "value": "Anyag, Tömör fa",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/stockholm-2025-3-szemelyes-kanape-sundhamn-bezs-90586092/",
+       "checkedAt": "2026-12-21"
+      },
+      "color": {
+       "value": "bézs",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/stockholm-2025-3-szemelyes-kanape-sundhamn-bezs-90586092/",
+       "checkedAt": "2026-12-21"
+      },
+      "availability": {
+       "value": "InStock",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/stockholm-2025-3-szemelyes-kanape-sundhamn-bezs-90586092/",
+       "checkedAt": "2026-12-21"
+      },
+      "offerPeriod": {
+       "value": null,
+       "status": "missing",
+       "note": "nincs akció"
+      },
+      "storeCategory": {
+       "value": "Háromszemélyes kanapék",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/stockholm-2025-3-szemelyes-kanape-sundhamn-bezs-90586092/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "image": {
+      "url": "https://www.ikea.com/hu/hu/images/products/stockholm-2025-3-szemelyes-kanape-sundhamn-bezs__1577934_pe1033680_s5.jpg",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/stockholm-2025-3-szemelyes-kanape-sundhamn-bezs-90586092/",
+      "checkedAt": "2026-12-21",
+      "productMatch": true,
+      "license": {
+       "status": "unsettled",
+       "owner": "ikea",
+       "note": "Bolti termékfotó; felhasználási engedély nincs rögzítve."
+      }
+     },
+     "sale": null,
+     "requires": [],
+     "storeName": {
+      "value": "STOCKHOLM 2025 3 személyes kanapé - Sundhamn bézs",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/stockholm-2025-3-szemelyes-kanape-sundhamn-bezs-90586092/",
+      "checkedAt": "2026-12-21"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sofa.saltsjobaden",
+   "category": "sofa",
+   "family": "SALTSJÖBADEN",
+   "name": {
+    "hu": "SALTSJÖBADEN 3-személyes kanapé"
+   },
+   "variants": [
+    {
+     "id": "sofa.saltsjobaden.barna",
+     "legacyKeys": [],
+     "store": "ikea",
+     "sku": "996.225.66",
+     "name": {
+      "hu": "SALTSJÖBADEN 3-személyes kanapé, barna"
+     },
+     "label": {
+      "hu": "barna"
+     },
+     "urls": {
+      "canonical": "https://www.ikea.com/hu/hu/p/saltsjoebaden-3-szemelyes-kanape-tonerud-voeroesbarna-s99622566/",
+      "buy": "https://www.ikea.com/hu/hu/p/saltsjoebaden-3-szemelyes-kanape-tonerud-voeroesbarna-s99622566/"
+     },
+     "basePrice": {
+      "amount": 179900,
+      "currency": "HUF",
+      "basis": "salesUnit",
+      "status": "estimated",
+      "source": "IKEA kereső (cikkszám alapján), 2026-12-21 (az élő ár a prices.json-ból jön)"
+     },
+     "dimensions": {
+      "unit": "cm",
+      "width": {
+       "value": 205,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/saltsjoebaden-3-szemelyes-kanape-tonerud-voeroesbarna-s99622566/",
+       "checkedAt": "2026-12-21"
+      },
+      "depth": {
+       "value": 88,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/saltsjoebaden-3-szemelyes-kanape-tonerud-voeroesbarna-s99622566/",
+       "checkedAt": "2026-12-21"
+      },
+      "height": {
+       "value": null,
+       "status": "missing"
+      },
+      "open": null,
+      "wallMounted": {
+       "value": false,
+       "status": "estimated",
+       "source": "DREAMR feltételezés (termékfajta)"
+      },
+      "store": {
+       "width": 205,
+       "depth": 88,
+       "height": null,
+       "length": null,
+       "diameter": null,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/saltsjoebaden-3-szemelyes-kanape-tonerud-voeroesbarna-s99622566/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "package": {
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/saltsjoebaden-3-szemelyes-kanape-tonerud-voeroesbarna-s99622566/",
+      "checkedAt": "2026-12-21",
+      "parcels": [
+       {
+        "count": 2,
+        "name": "BANKABY Láb",
+        "width": 7,
+        "height": 4,
+        "length": 19,
+        "weightKg": 0.42
+       }
+      ]
+     },
+     "attributes": {
+      "material": {
+       "value": null,
+       "status": "missing"
+      },
+      "color": {
+       "value": "barna",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/saltsjoebaden-3-szemelyes-kanape-tonerud-voeroesbarna-s99622566/",
+       "checkedAt": "2026-12-21"
+      },
+      "availability": {
+       "value": "InStock",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/saltsjoebaden-3-szemelyes-kanape-tonerud-voeroesbarna-s99622566/",
+       "checkedAt": "2026-12-21"
+      },
+      "offerPeriod": {
+       "value": null,
+       "status": "missing",
+       "note": "nincs akció"
+      },
+      "storeCategory": {
+       "value": "Háromszemélyes kanapék",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/saltsjoebaden-3-szemelyes-kanape-tonerud-voeroesbarna-s99622566/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "image": {
+      "url": "https://www.ikea.com/hu/hu/images/products/saltsjoebaden-3-szemelyes-kanape-tonerud-voeroesbarna__1576567_pe1032541_s5.jpg",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/saltsjoebaden-3-szemelyes-kanape-tonerud-voeroesbarna-s99622566/",
+      "checkedAt": "2026-12-21",
+      "productMatch": true,
+      "license": {
+       "status": "unsettled",
+       "owner": "ikea",
+       "note": "Bolti termékfotó; felhasználási engedély nincs rögzítve."
+      }
+     },
+     "sale": null,
+     "requires": [],
+     "storeName": {
+      "value": "SALTSJÖBADEN 3-személyes kanapé - Tonerud vörösbarna",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/saltsjoebaden-3-szemelyes-kanape-tonerud-voeroesbarna-s99622566/",
+      "checkedAt": "2026-12-21"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sofa.ekholma",
+   "category": "sofa",
+   "family": "EKHOLMA",
+   "name": {
+    "hu": "EKHOLMA 3 személyes kanapé"
+   },
+   "variants": [
+    {
+     "id": "sofa.ekholma.bezs",
+     "legacyKeys": [],
+     "store": "ikea",
+     "sku": "795.355.94",
+     "name": {
+      "hu": "EKHOLMA 3 személyes kanapé, bézs"
+     },
+     "label": {
+      "hu": "bézs"
+     },
+     "urls": {
+      "canonical": "https://www.ikea.com/hu/hu/p/ekholma-3-szemelyes-kanape-hakebo-bezs-s79535594/",
+      "buy": "https://www.ikea.com/hu/hu/p/ekholma-3-szemelyes-kanape-hakebo-bezs-s79535594/"
+     },
+     "basePrice": {
+      "amount": 189900,
+      "currency": "HUF",
+      "basis": "salesUnit",
+      "status": "estimated",
+      "source": "IKEA kereső (cikkszám alapján), 2026-12-21 (az élő ár a prices.json-ból jön)"
+     },
+     "dimensions": {
+      "unit": "cm",
+      "width": {
+       "value": 207,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/ekholma-3-szemelyes-kanape-hakebo-bezs-s79535594/",
+       "checkedAt": "2026-12-21"
+      },
+      "depth": {
+       "value": 85,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/ekholma-3-szemelyes-kanape-hakebo-bezs-s79535594/",
+       "checkedAt": "2026-12-21"
+      },
+      "height": {
+       "value": null,
+       "status": "missing"
+      },
+      "open": null,
+      "wallMounted": {
+       "value": false,
+       "status": "estimated",
+       "source": "DREAMR feltételezés (termékfajta)"
+      },
+      "store": {
+       "width": 207,
+       "depth": 85,
+       "height": null,
+       "length": null,
+       "diameter": null,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/ekholma-3-szemelyes-kanape-hakebo-bezs-s79535594/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "package": {
+      "status": "missing"
+     },
+     "attributes": {
+      "material": {
+       "value": "Anyag",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/ekholma-3-szemelyes-kanape-hakebo-bezs-s79535594/",
+       "checkedAt": "2026-12-21"
+      },
+      "color": {
+       "value": "bézs",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/ekholma-3-szemelyes-kanape-hakebo-bezs-s79535594/",
+       "checkedAt": "2026-12-21"
+      },
+      "availability": {
+       "value": "InStock",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/ekholma-3-szemelyes-kanape-hakebo-bezs-s79535594/",
+       "checkedAt": "2026-12-21"
+      },
+      "offerPeriod": {
+       "value": null,
+       "status": "missing",
+       "note": "nincs akció"
+      },
+      "storeCategory": {
+       "value": "Háromszemélyes kanapék",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/ekholma-3-szemelyes-kanape-hakebo-bezs-s79535594/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "image": {
+      "url": "https://www.ikea.com/hu/hu/images/products/ekholma-3-szemelyes-kanape-hakebo-bezs__1577925_pe1033670_s5.jpg",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/ekholma-3-szemelyes-kanape-hakebo-bezs-s79535594/",
+      "checkedAt": "2026-12-21",
+      "productMatch": true,
+      "license": {
+       "status": "unsettled",
+       "owner": "ikea",
+       "note": "Bolti termékfotó; felhasználási engedély nincs rögzítve."
+      }
+     },
+     "sale": null,
+     "requires": [],
+     "storeName": {
+      "value": "EKHOLMA 3 személyes kanapé - Hakebo bézs",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/ekholma-3-szemelyes-kanape-hakebo-bezs-s79535594/",
+      "checkedAt": "2026-12-21"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chair.stockholm-2025",
+   "category": "chair",
+   "family": "STOCKHOLM 2025",
+   "name": {
+    "hu": "STOCKHOLM 2025 fotel"
+   },
+   "variants": [
+    {
+     "id": "chair.stockholm-2025.bezs",
+     "legacyKeys": [],
+     "store": "ikea",
+     "sku": "205.947.50",
+     "name": {
+      "hu": "STOCKHOLM 2025 fotel, bézs"
+     },
+     "label": {
+      "hu": "bézs"
+     },
+     "urls": {
+      "canonical": "https://www.ikea.com/hu/hu/p/stockholm-2025-fotel-djurmo-szuer-feh-20594750/",
+      "buy": "https://www.ikea.com/hu/hu/p/stockholm-2025-fotel-djurmo-szuer-feh-20594750/"
+     },
+     "basePrice": {
+      "amount": 129900,
+      "currency": "HUF",
+      "basis": "salesUnit",
+      "status": "estimated",
+      "source": "IKEA kereső (cikkszám alapján), 2026-12-21 (az élő ár a prices.json-ból jön)"
+     },
+     "dimensions": {
+      "unit": "cm",
+      "width": {
+       "value": 76,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/stockholm-2025-fotel-djurmo-szuer-feh-20594750/",
+       "checkedAt": "2026-12-21"
+      },
+      "depth": {
+       "value": 72,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/stockholm-2025-fotel-djurmo-szuer-feh-20594750/",
+       "checkedAt": "2026-12-21"
+      },
+      "height": {
+       "value": 68,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/stockholm-2025-fotel-djurmo-szuer-feh-20594750/",
+       "checkedAt": "2026-12-21"
+      },
+      "open": null,
+      "wallMounted": {
+       "value": false,
+       "status": "estimated",
+       "source": "DREAMR feltételezés (termékfajta)"
+      },
+      "store": {
+       "width": 76,
+       "depth": 72,
+       "height": 68,
+       "length": null,
+       "diameter": null,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/stockholm-2025-fotel-djurmo-szuer-feh-20594750/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "package": {
+      "status": "missing"
+     },
+     "attributes": {
+      "material": {
+       "value": "Anyag",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/stockholm-2025-fotel-djurmo-szuer-feh-20594750/",
+       "checkedAt": "2026-12-21"
+      },
+      "color": {
+       "value": "bézs",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/stockholm-2025-fotel-djurmo-szuer-feh-20594750/",
+       "checkedAt": "2026-12-21"
+      },
+      "availability": {
+       "value": "InStock",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/stockholm-2025-fotel-djurmo-szuer-feh-20594750/",
+       "checkedAt": "2026-12-21"
+      },
+      "offerPeriod": {
+       "value": null,
+       "status": "missing",
+       "note": "nincs akció"
+      },
+      "storeCategory": {
+       "value": "Klubfotelek",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/stockholm-2025-fotel-djurmo-szuer-feh-20594750/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "image": {
+      "url": "https://www.ikea.com/hu/hu/images/products/stockholm-2025-fotel-djurmo-szuer-feh__1362740_pe955313_s5.jpg",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/stockholm-2025-fotel-djurmo-szuer-feh-20594750/",
+      "checkedAt": "2026-12-21",
+      "productMatch": true,
+      "license": {
+       "status": "unsettled",
+       "owner": "ikea",
+       "note": "Bolti termékfotó; felhasználási engedély nincs rögzítve."
+      }
+     },
+     "sale": null,
+     "requires": [],
+     "storeName": {
+      "value": "STOCKHOLM 2025 Fotel - Djurmo szür/feh",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/stockholm-2025-fotel-djurmo-szuer-feh-20594750/",
+      "checkedAt": "2026-12-21"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chair.holmsta",
+   "category": "chair",
+   "family": "HOLMSTA",
+   "name": {
+    "hu": "HOLMSTA fotel"
+   },
+   "variants": [
+    {
+     "id": "chair.holmsta.bezs",
+     "legacyKeys": [],
+     "store": "ikea",
+     "sku": "905.085.51",
+     "name": {
+      "hu": "HOLMSTA fotel, bézs"
+     },
+     "label": {
+      "hu": "bézs"
+     },
+     "urls": {
+      "canonical": "https://www.ikea.com/hu/hu/p/holmsta-fotel-kezzel-keszuelt-bezs-90508551/",
+      "buy": "https://www.ikea.com/hu/hu/p/holmsta-fotel-kezzel-keszuelt-bezs-90508551/"
+     },
+     "basePrice": {
+      "amount": 84900,
+      "currency": "HUF",
+      "basis": "salesUnit",
+      "status": "estimated",
+      "source": "IKEA kereső (cikkszám alapján), 2026-12-21 (az élő ár a prices.json-ból jön)"
+     },
+     "dimensions": {
+      "unit": "cm",
+      "width": {
+       "value": 62,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/holmsta-fotel-kezzel-keszuelt-bezs-90508551/",
+       "checkedAt": "2026-12-21"
+      },
+      "depth": {
+       "value": 75,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/holmsta-fotel-kezzel-keszuelt-bezs-90508551/",
+       "checkedAt": "2026-12-21"
+      },
+      "height": {
+       "value": 73,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/holmsta-fotel-kezzel-keszuelt-bezs-90508551/",
+       "checkedAt": "2026-12-21"
+      },
+      "open": null,
+      "wallMounted": {
+       "value": false,
+       "status": "estimated",
+       "source": "DREAMR feltételezés (termékfajta)"
+      },
+      "store": {
+       "width": 62,
+       "depth": 75,
+       "height": 73,
+       "length": null,
+       "diameter": null,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/holmsta-fotel-kezzel-keszuelt-bezs-90508551/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "package": {
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/holmsta-fotel-kezzel-keszuelt-bezs-90508551/",
+      "checkedAt": "2026-12-21",
+      "parcels": [
+       {
+        "count": 1,
+        "name": "HOLMSTA Fotel",
+        "width": 77,
+        "height": 16,
+        "length": 79,
+        "weightKg": 10.92
+       }
+      ]
+     },
+     "attributes": {
+      "material": {
+       "value": "Anyag",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/holmsta-fotel-kezzel-keszuelt-bezs-90508551/",
+       "checkedAt": "2026-12-21"
+      },
+      "color": {
+       "value": "bézs",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/holmsta-fotel-kezzel-keszuelt-bezs-90508551/",
+       "checkedAt": "2026-12-21"
+      },
+      "availability": {
+       "value": "InStock",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/holmsta-fotel-kezzel-keszuelt-bezs-90508551/",
+       "checkedAt": "2026-12-21"
+      },
+      "offerPeriod": {
+       "value": null,
+       "status": "missing",
+       "note": "nincs akció"
+      },
+      "storeCategory": {
+       "value": "Rattan fotelek",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/holmsta-fotel-kezzel-keszuelt-bezs-90508551/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "image": {
+      "url": "https://www.ikea.com/hu/hu/images/products/holmsta-fotel-kezzel-keszuelt-bezs__1086020_pe860308_s5.jpg",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/holmsta-fotel-kezzel-keszuelt-bezs-90508551/",
+      "checkedAt": "2026-12-21",
+      "productMatch": true,
+      "license": {
+       "status": "unsettled",
+       "owner": "ikea",
+       "note": "Bolti termékfotó; felhasználási engedély nincs rögzítve."
+      }
+     },
+     "sale": null,
+     "requires": [],
+     "storeName": {
+      "value": "HOLMSTA Fotel - kézzel készült bézs",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/holmsta-fotel-kezzel-keszuelt-bezs-90508551/",
+      "checkedAt": "2026-12-21"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chair.saltsjobaden",
+   "category": "chair",
+   "family": "SALTSJÖBADEN",
+   "name": {
+    "hu": "SALTSJÖBADEN fotel"
+   },
+   "variants": [
+    {
+     "id": "chair.saltsjobaden.bezs",
+     "legacyKeys": [],
+     "store": "ikea",
+     "sku": "796.276.21",
+     "name": {
+      "hu": "SALTSJÖBADEN fotel, bézs"
+     },
+     "label": {
+      "hu": "bézs"
+     },
+     "urls": {
+      "canonical": "https://www.ikea.com/hu/hu/p/saltsjoebaden-fotel-fridtuna-vilagosbezs-s79627621/",
+      "buy": "https://www.ikea.com/hu/hu/p/saltsjoebaden-fotel-fridtuna-vilagosbezs-s79627621/"
+     },
+     "basePrice": {
+      "amount": 119900,
+      "currency": "HUF",
+      "basis": "salesUnit",
+      "status": "estimated",
+      "source": "IKEA kereső (cikkszám alapján), 2026-12-21 (az élő ár a prices.json-ból jön)"
+     },
+     "dimensions": {
+      "unit": "cm",
+      "width": {
+       "value": 93,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/saltsjoebaden-fotel-fridtuna-vilagosbezs-s79627621/",
+       "checkedAt": "2026-12-21"
+      },
+      "depth": {
+       "value": 88,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/saltsjoebaden-fotel-fridtuna-vilagosbezs-s79627621/",
+       "checkedAt": "2026-12-21"
+      },
+      "height": {
+       "value": 90,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/saltsjoebaden-fotel-fridtuna-vilagosbezs-s79627621/",
+       "checkedAt": "2026-12-21"
+      },
+      "open": null,
+      "wallMounted": {
+       "value": false,
+       "status": "estimated",
+       "source": "DREAMR feltételezés (termékfajta)"
+      },
+      "store": {
+       "width": 93,
+       "depth": 88,
+       "height": 90,
+       "length": null,
+       "diameter": null,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/saltsjoebaden-fotel-fridtuna-vilagosbezs-s79627621/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "package": {
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/saltsjoebaden-fotel-fridtuna-vilagosbezs-s79627621/",
+      "checkedAt": "2026-12-21",
+      "parcels": [
+       {
+        "count": 1,
+        "name": "SALTSJÖBADEN Váz, fotel",
+        "width": 87,
+        "height": 47,
+        "length": 99,
+        "weightKg": 31.5
+       },
+       {
+        "count": 1,
+        "name": "SALTSJÖBADEN Fotelhuzat",
+        "width": 38,
+        "height": 6,
+        "length": 57,
+        "weightKg": 2.26
+       },
+       {
+        "count": 2,
+        "name": "BANKHULT Láb",
+        "width": 11,
+        "height": 5,
+        "length": 21,
+        "weightKg": 0.47
+       }
+      ]
+     },
+     "attributes": {
+      "material": {
+       "value": null,
+       "status": "missing"
+      },
+      "color": {
+       "value": "bézs",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/saltsjoebaden-fotel-fridtuna-vilagosbezs-s79627621/",
+       "checkedAt": "2026-12-21"
+      },
+      "availability": {
+       "value": "InStock",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/saltsjoebaden-fotel-fridtuna-vilagosbezs-s79627621/",
+       "checkedAt": "2026-12-21"
+      },
+      "offerPeriod": {
+       "value": null,
+       "status": "missing",
+       "note": "nincs akció"
+      },
+      "storeCategory": {
+       "value": "Kárpitozott fotelek és karosszékek",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/saltsjoebaden-fotel-fridtuna-vilagosbezs-s79627621/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "image": {
+      "url": "https://www.ikea.com/hu/hu/images/products/saltsjoebaden-fotel-fridtuna-vilagosbezs__1571298_pe1030169_s5.jpg",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/saltsjoebaden-fotel-fridtuna-vilagosbezs-s79627621/",
+      "checkedAt": "2026-12-21",
+      "productMatch": true,
+      "license": {
+       "status": "unsettled",
+       "owner": "ikea",
+       "note": "Bolti termékfotó; felhasználási engedély nincs rögzítve."
+      }
+     },
+     "sale": null,
+     "requires": [],
+     "storeName": {
+      "value": "SALTSJÖBADEN Fotel - Fridtuna világosbézs",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/saltsjoebaden-fotel-fridtuna-vilagosbezs-s79627621/",
+      "checkedAt": "2026-12-21"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chair.veinge",
+   "category": "chair",
+   "family": "VEINGE",
+   "name": {
+    "hu": "VEINGE fotel"
+   },
+   "variants": [
+    {
+     "id": "chair.veinge.bezs",
+     "legacyKeys": [],
+     "store": "ikea",
+     "sku": "105.585.64",
+     "name": {
+      "hu": "VEINGE fotel, bézs"
+     },
+     "label": {
+      "hu": "bézs"
+     },
+     "urls": {
+      "canonical": "https://www.ikea.com/hu/hu/p/veinge-fotel-skiftebo-vilagosbezs-10558564/",
+      "buy": "https://www.ikea.com/hu/hu/p/veinge-fotel-skiftebo-vilagosbezs-10558564/"
+     },
+     "basePrice": {
+      "amount": 59990,
+      "currency": "HUF",
+      "basis": "salesUnit",
+      "status": "estimated",
+      "source": "IKEA kereső (cikkszám alapján), 2026-12-21 (az élő ár a prices.json-ból jön)"
+     },
+     "dimensions": {
+      "unit": "cm",
+      "width": {
+       "value": 76,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/veinge-fotel-skiftebo-vilagosbezs-10558564/",
+       "checkedAt": "2026-12-21"
+      },
+      "depth": {
+       "value": 92,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/veinge-fotel-skiftebo-vilagosbezs-10558564/",
+       "checkedAt": "2026-12-21"
+      },
+      "height": {
+       "value": 79,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/veinge-fotel-skiftebo-vilagosbezs-10558564/",
+       "checkedAt": "2026-12-21"
+      },
+      "open": null,
+      "wallMounted": {
+       "value": false,
+       "status": "estimated",
+       "source": "DREAMR feltételezés (termékfajta)"
+      },
+      "store": {
+       "width": 76,
+       "depth": 92,
+       "height": 79,
+       "length": null,
+       "diameter": null,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/veinge-fotel-skiftebo-vilagosbezs-10558564/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "package": {
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/veinge-fotel-skiftebo-vilagosbezs-10558564/",
+      "checkedAt": "2026-12-21",
+      "parcels": [
+       {
+        "count": 1,
+        "name": "VEINGE Fotel",
+        "width": 60,
+        "height": 54,
+        "length": 86,
+        "weightKg": 14.1
+       }
+      ]
+     },
+     "attributes": {
+      "material": {
+       "value": "Anyag",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/veinge-fotel-skiftebo-vilagosbezs-10558564/",
+       "checkedAt": "2026-12-21"
+      },
+      "color": {
+       "value": "bézs",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/veinge-fotel-skiftebo-vilagosbezs-10558564/",
+       "checkedAt": "2026-12-21"
+      },
+      "availability": {
+       "value": "InStock",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/veinge-fotel-skiftebo-vilagosbezs-10558564/",
+       "checkedAt": "2026-12-21"
+      },
+      "offerPeriod": {
+       "value": null,
+       "status": "missing",
+       "note": "nincs akció"
+      },
+      "storeCategory": {
+       "value": "Kárpitozott fotelek és karosszékek",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/veinge-fotel-skiftebo-vilagosbezs-10558564/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "image": {
+      "url": "https://www.ikea.com/hu/hu/images/products/veinge-fotel-skiftebo-vilagosbezs__1362970_pe955376_s5.jpg",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/veinge-fotel-skiftebo-vilagosbezs-10558564/",
+      "checkedAt": "2026-12-21",
+      "productMatch": true,
+      "license": {
+       "status": "unsettled",
+       "owner": "ikea",
+       "note": "Bolti termékfotó; felhasználási engedély nincs rögzítve."
+      }
+     },
+     "sale": null,
+     "requires": [],
+     "storeName": {
+      "value": "VEINGE Fotel - Skiftebo világosbézs",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/veinge-fotel-skiftebo-vilagosbezs-10558564/",
+      "checkedAt": "2026-12-21"
+     }
+    }
+   ]
+  },
+  {
+   "id": "coffee.torsjo",
+   "category": "coffee",
+   "family": "TORSJÖ",
+   "name": {
+    "hu": "TORSJÖ dohányzóasztal"
+   },
+   "variants": [
+    {
+     "id": "coffee.torsjo.aranyhatasu-88-cm",
+     "legacyKeys": [],
+     "store": "ikea",
+     "sku": "505.904.06",
+     "name": {
+      "hu": "TORSJÖ dohányzóasztal, aranyhatású/üveg, 88 cm"
+     },
+     "label": {
+      "hu": "aranyhatású/üveg, 88 cm"
+     },
+     "urls": {
+      "canonical": "https://www.ikea.com/hu/hu/p/torsjoe-dohanyzoasztal-aranyhatasu-ueveg-50590406/",
+      "buy": "https://www.ikea.com/hu/hu/p/torsjoe-dohanyzoasztal-aranyhatasu-ueveg-50590406/"
+     },
+     "basePrice": {
+      "amount": 39990,
+      "currency": "HUF",
+      "basis": "salesUnit",
+      "status": "estimated",
+      "source": "IKEA kereső (cikkszám alapján), 2026-12-21 (az élő ár a prices.json-ból jön)"
+     },
+     "dimensions": {
+      "unit": "cm",
+      "width": {
+       "value": 88,
+       "status": "estimated",
+       "source": "IKEA kereső (cikkszám alapján), 2026-12-21"
+      },
+      "depth": {
+       "value": 88,
+       "status": "estimated",
+       "source": "IKEA kereső (cikkszám alapján), 2026-12-21"
+      },
+      "height": {
+       "value": 45,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/torsjoe-dohanyzoasztal-aranyhatasu-ueveg-50590406/",
+       "checkedAt": "2026-12-21"
+      },
+      "open": null,
+      "wallMounted": {
+       "value": false,
+       "status": "estimated",
+       "source": "DREAMR feltételezés (termékfajta)"
+      },
+      "store": {
+       "width": null,
+       "depth": null,
+       "height": 45,
+       "length": null,
+       "diameter": null,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/torsjoe-dohanyzoasztal-aranyhatasu-ueveg-50590406/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "package": {
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/torsjoe-dohanyzoasztal-aranyhatasu-ueveg-50590406/",
+      "checkedAt": "2026-12-21",
+      "parcels": [
+       {
+        "count": 1,
+        "name": "TORSJÖ Dohányzóasztal",
+        "width": 89,
+        "height": 7,
+        "length": 91,
+        "weightKg": 15.09
+       }
+      ]
+     },
+     "attributes": {
+      "material": {
+       "value": null,
+       "status": "missing"
+      },
+      "color": {
+       "value": "aranyhatású/üveg",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/torsjoe-dohanyzoasztal-aranyhatasu-ueveg-50590406/",
+       "checkedAt": "2026-12-21",
+       "note": "a termékoldal megnevezése; az IKEA színszűrője: sárga"
+      },
+      "availability": {
+       "value": "InStock",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/torsjoe-dohanyzoasztal-aranyhatasu-ueveg-50590406/",
+       "checkedAt": "2026-12-21"
+      },
+      "offerPeriod": {
+       "value": null,
+       "status": "missing",
+       "note": "nincs akció"
+      },
+      "storeCategory": {
+       "value": "Dohányzóasztalok",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/torsjoe-dohanyzoasztal-aranyhatasu-ueveg-50590406/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "image": {
+      "url": "https://www.ikea.com/hu/hu/images/products/torsjoe-dohanyzoasztal-aranyhatasu-ueveg__1362929_pe955365_s5.jpg",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/torsjoe-dohanyzoasztal-aranyhatasu-ueveg-50590406/",
+      "checkedAt": "2026-12-21",
+      "productMatch": true,
+      "license": {
+       "status": "unsettled",
+       "owner": "ikea",
+       "note": "Bolti termékfotó; felhasználási engedély nincs rögzítve."
+      }
+     },
+     "sale": null,
+     "requires": [],
+     "storeName": {
+      "value": "TORSJÖ Dohányzóasztal - aranyhatású/üveg 88 cm",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/torsjoe-dohanyzoasztal-aranyhatasu-ueveg-50590406/",
+      "checkedAt": "2026-12-21"
+     }
+    }
+   ]
+  },
+  {
+   "id": "coffee.borgeby",
+   "category": "coffee",
+   "family": "BORGEBY",
+   "name": {
+    "hu": "BORGEBY dohányzóasztal"
+   },
+   "variants": [
+    {
+     "id": "coffee.borgeby.bezs-70-cm",
+     "legacyKeys": [],
+     "store": "ikea",
+     "sku": "703.893.56",
+     "name": {
+      "hu": "BORGEBY dohányzóasztal, bézs, 70 cm"
+     },
+     "label": {
+      "hu": "bézs, 70 cm"
+     },
+     "urls": {
+      "canonical": "https://www.ikea.com/hu/hu/p/borgeby-dohanyzoasztal-nyir-furner-70389356/",
+      "buy": "https://www.ikea.com/hu/hu/p/borgeby-dohanyzoasztal-nyir-furner-70389356/"
+     },
+     "basePrice": {
+      "amount": 39990,
+      "currency": "HUF",
+      "basis": "salesUnit",
+      "status": "estimated",
+      "source": "IKEA kereső (cikkszám alapján), 2026-12-21 (az élő ár a prices.json-ból jön)"
+     },
+     "dimensions": {
+      "unit": "cm",
+      "width": {
+       "value": 70,
+       "status": "estimated",
+       "source": "IKEA kereső (cikkszám alapján), 2026-12-21"
+      },
+      "depth": {
+       "value": 70,
+       "status": "estimated",
+       "source": "IKEA kereső (cikkszám alapján), 2026-12-21"
+      },
+      "height": {
+       "value": 42,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/borgeby-dohanyzoasztal-nyir-furner-70389356/",
+       "checkedAt": "2026-12-21"
+      },
+      "open": null,
+      "wallMounted": {
+       "value": false,
+       "status": "estimated",
+       "source": "DREAMR feltételezés (termékfajta)"
+      },
+      "store": {
+       "width": null,
+       "depth": null,
+       "height": 42,
+       "length": null,
+       "diameter": null,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/borgeby-dohanyzoasztal-nyir-furner-70389356/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "package": {
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/borgeby-dohanyzoasztal-nyir-furner-70389356/",
+      "checkedAt": "2026-12-21",
+      "parcels": [
+       {
+        "count": 1,
+        "name": "BORGEBY Dohányzóasztal",
+        "width": 72,
+        "height": 15,
+        "length": 72,
+        "weightKg": 9.14
+       }
+      ]
+     },
+     "attributes": {
+      "material": {
+       "value": null,
+       "status": "missing"
+      },
+      "color": {
+       "value": "bézs",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/borgeby-dohanyzoasztal-nyir-furner-70389356/",
+       "checkedAt": "2026-12-21"
+      },
+      "availability": {
+       "value": "InStock",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/borgeby-dohanyzoasztal-nyir-furner-70389356/",
+       "checkedAt": "2026-12-21"
+      },
+      "offerPeriod": {
+       "value": null,
+       "status": "missing",
+       "note": "nincs akció"
+      },
+      "storeCategory": {
+       "value": "Dohányzóasztalok",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/borgeby-dohanyzoasztal-nyir-furner-70389356/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "image": {
+      "url": "https://www.ikea.com/hu/hu/images/products/borgeby-dohanyzoasztal-nyir-furner__0987623_pe817609_s5.jpg",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/borgeby-dohanyzoasztal-nyir-furner-70389356/",
+      "checkedAt": "2026-12-21",
+      "productMatch": true,
+      "license": {
+       "status": "unsettled",
+       "owner": "ikea",
+       "note": "Bolti termékfotó; felhasználási engedély nincs rögzítve."
+      }
+     },
+     "sale": null,
+     "requires": [],
+     "storeName": {
+      "value": "BORGEBY Dohányzóasztal - nyír furnér 70 cm",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/borgeby-dohanyzoasztal-nyir-furner-70389356/",
+      "checkedAt": "2026-12-21"
+     }
+    }
+   ]
+  },
+  {
+   "id": "coffee.kragsta",
+   "category": "coffee",
+   "family": "KRAGSTA",
+   "name": {
+    "hu": "KRAGSTA dohányzóasztal"
+   },
+   "variants": [
+    {
+     "id": "coffee.kragsta.fekete-90-cm",
+     "legacyKeys": [],
+     "store": "ikea",
+     "sku": "802.622.53",
+     "name": {
+      "hu": "KRAGSTA dohányzóasztal, fekete, 90 cm"
+     },
+     "label": {
+      "hu": "fekete, 90 cm"
+     },
+     "urls": {
+      "canonical": "https://www.ikea.com/hu/hu/p/kragsta-dohanyzoasztal-fekete-80262253/",
+      "buy": "https://www.ikea.com/hu/hu/p/kragsta-dohanyzoasztal-fekete-80262253/"
+     },
+     "basePrice": {
+      "amount": 39990,
+      "currency": "HUF",
+      "basis": "salesUnit",
+      "status": "estimated",
+      "source": "IKEA kereső (cikkszám alapján), 2026-12-21 (az élő ár a prices.json-ból jön)"
+     },
+     "dimensions": {
+      "unit": "cm",
+      "width": {
+       "value": 90,
+       "status": "estimated",
+       "source": "IKEA kereső (cikkszám alapján), 2026-12-21"
+      },
+      "depth": {
+       "value": 90,
+       "status": "estimated",
+       "source": "IKEA kereső (cikkszám alapján), 2026-12-21"
+      },
+      "height": {
+       "value": 48,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/kragsta-dohanyzoasztal-fekete-80262253/",
+       "checkedAt": "2026-12-21"
+      },
+      "open": null,
+      "wallMounted": {
+       "value": false,
+       "status": "estimated",
+       "source": "DREAMR feltételezés (termékfajta)"
+      },
+      "store": {
+       "width": null,
+       "depth": null,
+       "height": 48,
+       "length": null,
+       "diameter": null,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/kragsta-dohanyzoasztal-fekete-80262253/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "package": {
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/kragsta-dohanyzoasztal-fekete-80262253/",
+      "checkedAt": "2026-12-21",
+      "parcels": [
+       {
+        "count": 1,
+        "name": "KRAGSTA Dohányzóasztal",
+        "width": 92,
+        "height": 7,
+        "length": 94,
+        "weightKg": 15.9
+       }
+      ]
+     },
+     "attributes": {
+      "material": {
+       "value": null,
+       "status": "missing"
+      },
+      "color": {
+       "value": "fekete",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/kragsta-dohanyzoasztal-fekete-80262253/",
+       "checkedAt": "2026-12-21"
+      },
+      "availability": {
+       "value": "InStock",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/kragsta-dohanyzoasztal-fekete-80262253/",
+       "checkedAt": "2026-12-21"
+      },
+      "offerPeriod": {
+       "value": null,
+       "status": "missing",
+       "note": "nincs akció"
+      },
+      "storeCategory": {
+       "value": "Dohányzóasztalok",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/kragsta-dohanyzoasztal-fekete-80262253/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "image": {
+      "url": "https://www.ikea.com/hu/hu/images/products/kragsta-dohanyzoasztal-fekete__0256310_pe400186_s5.jpg",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/kragsta-dohanyzoasztal-fekete-80262253/",
+      "checkedAt": "2026-12-21",
+      "productMatch": true,
+      "license": {
+       "status": "unsettled",
+       "owner": "ikea",
+       "note": "Bolti termékfotó; felhasználási engedély nincs rögzítve."
+      }
+     },
+     "sale": null,
+     "requires": [],
+     "storeName": {
+      "value": "KRAGSTA Dohányzóasztal - fekete 90 cm",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/kragsta-dohanyzoasztal-fekete-80262253/",
+      "checkedAt": "2026-12-21"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dtable.norrmjole",
+   "category": "dtable",
+   "family": "NORRMJÖLE",
+   "name": {
+    "hu": "NORRMJÖLE asztal"
+   },
+   "variants": [
+    {
+     "id": "dtable.norrmjole.fekete-105-cm",
+     "legacyKeys": [],
+     "store": "ikea",
+     "sku": "506.205.64",
+     "name": {
+      "hu": "NORRMJÖLE asztal, fekete, 105 cm"
+     },
+     "label": {
+      "hu": "fekete, 105 cm"
+     },
+     "urls": {
+      "canonical": "https://www.ikea.com/hu/hu/p/norrmjoele-asztal-fekete-marvany-hatasu-fekete-50620564/",
+      "buy": "https://www.ikea.com/hu/hu/p/norrmjoele-asztal-fekete-marvany-hatasu-fekete-50620564/"
+     },
+     "basePrice": {
+      "amount": 69990,
+      "currency": "HUF",
+      "basis": "salesUnit",
+      "status": "estimated",
+      "source": "IKEA kereső (cikkszám alapján), 2026-12-21 (az élő ár a prices.json-ból jön)"
+     },
+     "dimensions": {
+      "unit": "cm",
+      "width": {
+       "value": 105,
+       "status": "estimated",
+       "source": "IKEA kereső (cikkszám alapján), 2026-12-21"
+      },
+      "depth": {
+       "value": 105,
+       "status": "estimated",
+       "source": "IKEA kereső (cikkszám alapján), 2026-12-21"
+      },
+      "height": {
+       "value": 75,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/norrmjoele-asztal-fekete-marvany-hatasu-fekete-50620564/",
+       "checkedAt": "2026-12-21"
+      },
+      "open": null,
+      "wallMounted": {
+       "value": false,
+       "status": "estimated",
+       "source": "DREAMR feltételezés (termékfajta)"
+      },
+      "store": {
+       "width": null,
+       "depth": null,
+       "height": 75,
+       "length": null,
+       "diameter": null,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/norrmjoele-asztal-fekete-marvany-hatasu-fekete-50620564/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "package": {
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/norrmjoele-asztal-fekete-marvany-hatasu-fekete-50620564/",
+      "checkedAt": "2026-12-21",
+      "parcels": [
+       {
+        "count": 1,
+        "name": "NORRMJÖLE Asztal",
+        "width": 109,
+        "height": 6,
+        "length": 109,
+        "weightKg": 21.6
+       }
+      ]
+     },
+     "attributes": {
+      "material": {
+       "value": "Fa és farostlemez, Fém",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/norrmjoele-asztal-fekete-marvany-hatasu-fekete-50620564/",
+       "checkedAt": "2026-12-21"
+      },
+      "color": {
+       "value": "fekete",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/norrmjoele-asztal-fekete-marvany-hatasu-fekete-50620564/",
+       "checkedAt": "2026-12-21"
+      },
+      "availability": {
+       "value": "InStock",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/norrmjoele-asztal-fekete-marvany-hatasu-fekete-50620564/",
+       "checkedAt": "2026-12-21"
+      },
+      "offerPeriod": {
+       "value": null,
+       "status": "missing",
+       "note": "nincs akció"
+      },
+      "storeCategory": {
+       "value": "4 személyes étkezőasztalok",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/norrmjoele-asztal-fekete-marvany-hatasu-fekete-50620564/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "image": {
+      "url": "https://www.ikea.com/hu/hu/images/products/norrmjoele-asztal-fekete-marvany-hatasu-fekete__1541865_pe1018218_s5.jpg",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/norrmjoele-asztal-fekete-marvany-hatasu-fekete-50620564/",
+      "checkedAt": "2026-12-21",
+      "productMatch": true,
+      "license": {
+       "status": "unsettled",
+       "owner": "ikea",
+       "note": "Bolti termékfotó; felhasználási engedély nincs rögzítve."
+      }
+     },
+     "sale": null,
+     "requires": [],
+     "storeName": {
+      "value": "NORRMJÖLE Asztal - fekete márvány hatású/fekete 105 cm",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/norrmjoele-asztal-fekete-marvany-hatasu-fekete-50620564/",
+      "checkedAt": "2026-12-21"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dtable.docksta",
+   "category": "dtable",
+   "family": "DOCKSTA",
+   "name": {
+    "hu": "DOCKSTA asztal"
+   },
+   "variants": [
+    {
+     "id": "dtable.docksta.feher-103-cm",
+     "legacyKeys": [],
+     "store": "ikea",
+     "sku": "193.249.95",
+     "name": {
+      "hu": "DOCKSTA asztal, fehér, 103 cm"
+     },
+     "label": {
+      "hu": "fehér, 103 cm"
+     },
+     "urls": {
+      "canonical": "https://www.ikea.com/hu/hu/p/docksta-asztal-feher-feher-s19324995/",
+      "buy": "https://www.ikea.com/hu/hu/p/docksta-asztal-feher-feher-s19324995/"
+     },
+     "basePrice": {
+      "amount": 69990,
+      "currency": "HUF",
+      "basis": "salesUnit",
+      "status": "estimated",
+      "source": "IKEA kereső (cikkszám alapján), 2026-12-21 (az élő ár a prices.json-ból jön)"
+     },
+     "dimensions": {
+      "unit": "cm",
+      "width": {
+       "value": 103,
+       "status": "estimated",
+       "source": "IKEA kereső (cikkszám alapján), 2026-12-21"
+      },
+      "depth": {
+       "value": 103,
+       "status": "estimated",
+       "source": "IKEA kereső (cikkszám alapján), 2026-12-21"
+      },
+      "height": {
+       "value": 75,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/docksta-asztal-feher-feher-s19324995/",
+       "checkedAt": "2026-12-21"
+      },
+      "open": null,
+      "wallMounted": {
+       "value": false,
+       "status": "estimated",
+       "source": "DREAMR feltételezés (termékfajta)"
+      },
+      "store": {
+       "width": null,
+       "depth": null,
+       "height": 75,
+       "length": null,
+       "diameter": null,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/docksta-asztal-feher-feher-s19324995/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "package": {
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/docksta-asztal-feher-feher-s19324995/",
+      "checkedAt": "2026-12-21",
+      "parcels": [
+       {
+        "count": 1,
+        "name": "DOCKSTA Asztallap",
+        "width": 106,
+        "height": 2,
+        "length": 108,
+        "weightKg": 11.35
+       },
+       {
+        "count": 1,
+        "name": "DOCKSTA Keret",
+        "width": 61,
+        "height": 23,
+        "length": 61,
+        "weightKg": 17.7
+       }
+      ]
+     },
+     "attributes": {
+      "material": {
+       "value": "Fa és farostlemez, Fém",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/docksta-asztal-feher-feher-s19324995/",
+       "checkedAt": "2026-12-21"
+      },
+      "color": {
+       "value": "fehér",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/docksta-asztal-feher-feher-s19324995/",
+       "checkedAt": "2026-12-21"
+      },
+      "availability": {
+       "value": "InStock",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/docksta-asztal-feher-feher-s19324995/",
+       "checkedAt": "2026-12-21"
+      },
+      "offerPeriod": {
+       "value": null,
+       "status": "missing",
+       "note": "nincs akció"
+      },
+      "storeCategory": {
+       "value": "Kerek asztalok",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/docksta-asztal-feher-feher-s19324995/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "image": {
+      "url": "https://www.ikea.com/hu/hu/images/products/docksta-asztal-feher-feher__0803262_pe768820_s5.jpg",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/docksta-asztal-feher-feher-s19324995/",
+      "checkedAt": "2026-12-21",
+      "productMatch": true,
+      "license": {
+       "status": "unsettled",
+       "owner": "ikea",
+       "note": "Bolti termékfotó; felhasználási engedély nincs rögzítve."
+      }
+     },
+     "sale": null,
+     "requires": [],
+     "storeName": {
+      "value": "DOCKSTA Asztal - fehér/fehér 103 cm",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/docksta-asztal-feher-feher-s19324995/",
+      "checkedAt": "2026-12-21"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dtable.lisabo",
+   "category": "dtable",
+   "family": "LISABO",
+   "name": {
+    "hu": "LISABO asztal"
+   },
+   "variants": [
+    {
+     "id": "dtable.lisabo.bezs-105-cm",
+     "legacyKeys": [],
+     "store": "ikea",
+     "sku": "404.164.98",
+     "name": {
+      "hu": "LISABO asztal, bézs, 105 cm"
+     },
+     "label": {
+      "hu": "bézs, 105 cm"
+     },
+     "urls": {
+      "canonical": "https://www.ikea.com/hu/hu/p/lisabo-asztal-koris-furner-40416498/",
+      "buy": "https://www.ikea.com/hu/hu/p/lisabo-asztal-koris-furner-40416498/"
+     },
+     "basePrice": {
+      "amount": 59990,
+      "currency": "HUF",
+      "basis": "salesUnit",
+      "status": "estimated",
+      "source": "IKEA kereső (cikkszám alapján), 2026-12-21 (az élő ár a prices.json-ból jön)"
+     },
+     "dimensions": {
+      "unit": "cm",
+      "width": {
+       "value": 105,
+       "status": "estimated",
+       "source": "IKEA kereső (cikkszám alapján), 2026-12-21"
+      },
+      "depth": {
+       "value": 105,
+       "status": "estimated",
+       "source": "IKEA kereső (cikkszám alapján), 2026-12-21"
+      },
+      "height": {
+       "value": 74,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/lisabo-asztal-koris-furner-40416498/",
+       "checkedAt": "2026-12-21"
+      },
+      "open": null,
+      "wallMounted": {
+       "value": false,
+       "status": "estimated",
+       "source": "DREAMR feltételezés (termékfajta)"
+      },
+      "store": {
+       "width": null,
+       "depth": null,
+       "height": 74,
+       "length": null,
+       "diameter": null,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/lisabo-asztal-koris-furner-40416498/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "package": {
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/lisabo-asztal-koris-furner-40416498/",
+      "checkedAt": "2026-12-21",
+      "parcels": [
+       {
+        "count": 1,
+        "name": "LISABO Asztal",
+        "width": 107,
+        "height": 5,
+        "length": 128,
+        "weightKg": 21.51
+       }
+      ]
+     },
+     "attributes": {
+      "material": {
+       "value": "Fa és farostlemez, Tömör fa, Fafurnér",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/lisabo-asztal-koris-furner-40416498/",
+       "checkedAt": "2026-12-21"
+      },
+      "color": {
+       "value": "bézs",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/lisabo-asztal-koris-furner-40416498/",
+       "checkedAt": "2026-12-21"
+      },
+      "availability": {
+       "value": "InStock",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/lisabo-asztal-koris-furner-40416498/",
+       "checkedAt": "2026-12-21"
+      },
+      "offerPeriod": {
+       "value": null,
+       "status": "missing",
+       "note": "nincs akció"
+      },
+      "storeCategory": {
+       "value": "Kerek asztalok",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/lisabo-asztal-koris-furner-40416498/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "image": {
+      "url": "https://www.ikea.com/hu/hu/images/products/lisabo-asztal-koris-furner__0631745_pe695175_s5.jpg",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/lisabo-asztal-koris-furner-40416498/",
+      "checkedAt": "2026-12-21",
+      "productMatch": true,
+      "license": {
+       "status": "unsettled",
+       "owner": "ikea",
+       "note": "Bolti termékfotó; felhasználási engedély nincs rögzítve."
+      }
+     },
+     "sale": null,
+     "requires": [],
+     "storeName": {
+      "value": "LISABO Asztal - kőris furnér 105 cm",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/lisabo-asztal-koris-furner-40416498/",
+      "checkedAt": "2026-12-21"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mirror.stockholm",
+   "category": "mirror",
+   "family": "STOCKHOLM",
+   "name": {
+    "hu": "STOCKHOLM tükör"
+   },
+   "variants": [
+    {
+     "id": "mirror.stockholm.bezs-barna-80-cm",
+     "legacyKeys": [],
+     "store": "ikea",
+     "sku": "905.915.88",
+     "name": {
+      "hu": "STOCKHOLM tükör, bézs/barna, 80 cm"
+     },
+     "label": {
+      "hu": "bézs/barna, 80 cm"
+     },
+     "urls": {
+      "canonical": "https://www.ikea.com/hu/hu/p/stockholm-tuekoer-toelgy-furner-90591588/",
+      "buy": "https://www.ikea.com/hu/hu/p/stockholm-tuekoer-toelgy-furner-90591588/"
+     },
+     "basePrice": {
+      "amount": 29990,
+      "currency": "HUF",
+      "basis": "salesUnit",
+      "status": "estimated",
+      "source": "IKEA kereső (cikkszám alapján), 2026-12-21 (az élő ár a prices.json-ból jön)"
+     },
+     "dimensions": {
+      "unit": "cm",
+      "width": {
+       "value": 80,
+       "status": "estimated",
+       "source": "IKEA kereső (cikkszám alapján), 2026-12-21"
+      },
+      "depth": {
+       "value": null,
+       "status": "missing"
+      },
+      "height": {
+       "value": 80,
+       "status": "estimated",
+       "source": "IKEA kereső (cikkszám alapján), 2026-12-21",
+       "note": "kerek tükör: átmérő"
+      },
+      "open": null,
+      "wallMounted": {
+       "value": false,
+       "status": "estimated",
+       "source": "DREAMR feltételezés (termékfajta)"
+      },
+      "store": {
+       "width": null,
+       "depth": 10,
+       "height": null,
+       "length": null,
+       "diameter": null,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/stockholm-tuekoer-toelgy-furner-90591588/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "package": {
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/stockholm-tuekoer-toelgy-furner-90591588/",
+      "checkedAt": "2026-12-21",
+      "parcels": [
+       {
+        "count": 1,
+        "name": "STOCKHOLM Tükör",
+        "width": 83,
+        "height": 11,
+        "length": 83,
+        "weightKg": 6.42
+       }
+      ]
+     },
+     "attributes": {
+      "material": {
+       "value": null,
+       "status": "missing"
+      },
+      "color": {
+       "value": "bézs, barna",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/stockholm-tuekoer-toelgy-furner-90591588/",
+       "checkedAt": "2026-12-21"
+      },
+      "availability": {
+       "value": "InStock",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/stockholm-tuekoer-toelgy-furner-90591588/",
+       "checkedAt": "2026-12-21"
+      },
+      "offerPeriod": {
+       "value": null,
+       "status": "missing",
+       "note": "nincs akció"
+      },
+      "storeCategory": {
+       "value": "Kerek tükrök",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/stockholm-tuekoer-toelgy-furner-90591588/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "image": {
+      "url": "https://www.ikea.com/hu/hu/images/products/stockholm-tuekoer-toelgy-furner__1357362_pe953543_s5.jpg",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/stockholm-tuekoer-toelgy-furner-90591588/",
+      "checkedAt": "2026-12-21",
+      "productMatch": true,
+      "license": {
+       "status": "unsettled",
+       "owner": "ikea",
+       "note": "Bolti termékfotó; felhasználási engedély nincs rögzítve."
+      }
+     },
+     "sale": null,
+     "requires": [],
+     "storeName": {
+      "value": "STOCKHOLM Tükör - tölgy furnér 80 cm",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/stockholm-tuekoer-toelgy-furner-90591588/",
+      "checkedAt": "2026-12-21"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mirror.kvalmso",
+   "category": "mirror",
+   "family": "KVALMSÖ",
+   "name": {
+    "hu": "KVALMSÖ tükör"
+   },
+   "variants": [
+    {
+     "id": "mirror.kvalmso.bezs-90-cm",
+     "legacyKeys": [],
+     "store": "ikea",
+     "sku": "906.353.04",
+     "name": {
+      "hu": "KVALMSÖ tükör, bézs, 90 cm"
+     },
+     "label": {
+      "hu": "bézs, 90 cm"
+     },
+     "urls": {
+      "canonical": "https://www.ikea.com/hu/hu/p/kvalmsoe-tuekoer-bezs-90635304/",
+      "buy": "https://www.ikea.com/hu/hu/p/kvalmsoe-tuekoer-bezs-90635304/"
+     },
+     "basePrice": {
+      "amount": 17990,
+      "currency": "HUF",
+      "basis": "salesUnit",
+      "status": "estimated",
+      "source": "IKEA kereső (cikkszám alapján), 2026-12-21 (az élő ár a prices.json-ból jön)"
+     },
+     "dimensions": {
+      "unit": "cm",
+      "width": {
+       "value": 90,
+       "status": "estimated",
+       "source": "IKEA kereső (cikkszám alapján), 2026-12-21"
+      },
+      "depth": {
+       "value": null,
+       "status": "missing"
+      },
+      "height": {
+       "value": 90,
+       "status": "estimated",
+       "source": "IKEA kereső (cikkszám alapján), 2026-12-21",
+       "note": "kerek tükör: átmérő"
+      },
+      "open": null,
+      "wallMounted": {
+       "value": false,
+       "status": "estimated",
+       "source": "DREAMR feltételezés (termékfajta)"
+      },
+      "store": {
+       "width": null,
+       "depth": 2,
+       "height": null,
+       "length": null,
+       "diameter": null,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/kvalmsoe-tuekoer-bezs-90635304/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "package": {
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/kvalmsoe-tuekoer-bezs-90635304/",
+      "checkedAt": "2026-12-21",
+      "parcels": [
+       {
+        "count": 1,
+        "name": "KVALMSÖ Tükör",
+        "width": 95,
+        "height": 3,
+        "length": 95,
+        "weightKg": 6.65
+       }
+      ]
+     },
+     "attributes": {
+      "material": {
+       "value": null,
+       "status": "missing"
+      },
+      "color": {
+       "value": "bézs",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/kvalmsoe-tuekoer-bezs-90635304/",
+       "checkedAt": "2026-12-21"
+      },
+      "availability": {
+       "value": "InStock",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/kvalmsoe-tuekoer-bezs-90635304/",
+       "checkedAt": "2026-12-21"
+      },
+      "offerPeriod": {
+       "value": null,
+       "status": "missing",
+       "note": "nincs akció"
+      },
+      "storeCategory": {
+       "value": "Kerek tükrök",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/kvalmsoe-tuekoer-bezs-90635304/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "image": {
+      "url": "https://www.ikea.com/hu/hu/images/products/kvalmsoe-tuekoer-bezs__1544513_pe1019223_s5.jpg",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/kvalmsoe-tuekoer-bezs-90635304/",
+      "checkedAt": "2026-12-21",
+      "productMatch": true,
+      "license": {
+       "status": "unsettled",
+       "owner": "ikea",
+       "note": "Bolti termékfotó; felhasználási engedély nincs rögzítve."
+      }
+     },
+     "sale": null,
+     "requires": [],
+     "storeName": {
+      "value": "KVALMSÖ Tükör - bézs 90 cm",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/kvalmsoe-tuekoer-bezs-90635304/",
+      "checkedAt": "2026-12-21"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mirror.edsgarn",
+   "category": "mirror",
+   "family": "EDSGARN",
+   "name": {
+    "hu": "EDSGARN tükör"
+   },
+   "variants": [
+    {
+     "id": "mirror.edsgarn.barna-80-cm",
+     "legacyKeys": [],
+     "store": "ikea",
+     "sku": "006.353.08",
+     "name": {
+      "hu": "EDSGARN tükör, barna, 80 cm"
+     },
+     "label": {
+      "hu": "barna, 80 cm"
+     },
+     "urls": {
+      "canonical": "https://www.ikea.com/hu/hu/p/edsgarn-tuekoer-toelgyfa-hatasu-00635308/",
+      "buy": "https://www.ikea.com/hu/hu/p/edsgarn-tuekoer-toelgyfa-hatasu-00635308/"
+     },
+     "basePrice": {
+      "amount": 17990,
+      "currency": "HUF",
+      "basis": "salesUnit",
+      "status": "estimated",
+      "source": "IKEA kereső (cikkszám alapján), 2026-12-21 (az élő ár a prices.json-ból jön)"
+     },
+     "dimensions": {
+      "unit": "cm",
+      "width": {
+       "value": 80,
+       "status": "estimated",
+       "source": "IKEA kereső (cikkszám alapján), 2026-12-21"
+      },
+      "depth": {
+       "value": null,
+       "status": "missing"
+      },
+      "height": {
+       "value": 80,
+       "status": "estimated",
+       "source": "IKEA kereső (cikkszám alapján), 2026-12-21",
+       "note": "kerek tükör: átmérő"
+      },
+      "open": null,
+      "wallMounted": {
+       "value": false,
+       "status": "estimated",
+       "source": "DREAMR feltételezés (termékfajta)"
+      },
+      "store": {
+       "width": null,
+       "depth": 2,
+       "height": null,
+       "length": null,
+       "diameter": null,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/edsgarn-tuekoer-toelgyfa-hatasu-00635308/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "package": {
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/edsgarn-tuekoer-toelgyfa-hatasu-00635308/",
+      "checkedAt": "2026-12-21",
+      "parcels": [
+       {
+        "count": 1,
+        "name": "EDSGARN Tükör",
+        "width": 85,
+        "height": 3,
+        "length": 85,
+        "weightKg": 5.53
+       }
+      ]
+     },
+     "attributes": {
+      "material": {
+       "value": null,
+       "status": "missing"
+      },
+      "color": {
+       "value": "barna",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/edsgarn-tuekoer-toelgyfa-hatasu-00635308/",
+       "checkedAt": "2026-12-21"
+      },
+      "availability": {
+       "value": "InStock",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/edsgarn-tuekoer-toelgyfa-hatasu-00635308/",
+       "checkedAt": "2026-12-21"
+      },
+      "offerPeriod": {
+       "value": null,
+       "status": "missing",
+       "note": "nincs akció"
+      },
+      "storeCategory": {
+       "value": "Kerek tükrök",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/edsgarn-tuekoer-toelgyfa-hatasu-00635308/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "image": {
+      "url": "https://www.ikea.com/hu/hu/images/products/edsgarn-tuekoer-toelgyfa-hatasu__1544501_pe1019216_s5.jpg",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/edsgarn-tuekoer-toelgyfa-hatasu-00635308/",
+      "checkedAt": "2026-12-21",
+      "productMatch": true,
+      "license": {
+       "status": "unsettled",
+       "owner": "ikea",
+       "note": "Bolti termékfotó; felhasználási engedély nincs rögzítve."
+      }
+     },
+     "sale": null,
+     "requires": [],
+     "storeName": {
+      "value": "EDSGARN Tükör - tölgyfa hatású 80 cm",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/edsgarn-tuekoer-toelgyfa-hatasu-00635308/",
+      "checkedAt": "2026-12-21"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lamp.vagsallat",
+   "category": "lamp",
+   "family": "VÅGSALLAT",
+   "name": {
+    "hu": "VÅGSALLAT állólámpa, ívelt"
+   },
+   "variants": [
+    {
+     "id": "lamp.vagsallat.ezustszinu-feher-211-cm",
+     "legacyKeys": [],
+     "store": "ikea",
+     "sku": "006.125.14",
+     "name": {
+      "hu": "VÅGSALLAT állólámpa, ívelt, ezüstszínű/fehér, 211 cm"
+     },
+     "label": {
+      "hu": "ezüstszínű/fehér, 211 cm"
+     },
+     "urls": {
+      "canonical": "https://www.ikea.com/hu/hu/p/vagsallat-allolampa-ivelt-feher-nikkelezett-00612514/",
+      "buy": "https://www.ikea.com/hu/hu/p/vagsallat-allolampa-ivelt-feher-nikkelezett-00612514/"
+     },
+     "basePrice": {
+      "amount": 34990,
+      "currency": "HUF",
+      "basis": "salesUnit",
+      "status": "estimated",
+      "source": "IKEA kereső (cikkszám alapján), 2026-12-21 (az élő ár a prices.json-ból jön)"
+     },
+     "dimensions": {
+      "unit": "cm",
+      "width": {
+       "value": 40,
+       "status": "estimated",
+       "source": "DREAMR becslés: a talp helyigénye (a 147 cm a kar kinyúlása)"
+      },
+      "depth": {
+       "value": 40,
+       "status": "estimated",
+       "source": "DREAMR becslés: a talp helyigénye"
+      },
+      "height": {
+       "value": 211,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/vagsallat-allolampa-ivelt-feher-nikkelezett-00612514/",
+       "checkedAt": "2026-12-21"
+      },
+      "open": null,
+      "wallMounted": {
+       "value": false,
+       "status": "estimated",
+       "source": "DREAMR feltételezés (termékfajta)"
+      },
+      "store": {
+       "width": 147,
+       "depth": null,
+       "height": 211,
+       "length": null,
+       "diameter": null,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/vagsallat-allolampa-ivelt-feher-nikkelezett-00612514/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "package": {
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/vagsallat-allolampa-ivelt-feher-nikkelezett-00612514/",
+      "checkedAt": "2026-12-21",
+      "parcels": [
+       {
+        "count": 1,
+        "name": "VÅGSALLAT Állólámpa, ívelt",
+        "width": 37,
+        "height": 34,
+        "length": 93,
+        "weightKg": 15.33
+       }
+      ]
+     },
+     "attributes": {
+      "material": {
+       "value": "Fém, Műanyag",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/vagsallat-allolampa-ivelt-feher-nikkelezett-00612514/",
+       "checkedAt": "2026-12-21"
+      },
+      "color": {
+       "value": "ezüstszínű, fehér",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/vagsallat-allolampa-ivelt-feher-nikkelezett-00612514/",
+       "checkedAt": "2026-12-21"
+      },
+      "availability": {
+       "value": "InStock",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/vagsallat-allolampa-ivelt-feher-nikkelezett-00612514/",
+       "checkedAt": "2026-12-21"
+      },
+      "offerPeriod": {
+       "value": null,
+       "status": "missing",
+       "note": "nincs akció"
+      },
+      "storeCategory": {
+       "value": "Állólámpák",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/vagsallat-allolampa-ivelt-feher-nikkelezett-00612514/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "image": {
+      "url": "https://www.ikea.com/hu/hu/images/products/vagsallat-allolampa-ivelt-feher-nikkelezett__1562991_pe1026132_s5.jpg",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/vagsallat-allolampa-ivelt-feher-nikkelezett-00612514/",
+      "checkedAt": "2026-12-21",
+      "productMatch": true,
+      "license": {
+       "status": "unsettled",
+       "owner": "ikea",
+       "note": "Bolti termékfotó; felhasználási engedély nincs rögzítve."
+      }
+     },
+     "sale": null,
+     "requires": [],
+     "storeName": {
+      "value": "VÅGSALLAT Állólámpa, ívelt - fehér/nikkelezett 211 cm",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/vagsallat-allolampa-ivelt-feher-nikkelezett-00612514/",
+      "checkedAt": "2026-12-21"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nightstand.tolkning",
+   "category": "nightstand",
+   "family": "TOLKNING",
+   "name": {
+    "hu": "TOLKNING éjjeliszekrény"
+   },
+   "variants": [
+    {
+     "id": "nightstand.tolkning.bezs-52-cm",
+     "legacyKeys": [],
+     "store": "ikea",
+     "sku": "205.126.60",
+     "name": {
+      "hu": "TOLKNING éjjeliszekrény, bézs, 52 cm"
+     },
+     "label": {
+      "hu": "bézs, 52 cm"
+     },
+     "urls": {
+      "canonical": "https://www.ikea.com/hu/hu/p/tolkning-ejjeliszekreny-kezzel-keszuelt-20512660/",
+      "buy": "https://www.ikea.com/hu/hu/p/tolkning-ejjeliszekreny-kezzel-keszuelt-20512660/"
+     },
+     "basePrice": {
+      "amount": 44990,
+      "currency": "HUF",
+      "basis": "salesUnit",
+      "status": "estimated",
+      "source": "IKEA kereső (cikkszám alapján), 2026-12-21 (az élő ár a prices.json-ból jön)"
+     },
+     "dimensions": {
+      "unit": "cm",
+      "width": {
+       "value": 52,
+       "status": "estimated",
+       "source": "IKEA kereső: 52 cm (kerek, átmérő)"
+      },
+      "depth": {
+       "value": 52,
+       "status": "estimated",
+       "source": "IKEA kereső: 52 cm (kerek, átmérő)"
+      },
+      "height": {
+       "value": 70,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/tolkning-ejjeliszekreny-kezzel-keszuelt-20512660/",
+       "checkedAt": "2026-12-21"
+      },
+      "open": null,
+      "wallMounted": {
+       "value": false,
+       "status": "estimated",
+       "source": "DREAMR feltételezés (termékfajta)"
+      },
+      "store": {
+       "width": null,
+       "depth": null,
+       "height": 70,
+       "length": null,
+       "diameter": null,
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/tolkning-ejjeliszekreny-kezzel-keszuelt-20512660/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "package": {
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/tolkning-ejjeliszekreny-kezzel-keszuelt-20512660/",
+      "checkedAt": "2026-12-21",
+      "parcels": [
+       {
+        "count": 1,
+        "name": "TOLKNING Éjjeliszekrény",
+        "width": 55,
+        "height": 17,
+        "length": 74,
+        "weightKg": 4.65
+       }
+      ]
+     },
+     "attributes": {
+      "material": {
+       "value": "Rattan",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/tolkning-ejjeliszekreny-kezzel-keszuelt-20512660/",
+       "checkedAt": "2026-12-21"
+      },
+      "color": {
+       "value": "bézs",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/tolkning-ejjeliszekreny-kezzel-keszuelt-20512660/",
+       "checkedAt": "2026-12-21"
+      },
+      "availability": {
+       "value": "InStock",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/tolkning-ejjeliszekreny-kezzel-keszuelt-20512660/",
+       "checkedAt": "2026-12-21"
+      },
+      "offerPeriod": {
+       "value": null,
+       "status": "missing",
+       "note": "nincs akció"
+      },
+      "storeCategory": {
+       "value": "Éjjeliszekrények",
+       "status": "verified",
+       "source": "https://www.ikea.com/hu/hu/p/tolkning-ejjeliszekreny-kezzel-keszuelt-20512660/",
+       "checkedAt": "2026-12-21"
+      }
+     },
+     "image": {
+      "url": "https://www.ikea.com/hu/hu/images/products/tolkning-ejjeliszekreny-kezzel-keszuelt__1098690_pe865483_s5.jpg",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/tolkning-ejjeliszekreny-kezzel-keszuelt-20512660/",
+      "checkedAt": "2026-12-21",
+      "productMatch": true,
+      "license": {
+       "status": "unsettled",
+       "owner": "ikea",
+       "note": "Bolti termékfotó; felhasználási engedély nincs rögzítve."
+      }
+     },
+     "sale": null,
+     "requires": [],
+     "storeName": {
+      "value": "TOLKNING Éjjeliszekrény - kézzel készült 52 cm",
+      "status": "verified",
+      "source": "https://www.ikea.com/hu/hu/p/tolkning-ejjeliszekreny-kezzel-keszuelt-20512660/",
       "checkedAt": "2026-12-21"
      }
     }
