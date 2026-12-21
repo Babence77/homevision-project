@@ -1,0 +1,212 @@
+{
+ "format": "dreamr-paints/1",
+ "_leiras": "Beltéri falfestékek a festék fülhöz. Ár: OBI termékoldal (tools/festek-arak.mjs frissíti). Kiadósság: m²/liter egy rétegben; status verified = gyártói műszaki adatlap, estimated = óvatos DREAMR-becslés (a felület minőségétől függ).",
+ "lines": [
+  {
+   "id": "platinum",
+   "name": "Poli-Farbe Platinum egyrétegű beltéri falfesték, fehér matt",
+   "tier": {
+    "hu": "Prémium",
+    "en": "Premium"
+   },
+   "note": {
+    "hu": "Extra fedőképes, illatosított, tisztítható; 1–2 réteg.",
+    "en": "Extra hiding, scented, cleanable; 1–2 coats."
+   },
+   "coverage": {
+    "value": 15,
+    "status": "verified",
+    "source": "https://polifarbe.hu/admin/STORAGE/media/file_20230906120609_file5292_3764.pdf",
+    "note": "kb. 15–20 m²/l (1 rétegben) — az alsó értékkel számolunk"
+   },
+   "coats": 2,
+   "washClass": 3,
+   "sizes": [
+    {
+     "liters": 2.5,
+     "store": "obi",
+     "sku": "3120029",
+     "url": "https://www.obi.hu/szines-falfestekek/poli-farbe-platinum-belteri-falfestek-diszperzios-feher-matt-2-5-l/p/3120029",
+     "price": 7899,
+     "status": "ok",
+     "checkedAt": "2026-12-21T20:54:40.769Z"
+    },
+    {
+     "liters": 5,
+     "store": "obi",
+     "sku": "3119559",
+     "url": "https://www.obi.hu/feher-falfestekek/poli-farbe-platinum-belteri-falfestek-diszperzios-feher-matt-5-l/p/3119559",
+     "price": 12490,
+     "status": "ok",
+     "checkedAt": "2026-12-21T20:54:40.769Z"
+    }
+   ]
+  },
+  {
+   "id": "easycare",
+   "name": "Dulux EasyCare foltálló beltéri falfesték, tiszta fehér matt",
+   "tier": {
+    "hu": "Prémium, foltálló",
+    "en": "Premium, stain-resistant"
+   },
+   "note": {
+    "hu": "Foltálló, lemosható — konyhába, előszobába, gyerekszobába.",
+    "en": "Stain-resistant, washable — for kitchens, hallways, kids' rooms."
+   },
+   "coverage": {
+    "value": 12,
+    "status": "estimated",
+    "source": null,
+    "note": "a gyártó külföldi adatai 13–16 m²/l; magyar adatlap nélkül óvatos becslés"
+   },
+   "coats": 2,
+   "sizes": [
+    {
+     "liters": 2.5,
+     "store": "obi",
+     "sku": "3903440",
+     "url": "https://www.obi.hu/szines-falfestekek/dulux-easycare-foltallo-belteri-falfestek-tiszta-feher-matt-2-5-l/p/3903440",
+     "price": 8649,
+     "status": "ok",
+     "checkedAt": "2026-12-21T20:54:40.769Z"
+    },
+    {
+     "liters": 5,
+     "store": "obi",
+     "sku": "3904075",
+     "url": "https://www.obi.hu/feher-falfestekek/dulux-easycare-foltallo-belteri-falfestek-tiszta-feher-matt-5-l/p/3904075",
+     "price": 14490,
+     "status": "ok",
+     "checkedAt": "2026-12-21T20:54:40.769Z"
+    }
+   ]
+  },
+  {
+   "id": "inntalerpremium",
+   "name": "Poli-Farbe Inntaler Premium beltéri diszperziós falfesték, fehér",
+   "tier": {
+    "hu": "Közép",
+    "en": "Mid-range"
+   },
+   "note": {
+    "hu": "Jó ár-érték arány nagy felületre.",
+    "en": "Good value for large areas."
+   },
+   "coverage": {
+    "value": 8,
+    "status": "estimated",
+    "source": null,
+    "note": "gyártói kiadóssági adat nélkül óvatos becslés"
+   },
+   "coats": 2,
+   "sizes": [
+    {
+     "liters": 2,
+     "store": "obi",
+     "sku": "4696829",
+     "url": "https://www.obi.hu/feher-falfestekek/poli-farbe-inntaler-premium-belteri-diszperzios-falfestek-feher-2-l/p/4696829",
+     "price": 4449,
+     "status": "ok",
+     "checkedAt": "2026-12-21T20:54:40.769Z"
+    },
+    {
+     "liters": 4,
+     "store": "obi",
+     "sku": "4696837",
+     "url": "https://www.obi.hu/feher-falfestekek/poli-farbe-inntaler-premium-belteri-diszperzios-falfestek-feher-4-l/p/4696837",
+     "price": 7599,
+     "status": "ok",
+     "checkedAt": "2026-12-21T20:54:40.769Z"
+    },
+    {
+     "liters": 8,
+     "store": "obi",
+     "sku": "4696845",
+     "url": "https://www.obi.hu/feher-falfestekek/poli-farbe-inntaler-premium-belteri-diszperzios-falfestek-feher-8-l/p/4696845",
+     "price": 10990,
+     "status": "ok",
+     "checkedAt": "2026-12-21T20:54:40.769Z"
+    },
+    {
+     "liters": 15,
+     "store": "obi",
+     "sku": "4696852",
+     "url": "https://www.obi.hu/feher-falfestekek/poli-farbe-inntaler-premium-belteri-diszperzios-falfestek-feher-15-l/p/4696852",
+     "price": 13990,
+     "status": "ok",
+     "checkedAt": "2026-12-21T20:54:40.769Z"
+    }
+   ]
+  },
+  {
+   "id": "inntaler",
+   "name": "Inntaler beltéri diszperziós falfesték, fehér",
+   "tier": {
+    "hu": "Alap",
+    "en": "Budget"
+   },
+   "note": {
+    "hu": "A legolcsóbb megoldás; több réteg kellhet.",
+    "en": "The cheapest option; may need extra coats."
+   },
+   "coverage": {
+    "value": 7,
+    "status": "estimated",
+    "source": null,
+    "note": "gyártói kiadóssági adat nélkül óvatos becslés"
+   },
+   "coats": 2,
+   "sizes": [
+    {
+     "liters": 4,
+     "store": "obi",
+     "sku": "4859757",
+     "url": "https://www.obi.hu/feher-falfestekek/inntaler-belteri-diszperzios-falfestek-feher-4-l/p/4859757",
+     "price": 6249,
+     "status": "ok",
+     "checkedAt": "2026-12-21T20:54:40.769Z"
+    },
+    {
+     "liters": 10,
+     "store": "obi",
+     "sku": "1499987",
+     "url": "https://www.obi.hu/feher-falfestekek/inntaler-belteri-diszperzios-falfestek-feher-10-l/p/1499987",
+     "price": 7799,
+     "status": "ok",
+     "checkedAt": "2026-12-21T20:54:40.769Z"
+    }
+   ]
+  }
+ ],
+ "primer": {
+  "id": "platinumprimer",
+  "name": "Poli-Farbe Platinum diszperziós mélyalapozó",
+  "coverage": {
+   "value": 8,
+   "status": "estimated",
+   "source": null,
+   "note": "a gyártó festés előtt minden esetben mélyalapozót ír elő; kiadósság: óvatos becslés"
+  },
+  "sizes": [
+   {
+    "liters": 1,
+    "store": "obi",
+    "sku": "3878659",
+    "url": "https://www.obi.hu/alapozok-folttakaro-festekek/poli-farbe-platinum-diszperzios-melyalapozo-1-l/p/3878659",
+    "price": 2099,
+    "status": "ok",
+    "checkedAt": "2026-12-21T20:54:40.769Z"
+   },
+   {
+    "liters": 5,
+    "store": "obi",
+    "sku": "3878626",
+    "url": "https://www.obi.hu/alapozok-folttakaro-festekek/poli-farbe-platinum-diszperzios-melyalapozo-5-l/p/3878626",
+    "price": 7899,
+    "status": "ok",
+    "checkedAt": "2026-12-21T20:54:40.769Z"
+   }
+  ]
+ },
+ "checked": "2026-12-21"
+}
