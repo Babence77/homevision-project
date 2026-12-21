@@ -537,3 +537,8 @@ input[aria-invalid="true"]{border-color:var(--bad)!important;box-shadow:0 0 0 3p
 .site-notice{position:static;background:var(--gold-soft);color:var(--dream-ink);border-color:var(--gold);}
 body.off-3d #view3dBtn,body.off-share #shareBtn,body.off-pdf #exportBtn,body.off-pdf #exportBtn2,body.off-pdf #slPrint,body.off-house #saveRoomBtn,body.off-house #houseBtn{display:none!important;}
 @media print{#siteNotice{display:none!important;}}
+
+/* Béta: csoportosított helyiségválasztó */
+#roomtabs{display:flex;flex-direction:column;gap:10px;}
+#roomtabs .rgtabs{display:flex;flex-wrap:wrap;gap:8px;}
+#roomtabs .rglabel{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 6px 2px;}
