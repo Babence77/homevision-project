@@ -27,7 +27,8 @@
     {id:'white',name:"Tiszta fehér",hex:"#f4f3ef"},{id:'greige',name:"Meleg greige",hex:"#ddd5c7"},
     {id:'grey',name:"Világosszürke",hex:"#cfd4d8"},{id:'sage',name:"Zsályazöld",hex:"#b9c4b1"},
     {id:'blue',name:"Ködkék",hex:"#b6c6d0"},{id:'sand',name:"Homok bézs",hex:"#e6d8bd"},
-    {id:'terra',name:"Terrakotta",hex:"#cf9077"},{id:'char',name:"Antracit",hex:"#6b7178"}
+    {id:'terra',name:"Terrakotta",hex:"#cf9077"},{id:'char',name:"Antracit",hex:"#6b7178"},
+    {id:'cream',name:"Krémfehér",hex:"#efe8dc"},{id:'travertine',name:"Travertin",hex:"#dccdb4"}
   ];
   const STORE_LABEL={ikea:'IKEA',jysk:'JYSK',momax:'MÖMAX',mobelix:'MÖBELIX',kondela:'KONDELA',bonami:'BONAMI'};
   const escapeHtml=value=>String(value==null?'':value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -44,7 +45,7 @@
   // 4. szakasz: a boltok listája a katalógusból jön — új partner felvételéhez nem kell kódot módosítani
   const STORES=(()=>{ const known=['ikea','jysk','momax','mobelix'], inUse=new Set(CAT.allItems().map(i=>i.store)); return [...known.filter(s=>inUse.has(s)),...[...inUse].filter(s=>!known.includes(s)).sort()]; })();
   const storeBadge=s=>`<span class="store ${s}">${STORE_LABEL[s]||s.toUpperCase()}</span>`;
-  const state={room:'nappali', style:'modern', off:new Set(), layoutOmit:new Set(), layoutQty:{}, quantity:{}, itemColors:{}, tvPlacement:null, color:'white', budget:600000, sel:{}, replaced:{}, fulfillment:'delivery', zone:null, compareSnap:null, pos:{}, openCmp:new Set(), lang:'hu', stores:new Set(STORES), search:'', house:[],
+  const state={room:'nappali', style:'modern', palette:null, off:new Set(), layoutOmit:new Set(), layoutQty:{}, quantity:{}, itemColors:{}, tvPlacement:null, color:'white', budget:600000, sel:{}, replaced:{}, fulfillment:'delivery', zone:null, compareSnap:null, pos:{}, openCmp:new Set(), lang:'hu', stores:new Set(STORES), search:'', house:[],
     // 5. szakasz: zárolt tételek, az ajtó helye, forgatás, kijelölt alaprajzi elem, a választások eredete (visszavonáshoz), a keret-igazítás naplója
     locked:new Set(), door:{...window.DRLayout.DOOR_DEFAULT}, rot:{}, selBlock:null, picked:{}, budgetLog:null};
   const fmt=n=>n.toLocaleString(state.lang==='hu'?'hu-HU':'en-US');
@@ -193,7 +194,7 @@
     whyBefore:'Előtte: {name}.',whyUser:'Te választottad.',whySaved:'A mentett terv választása.',
     whyPrimary:'A {style} {room} alapajánlata (stílus szerint válogatva).',
     whyAlt:'Az alapajánlat ({name}) helyett:',whyBlk_store:'a boltja ({store}) nincs kiválasztva;',whyBlk_link:'megszűnt vagy hibás a linkje;',whyBlk_variant:'nem ebbe a kategóriába való;',
-    whyBlk_size:'hiányzik a mérete;',whyBlk_unverified:'az ára nem ellenőrzött;',whyBlk_fit:'nem fér be a szobába;',whyAltRule:'ezért a hozzá legközelebbi árszintű, megfelelő termék került előre.',
+    whyBlk_palette:'nem illik a választott színkombinációba;',palH:'Színkombináció',palP:'Elit otthonok színvilága (Dubaj, Beverly Hills, Riviéra) — a falszínt és a termékek árnyalatát is ehhez igazítjuk.',palOff:'Nincs (csak a stílus)',eliteH:'Prémium összhang',eliteNone:'Ehhez a helyiséghez nincs tervezői szabály.',whyBlk_size:'hiányzik a mérete;',whyBlk_unverified:'az ára nem ellenőrzött;',whyBlk_fit:'nem fér be a szobába;',whyAltRule:'ezért a hozzá legközelebbi árszintű, megfelelő termék került előre.',
     whyExamined:'Vizsgált kör: {n} megfelelő termék.',whyExcluded:'Kizárva: {list}.',whyUnsure:'Bizonytalan adat:',
     u_priceStale:'az ár elavult',u_priceUnverified:'az ár nincs ellenőrizve',u_gone:'a termék megszűnt',u_sizeEstimated:'a méret becsült',u_heightMissing:'a magasság hiányzik',u_heightEstimated:'a magasság becsült',u_colorUnknown:'a szín nincs megadva',
     catSearchBtn:'🔎 Teljes katalógus',catSearchTitle:'Keresés a teljes katalógusban',catSearchLead:'Minden termék a választott boltokból, ami megfelelő (él a linkje, megvan a mérete). Ha a szobában van ilyen tétel, egy kattintással beteheted.',
@@ -225,7 +226,7 @@
     whyBefore:'Before: {name}.',whyUser:'You chose it.',whySaved:'Chosen in the saved plan.',
     whyPrimary:'The default pick for a {style} {room} (curated by style).',
     whyAlt:'Instead of the default ({name}):',whyBlk_store:'its store ({store}) is not selected;',whyBlk_link:'it is discontinued or its link is broken;',whyBlk_variant:'it is in another category;',
-    whyBlk_size:'its size is missing;',whyBlk_unverified:'its price is not verified;',whyBlk_fit:'it does not fit the room;',whyAltRule:'so the closest suitable product by price level comes first.',
+    whyBlk_palette:'it does not fit the chosen colour palette;',palH:'Colour palette',palP:'Palettes from elite homes (Dubai, Beverly Hills, the Riviera) — we match the wall colour and the product tones to it.',palOff:'None (style only)',eliteH:'Premium harmony',eliteNone:'No design rules apply to this room.',whyBlk_size:'its size is missing;',whyBlk_unverified:'its price is not verified;',whyBlk_fit:'it does not fit the room;',whyAltRule:'so the closest suitable product by price level comes first.',
     whyExamined:'Examined: {n} suitable products.',whyExcluded:'Excluded: {list}.',whyUnsure:'Uncertain data:',
     u_priceStale:'outdated price',u_priceUnverified:'price not verified',u_gone:'discontinued',u_sizeEstimated:'estimated size',u_heightMissing:'height missing',u_heightEstimated:'estimated height',u_colorUnknown:'colour not given',
     catSearchBtn:'🔎 Full catalogue',catSearchTitle:'Search the full catalogue',catSearchLead:'Every suitable product from the selected stores (live link, known size). If the room has a matching item, swap it in with one click.',
@@ -347,7 +348,7 @@
   const ROOM_LABEL={nappali:['Nappali','Living room'],haloszoba:['Hálószoba','Bedroom'],etkezo:['Étkező','Dining'],konyha:['Konyha','Kitchen'],dolgozo:['Dolgozószoba','Home office'],gyerek:['Gyerekszoba','Kids room']};
   const ROOM_LOWER={nappali:['nappali','living room'],haloszoba:['hálószoba','bedroom'],etkezo:['étkező','dining room'],konyha:['konyha','kitchen'],dolgozo:['dolgozószoba','home office'],gyerek:['gyerekszoba','kids room']};
   const STYLE_LABEL={modern:['Modern','Modern'],skandinav:['Skandináv','Scandinavian'],minimalista:['Minimalista','Minimalist'],japandi:['Japandi','Japandi'],luxus:['Luxus','Luxury'],ipari:['Ipari','Industrial']};
-  const COLOR_EN={white:'Pure white',greige:'Warm greige',grey:'Light grey',sage:'Sage green',blue:'Misty blue',sand:'Sand beige',terra:'Terracotta',char:'Anthracite'};
+  const COLOR_EN={cream:'Cream white',travertine:'Travertine',white:'Pure white',greige:'Warm greige',grey:'Light grey',sage:'Sage green',blue:'Misty blue',sand:'Sand beige',terra:'Terracotta',char:'Anthracite'};
   const li=i=>state.lang==='hu'?0:1;
   const keyOf=id=>state.room+':'+state.style+':'+id;
 
@@ -377,7 +378,8 @@
     return LY.fitsRoom({w,d,h:heightOf(o)||0,wallMounted:wallMountedOf(o)},roomNow());
   }
   const recoCtx=slot=>({stores:state.stores,category:CAT.categories[slot.category],keepVid:state.sel[keyOf(slot.id)]||null,
-    verified:o=>!priceDataLoaded||(!isGone(o)&&isVerified(o)),fits:o=>itemFit(o,slot.id).fits});
+    verified:o=>!priceDataLoaded||(!isGone(o)&&isVerified(o)),fits:o=>itemFit(o,slot.id).fits,
+    tone:state.palette&&window.DRElit?(o=>window.DRElit.tone(o,state.palette)):null});
   function defaultIdx(slot){ return RECO.recommend(slot,recoCtx(slot)).idx; }
   // C02: a választás termékazonosítóval (változat-id) tárolódik, nem sorszámmal — a sorrend vagy az URL
   // változása így nem cseréli le másik bútorra. state.sel[szoba:stílus:tétel] = változatazonosító.
@@ -894,6 +896,23 @@
     document.getElementById('langBtn').textContent=state.lang==='hu'?'EN':'HU';
     const hb=document.getElementById('houseBtn'); if(hb) hb.textContent=t('houseBtn')+' ('+state.house.length+')';
   }
+  // Béta: elit színkombinációk (elit.js) — a falszínt beállítja, a termékek árnyalatát a rangsor veszi figyelembe
+  function buildPalettes(){
+    const el=document.getElementById('palettes'), E=window.DRElit; if(!el||!E) return;
+    const card=p=>{ const on=state.palette===p.id;
+      return `<button type="button" class="palcard ${on?'sel':''}" data-p="${p.id}" aria-pressed="${on}"><span class="palstrip" aria-hidden="true">${p.parts.map(x=>`<span style="background:${x.hex};flex:${x.w}"></span>`).join('')}</span><span class="palname">${on?'✓ ':''}${escapeHtml(p.name[li()])}</span><span class="palinspo">${escapeHtml(p.inspo[li()])}</span><span class="palparts">${p.parts.map(x=>`<span><i style="background:${x.hex}"></i>${x.w}% · ${escapeHtml(x.l[li()])}</span>`).join('')}</span></button>`; };
+    el.innerHTML=E.PALETTES.map(card).join('')+`<button type="button" class="palcard off ${state.palette?'':'sel'}" data-p="" aria-pressed="${!state.palette}"><span class="palname">${state.palette?'':'✓ '}${t('palOff')}</span></button>`;
+    el.querySelectorAll('.palcard').forEach(b=>b.addEventListener('click',()=>{ const id=b.dataset.p||null; if(state.palette===id) return;
+      state.palette=id; const p=E.byId(id); if(p&&COLORS.some(c=>c.id===p.wall)) state.color=p.wall;
+      state.budgetLog=null; state.compareSnap=null; render(); }));
+  }
+  function renderElite(list,roomArea,furnArea){
+    const el=document.getElementById('eliteCheck'), E=window.DRElit; if(!el||!E) return;
+    const items=list.map(it=>({id:it.id,category:(CAT.categories[it.id]?it.id:(it.category||it.id)),name:it.name,w:it.w||0,d:it.d||0,qty:qtyFor(it.id),on:!state.off.has(it.id)&&fits(it),product:it}));
+    const res=E.check({room:state.room,palette:state.palette,items,roomArea,furnArea}), sc=E.score(res);
+    el.innerHTML=`<div class="meter-top"><span>${t('eliteH')}</span><span class="state">${sc==null?'—':sc+'%'}</span></div>`+
+      (res.length?`<ul class="elite">${res.map(r=>`<li class="${r.ok?'ok':'no'}"><b>${r.ok?'✓':'•'} ${escapeHtml(r.label[li()])}</b>${r.ok?'':` — ${escapeHtml(r.tip[li()])}`}</li>`).join('')}</ul>`:`<p class="elite-none">${t('eliteNone')}</p>`);
+  }
   function buildPalette(){
     const el=document.getElementById('palette');
     const cls=id=>(state.color===id?'sel':'')+(justPicked===id?' just':'');
@@ -1040,7 +1059,7 @@
     if(!document.body.classList.contains('welcome-mode')) M.markNewBlocks(planEl);
     attachDrag();
     document.getElementById('wallDot').style.background=wall;
-    buildPalette(); buildTabs(); buildStoreChips();
+    buildPalette(); buildPalettes(); buildTabs(); buildStoreChips();
 
     const grand=cost.totals.known;
     M.countTo(document.getElementById('grand'),grand,fmt);
@@ -1073,6 +1092,7 @@
     document.getElementById('fillPct').textContent=t('floorPct')+pct+t('floorPct2');
     const fs=document.getElementById('fillState'); fs.textContent=label; fs.style.background=soft; fs.style.color=col;
     const fb=document.getElementById('fillBar'); fb.style.width=Math.min(pct,100)+'%'; fb.style.background=col;
+    renderElite(list,roomArea,furnArea);
   }
 
   // U04: újrarajzoláskor a fókusz ugyanarra a vezérlőre kerül vissza (id vagy data-* attribútumok alapján)
@@ -1458,7 +1478,7 @@
   function loadRoom(r){
     // S06: a terv (link, mentés) előbb a tisztítón megy át — ismeretlen mező és érték nem jut tovább
     let c; try{ c=CAT.sanitizePlan(r.config,PLAN_OPTS); }catch(e){ console.warn('DREAMR terv:',e); restoreNotes=[{code:'brokenLink'}]; render(); return false; }
-    r={...r,priceSnap:r.priceSnap?(()=>{ try{ return CAT.sanitizePlan({room:c.room,style:c.style,snap:r.priceSnap},PLAN_OPTS).snap; }catch(e){ return null; } })():null}; document.getElementById('len').value=c.len; document.getElementById('wid').value=c.wid; document.getElementById('hei').value=c.hei; state.room=c.room; state.style=c.style; state.color=c.color; state.budget=c.budget; state.tvPlacement=c.tvPlacement==='wall'?'wall':'stand'; state.quantity=JSON.parse(JSON.stringify(c.quantity||{})); state.itemColors=JSON.parse(JSON.stringify(c.itemColors||{})); document.getElementById('budgetNum').value=c.budget; document.getElementById('budgetRange').value=Math.min(Math.max(c.budget,100000),1200000); const mig=migrateConfig(c); restoreNotes=mig.notes; state.sel=JSON.parse(JSON.stringify(mig.config.sel)); state.replaced=JSON.parse(JSON.stringify(c.replaced||{})); if(c.fulfillment==='pickup'||c.fulfillment==='delivery') state.fulfillment=c.fulfillment; state.zone=c.zone==='A'||c.zone==='B'?c.zone:state.zone; state.compareSnap=r.priceSnap||c.snap||null; state.off=new Set(c.off||[]); state.stores=new Set(c.stores&&c.stores.length?c.stores.filter(s=>STORES.includes(s)):STORES); if(!state.stores.size) state.stores=new Set(STORES); state.pos=JSON.parse(JSON.stringify(c.pos||{}));
+    r={...r,priceSnap:r.priceSnap?(()=>{ try{ return CAT.sanitizePlan({room:c.room,style:c.style,snap:r.priceSnap},PLAN_OPTS).snap; }catch(e){ return null; } })():null}; document.getElementById('len').value=c.len; document.getElementById('wid').value=c.wid; document.getElementById('hei').value=c.hei; state.room=c.room; state.style=c.style; state.color=c.color; state.palette=c.palette||null; state.budget=c.budget; state.tvPlacement=c.tvPlacement==='wall'?'wall':'stand'; state.quantity=JSON.parse(JSON.stringify(c.quantity||{})); state.itemColors=JSON.parse(JSON.stringify(c.itemColors||{})); document.getElementById('budgetNum').value=c.budget; document.getElementById('budgetRange').value=Math.min(Math.max(c.budget,100000),1200000); const mig=migrateConfig(c); restoreNotes=mig.notes; state.sel=JSON.parse(JSON.stringify(mig.config.sel)); state.replaced=JSON.parse(JSON.stringify(c.replaced||{})); if(c.fulfillment==='pickup'||c.fulfillment==='delivery') state.fulfillment=c.fulfillment; state.zone=c.zone==='A'||c.zone==='B'?c.zone:state.zone; state.compareSnap=r.priceSnap||c.snap||null; state.off=new Set(c.off||[]); state.stores=new Set(c.stores&&c.stores.length?c.stores.filter(s=>STORES.includes(s)):STORES); if(!state.stores.size) state.stores=new Set(STORES); state.pos=JSON.parse(JSON.stringify(c.pos||{}));
     // 5. szakasz (opcionális mezők — régebbi mentésben hiányoznak, akkor alapérték)
     state.rot=JSON.parse(JSON.stringify(c.rot||{})); state.locked=new Set(c.locked||[]); state.door={...LY.DOOR_DEFAULT,...(c.door||{})}; state.picked=JSON.parse(JSON.stringify(c.picked||{})); state.budgetLog=null; state.selBlock=null;
     closeHouse(); render(); }
@@ -1545,7 +1565,7 @@
     // C06: verziózott formátum (dreamr-plan/2) — minden tétel változatazonosítóval rögzítve.
     const sel=JSON.parse(JSON.stringify(state.sel));
     getSlots().forEach(slot=>{ const i=selIndex(slot.id); if(i>=0) sel[keyOf(slot.id)]=slot.options[i].vid; });
-    return {format:'dreamr-plan/2',room:state.room,style:state.style,len:len(),wid:wid(),hei:hei(),color:state.color,budget:state.budget,tvPlacement:state.tvPlacement,
+    return {format:'dreamr-plan/2',room:state.room,style:state.style,palette:state.palette,len:len(),wid:wid(),hei:hei(),color:state.color,budget:state.budget,tvPlacement:state.tvPlacement,
       fulfillment:state.fulfillment,zone:state.zone,stores:STORES.filter(s=>state.stores.has(s)),
       quantity:{...state.quantity},itemColors:{...state.itemColors},sel,replaced:JSON.parse(JSON.stringify(state.replaced)),off:[...state.off],pos:JSON.parse(JSON.stringify(state.pos)),
       rot:JSON.parse(JSON.stringify(state.rot)),locked:[...state.locked],door:{...state.door},picked:JSON.parse(JSON.stringify(state.picked))};

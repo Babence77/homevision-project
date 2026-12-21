@@ -79,7 +79,7 @@
       const out={format:c.format==='dreamr-plan/2'?'dreamr-plan/2':(typeof c.format==='string'?str(c.format,30):undefined),room,style,
         len:num(c.len,1,30,4),wid:num(c.wid,1,30,5),hei:num(c.hei,2,6,2.7),
         color:(colors.length?colors.concat('none').includes(c.color):/^[a-z]{2,12}$/.test(String(c.color)))?c.color:'white',
-        budget:Math.round(num(c.budget,0,100000000,600000)),
+        budget:Math.round(num(c.budget,0,100000000,600000)), palette:typeof c.palette==='string'&&/^[a-z]{2,12}$/.test(c.palette)?c.palette:null,
         tvPlacement:c.tvPlacement==='wall'||c.tvPlacement==='stand'?c.tvPlacement:null,
         fulfillment:c.fulfillment==='pickup'?'pickup':'delivery', zone:c.zone==='A'||c.zone==='B'?c.zone:null};
       out.quantity={}; own(c.quantity).forEach(k=>{ const n=+c.quantity[k]; if(cats.includes(k)&&Number.isFinite(n)) out.quantity[k]=Math.min(8,Math.max(1,Math.round(n))); });

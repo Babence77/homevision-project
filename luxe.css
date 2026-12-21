@@ -537,3 +537,23 @@ input[aria-invalid="true"]{border-color:var(--bad)!important;box-shadow:0 0 0 3p
 .site-notice{position:static;background:var(--gold-soft);color:var(--dream-ink);border-color:var(--gold);}
 body.off-3d #view3dBtn,body.off-share #shareBtn,body.off-pdf #exportBtn,body.off-pdf #exportBtn2,body.off-pdf #slPrint,body.off-house #saveRoomBtn,body.off-house #houseBtn{display:none!important;}
 @media print{#siteNotice{display:none!important;}}
+
+/* Béta: elit színkombinációk és prémium összhang */
+.palgroup{margin-top:14px;}
+.palp{font-size:13px;color:var(--muted);margin:0 0 10px;}
+.palettes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;}
+.palcard{display:flex;flex-direction:column;gap:6px;text-align:left;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,box-shadow .2s;}
+.palcard:hover{border-color:var(--accent);}
+.palcard.sel{border-color:var(--cta-bg);box-shadow:0 0 0 2px var(--cta-bg) inset;}
+.palcard.off{justify-content:center;min-height:48px;}
+.palstrip{display:flex;height:34px;border-radius:9px;overflow:hidden;}
+.palname{font-weight:700;font-size:14px;}
+.palinspo{font-size:12.5px;color:var(--muted);line-height:1.35;}
+.palparts{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--muted);}
+.palparts i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.08);}
+.elite-box{margin-top:12px;}
+.elite{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:6px;font-size:13px;}
+.elite li.ok b{color:var(--good);}
+.elite li.no{color:var(--ink);}
+.elite li.no b{color:var(--warn);}
+.elite-none{font-size:13px;color:var(--muted);margin:6px 0 0;}
