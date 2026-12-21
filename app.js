@@ -243,7 +243,7 @@
     guideT_size:'Add meg a szobát',guideP_size:'Válaszd ki a szoba típusát, és írd be a méreteket — vagy kattints egy mintára (Kicsi, Közepes, Nagy).',
     guideT_style:'Válassz stílust',guideP_style:'A stílus szerint állítjuk össze az alapajánlatot valódi bolti termékekből.',
     guideT_budget:'Állítsd be a keretet',guideP_budget:'Add meg, mennyit költenél. Ha túllépi, az „Igazítás a kerethez” olcsóbb változatokat keres — a szoba fő bútorát nem hagyja el.',
-    guideT_paint:'Válassz festéket',guideP_paint:'Négy valódi OBI-festék közül választhatsz — kiszámoljuk a litert és a legolcsóbb dobozokat, kérésre mennyezettel és alapozóval.',guideT_list:'Nézd át az összeállítást',guideP_list:'Minden tételnél látod a bolti változatot, a méretet, az árat és hogy mennyit kell venni. A ◀ ▶ nyilakkal cserélhetsz, a jelölőnégyzettel kihagyhatsz.',
+    profH:'Tervezzük meg személyre szabva',profP:'4 gyors kérdés — utána előre kiválasztjuk a stílust, a színkombinációt és a festéket. Bármit átállíthatsz később.',profGo:'Mutasd a tervem',profSkip:'Kihagyom',profCta:'✨ Személyre szabás — 4 kérdés',profRedo:'✨ Kérdések újra',profWhy:'A válaszaid alapján:',profPrivacy:'A válaszok csak ezen az eszközön maradnak.',guideT_paint:'Válassz festéket',guideP_paint:'Négy valódi OBI-festék közül választhatsz — kiszámoljuk a litert és a legolcsóbb dobozokat, kérésre mennyezettel és alapozóval.',guideT_list:'Nézd át az összeállítást',guideP_list:'Minden tételnél látod a bolti változatot, a méretet, az árat és hogy mennyit kell venni. A ◀ ▶ nyilakkal cserélhetsz, a jelölőnégyzettel kihagyhatsz.',
     guideT_shop:'Vásárlási lista',guideP_shop:'Boltonként összegyűjtjük, mit kell megvenni, linkekkel. Innen kinyomtathatod vagy PDF-be mentheted.',
     guideNext:'Kész, tovább →',guideFinish:'Bevásárlólista megnyitása',guideHide:'Útmutató elrejtése',guideAllDone:'✓ Minden lépés kész — bármelyik lépéshez visszatérhetsz a fenti sávból.',
     draftRestored:'Visszatöltöttük a legutóbbi tervedet erről az eszközről.',draftReset:'Új terv kezdése',draftResetConfirm:'Biztosan új tervet kezdesz? A jelenlegi, nem mentett terv törlődik erről az eszközről (a „Házam”-ba mentett szobák megmaradnak).',
@@ -276,7 +276,7 @@
     guideT_size:'Set up the room',guideP_size:'Choose the room type and enter the size — or click a preset (Small, Medium, Large).',
     guideT_style:'Choose a style',guideP_style:'We build the default set from real store products in this style.',
     guideT_budget:'Set your budget',guideP_budget:'Enter how much you would spend. If you are over, “Fit to budget” looks for cheaper variants — it never drops the room’s core piece.',
-    guideT_paint:'Choose your paint',guideP_paint:'Pick one of four real OBI paints — we calculate the litres and the cheapest cans, with ceiling and primer if you want.',guideT_list:'Review the furniture',guideP_list:'Each item shows the store variant, size, price and how much to buy. Swap with ◀ ▶, leave out with the checkbox.',
+    profH:'Let\'s personalise your design',profP:'4 quick questions — then we preselect the style, colour scheme and paint. You can change anything later.',profGo:'Show my design',profSkip:'Skip',profCta:'✨ Personalise — 4 questions',profRedo:'✨ Retake questions',profWhy:'Based on your answers:',profPrivacy:'Your answers stay on this device.',guideT_paint:'Choose your paint',guideP_paint:'Pick one of four real OBI paints — we calculate the litres and the cheapest cans, with ceiling and primer if you want.',guideT_list:'Review the furniture',guideP_list:'Each item shows the store variant, size, price and how much to buy. Swap with ◀ ▶, leave out with the checkbox.',
     guideT_shop:'Shopping list',guideP_shop:'Everything to buy, grouped by store, with links. Print it or save it as PDF.',
     guideNext:'Done, next →',guideFinish:'Open the shopping list',guideHide:'Hide the guide',guideAllDone:'✓ All steps done — jump back to any step from the bar above.',
     draftRestored:'We restored your last plan on this device.',draftReset:'Start a new plan',draftResetConfirm:'Start a new plan? The current unsaved plan will be removed from this device (rooms saved in “My home” stay).',
@@ -931,6 +931,38 @@
     const hb=document.getElementById('houseBtn'); if(hb) hb.textContent=t('houseBtn')+' ('+state.house.length+')';
   }
   // Béta: elit színkombinációk (elit.js) — a falszínt beállítja, a termékek árnyalatát a rangsor veszi figyelembe
+  // Béta: személyre szabott indulás (profil.js) — a válaszokból stílus, színkombináció és festék. Csak helyben tárolva.
+  const PROF_KEY='dreamr-profil';
+  let profile=null; try{ profile=JSON.parse(localStorage.getItem(PROF_KEY)||'null'); }catch(e){}
+  function buildProfilCta(){
+    const el=document.getElementById('profilCta'), P=window.DRProfil; if(!el||!P) return;
+    const done=profile&&profile.answers&&P.complete(profile.answers), sug=done?P.suggest(profile.answers):null;
+    el.innerHTML=`<button type="button" class="minibtn profbtn" id="profOpen">${done?t('profRedo'):t('profCta')}</button>`+(sug?`<p class="profwhy"><b>${t('profWhy')}</b> ${sug.why.map(w=>escapeHtml(w[state.lang]||w.hu)).join(' · ')}</p>`:'');
+    el.querySelector('#profOpen').onclick=()=>openProfil();
+  }
+  function openProfil(){
+    const ov=document.getElementById('profilOverlay'), P=window.DRProfil; if(!ov||!P) return;
+    const ans={...(profile&&profile.answers||{})}, L=x=>escapeHtml(x[state.lang]||x.hu);
+    const draw=()=>{
+      ov.innerHTML=`<div class="slbox profbox"><div class="slhead"><h3 id="profilTitle">${t('profH')}</h3><button type="button" class="slclose" id="pX" aria-label="${t('slClose')}">✕</button></div><p class="detail-lead">${t('profP')}</p>`
+        +P.QUESTIONS.map((q,qi)=>`<fieldset class="profq"><legend>${qi+1}. ${L(q.q)}</legend><div class="profopts">${q.opts.map(o=>`<button type="button" class="profopt${ans[q.id]===o.id?' sel':''}" data-q="${q.id}" data-o="${o.id}" aria-pressed="${ans[q.id]===o.id}"><span aria-hidden="true">${o.i}</span>${L(o.l)}</button>`).join('')}</div></fieldset>`).join('')
+        +`<p class="profpriv">${t('profPrivacy')}</p><div class="slbtns"><button type="button" class="pr" id="pGo" ${P.complete(ans)?'':'disabled'}>${t('profGo')}</button><button type="button" class="cl" id="pSkip">${t('profSkip')}</button></div></div>`;
+      ov.querySelectorAll('.profopt').forEach(b=>b.onclick=()=>{ ans[b.dataset.q]=b.dataset.o; draw(); ov.querySelector(`.profopt[data-q="${b.dataset.q}"][data-o="${b.dataset.o}"]`)?.focus(); });
+      const close=()=>{ ov.style.display='none'; ov.innerHTML=''; if(!profile){ profile={skipped:true}; try{ localStorage.setItem(PROF_KEY,JSON.stringify(profile)); }catch(e){} } };
+      ov.querySelector('#pX').onclick=close; ov.querySelector('#pSkip').onclick=close; ov.onclick=e=>{ if(e.target===ov) close(); };
+      ov.querySelector('#pGo').onclick=()=>{ if(!P.complete(ans)) return; applyProfile(ans); ov.style.display='none'; ov.innerHTML='';
+        document.getElementById('stepStyle')?.scrollIntoView({behavior:M.reduced()?'auto':'smooth',block:'start'}); };
+    };
+    draw(); ov.style.display='flex'; ov.querySelector('.profopt')?.focus();
+  }
+  function applyProfile(ans){
+    const s=window.DRProfil.suggest(ans), E=window.DRElit;
+    profile={answers:ans,at:new Date().toISOString()}; try{ localStorage.setItem(PROF_KEY,JSON.stringify(profile)); }catch(e){}
+    if(STYLES.some(x=>x.id===s.style)) state.style=s.style;
+    const p=E&&E.byId(s.palette); if(p){ state.palette=p.id; if(COLORS.some(c=>c.id===p.wall)) state.color=p.wall; }
+    state.paint={...state.paint,line:s.paint};
+    markStep('style'); render(); renderGuide();
+  }
   function buildPalettes(){
     const el=document.getElementById('palettes'), E=window.DRElit; if(!el||!E) return;
     const card=p=>{ const on=state.palette===p.id;
@@ -1093,7 +1125,7 @@
     if(!document.body.classList.contains('welcome-mode')) M.markNewBlocks(planEl);
     attachDrag();
     document.getElementById('wallDot').style.background=wall;
-    buildPalette(); buildPalettes(); buildTabs(); buildStoreChips();
+    buildPalette(); buildPalettes(); buildProfilCta(); buildTabs(); buildStoreChips();
 
     const grand=cost.totals.known;
     M.countTo(document.getElementById('grand'),grand,fmt);
@@ -1713,6 +1745,7 @@
     document.getElementById('authOverlay').innerHTML='';
     render();
     if(!M.reduced()){ document.body.classList.add('dr-intro'); setTimeout(()=>document.body.classList.remove('dr-intro'),2400); }
+    if(!profile&&!draftRestored&&!/^#c=/.test(location.hash)) setTimeout(()=>{ if(!document.body.classList.contains('welcome-mode')) openProfil(); },M.reduced()?0:2500);
   }
   function showWelcome(){
     guestMode=false;

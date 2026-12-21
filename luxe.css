@@ -588,3 +588,17 @@ body.off-3d #view3dBtn,body.off-share #shareBtn,body.off-pdf #exportBtn,body.off
 .housepaint p{margin:0 0 8px;font-size:12.5px;color:var(--muted,#777)}
 .housepaint .row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:13px}
 .housepaint small{color:var(--muted,#777)}
+
+/* Béta: személyre szabott kérdéssor */
+.profil-cta{display:flex;flex-direction:column;gap:6px;margin:4px 0 12px}
+.profil-cta .profbtn{align-self:flex-start;background:linear-gradient(135deg,#c9a96e,#8a6d3b);color:#fff;border:0}
+.profil-cta .profwhy{margin:0;font-size:12.5px;color:var(--muted,#777);line-height:1.45}
+.profbox{max-width:640px}
+.profq{border:0;padding:0;margin:14px 0 4px}
+.profq legend{font-weight:800;font-size:15px;margin-bottom:8px}
+.profopts{display:flex;flex-wrap:wrap;gap:8px}
+.profopt{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:999px;border:1px solid var(--line,#e5e0d8);background:var(--card,#fff);color:inherit;font:inherit;font-size:14px;cursor:pointer;transition:border-color .2s,background .2s}
+.profopt:hover{border-color:#c9a96e}
+.profopt.sel{border-color:#8a6d3b;background:rgba(201,169,110,.16);font-weight:700}
+.profpriv{font-size:12px;color:var(--muted,#777);margin:14px 0 0}
+#pGo[disabled]{opacity:.45;cursor:not-allowed}
