@@ -1,5 +1,5 @@
   // O03: ha ez a program más kiadásból jön, mint a HTML (gyorsítótár frissítés után), egyszer újratöltjük az oldalt
-  if(DRCatalog.staleBuild&&DRCatalog.staleBuild('dreamr-v18')) throw new Error('DREAMR: új kiadás — az oldal újratöltődik');
+  if(DRCatalog.staleBuild&&DRCatalog.staleBuild('dreamr-v19')) throw new Error('DREAMR: új kiadás — az oldal újratöltődik');
   // ---- KATALÓGUS (3. szakasz, C01) ----
   // A termékadat a data/catalog.json-ban él (séma: schemas/product.schema.json). A catalog.js tölti be,
   // és csak utána indítja ezt a fájlt. Termék felvétele vagy módosítása nem igényli az app logikájának módosítását.
@@ -46,7 +46,7 @@
   // 4. szakasz: a boltok listája a katalógusból jön — új partner felvételéhez nem kell kódot módosítani
   const STORES=(()=>{ const known=['ikea','jysk','momax','mobelix'], inUse=new Set(CAT.allItems().map(i=>i.store)); return [...known.filter(s=>inUse.has(s)),...[...inUse].filter(s=>!known.includes(s)).sort()]; })();
   const storeBadge=s=>`<span class="store ${s}">${STORE_LABEL[s]||s.toUpperCase()}</span>`;
-  const state={room:'nappali', style:'modern', palette:null, paint:{line:'platinum',ceiling:false,primer:true,exact:false,walls:null,surface:'sima',win:1,door:1}, layer:'butor', tech:[], techTool:null, techSel:null, off:new Set(), layoutOmit:new Set(), layoutQty:{}, quantity:{}, itemColors:{}, tvPlacement:null, color:'white', budget:600000, sel:{}, replaced:{}, fulfillment:'delivery', zone:null, compareSnap:null, pos:{}, openCmp:new Set(), lang:'hu', stores:new Set(STORES), search:'', house:[],
+  const state={room:'nappali', style:'modern', palette:null, paint:{line:'platinum',ceiling:false,primer:true,exact:false,walls:null,surface:'sima',win:1,door:1}, layer:'butor', tech:[], techTool:null, techSel:null, palTab:'ajanlott', palSlot:'wall', customPal:null, off:new Set(), layoutOmit:new Set(), layoutQty:{}, quantity:{}, itemColors:{}, tvPlacement:null, color:'white', budget:600000, sel:{}, replaced:{}, fulfillment:'delivery', zone:null, compareSnap:null, pos:{}, openCmp:new Set(), lang:'hu', stores:new Set(STORES), search:'', house:[],
     // 5. szakasz: zárolt tételek, az ajtó helye, forgatás, kijelölt alaprajzi elem, a választások eredete (visszavonáshoz), a keret-igazítás naplója
     locked:new Set(), door:{...window.DRLayout.DOOR_DEFAULT}, rot:{}, selBlock:null, picked:{}, budgetLog:null};
   const fmt=n=>n.toLocaleString(state.lang==='hu'?'hu-HU':'en-US');
@@ -195,7 +195,7 @@
     whyBefore:'Előtte: {name}.',whyUser:'Te választottad.',whySaved:'A mentett terv választása.',
     whyPrimary:'A {style} {room} alapajánlata (stílus szerint válogatva).',
     whyAlt:'Az alapajánlat ({name}) helyett:',whyBlk_store:'a boltja ({store}) nincs kiválasztva;',whyBlk_link:'megszűnt vagy hibás a linkje;',whyBlk_variant:'nem ebbe a kategóriába való;',
-    whyBlk_palette:'nem illik a választott színkombinációba;',palH:'Színkombináció',palP:'Elit otthonok színvilága (Dubaj, Beverly Hills, Riviéra) — a falszínt és a termékek árnyalatát is ehhez igazítjuk.',palOff:'Nincs (csak a stílus)',eliteH:'Prémium összhang',eliteNone:'Ehhez a helyiséghez nincs tervezői szabály.',whyBlk_size:'hiányzik a mérete;',whyBlk_unverified:'az ára nem ellenőrzött;',whyBlk_fit:'nem fér be a szobába;',whyAltRule:'ezért a hozzá legközelebbi árszintű, megfelelő termék került előre.',
+    whyBlk_palette:'nem illik a választott színkombinációba;',palH:'Színkombináció',palP:"16 kipróbált színkombináció, vagy a saját színeid. A falszínt és a termékek árnyalatát is ehhez igazítjuk.",palTabRec:"Ajánlott · 16",palTabOwn:"Saját összeállítás",palSlot_wall:"Fal",palSlot_main:"Fő szín",palSlot_accent:"Kiemelés",palOwnP:"Válaszd ki, melyik helyre választasz (Fal, Fő szín, Kiemelés), aztán koppints egy árnyalatra. 9 színcsalád, mindegyikből 5 árnyalat.",palOwnWall:"Falfesték: a festéklistában a legközelebbi kapható szín — {x}.",palOwnUse:"Ezt használom",palOwnOn:"✓ Ez a színvilág aktív",palShade:"{f}, {n}. árnyalat",palOff:'Nincs (csak a stílus)',eliteH:'Prémium összhang',eliteNone:'Ehhez a helyiséghez nincs tervezői szabály.',whyBlk_size:'hiányzik a mérete;',whyBlk_unverified:'az ára nem ellenőrzött;',whyBlk_fit:'nem fér be a szobába;',whyAltRule:'ezért a hozzá legközelebbi árszintű, megfelelő termék került előre.',
     whyExamined:'Vizsgált kör: {n} megfelelő termék.',whyExcluded:'Kizárva: {list}.',whyUnsure:'Bizonytalan adat:',
     u_priceStale:'az ár elavult',u_priceUnverified:'az ár nincs ellenőrizve',u_gone:'a termék megszűnt',u_sizeEstimated:'a méret becsült',u_heightMissing:'a magasság hiányzik',u_heightEstimated:'a magasság becsült',u_colorUnknown:'a szín nincs megadva',
     catSearchBtn:'🔎 Teljes katalógus',catSearchTitle:'Keresés a teljes katalógusban',catSearchLead:'Minden termék a választott boltokból, ami megfelelő (él a linkje, megvan a mérete). Ha a szobában van ilyen tétel, egy kattintással beteheted.',
@@ -227,7 +227,7 @@
     whyBefore:'Before: {name}.',whyUser:'You chose it.',whySaved:'Chosen in the saved plan.',
     whyPrimary:'The default pick for a {style} {room} (curated by style).',
     whyAlt:'Instead of the default ({name}):',whyBlk_store:'its store ({store}) is not selected;',whyBlk_link:'it is discontinued or its link is broken;',whyBlk_variant:'it is in another category;',
-    whyBlk_palette:'it does not fit the chosen colour palette;',palH:'Colour palette',palP:'Palettes from elite homes (Dubai, Beverly Hills, the Riviera) — we match the wall colour and the product tones to it.',palOff:'None (style only)',eliteH:'Premium harmony',eliteNone:'No design rules apply to this room.',whyBlk_size:'its size is missing;',whyBlk_unverified:'its price is not verified;',whyBlk_fit:'it does not fit the room;',whyAltRule:'so the closest suitable product by price level comes first.',
+    whyBlk_palette:'it does not fit the chosen colour palette;',palH:'Colour palette',palP:"16 tried-and-tested palettes, or your own colours. We match the wall colour and the product tones to it.",palTabRec:"Suggested · 16",palTabOwn:"My own palette",palSlot_wall:"Walls",palSlot_main:"Main colour",palSlot_accent:"Accent",palOwnP:"Choose a slot (Walls, Main colour, Accent), then tap a shade. 9 colour families, 5 shades each.",palOwnWall:"Wall paint: the closest colour on our paint list — {x}.",palOwnUse:"Use this",palOwnOn:"✓ This palette is active",palShade:"{f}, shade {n}",palOff:'None (style only)',eliteH:'Premium harmony',eliteNone:'No design rules apply to this room.',whyBlk_size:'its size is missing;',whyBlk_unverified:'its price is not verified;',whyBlk_fit:'it does not fit the room;',whyAltRule:'so the closest suitable product by price level comes first.',
     whyExamined:'Examined: {n} suitable products.',whyExcluded:'Excluded: {list}.',whyUnsure:'Uncertain data:',
     u_priceStale:'outdated price',u_priceUnverified:'price not verified',u_gone:'discontinued',u_sizeEstimated:'estimated size',u_heightMissing:'height missing',u_heightEstimated:'estimated height',u_colorUnknown:'colour not given',
     catSearchBtn:'🔎 Full catalogue',catSearchTitle:'Search the full catalogue',catSearchLead:'Every suitable product from the selected stores (live link, known size). If the room has a matching item, swap it in with one click.',
@@ -1118,14 +1118,36 @@
     state.paint={...state.paint,line:s.paint};
     markStep('style'); render(); renderGuide();
   }
+  const PAL_DEF={wall:'#FAF4EA',main:'#4F7D4C',accent:'#E8B93E'};
+  function useCustomPal(){ const E=window.DRElit; if(!E||!state.customPal) return; const p=E.setCustom(state.customPal); if(!p) return;
+    state.palette='sajat'; const w=E.nearestWall(state.customPal.wall,COLORS); if(w) state.color=w.id; }
   function buildPalettes(){
     const el=document.getElementById('palettes'), E=window.DRElit; if(!el||!E) return;
-    const card=p=>{ const on=state.palette===p.id;
-      return `<button type="button" class="palcard ${on?'sel':''}" data-p="${p.id}" aria-pressed="${on}"><span class="palstrip" aria-hidden="true">${p.parts.map(x=>`<span style="background:${x.hex};flex:${x.w}"></span>`).join('')}</span><span class="palname">${on?'✓ ':''}${escapeHtml(p.name[li()])}</span><span class="palinspo">${escapeHtml(p.inspo[li()])}</span><span class="palparts">${p.parts.map(x=>`<span><i style="background:${x.hex}"></i>${x.w}% · ${escapeHtml(x.l[li()])}</span>`).join('')}</span></button>`; };
-    el.innerHTML=E.PALETTES.map(card).join('')+`<button type="button" class="palcard off ${state.palette?'':'sel'}" data-p="" aria-pressed="${!state.palette}"><span class="palname">${state.palette?'':'✓ '}${t('palOff')}</span></button>`;
+    const tab=state.palTab;
+    const tabs=`<div class="pal-tabs" role="group" aria-label="${t('palH')}">${[['ajanlott',t('palTabRec')],['sajat',t('palTabOwn')]].map(([id,l])=>`<button type="button" data-ptab="${id}" aria-pressed="${tab===id}" class="${tab===id?'sel':''}">${l}</button>`).join('')}</div>`;
+    let body='';
+    if(tab==='ajanlott'){
+      const card=p=>{ const on=state.palette===p.id;
+        return `<button type="button" class="palcard ${on?'sel':''}" data-p="${p.id}" aria-pressed="${on}"><span class="palstrip" aria-hidden="true">${p.parts.map(x=>`<span style="background:${x.hex};flex:${x.w}"></span>`).join('')}</span><span class="palname">${on?'✓ ':''}${escapeHtml(p.name[li()])}</span><span class="palinspo">${escapeHtml(p.inspo[li()])}</span><span class="palparts">${p.parts.map(x=>`<span><i style="background:${x.hex}"></i>${x.w}% · ${escapeHtml(x.l[li()])}</span>`).join('')}</span></button>`; };
+      body=`<div class="palgrid">${E.PALETTES.map(card).join('')}<button type="button" class="palcard off ${state.palette?'':'sel'}" data-p="" aria-pressed="${!state.palette}"><span class="palname">${state.palette?'':'✓ '}${t('palOff')}</span></button></div>`;
+    } else {
+      const c=state.customPal||PAL_DEF, slot=state.palSlot||'wall', on=state.palette==='sajat', w=E.nearestWall(c.wall,COLORS);
+      const slots=['wall','main','accent'].map(s=>`<button type="button" class="pal-slot${slot===s?' sel':''}" data-pslot="${s}" aria-pressed="${slot===s}"><span class="pal-sw" style="background:${c[s]}"></span><span><b>${t('palSlot_'+s)}</b><small>${c[s]}</small></span></button>`).join('');
+      const fams=E.FAMILIES.map(f=>`<div class="pal-fam"><span class="pal-fn">${escapeHtml(f.name[li()])}</span><span class="pal-shades">${f.shades.map((h,i)=>{ const sel=c[slot].toUpperCase()===h; return `<button type="button" class="pal-shade${sel?' sel':''}" data-shade="${h}" style="background:${h}" aria-pressed="${sel}" aria-label="${escapeHtml(t('palShade').replace('{f}',f.name[li()]).replace('{n}',i+1))}"></button>`; }).join('')}</span></div>`).join('');
+      const cn=w?(state.lang==='hu'?w.name:(COLOR_EN[w.id]||w.name)):'—';
+      body=`<p class="pal-ownp">${t('palOwnP')}</p><div class="pal-own"><div><div class="pal-slots">${slots}</div><div class="pal-fams">${fams}</div></div>
+        <div class="pal-prev" aria-hidden="true" style="background:${c.wall}"><span class="pp-sofa" style="background:${c.main}"></span><span class="pp-back" style="background:${c.main}"></span><span class="pp-pillow" style="background:${c.accent}"></span><span class="pp-lamp" style="background:${c.accent}"></span><span class="pp-rug"></span></div></div>
+        <p class="pal-wallnote">${escapeHtml(t('palOwnWall').replace('{x}',cn))}</p>${on?`<p class="pal-on">${t('palOwnOn')}</p>`:`<button type="button" class="minibtn dark" id="palUse">${t('palOwnUse')}</button>`}`;
+    }
+    el.innerHTML=tabs+body;
+    el.querySelectorAll('[data-ptab]').forEach(b=>b.addEventListener('click',()=>{ state.palTab=b.dataset.ptab; if(b.dataset.ptab==='sajat'&&!state.customPal) state.customPal={...PAL_DEF}; render(); el.querySelector(`[data-ptab="${b.dataset.ptab}"]`)?.focus(); }));
     el.querySelectorAll('.palcard').forEach(b=>b.addEventListener('click',()=>{ const id=b.dataset.p||null; if(state.palette===id) return;
       state.palette=id; const p=E.byId(id); if(p&&COLORS.some(c=>c.id===p.wall)) state.color=p.wall;
       state.budgetLog=null; state.compareSnap=null; render(); }));
+    el.querySelectorAll('[data-pslot]').forEach(b=>b.addEventListener('click',()=>{ state.palSlot=b.dataset.pslot; render(); el.querySelector(`[data-pslot="${b.dataset.pslot}"]`)?.focus(); }));
+    el.querySelectorAll('[data-shade]').forEach(b=>b.addEventListener('click',()=>{ const s=state.palSlot||'wall'; state.customPal={...(state.customPal||PAL_DEF),[s]:b.dataset.shade};
+      if(state.palette==='sajat') useCustomPal(); state.budgetLog=null; render(); el.querySelector(`[data-shade="${b.dataset.shade}"]`)?.focus(); }));
+    el.querySelector('#palUse')?.addEventListener('click',()=>{ useCustomPal(); state.budgetLog=null; state.compareSnap=null; render(); });
   }
   function renderElite(list,roomArea,furnArea){
     const el=document.getElementById('eliteCheck'), E=window.DRElit; if(!el||!E) return;
@@ -1636,7 +1658,7 @@
   let lib3D=null;
   function load3D(){
     if(window.HV3D) return Promise.resolve(true);
-    if(!lib3D) lib3D=import('./viewer3d.js?v=dreamr-v18').then(()=>!!window.HV3D).catch(e=>{ console.warn('DREAMR 3D:',e); lib3D=null; return false; });
+    if(!lib3D) lib3D=import('./viewer3d.js?v=dreamr-v19').then(()=>!!window.HV3D).catch(e=>{ console.warn('DREAMR 3D:',e); lib3D=null; return false; });
     return lib3D;
   }
   const v3b=document.getElementById('view3dBtn');
@@ -1700,7 +1722,7 @@
   function loadRoom(r){
     // S06: a terv (link, mentés) előbb a tisztítón megy át — ismeretlen mező és érték nem jut tovább
     let c; try{ c=CAT.sanitizePlan(r.config,PLAN_OPTS); }catch(e){ console.warn('DREAMR terv:',e); restoreNotes=[{code:'brokenLink'}]; render(); return false; }
-    r={...r,priceSnap:r.priceSnap?(()=>{ try{ return CAT.sanitizePlan({room:c.room,style:c.style,snap:r.priceSnap},PLAN_OPTS).snap; }catch(e){ return null; } })():null}; document.getElementById('len').value=c.len; document.getElementById('wid').value=c.wid; document.getElementById('hei').value=c.hei; state.room=c.room; state.style=c.style; state.color=c.color; state.palette=c.palette||null; state.paint={line:"platinum",ceiling:false,primer:true,...(c.paint||{})}; if(!state.paint.line) state.paint.line="platinum"; state.budget=c.budget; state.tvPlacement=c.tvPlacement==='wall'?'wall':'stand'; state.quantity=JSON.parse(JSON.stringify(c.quantity||{})); state.itemColors=JSON.parse(JSON.stringify(c.itemColors||{})); document.getElementById('budgetNum').value=c.budget; document.getElementById('budgetRange').value=Math.min(Math.max(c.budget,100000),1200000); const mig=migrateConfig(c); restoreNotes=mig.notes; state.sel=JSON.parse(JSON.stringify(mig.config.sel)); state.replaced=JSON.parse(JSON.stringify(c.replaced||{})); if(c.fulfillment==='pickup'||c.fulfillment==='delivery') state.fulfillment=c.fulfillment; state.zone=c.zone==='A'||c.zone==='B'?c.zone:state.zone; state.compareSnap=r.priceSnap||c.snap||null; state.off=new Set(c.off||[]); state.stores=new Set(c.stores&&c.stores.length?c.stores.filter(s=>STORES.includes(s)):STORES); if(!state.stores.size) state.stores=new Set(STORES); state.pos=JSON.parse(JSON.stringify(c.pos||{}));
+    r={...r,priceSnap:r.priceSnap?(()=>{ try{ return CAT.sanitizePlan({room:c.room,style:c.style,snap:r.priceSnap},PLAN_OPTS).snap; }catch(e){ return null; } })():null}; document.getElementById('len').value=c.len; document.getElementById('wid').value=c.wid; document.getElementById('hei').value=c.hei; state.room=c.room; state.style=c.style; state.color=c.color; state.palette=c.palette||null; state.customPal=c.customPal||null; if(window.DRElit) window.DRElit.setCustom(state.customPal); if(state.palette==='sajat'&&!(window.DRElit&&window.DRElit.byId('sajat'))) state.palette=null; state.palTab=state.palette==='sajat'?'sajat':'ajanlott'; state.paint={line:"platinum",ceiling:false,primer:true,...(c.paint||{})}; if(!state.paint.line) state.paint.line="platinum"; state.budget=c.budget; state.tvPlacement=c.tvPlacement==='wall'?'wall':'stand'; state.quantity=JSON.parse(JSON.stringify(c.quantity||{})); state.itemColors=JSON.parse(JSON.stringify(c.itemColors||{})); document.getElementById('budgetNum').value=c.budget; document.getElementById('budgetRange').value=Math.min(Math.max(c.budget,100000),1200000); const mig=migrateConfig(c); restoreNotes=mig.notes; state.sel=JSON.parse(JSON.stringify(mig.config.sel)); state.replaced=JSON.parse(JSON.stringify(c.replaced||{})); if(c.fulfillment==='pickup'||c.fulfillment==='delivery') state.fulfillment=c.fulfillment; state.zone=c.zone==='A'||c.zone==='B'?c.zone:state.zone; state.compareSnap=r.priceSnap||c.snap||null; state.off=new Set(c.off||[]); state.stores=new Set(c.stores&&c.stores.length?c.stores.filter(s=>STORES.includes(s)):STORES); if(!state.stores.size) state.stores=new Set(STORES); state.pos=JSON.parse(JSON.stringify(c.pos||{}));
     // 5. szakasz (opcionális mezők — régebbi mentésben hiányoznak, akkor alapérték)
     state.rot=JSON.parse(JSON.stringify(c.rot||{})); state.locked=new Set(c.locked||[]); state.door={...LY.DOOR_DEFAULT,...(c.door||{})}; state.tech=window.DRTech?window.DRTech.sanitize(c.tech):[]; state.techSel=null; state.techTool=null; state.picked=JSON.parse(JSON.stringify(c.picked||{})); state.budgetLog=null; state.selBlock=null;
     closeHouse(); render(); }
@@ -1826,7 +1848,7 @@
     // C06: verziózott formátum (dreamr-plan/2) — minden tétel változatazonosítóval rögzítve.
     const sel=JSON.parse(JSON.stringify(state.sel));
     getSlots().forEach(slot=>{ const i=selIndex(slot.id); if(i>=0) sel[keyOf(slot.id)]=slot.options[i].vid; });
-    return {format:'dreamr-plan/2',room:state.room,style:state.style,palette:state.palette,paint:{...state.paint},len:len(),wid:wid(),hei:hei(),color:state.color,budget:state.budget,tvPlacement:state.tvPlacement,
+    return {format:'dreamr-plan/2',room:state.room,style:state.style,palette:state.palette,customPal:state.customPal?{...state.customPal}:null,paint:{...state.paint},len:len(),wid:wid(),hei:hei(),color:state.color,budget:state.budget,tvPlacement:state.tvPlacement,
       fulfillment:state.fulfillment,zone:state.zone,stores:STORES.filter(s=>state.stores.has(s)),
       quantity:{...state.quantity},itemColors:{...state.itemColors},sel,replaced:JSON.parse(JSON.stringify(state.replaced)),off:[...state.off],pos:JSON.parse(JSON.stringify(state.pos)),
       rot:JSON.parse(JSON.stringify(state.rot)),locked:[...state.locked],door:{...state.door},tech:JSON.parse(JSON.stringify(state.tech)),picked:JSON.parse(JSON.stringify(state.picked))};

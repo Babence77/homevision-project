@@ -41,8 +41,91 @@
       parts:[{hex:'#dccdb4',w:60,l:['Travertin fal','Travertine walls']},{hex:'#a7845f',w:30,l:['Dió, tölgy, len','Walnut, oak, linen']},{hex:'#c0714f',w:10,l:['Terrakotta','Terracotta']}],
       prefer:['bézs','barna','tölgy','dió','natúr','terrakotta','juta','rattan','vászon','homok'],
       avoid:['kék','zöld','türkiz','fekete','antracit','króm','ezüst','többszínű','virág'] }
+,
+    { id:'hegyi', name:["Hegyi reggel","Mountain morning"], wall:'white',
+      inspo:["Tört fehér alap, friss zöld és tiszta kék — mint egy reggeli kilátás a hegyekből.","Off-white base, fresh green and clear blue — like a morning mountain view."],
+      parts:[{hex:'#F4F1EA',w:60,l:["Tört fehér fal","Off-white walls"]},{hex:'#7DB37A',w:30,l:["Friss zöld, natúr fa","Fresh green, natural wood"]},{hex:'#2E6FB0',w:10,l:["Tiszta kék","Clear blue"]}],
+      prefer:['fehér','törtfehér','zöld','kék','natúr','nyír','tölgy','vászon','világos'],
+      avoid:['fekete','antracit','piros','narancs','arany','többszínű','virág'] },
+    { id:'ejkek', name:["Éjkék és arany","Midnight blue & gold"], wall:'white',
+      inspo:["Világos fal, mély éjkék textil és egy kevés arany — elegáns, esti hangulat.","Light walls, deep midnight-blue textiles and a little gold — elegant evening mood."],
+      parts:[{hex:'#E6ECF5',w:60,l:["Halvány kékesfehér fal","Pale blue-white walls"]},{hex:'#1B2A4A',w:30,l:["Éjkék textil, bársony","Midnight-blue textiles, velvet"]},{hex:'#E8B93E',w:10,l:["Arany, sárgaréz","Gold, brass"]}],
+      prefer:['kék','sötétkék','fehér','arany','sárgaréz','bársony','szürke'],
+      avoid:['narancs','piros','rózsaszín','türkiz','rattan','fenyő','többszínű','virág'] },
+    { id:'zsalya', name:["Zsálya és púder","Sage & powder"], wall:'sage',
+      inspo:["Zsályazöld fal, natúr fa és egy csepp púderrózsaszín — nyugodt, lágy tér.","Sage walls, natural wood and a hint of powder pink — calm and soft."],
+      parts:[{hex:'#E4EDE0',w:60,l:["Zsályazöld fal","Sage walls"]},{hex:'#6E9B6B',w:30,l:["Zsálya, natúr fa, len","Sage, natural wood, linen"]},{hex:'#F2A7B5',w:10,l:["Púderrózsaszín","Powder pink"]}],
+      prefer:['zöld','zsálya','natúr','tölgy','nyír','vászon','fehér','rózsaszín','bézs'],
+      avoid:['fekete','antracit','piros','narancs','kék','többszínű'] },
+    { id:'levendula', name:["Levendula","Lavender"], wall:'white',
+      inspo:["Fehér alap, levendulalila párnák és függöny, egy kis arany — Provence finoman.","White base, lavender cushions and curtains, a little gold — Provence, gently."],
+      parts:[{hex:'#F1EEF6',w:60,l:["Halvány lila-fehér fal","Pale lilac-white walls"]},{hex:'#8E7CB8',w:30,l:["Levendula textil","Lavender textiles"]},{hex:'#E8B93E',w:10,l:["Arany részletek","Gold details"]}],
+      prefer:['lila','levendula','fehér','szürke','arany','vászon','világos'],
+      avoid:['narancs','piros','zöld','barna','fekete','többszínű'] },
+    { id:'tenger', name:["Tengerpart","Seaside"], wall:'white',
+      inspo:["Fehér falak, tengerkék és homokszín, natúr szálak — friss, nyári könnyedség.","White walls, sea blue and sand, natural fibres — fresh summer ease."],
+      parts:[{hex:'#EAF4F6',w:60,l:["Fehér fal","White walls"]},{hex:'#2F7F8C',w:30,l:["Tengerkék, türkiz","Sea blue, teal"]},{hex:'#F2C9A0',w:10,l:["Homok, barack","Sand, peach"]}],
+      prefer:['fehér','kék','türkiz','homok','juta','rattan','natúr','nyír','vászon'],
+      avoid:['fekete','antracit','piros','lila','arany','többszínű'] },
+    { id:'dio', name:["Dió és bézs","Walnut & beige"], wall:'sand',
+      inspo:["Bézs falak, sötét diófa és bőr, egy kevés arany — meleg, klubszerű elegancia.","Beige walls, dark walnut and leather, a little gold — warm club-like elegance."],
+      parts:[{hex:'#EFE6D8',w:60,l:["Bézs fal","Beige walls"]},{hex:'#6B4A32',w:30,l:["Dió, bőr, barna","Walnut, leather, brown"]},{hex:'#C9A24B',w:10,l:["Arany okker","Gold ochre"]}],
+      prefer:['bézs','barna','dió','bőr','tölgy','natúr','arany','homok','krém'],
+      avoid:['kék','zöld','türkiz','lila','rózsaszín','króm','többszínű'] },
+    { id:'grafit', name:["Grafit és réz","Graphite & copper"], wall:'grey',
+      inspo:["Világosszürke fal, grafit bútor és egy réz-narancs hangsúly — modern, városi.","Light grey walls, graphite furniture and one copper accent — modern and urban."],
+      parts:[{hex:'#ECEDEF',w:60,l:["Világosszürke fal","Light grey walls"]},{hex:'#3B4048',w:30,l:["Grafit, antracit","Graphite, charcoal"]},{hex:'#D9825B',w:10,l:["Réz, égetett narancs","Copper, burnt orange"]}],
+      prefer:['szürke','antracit','grafit','fekete','fém','narancs','réz','beton'],
+      avoid:['rózsaszín','lila','türkiz','rattan','virág','többszínű'] },
+    { id:'oliva', name:["Olíva és vaj","Olive & butter"], wall:'cream',
+      inspo:["Krémfehér fal, olívazöld kárpit és vajsárga — vidéki, mégis letisztult.","Cream walls, olive upholstery and butter yellow — rustic yet clean."],
+      parts:[{hex:'#EEF0E2',w:60,l:["Krémfehér fal","Cream walls"]},{hex:'#7A8450',w:30,l:["Olívazöld, natúr fa","Olive green, natural wood"]},{hex:'#E9D7A8',w:10,l:["Vajsárga","Butter yellow"]}],
+      prefer:['zöld','oliva','krém','bézs','natúr','tölgy','juta','sárga','vászon'],
+      avoid:['kék','lila','rózsaszín','fekete','króm','többszínű'] },
+    { id:'pudder', name:["Púder és kék","Powder & blue"], wall:'white',
+      inspo:["Púderrózsaszín és fehér, egy hideg kék hangsúllyal — gyengéd, de nem édes.","Powder pink and white with a cool blue accent — gentle, not sugary."],
+      parts:[{hex:'#F8ECEC',w:60,l:["Púderfehér fal","Powder-white walls"]},{hex:'#D7A1A6',w:30,l:["Púderrózsaszín textil","Powder-pink textiles"]},{hex:'#5E7A8C',w:10,l:["Ködkék","Mist blue"]}],
+      prefer:['rózsaszín','púder','fehér','kék','szürke','vászon','világos'],
+      avoid:['narancs','sárga','zöld','barna','fekete','többszínű'] },
+    { id:'erdo', name:["Erdő","Forest"], wall:'sage',
+      inspo:["Zsályás fal, mély erdőzöld kárpit és meleg fa — mint egy erdei ház.","Sage walls, deep forest-green upholstery and warm wood — like a cabin in the woods."],
+      parts:[{hex:'#E9EFE9',w:60,l:["Halvány zsálya fal","Pale sage walls"]},{hex:'#2F5D46',w:30,l:["Erdőzöld, sötét fa","Forest green, dark wood"]},{hex:'#D8B27A',w:10,l:["Meleg tölgy, karamell","Warm oak, caramel"]}],
+      prefer:['zöld','sötétzöld','tölgy','dió','barna','natúr','bőr','juta'],
+      avoid:['rózsaszín','lila','kék','türkiz','króm','többszínű'] }
   ];
-  const byId=id=>PALETTES.find(p=>p.id===id)||null;
+  // Saját összeállítás: 9 színcsalád × 5 árnyalat. A kiválasztott árnyalatok családja adja az „illik” szavakat;
+  // saját palettánál semmit nem minősítünk „kilógónak” (nem tudjuk, mit szeretnél kerülni).
+  const FAMILIES=[
+    {id:'feher',name:['Fehér és szürke','White & grey'],shades:['#FFFFFF','#F2F3F5','#D5DCE6','#9AA3AF','#4B5563'],words:['fehér','szürke','ezüst','króm','antracit']},
+    {id:'bezs',name:['Bézs és homok','Beige & sand'],shades:['#FAF4EA','#F1E4CC','#E2CDA6','#C9A97A','#A6845A'],words:['bézs','homok','krém','natúr','juta','vászon']},
+    {id:'barna',name:['Barna és fa','Brown & wood'],shades:['#E8D5C0','#C49A6C','#8C6F4E','#6B4A32','#432E20'],words:['barna','tölgy','dió','natúr','rattan','bőr']},
+    {id:'zold',name:['Zöld','Green'],shades:['#E4EDE0','#B7D3B2','#7DB37A','#4F7D4C','#2F5D46'],words:['zöld','zsálya','oliva']},
+    {id:'kek',name:['Kék','Blue'],shades:['#EAF4FB','#BFE0F7','#7FB3E0','#2E6FB0','#1D4C80'],words:['kék','türkiz']},
+    {id:'ejkek',name:['Éjkék','Midnight blue'],shades:['#D6DEEA','#8FA2C0','#36507A','#1B2A4A','#0A1A33'],words:['kék','sötétkék']},
+    {id:'rozsa',name:['Rózsa és korall','Rose & coral'],shades:['#FBE9EA','#F2A7B5','#E9846F','#C0704A','#8E3B3B'],words:['rózsaszín','korall','terrakotta','piros']},
+    {id:'sarga',name:['Sárga és arany','Yellow & gold'],shades:['#FBF3DE','#F6E3AC','#E8B93E','#C9A24B','#8A6A1F'],words:['sárga','arany','sárgaréz','mustár']},
+    {id:'lila',name:['Lila','Purple'],shades:['#F1EEF6','#D4CBE6','#A99BD0','#8E7CB8','#5B4B8A'],words:['lila','levendula']}];
+  const famOf=hex=>FAMILIES.find(f=>f.shades.includes(String(hex||'').toUpperCase()))||null;
+  const HEX=/^#[0-9a-fA-F]{6}$/;
+  let CUSTOM=null;
+  // c: {wall, main, accent} hex színek (csak a családok árnyalatai fogadhatók el)
+  function custom(c){
+    if(!c||![c.wall,c.main,c.accent].every(h=>HEX.test(h||'')&&famOf(h))) return null;
+    const fam=[c.wall,c.main,c.accent].map(famOf), words=[...new Set(fam.flatMap(f=>f.words))];
+    return {id:'sajat',custom:true,name:['Saját összeállítás','My own palette'],wall:null,
+      inspo:['A te színeid: '+fam.map(f=>f.name[0].toLowerCase()).join(', ')+'.','Your colours: '+fam.map(f=>f.name[1].toLowerCase()).join(', ')+'.'],
+      parts:[{hex:c.wall.toUpperCase(),w:60,l:['Fal','Walls']},{hex:c.main.toUpperCase(),w:30,l:['Fő szín','Main colour']},{hex:c.accent.toUpperCase(),w:10,l:['Kiemelés','Accent']}],
+      prefer:words,avoid:[]};
+  }
+  function setCustom(c){ CUSTOM=custom(c); return CUSTOM; }
+  // A legközelebbi kapható falszín (a festéklistában szereplő színek közül), egyszerű RGB-távolsággal.
+  function nearestWall(hex,colors){
+    const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)); if(!HEX.test(hex||'')||!Array.isArray(colors)||!colors.length) return null;
+    const [r,g,b]=rgb(hex); let best=null,bd=Infinity;
+    colors.forEach(c=>{ if(!HEX.test(c.hex||'')) return; const [x,y,z]=rgb(c.hex), d=(r-x)**2+(g-y)**2+(b-z)**2; if(d<bd){ bd=d; best=c; } });
+    return best;
+  }
+  const byId=id=>id==='sajat'?CUSTOM:(PALETTES.find(p=>p.id===id)||null);
   const norm=s=>String(s||'').toLowerCase();
 
   // Mennyire illik egy termék a palettába: 1 = illik, 0.5 = semleges / ismeretlen, 0 = kilóg.
@@ -90,5 +173,5 @@
   }
   const score=list=>list.length?Math.round(list.filter(x=>x.ok).length/list.length*100):null;
 
-  return {PALETTES,byId,tone,check,score};
+  return {PALETTES,FAMILIES,famOf,custom,setCustom,nearestWall,byId,tone,check,score};
 });

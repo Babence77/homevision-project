@@ -91,6 +91,7 @@
         len:num(c.len,1,30,4),wid:num(c.wid,1,30,5),hei:num(c.hei,2,6,2.7),
         color:(colors.length?colors.concat('none').includes(c.color):/^[a-z]{2,12}$/.test(String(c.color)))?c.color:'white',
         budget:Math.round(num(c.budget,0,100000000,600000)), palette:typeof c.palette==='string'&&/^[a-z]{2,12}$/.test(c.palette)?c.palette:null,
+        customPal:obj(c.customPal)&&['wall','main','accent'].every(k=>/^#[0-9a-fA-F]{6}$/.test(c.customPal[k]))?{wall:c.customPal.wall,main:c.customPal.main,accent:c.customPal.accent}:null,
         paint:c.paint&&typeof c.paint==='object'?sanitizePaint(c.paint):null,
         tvPlacement:c.tvPlacement==='wall'||c.tvPlacement==='stand'?c.tvPlacement:null,
         fulfillment:c.fulfillment==='pickup'?'pickup':'delivery', zone:c.zone==='A'||c.zone==='B'?c.zone:null};
@@ -138,7 +139,7 @@
   // O03: kiadásazonosító — a tools/release.mjs írja át; a HTML <meta name="dreamr-build"> és a release.json is ezt hordozza.
   // A GitHub Pages ~10 percig gyorsítótáraz: frissítés után régi HTML kerülhet új programmal vagy katalógussal egy oldalra.
   // Eltérésnél EGYSZER újratöltjük az oldalt (így minden fájl ugyanabból a kiadásból jön); ha az sem segít, betöltünk, de jelezzük.
-  const BUILD='dreamr-v18', CATALOG_FORMAT='dreamr-catalog/1';
+  const BUILD='dreamr-v19', CATALOG_FORMAT='dreamr-catalog/1';
   const api={fromJSON,toItem,ready,current:null,BUILD,CATALOG_FORMAT};
   if(typeof document!=='undefined'&&typeof fetch!=='undefined'){
     const me=document.currentScript, v=me&&me.src.split('?v=')[1]?('?v='+me.src.split('?v=')[1]):'';
