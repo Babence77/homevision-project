@@ -4,6 +4,8 @@
   "ikea":    { "failThreshold": 0.2 },
   "jysk":    { "failThreshold": 0.2 },
   "momax":   { "failThreshold": 0.2, "expectBlocked": true, "since": "2026-11-12", "note": "Cloudflare robotszűrő (HTTP 403). Nem kerüljük meg; partneri adatforrás kell." },
-  "mobelix": { "failThreshold": 0.2, "expectBlocked": true, "since": "2026-11-12", "note": "Cloudflare robotszűrő (HTTP 403). Nem kerüljük meg; partneri adatforrás kell." }
+  "mobelix": { "failThreshold": 0.2, "expectBlocked": true, "since": "2026-11-12", "note": "Cloudflare robotszűrő (HTTP 403). Nem kerüljük meg; partneri adatforrás kell." },
+  "juro":    { "failThreshold": 0.25, "note": "Helyi bolt (Miskolc), WooCommerce termékoldal JSON-LD ajánlata. Tájékoztató ár (a bolt szerint)." },
+  "rutin":   { "failThreshold": 0.25, "note": "Helyi bolt (Kazincbarcika), WooCommerce termékoldal JSON-LD ajánlata." }
  }
 }

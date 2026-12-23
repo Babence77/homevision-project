@@ -8,6 +8,7 @@ Interaktív lakberendező-tervező webalkalmazás magyar és angol nyelven: val�
 - **Tudja:**
   - 14 helyiségtípus (lakótér, konyha és vizes helyiségek, közlekedő és tároló) és 6 stílus;
   - IKEA, JYSK, Mömax és Möbelix termékek;
+  - borsodi helyi boltok (Juro Bútor – Miskolc, Rutin Bútor – Kazincbarcika): válogatás a bolt nyilvános webshopjából (`tools/helyi-felvetel.mjs`, beállítás: `tools/helyi-boltok.json`), plusz címjegyzék a webes árlista nélküli üzletekről;
   - személyre szabott indulás: 4 kérdés → stílus, elit színkombináció és festék (indoklással);
   - festék fül: 4 valódi OBI-festék, gyártói kiadósság, legolcsóbb doboz-kombináció, mennyezet és alapozó, a teljes ház festéklistája;
   - lekerekített, márványhatású és arany részletes prémium darabok (`tools/premium-termekek.json`);

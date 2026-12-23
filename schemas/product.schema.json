@@ -60,7 +60,7 @@
    "properties": {
     "id": { "$ref": "#/$defs/variantId" },
     "legacyKeys": { "type": "array", "items": { "type": "string" } },
-    "store": { "enum": ["ikea", "jysk", "momax", "mobelix", "kondela", "bonami"] },
+    "store": { "enum": ["ikea", "jysk", "momax", "mobelix", "kondela", "bonami", "juro", "rutin"] },
     "sku": { "type": ["string", "null"] },
     "name": { "$ref": "#/$defs/text" }, "label": { "$ref": "#/$defs/text" },
     "storeName": { "$ref": "#/$defs/field" },

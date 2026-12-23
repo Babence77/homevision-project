@@ -3,6 +3,8 @@
 // (és változat), amelyre a link mutat. Kategóriaoldal, idegen cikkszám, más változat
 // vagy robotszűrő esetén nincs elfogadott ár — ilyenkor a hívó az utolsó jó árat tartja meg.
 
+// Borsodi helyi boltok (WooCommerce): a termékoldalon a JSON-LD ajánlat erre az oldalra mutat — így azonosítunk.
+export const WOO = new Set(['juro', 'rutin']);
 export const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
 
 // Állapotok (a jelentésekben és a prices.json-ban is ezek szerepelnek)
@@ -96,6 +98,7 @@ const isProductPath = (store, url) => {
   const p = new URL(url).pathname;
   if (store === 'ikea') return /\/p\/[^/]+-s?\d{8}\/?$/.test(p);
   if (store === 'jysk') return p.split('/').filter(Boolean).length >= 3 && !/\/taxonomy\//.test(p);
+  if (WOO.has(store)) return /^\/termek\/[^/]+\/?$/.test(p);
   return /\/p\/.+-\d{12}\/?$/.test(p);
 };
 
@@ -119,14 +122,14 @@ export function evaluate(store, url, page, now = new Date()) {
     const want = expectedId(store, url);
     match = products.find(p => [p.sku, p.productID, p.mpn].some(v => v != null && digits(v) === want));
     if (!match) reason = `a várt cikkszám (${want}) nincs az oldalon; talált: ${products.map(p => p.sku || p.productID).filter(Boolean).join(', ') || '—'}`;
-  } else if (store === 'jysk') {
+  } else if (store === 'jysk' || WOO.has(store)) {
     // A JYSK oldalon termékcsoport van; az a változat a miénk, amelynek ajánlata erre az oldalra mutat.
     match = products.find(p => offersOf(p).some(o => o.url && norm(o.url) === norm(page.finalUrl)));
     if (!match) reason = 'nincs olyan változat, amelynek ajánlata erre a termékoldalra mutat';
   }
   if (!match) return { ...base, status: STATUS.MISMATCH, reason };
 
-  const offer = offersOf(match).find(o => store !== 'jysk' || (o.url && norm(o.url) === norm(page.finalUrl))) || offersOf(match)[0];
+  const offer = offersOf(match).find(o => (store !== 'jysk' && !WOO.has(store)) || (o.url && norm(o.url) === norm(page.finalUrl))) || offersOf(match)[0];
   const sku = match.sku || match.productID || match.mpn || null;
   const pageName = match.name || null;
   if (!offer) return { ...base, sku, pageName, status: STATUS.PARSE, reason: 'a terméknek nincs ajánlata (offer)' };
