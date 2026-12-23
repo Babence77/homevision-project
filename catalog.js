@@ -67,7 +67,18 @@
     // S06: kívülről érkező terv (megosztott link, helyi vagy felhős mentés, fájl) tisztítása — csak ismert mező,
     // ismert érték és ésszerű tartomány marad; minden szöveg sima szöveg, minden szín #rrggbb, minden link https.
     // Így egy rosszindulatú link sem juthat HTML-be, stílusba vagy URL-be. opts: {styles:[...], colors:[...]}
-    function sanitizePlan(c,opts={}){
+    // Festék fül: a pontos falméretek is a terv részei (megosztott linkből is jöhetnek), ezért szigorúan szűrjük.
+  function sanitizePaint(p){
+    const n=(v,a,b)=>{ const x=+v; return Number.isFinite(x)&&x>=a&&x<=b?Math.round(x*10)/10:null; };
+    const KINDS=['ablak','ajto','beepitett','kiugras'];
+    const walls=Array.isArray(p.walls)?p.walls.slice(0,8).map(w=>w&&typeof w==='object'?{len:n(w.len,1,3000)??0,h:n(w.h,1,800)??0,
+      ops:Array.isArray(w.ops)?w.ops.slice(0,12).filter(o=>o&&KINDS.includes(o.k)).map(o=>({k:o.k,w:n(o.w,0,3000)??0,h:n(o.h,0,800)??0,d:n(o.d,0,200)??0})):[]}:null).filter(Boolean):null;
+    return {line:typeof p.line==='string'&&/^[a-z]{2,20}$/.test(p.line)?p.line:null,ceiling:p.ceiling===true,primer:p.primer!==false,
+      exact:p.exact===true&&!!(walls&&walls.length),walls:walls&&walls.length?walls:null,
+      surface:['sima','uj','durva'].includes(p.surface)?p.surface:'sima',
+      win:n(p.win,0,20)??1,door:n(p.door,0,20)??1};
+  }
+  function sanitizePlan(c,opts={}){
       const obj=v=>v&&typeof v==='object'&&!Array.isArray(v), num=(v,a,b,d)=>{ const n=+v; return Number.isFinite(n)&&n>=a&&n<=b?n:d; };
       const str=(v,max=200)=>typeof v==='string'?v.replace(/[\u0000-\u001f\u007f]/g,'').slice(0,max):'';
       const own=o=>obj(o)?Object.keys(o).filter(k=>k!=='__proto__'&&k!=='constructor'&&k!=='prototype'):[];
@@ -80,7 +91,7 @@
         len:num(c.len,1,30,4),wid:num(c.wid,1,30,5),hei:num(c.hei,2,6,2.7),
         color:(colors.length?colors.concat('none').includes(c.color):/^[a-z]{2,12}$/.test(String(c.color)))?c.color:'white',
         budget:Math.round(num(c.budget,0,100000000,600000)), palette:typeof c.palette==='string'&&/^[a-z]{2,12}$/.test(c.palette)?c.palette:null,
-        paint:c.paint&&typeof c.paint==='object'?{line:typeof c.paint.line==='string'&&/^[a-z]{2,20}$/.test(c.paint.line)?c.paint.line:null,ceiling:c.paint.ceiling===true,primer:c.paint.primer!==false}:null,
+        paint:c.paint&&typeof c.paint==='object'?sanitizePaint(c.paint):null,
         tvPlacement:c.tvPlacement==='wall'||c.tvPlacement==='stand'?c.tvPlacement:null,
         fulfillment:c.fulfillment==='pickup'?'pickup':'delivery', zone:c.zone==='A'||c.zone==='B'?c.zone:null};
       out.quantity={}; own(c.quantity).forEach(k=>{ const n=+c.quantity[k]; if(cats.includes(k)&&Number.isFinite(n)) out.quantity[k]=Math.min(8,Math.max(1,Math.round(n))); });

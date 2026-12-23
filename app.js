@@ -46,7 +46,7 @@
   // 4. szakasz: a boltok listája a katalógusból jön — új partner felvételéhez nem kell kódot módosítani
   const STORES=(()=>{ const known=['ikea','jysk','momax','mobelix'], inUse=new Set(CAT.allItems().map(i=>i.store)); return [...known.filter(s=>inUse.has(s)),...[...inUse].filter(s=>!known.includes(s)).sort()]; })();
   const storeBadge=s=>`<span class="store ${s}">${STORE_LABEL[s]||s.toUpperCase()}</span>`;
-  const state={room:'nappali', style:'modern', palette:null, paint:{line:'platinum',ceiling:false,primer:true}, off:new Set(), layoutOmit:new Set(), layoutQty:{}, quantity:{}, itemColors:{}, tvPlacement:null, color:'white', budget:600000, sel:{}, replaced:{}, fulfillment:'delivery', zone:null, compareSnap:null, pos:{}, openCmp:new Set(), lang:'hu', stores:new Set(STORES), search:'', house:[],
+  const state={room:'nappali', style:'modern', palette:null, paint:{line:'platinum',ceiling:false,primer:true,exact:false,walls:null,surface:'sima',win:1,door:1}, off:new Set(), layoutOmit:new Set(), layoutQty:{}, quantity:{}, itemColors:{}, tvPlacement:null, color:'white', budget:600000, sel:{}, replaced:{}, fulfillment:'delivery', zone:null, compareSnap:null, pos:{}, openCmp:new Set(), lang:'hu', stores:new Set(STORES), search:'', house:[],
     // 5. szakasz: zárolt tételek, az ajtó helye, forgatás, kijelölt alaprajzi elem, a választások eredete (visszavonáshoz), a keret-igazítás naplója
     locked:new Set(), door:{...window.DRLayout.DOOR_DEFAULT}, rot:{}, selBlock:null, picked:{}, budgetLog:null};
   const fmt=n=>n.toLocaleString(state.lang==='hu'?'hu-HU':'en-US');
@@ -62,7 +62,7 @@
       planH:'Alaprajz (felülnézet)',planP:'Húzd át a bútorokat! A be nem férő, kikapcsolt darabok nem látszanak.',
       reset:'↺ Elrendezés visszaállítása',exportBtn:'🧾 Ajánlat (PDF)',planHint:'Fogd meg és húzd a bútort.',
       legFurn:'Bútor',legRug:'Szőnyeg',legWall:'Falszín',
-      paintH:'Festék — szín, liter, doboz',paintP:'Válassz színt és festéket — kiszámoljuk, hány liter kell, és melyik doboz-kombináció a legolcsóbb.',paintVerified:'gyártói adat',paintEstimated:'óvatos becslés',paintCeil:'Mennyezet festése (fehér)',paintPrimer:'Mélyalapozó (a gyártó előírja)',paintCeilShort:'mennyezet',paintWalls:'Falak',paintNeed:'kell',paintCoats:'réteg',paintCeilRow:'Mennyezet — fehér',paintPrimerRow:'Mélyalapozó',paintSrcVerified:'Kiadósság a gyártó műszaki adatlapja szerint: {v}.',paintSrcEst:'A kiadósság becslés (a gyártó nem ad meg számot) — inkább több, mint kevés.',paintTint:'Színes kikeverésnél az ár eltérhet.',paintObi:'Árak: OBI, {d}.',housePaintH:'Festéklista a teljes házra',housePaintP:'Szobák összevonva, színenként — a maradékok miatt gyakran olcsóbb, mint szobánként venni.',houseSaveHint:'Mentsd el a szobákat, és itt összeáll a ház festéklistája.',paintNone:'Nincs kiválasztva',paintLabelNone:'Falfesték',
+      pmH:"Méretek",pmBadgeEst:"Becslés · ±10–15%",pmBadgeExact:"Pontos, a te méreteidből",pmEstToggle:"Nincs pontos méretem",pmEstHint:"Pipáld be, ha nem tudod lemérni. Ekkor becsléssel számolunk, és ezt jelezzük is.",pmEstNote:"Becslés: a szoba méretéből és szabványos nyílásméretekből számolunk (ablak 120 × 140 cm, ajtó 90 × 210 cm). A ráhagyást 5%-kal megemeljük. Pontos eredményhez mérd le a falakat.",pmExactNote:"Mérőszalaggal vagy lézerrel, centiben. A fal hosszát a padló mentén mérd, sarokból sarokba; a magasságot a padlótól a plafonig. Minden ablakot, ajtót, beépített bútort és csempét add hozzá: ezeket levonjuk, a kávát és a kiugrásokat hozzáadjuk.",pmWin:"Ablakok",pmDoor:"Ajtók",pmWall:"{n}. fal",pmLen:"Hossz (cm)",pmHei:"Magasság (cm)",pmOpW:"Szélesség",pmOpH:"Magasság",pmKava:"Káva mélysége",pmPillar:"Kiugrás mélysége",pmRemove:"{x} törlése",pmCalc:"Számítás",pmK_ablak:"Ablak",pmK_ajto:"Ajtó",pmK_beepitett:"Beépített bútor / csempe",pmK_kiugras:"Kiugrás / pillér",pmReset:"Visszaállítás a szoba méreteire",pmSurface:"A fal állapota",pmS_sima:"Sima, festett fal",pmS_uj:"Új glett / gipszkarton",pmS_durva:"Durva vakolat",pmSH_sima:"+10% ráhagyás",pmSH_uj:"+15%, alapozó kell",pmSH_durva:"+20%, jobban fogy",pmFormula:"Számolás: {a} m² × {c} réteg ÷ {v} m²/l × {k} (ráhagyás) = {l} falfesték.",pmHow:"Hogyan számolunk? (5 lépés)",pmSteps:"<li><b>Fal = hossz × magasság</b>, falanként külön. Például 4,20 m × 2,60 m = 10,92 m².</li><li><b>Levonjuk, amit nem festünk:</b> ablak, ajtó, beépített bútor, csempe (szélesség × magasság).</li><li><b>Hozzáadjuk, amit sokan elfelejtenek:</b> a kávát, vagyis a nyílás körüli falrész két oldalát és tetejét: (2 × magasság + szélesség) × mélység; a pillér két oldalát: 2 × mélység × magasság.</li><li><b>Liter = felület × rétegek ÷ kiadósság.</b> A kiadósság a gyártói adatlapról jön; ha tartományt ad meg, a kisebbik számmal számolunk.</li><li><b>Ráhagyás a fal állapota szerint:</b> sima falnál +10%, új glettnél vagy gipszkartonnál +15%, durva vakolatnál +20%. Végül a legolcsóbb kiszerelés-kombinációt ajánljuk.</li>",pmHonest:"Őszintén: a megadott méretekből a számolás pontos. A tényleges fogyás a falon is múlik (mennyire szív, hogyan hordják fel), ezért a kisebbik kiadóssággal és ráhagyással számolunk. Így a festék biztosan elég, és csak kevés marad.",paintH:'Festék — szín, liter, doboz',paintP:'Válassz színt és festéket — kiszámoljuk, hány liter kell, és melyik doboz-kombináció a legolcsóbb.',paintVerified:'gyártói adat',paintEstimated:'óvatos becslés',paintCeil:'Mennyezet festése (fehér)',paintPrimer:'Mélyalapozó (a gyártó előírja)',paintCeilShort:'mennyezet',paintWalls:'Falak',paintNeed:'kell',paintCoats:'réteg',paintCeilRow:'Mennyezet — fehér',paintPrimerRow:'Mélyalapozó',paintSrcVerified:'Kiadósság a gyártó műszaki adatlapja szerint: {v}.',paintSrcEst:'A kiadósság becslés (a gyártó nem ad meg számot) — inkább több, mint kevés.',paintTint:'Színes kikeverésnél az ár eltérhet.',paintObi:'Árak: OBI, {d}.',housePaintH:'Festéklista a teljes házra',housePaintP:'Szobák összevonva, színenként — a maradékok miatt gyakran olcsóbb, mint szobánként venni.',houseSaveHint:'Mentsd el a szobákat, és itt összeáll a ház festéklistája.',paintNone:'Nincs kiválasztva',paintLabelNone:'Falfesték',
       paintNet:'Falfelület (2 réteg, ajtó/ablak levonva)',paintLiters:'Festékigény (9 m²/liter)',paintCans:'Szükséges kiszerelés',paintCost:'Festékköltség',cans:'× 5 L doboz',
       budgetH:'Büdzsé',budgetP:'Állítsd be a keretet — jelezzük, belefér-e, és egy kattintással hozzáigazítjuk.',budgetField:'Keret (Ft)',autofit:'✨ Igazítás a kerethez',
       searchPh:'Keresés a bútorok közt…',storesLabel:'Boltok:',cheapAll:'⤓ Legolcsóbb mindenhol',
@@ -87,7 +87,7 @@
       planH:'Floor plan (top view)',planP:'Drag the furniture! Items that don’t fit or are off are hidden.',
       reset:'↺ Reset layout',exportBtn:'🧾 Offer (PDF)',planHint:'Grab and drag the furniture.',
       legFurn:'Furniture',legRug:'Rug',legWall:'Wall colour',
-      paintH:'Paint — colour, litres, cans',paintP:'Pick a colour and a paint — we calculate the litres and the cheapest can combination.',paintVerified:'maker data',paintEstimated:'cautious estimate',paintCeil:'Paint the ceiling (white)',paintPrimer:'Primer (required by the maker)',paintCeilShort:'ceiling',paintWalls:'Walls',paintNeed:'needed',paintCoats:'coats',paintCeilRow:'Ceiling — white',paintPrimerRow:'Primer',paintSrcVerified:'Coverage per the maker\'s datasheet: {v}.',paintSrcEst:'Coverage is an estimate (no maker figure) — rather more than too little.',paintTint:'Tinted colours may cost differently.',paintObi:'Prices: OBI, {d}.',housePaintH:'Paint list for the whole house',housePaintP:'Rooms merged per colour — leftovers often make it cheaper than buying per room.',houseSaveHint:'Save your rooms and the house paint list builds up here.',paintNone:'Not selected',paintLabelNone:'Wall paint',
+      pmH:"Measurements",pmBadgeEst:"Estimate · ±10–15%",pmBadgeExact:"Exact, from your measurements",pmEstToggle:"I don’t have exact measurements",pmEstHint:"Tick this if you can’t measure. We then estimate, and say so.",pmEstNote:"Estimate: we use the room size and standard openings (window 120 × 140 cm, door 90 × 210 cm), with 5% extra margin. Measure the walls for an exact result.",pmExactNote:"Use a tape or laser, in centimetres. Measure wall length along the floor, corner to corner; height from floor to ceiling. Add every window, door, built-in unit and tiled area: we subtract them and add reveals and pillars.",pmWin:"Windows",pmDoor:"Doors",pmWall:"Wall {n}",pmLen:"Length (cm)",pmHei:"Height (cm)",pmOpW:"Width",pmOpH:"Height",pmKava:"Reveal depth",pmPillar:"Pillar depth",pmRemove:"Remove {x}",pmCalc:"Calculation",pmK_ablak:"Window",pmK_ajto:"Door",pmK_beepitett:"Built-in / tiles",pmK_kiugras:"Pillar / recess",pmReset:"Reset to room size",pmSurface:"Wall condition",pmS_sima:"Smooth, painted",pmS_uj:"New plaster / drywall",pmS_durva:"Rough render",pmSH_sima:"+10% margin",pmSH_uj:"+15%, primer needed",pmSH_durva:"+20%, uses more",pmFormula:"Calculation: {a} m² × {c} coats ÷ {v} m²/l × {k} (margin) = {l} wall paint.",pmHow:"How we calculate (5 steps)",pmSteps:"<li><b>Wall = length × height</b>, wall by wall. E.g. 4.20 m × 2.60 m = 10.92 m².</li><li><b>We subtract what is not painted:</b> windows, doors, built-ins, tiles (width × height).</li><li><b>We add what people forget:</b> reveals, the two sides and top around an opening: (2 × height + width) × depth; pillars: 2 × depth × height.</li><li><b>Litres = area × coats ÷ coverage.</b> Coverage comes from the maker’s data sheet; if it gives a range, we use the lower value.</li><li><b>Margin by wall condition:</b> smooth +10%, new plaster or drywall +15%, rough render +20%. Then we suggest the cheapest can combination.</li>",pmHonest:"Honestly: from your measurements the maths is exact. Real use also depends on the wall (absorbency, application), so we use the lower coverage and a margin. You will have enough paint, with little left over.",paintH:'Paint — colour, litres, cans',paintP:'Pick a colour and a paint — we calculate the litres and the cheapest can combination.',paintVerified:'maker data',paintEstimated:'cautious estimate',paintCeil:'Paint the ceiling (white)',paintPrimer:'Primer (required by the maker)',paintCeilShort:'ceiling',paintWalls:'Walls',paintNeed:'needed',paintCoats:'coats',paintCeilRow:'Ceiling — white',paintPrimerRow:'Primer',paintSrcVerified:'Coverage per the maker\'s datasheet: {v}.',paintSrcEst:'Coverage is an estimate (no maker figure) — rather more than too little.',paintTint:'Tinted colours may cost differently.',paintObi:'Prices: OBI, {d}.',housePaintH:'Paint list for the whole house',housePaintP:'Rooms merged per colour — leftovers often make it cheaper than buying per room.',houseSaveHint:'Save your rooms and the house paint list builds up here.',paintNone:'Not selected',paintLabelNone:'Wall paint',
       paintNet:'Wall area (2 coats, minus door/window)',paintLiters:'Paint needed (9 m²/litre)',paintCans:'Cans required',paintCost:'Paint cost',cans:'× 5 L can',
       budgetH:'Budget',budgetP:'Set your budget — we show if it fits, and adjust it in one click.',budgetField:'Budget (Ft)',autofit:'✨ Fit to budget',
       searchPh:'Search the furniture…',storesLabel:'Stores:',cheapAll:'⤓ Cheapest everywhere',
@@ -689,12 +689,60 @@
     const el=document.getElementById('paintLines'); if(!el) return;
     if(!PAINTS){ el.innerHTML=''; return; }
     const cur=paintLine(), L=len(),W=wid(),H=hei();
-    el.innerHTML=PAINTS.lines.map(l=>{ const p=window.DRFestek.plan({L,W,H,line:l}); const sel=l.id===cur.id;
+    el.innerHTML=PAINTS.lines.map(l=>{ const pa=paintArea(L,W,H), p=window.DRFestek.plan({L,W,H,line:l,primer:PAINTS.primer,ceiling:state.paint.ceiling,usePrimer:state.paint.primer,net:pa.net,extra:pa.extra}); const sel=l.id===cur.id;
       return `<button type="button" class="pline${sel?' sel':''}" data-l="${l.id}" aria-pressed="${sel}"><span class="pl-tier">${l.tier[state.lang]||l.tier.hu}</span><b>${escapeHtml(l.name.split(',')[0])}</b><span class="pl-note">${escapeHtml(l.note[state.lang]||l.note.hu)}</span><span class="pl-meta">${l.coverage.value} m²/l · ${l.coverage.status==='verified'?t('paintVerified'):t('paintEstimated')}</span>${p?`<span class="pl-price">${fmt(p.cost)} Ft</span>`:''}</button>`; }).join('')
       +`<div class="paint-opts"><label><input type="checkbox" id="paintCeil" ${state.paint.ceiling?'checked':''}> ${t('paintCeil')}</label><label><input type="checkbox" id="paintPrimer" ${state.paint.primer?'checked':''}> ${t('paintPrimer')}</label></div>`;
     el.querySelectorAll('.pline').forEach(b=>b.addEventListener('click',()=>{ state.paint.line=b.dataset.l; markStep('paint'); render(); }));
     el.querySelector('#paintCeil').addEventListener('change',e=>{ state.paint.ceiling=e.target.checked; markStep('paint'); render(); });
     el.querySelector('#paintPrimer').addEventListener('change',e=>{ state.paint.primer=e.target.checked; markStep('paint'); render(); });
+  }
+  // Méretek: pontos (falanként, nyílásokkal) vagy becslés (ablak- / ajtószámból). festek.js számol, itt csak a felület.
+  const PM_KINDS=['ablak','ajto','beepitett','kiugras'], PM_DEF={ablak:[120,140,20],ajto:[90,210,0],beepitett:[100,150,0],kiugras:[40,0,30]};
+  const pmNum=x=>x.toLocaleString(state.lang==='hu'?'hu-HU':'en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const pmInit=(L,W,H)=>[L,W,L,W].map(x=>({len:Math.round(x*100),h:Math.round(H*100),ops:[]}));
+  function paintArea(L,W,H,p){ p=p||state.paint; const F=window.DRFestek, est=!(p.exact&&Array.isArray(p.walls)&&p.walls.length);
+    const net=est?F.estimateWalls({L,W,H,win:p.win??1,door:p.door??1}):F.exactWalls(p.walls).net;
+    return {net,extra:F.extraFor(p.surface||'sima',est),estimate:est}; }
+  function buildPaintMeasure(){
+    const el=document.getElementById('paintMeasure'); if(!el) return;
+    if(!window.DRFestek||state.color==='none'){ el.innerHTML=''; return; }
+    const F=window.DRFestek, p=state.paint, L=len(),W=wid(),H=hei(), est=!(p.exact&&Array.isArray(p.walls)&&p.walls.length);
+    const act=document.activeElement, key=act&&el.contains(act)?act.dataset.key:null;
+    const surf=['sima','uj','durva'].map(s=>{ const on=(p.surface||'sima')===s; return `<button type="button" class="pm-surf${on?' sel':''}" data-surf="${s}" aria-pressed="${on}"><b>${t('pmS_'+s)}</b><span>${t('pmSH_'+s)}</span></button>`; }).join('');
+    let body='';
+    if(est){
+      const cnt=(k,lab)=>`<span class="pm-count"><span>${lab}: <b>${p[k]??1}</b></span><button type="button" class="minibtn" data-cnt="${k}" data-d="-1" aria-label="${lab} −">−</button><button type="button" class="minibtn" data-cnt="${k}" data-d="1" aria-label="${lab} +">+</button></span>`;
+      const net=F.estimateWalls({L,W,H,win:p.win??1,door:p.door??1});
+      body=`<p class="pm-note is-est">${t('pmEstNote')}</p><div class="pm-counts">${cnt('win',t('pmWin'))}${cnt('door',t('pmDoor'))}</div>
+        <p class="pm-calc"><b>${t('pmCalc')}:</b> 2 × (${pmNum(L)} + ${pmNum(W)}) × ${pmNum(H)} = ${pmNum(2*(L+W)*H)} m² − ${p.win??1} × 1,68 m² − ${p.door??1} × 1,89 m² → ${pmNum(net)} m²</p>`;
+    } else {
+      const r=F.exactWalls(p.walls);
+      body=`<p class="pm-note">${t('pmExactNote')}</p>`+p.walls.map((w,i)=>{ const rw=r.walls[i];
+        const parts=[`${pmNum(w.len/100)} × ${pmNum(w.h/100)} = ${pmNum(rw.gross)} m²`].concat(rw.ops.map(o=>{ const nm=t('pmK_'+o.k).toLowerCase();
+          if(o.k==='kiugras') return `+ ${nm} 2×${pmNum(o.d/100)}×${pmNum(o.h/100)} = ${pmNum(o.add)} m²`;
+          return `− ${nm} ${pmNum(o.w/100)}×${pmNum(o.h/100)} = ${pmNum(o.sub)} m²`+(o.add?` + ${state.lang==='hu'?'káva':'reveal'} (2×${pmNum(o.h/100)}+${pmNum(o.w/100)})×${pmNum(o.d/100)} = ${pmNum(o.add)} m²`:''); }));
+        const ops=rw.ops.map((o,j)=>{ const lab=t('pmK_'+o.k), dl=o.k==='kiugras'?t('pmPillar'):(o.k==='beepitett'?'':t('pmKava'));
+          const f=(fk,label,vis=true)=>`<label class="pm-f"${vis?'':' style="visibility:hidden"'}>${label}<input type="number" inputmode="decimal" min="0" step="1" value="${o[fk]}" data-w="${i}" data-o="${j}" data-f="${fk}" data-key="o${i}-${j}-${fk}"></label>`;
+          return `<div class="pm-op"><div class="pm-op-name"><b>${lab}</b><span class="${o.add>o.sub?'pm-plus':'pm-minus'}">${o.sub?'− '+pmNum(o.sub)+' m²':''}${o.sub&&o.add?' · ':''}${o.add?'+ '+pmNum(o.add)+' m²':''}</span></div>${f('w',t('pmOpW'),o.k!=='kiugras')}${f('h',t('pmOpH'))}${f('d',dl||'—',!!dl)}<button type="button" class="pm-del" data-del="${i}-${j}" aria-label="${escapeHtml(t('pmRemove').replace('{x}',lab))}">✕</button></div>`; }).join('');
+        return `<fieldset class="pm-wall"><legend>${t('pmWall').replace('{n}',i+1)}</legend><span class="pm-net">${pmNum(rw.net)} m²</span>
+          <div class="pm-dims"><label class="pm-f">${t('pmLen')}<input type="number" inputmode="decimal" min="1" step="1" value="${w.len}" data-w="${i}" data-f="len" data-key="w${i}-len"></label><label class="pm-f">${t('pmHei')}<input type="number" inputmode="decimal" min="1" step="1" value="${w.h}" data-w="${i}" data-f="h" data-key="w${i}-h"></label></div>
+          ${ops}<div class="pm-adds">${PM_KINDS.map(k=>`<button type="button" class="minibtn" data-add="${i}" data-k="${k}">+ ${t('pmK_'+k)}</button>`).join('')}</div>
+          <p class="pm-calc"><b>${t('pmCalc')}:</b> ${parts.join('  ')}  →  ${pmNum(rw.net)} m²</p></fieldset>`; }).join('')+`<button type="button" class="minibtn" id="pmReset">${t('pmReset')}</button>`;
+    }
+    el.innerHTML=`<div class="pm-head"><h4>${t('pmH')}</h4><span class="pm-badge${est?' is-est':''}">${est?t('pmBadgeEst'):t('pmBadgeExact')}</span></div>
+      <label class="pm-toggle${est?' on':''}"><input type="checkbox" id="pmEst" ${est?'checked':''}><span><b>${t('pmEstToggle')}</b><small>${t('pmEstHint')}</small></span></label>
+      ${body}<div class="pm-surfs" role="group" aria-label="${t('pmSurface')}"><span class="pm-sl">${t('pmSurface')}</span>${surf}</div>
+      <details class="pm-how"><summary>${t('pmHow')}</summary><ol>${t('pmSteps')}</ol><p>${t('pmHonest')}</p></details>`;
+    const go=()=>{ markStep('paint'); render(); };
+    el.querySelector('#pmEst').addEventListener('change',e=>{ const on=!e.target.checked; state.paint.exact=on; if(on&&!(Array.isArray(state.paint.walls)&&state.paint.walls.length)) state.paint.walls=pmInit(L,W,H); go(); });
+    el.querySelectorAll('[data-surf]').forEach(b=>b.addEventListener('click',()=>{ state.paint.surface=b.dataset.surf; if(b.dataset.surf==='uj') state.paint.primer=true; go(); }));
+    el.querySelectorAll('[data-cnt]').forEach(b=>b.addEventListener('click',()=>{ const k=b.dataset.cnt; state.paint[k]=Math.max(0,Math.min(20,(state.paint[k]??1)+(+b.dataset.d))); go(); }));
+    el.querySelectorAll('input[data-w]').forEach(inp=>inp.addEventListener('change',()=>{ const v=parseFloat(String(inp.value).replace(',','.')); if(!Number.isFinite(v)||v<0){ inp.setAttribute('aria-invalid','true'); return; }
+      const w=state.paint.walls[+inp.dataset.w]; if(inp.dataset.o!=null) w.ops[+inp.dataset.o][inp.dataset.f]=Math.min(v,3000); else w[inp.dataset.f]=Math.min(Math.max(v,1),3000); setTimeout(go,0); }));
+    el.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{ const w=state.paint.walls[+b.dataset.add], k=b.dataset.k, d=PM_DEF[k]; w.ops.push({k,w:d[0],h:k==='kiugras'?w.h:d[1],d:d[2]}); go(); }));
+    el.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{ const [i,j]=b.dataset.del.split('-').map(Number); state.paint.walls[i].ops.splice(j,1); go(); }));
+    const rs=el.querySelector('#pmReset'); if(rs) rs.addEventListener('click',()=>{ state.paint.walls=pmInit(L,W,H); go(); });
+    if(key){ const f=el.querySelector(`[data-key="${key}"]`); if(f) f.focus(); }
   }
   function computePaint(L,W,H){
     if(state.color==='none'||L<=0||W<=0||H<=0) return {cost:0,html:`<div class="row"><span>${t('paintLabelNone')}</span><b>${t('paintNone')}</b></div>`};
@@ -702,15 +750,16 @@
       const net=Math.max(2*(L+W)*H-OPENINGS,0), liters=net*COATS/PAINT.coverage, cans=Math.max(1,Math.ceil(liters/PAINT.can)), cost=cans*PAINT.price;
       return {cost,html:`<div class="row"><span>${t('paintNet')}</span><b>${net.toFixed(1)} m²</b></div><div class="row"><span>${t('paintCost')}</span><b>${fmt(cost)} Ft</b></div>`};
     }
-    const line=paintLine(), p=window.DRFestek.plan({L,W,H,line,primer:PAINTS.primer,ceiling:state.paint.ceiling,usePrimer:state.paint.primer});
+    const line=paintLine(), pa=paintArea(L,W,H), p=window.DRFestek.plan({L,W,H,line,primer:PAINTS.primer,ceiling:state.paint.ceiling,usePrimer:state.paint.primer,net:pa.net,extra:pa.extra});
     const colorName=(()=>{ const c=COLORS.find(x=>x.id===state.color); return c?(state.lang==='hu'?c.name:(COLOR_EN[c.id]||c.name)):''; })();
     const obi=x=>x.cans.map(c=>`<a href="${escapeHtml(safeUrl(c.url))}" target="_blank" rel="noopener">${String(c.liters).replace('.',',')} l · ${fmt(c.price)} Ft</a>`).join(' ');
     const row=(label,part,sub)=>`<div class="prow"><div><b>${label}</b><span>${sub}</span><span class="plinks">${obi(part)}</span></div><div class="pr"><b>${canStr(part)}</b><span>${fmt(part.cost)} Ft</span></div></div>`;
-    let html=`<div class="row"><span>${t('paintNet')}</span><b>${p.walls.toFixed(1)} m²${p.ceil?` + ${p.ceil.toFixed(1)} m² ${t('paintCeilShort')}`:''}</b></div>`;
+    let html=`<div class="row"><span>${t('paintNet')} <span class="pm-badge${pa.estimate?' is-est':''}">${pa.estimate?t('pmBadgeEst'):t('pmBadgeExact')}</span></span><b>${p.walls.toFixed(1)} m²${p.ceil?` + ${p.ceil.toFixed(1)} m² ${t('paintCeilShort')}`:''}</b></div>`;
     html+=row(`${t('paintWalls')} — ${escapeHtml(colorName)}`,p.wall,`${litStr(p.wall.need)} ${t('paintNeed')} (${p.coats} ${t('paintCoats')}, ${p.coverage} m²/l)`);
     if(p.ceiling) html+=row(t('paintCeilRow'),p.ceiling,`${litStr(p.ceiling.need)} ${t('paintNeed')}`);
     if(p.primer) html+=row(t('paintPrimerRow'),p.primer,`${litStr(p.primer.need)} ${t('paintNeed')} — ${escapeHtml(PAINTS.primer.name)}`);
     html+=`<div class="row ptotal"><span>${t('paintCost')}</span><b>${fmt(p.cost)} Ft</b></div>`;
+    html+=`<p class="pnote pm-formula">${t('pmFormula').replace('{a}',pmNum(p.walls)).replace('{c}',p.coats).replace('{v}',p.coverage).replace('{k}',pmNum(1+p.extra)).replace('{l}',litStr(p.wall.need))}</p>`;
     html+=`<p class="pnote">${line.coverage.status==='verified'?t('paintSrcVerified').replace('{v}',line.coverage.note):t('paintSrcEst')} ${t('paintTint')} ${t('paintObi').replace('{d}',PAINTS.checked||'')}</p>`;
     return {cost:p.cost,html,plan:p,line};
   }
@@ -1139,7 +1188,7 @@
       bl.querySelector('#logUndoAll')?.addEventListener('click',undoAll);
       bl.querySelector('#logApply')?.addEventListener('click',()=>{ const log=state.budgetLog; applyChanges(log.changes,log.slots,'budget'); log.applied=true; render(); }); bl.querySelector('#logClose')?.addEventListener('click',()=>{ state.budgetLog=null; render(); }); }
     const paint=computePaint(L,W,H), paintTotal=paint.cost;
-    document.getElementById('paintcalc').innerHTML=paint.html; buildPaintLines();
+    document.getElementById('paintcalc').innerHTML=paint.html; buildPaintLines(); buildPaintMeasure();
     const wall=wallHex(),planEl=document.getElementById('plan');
     planEl.innerHTML=buildPlan(L,W,drawn,wall,lastWall&&lastWall!==wall&&!M.reduced()?lastWall:null);
     lastWall=wall;
@@ -1580,7 +1629,7 @@
   // A teljes ház festéklistája a mentett szobákból (festek.js house): festékcsaládonként és színenként összevonva.
   function housePaintHtml(){
     if(!PAINTS||!window.DRFestek) return '';
-    const rooms=state.house.map(r=>r.config).filter(c=>c&&c.color&&c.color!=='none').map(c=>({L:+c.len,W:+c.wid,H:+c.hei,color:c.color,line:(c.paint&&c.paint.line)||'platinum',ceiling:!!(c.paint&&c.paint.ceiling),usePrimer:!c.paint||c.paint.primer!==false}));
+    const rooms=state.house.map(r=>r.config).filter(c=>c&&c.color&&c.color!=='none').map(c=>({L:+c.len,W:+c.wid,H:+c.hei,color:c.color,line:(c.paint&&c.paint.line)||'platinum',ceiling:!!(c.paint&&c.paint.ceiling),usePrimer:!c.paint||c.paint.primer!==false,...(c.paint?paintArea(+c.len,+c.wid,+c.hei,c.paint):{})}));
     if(!rooms.length) return `<div class="housepaint"><h4>${t('housePaintH')}</h4><p>${t('houseSaveHint')}</p></div>`;
     const h=window.DRFestek.house(rooms,PAINTS), cname=id=>{ const c=COLORS.find(x=>x.id===id); return c?(state.lang==='hu'?c.name:(COLOR_EN[c.id]||c.name)):id; };
     const rows=h.list.map(g=>{ const label=g.key==='primer'?escapeHtml(PAINTS.primer.name):`${escapeHtml(g.line.name.split(',')[0])} — ${escapeHtml(cname(g.label))}`;
