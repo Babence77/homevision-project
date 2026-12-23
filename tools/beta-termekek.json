@@ -1,0 +1,1104 @@
+{
+ "_leiras": "Béta (2026-12): új helyiségtípusok és termékeik. Betöltés: node tools/ikea-felvetel.mjs tools/beta-termekek.json — a név, méret és ár az IKEA keresőjéből jön, becslésként; igazolás: DREAMR_ONLY=... node tools/enrich-catalog.mjs",
+ "roomTypes": {
+  "nappali": {
+   "label": {
+    "hu": "Nappali",
+    "en": "Living room"
+   },
+   "lower": {
+    "hu": "nappali",
+    "en": "living room"
+   },
+   "icon": "🛋️",
+   "group": "living"
+  },
+  "haloszoba": {
+   "label": {
+    "hu": "Hálószoba",
+    "en": "Bedroom"
+   },
+   "lower": {
+    "hu": "hálószoba",
+    "en": "bedroom"
+   },
+   "icon": "🛏️",
+   "group": "living"
+  },
+  "vendeg": {
+   "label": {
+    "hu": "Vendégszoba",
+    "en": "Guest room"
+   },
+   "lower": {
+    "hu": "vendégszoba",
+    "en": "guest room"
+   },
+   "icon": "🧳",
+   "group": "living"
+  },
+  "gyerek": {
+   "label": {
+    "hu": "Gyerekszoba",
+    "en": "Kids room"
+   },
+   "lower": {
+    "hu": "gyerekszoba",
+    "en": "kids room"
+   },
+   "icon": "🧸",
+   "group": "living"
+  },
+  "dolgozo": {
+   "label": {
+    "hu": "Dolgozószoba",
+    "en": "Home office"
+   },
+   "lower": {
+    "hu": "dolgozószoba",
+    "en": "home office"
+   },
+   "icon": "🖥️",
+   "group": "living"
+  },
+  "etkezo": {
+   "label": {
+    "hu": "Étkező",
+    "en": "Dining"
+   },
+   "lower": {
+    "hu": "étkező",
+    "en": "dining room"
+   },
+   "icon": "🍽️",
+   "group": "living"
+  },
+  "konyha": {
+   "label": {
+    "hu": "Konyha",
+    "en": "Kitchen"
+   },
+   "lower": {
+    "hu": "konyha",
+    "en": "kitchen"
+   },
+   "icon": "🍳",
+   "group": "wet"
+  },
+  "furdo": {
+   "label": {
+    "hu": "Fürdőszoba",
+    "en": "Bathroom"
+   },
+   "lower": {
+    "hu": "fürdőszoba",
+    "en": "bathroom"
+   },
+   "icon": "🛁",
+   "group": "wet"
+  },
+  "wc": {
+   "label": {
+    "hu": "WC",
+    "en": "Toilet"
+   },
+   "lower": {
+    "hu": "WC",
+    "en": "toilet"
+   },
+   "icon": "🚽",
+   "group": "wet"
+  },
+  "mosokonyha": {
+   "label": {
+    "hu": "Mosókonyha",
+    "en": "Laundry room"
+   },
+   "lower": {
+    "hu": "mosókonyha",
+    "en": "laundry room"
+   },
+   "icon": "🧺",
+   "group": "wet"
+  },
+  "eloszoba": {
+   "label": {
+    "hu": "Előszoba",
+    "en": "Hallway"
+   },
+   "lower": {
+    "hu": "előszoba",
+    "en": "hallway"
+   },
+   "icon": "🚪",
+   "group": "utility"
+  },
+  "gardrob": {
+   "label": {
+    "hu": "Gardróbszoba",
+    "en": "Walk-in closet"
+   },
+   "lower": {
+    "hu": "gardróbszoba",
+    "en": "walk-in closet"
+   },
+   "icon": "👔",
+   "group": "utility"
+  },
+  "spajz": {
+   "label": {
+    "hu": "Spájz",
+    "en": "Pantry"
+   },
+   "lower": {
+    "hu": "spájz",
+    "en": "pantry"
+   },
+   "icon": "🥫",
+   "group": "utility"
+  },
+  "tarolo": {
+   "label": {
+    "hu": "Tároló / pince",
+    "en": "Storage room"
+   },
+   "lower": {
+    "hu": "tároló",
+    "en": "storage room"
+   },
+   "icon": "📦",
+   "group": "utility"
+  }
+ },
+ "rooms": {
+  "vendeg": [
+   {
+    "slot": "bed",
+    "pool": "bed",
+    "primary": "roomStyle",
+    "role": "required"
+   },
+   {
+    "slot": "nightstand",
+    "pool": "nightstand",
+    "primary": null,
+    "role": "optional"
+   },
+   {
+    "slot": "wardrobe",
+    "pool": "wardrobe",
+    "primary": "roomStyle",
+    "role": "optional"
+   },
+   {
+    "slot": "rug",
+    "pool": "rug",
+    "primary": "roomStyle",
+    "role": "optional"
+   },
+   {
+    "slot": "lamp",
+    "pool": "lamp",
+    "primary": "roomStyle",
+    "role": "optional"
+   },
+   {
+    "slot": "curtain",
+    "pool": "curtain",
+    "primary": "style",
+    "role": "optional"
+   },
+   {
+    "slot": "bedding",
+    "pool": "bedding",
+    "primary": "style",
+    "role": "optional"
+   }
+  ],
+  "furdo": [
+   {
+    "slot": "vanity",
+    "pool": "vanity",
+    "primary": "roomStyle",
+    "role": "required"
+   },
+   {
+    "slot": "bathmirror",
+    "pool": "bathmirror",
+    "primary": "roomStyle",
+    "role": "optional"
+   },
+   {
+    "slot": "bathcab",
+    "pool": "bathcab",
+    "primary": "roomStyle",
+    "role": "optional"
+   },
+   {
+    "slot": "bathmat",
+    "pool": "bathmat",
+    "primary": "roomStyle",
+    "role": "optional"
+   },
+   {
+    "slot": "hamper",
+    "pool": "hamper",
+    "primary": "roomStyle",
+    "role": "optional"
+   }
+  ],
+  "wc": [
+   {
+    "slot": "vanity",
+    "pool": "vanity",
+    "primary": "roomStyle",
+    "role": "required"
+   },
+   {
+    "slot": "bathmirror",
+    "pool": "bathmirror",
+    "primary": "roomStyle",
+    "role": "optional"
+   },
+   {
+    "slot": "bathmat",
+    "pool": "bathmat",
+    "primary": "roomStyle",
+    "role": "optional"
+   }
+  ],
+  "mosokonyha": [
+   {
+    "slot": "shelving",
+    "pool": "shelving",
+    "primary": "roomStyle",
+    "role": "required"
+   },
+   {
+    "slot": "bathcab",
+    "pool": "bathcab",
+    "primary": "roomStyle",
+    "role": "optional"
+   },
+   {
+    "slot": "hamper",
+    "pool": "hamper",
+    "primary": "roomStyle",
+    "role": "optional"
+   },
+   {
+    "slot": "storebox",
+    "pool": "storebox",
+    "primary": "roomStyle",
+    "role": "optional"
+   }
+  ],
+  "eloszoba": [
+   {
+    "slot": "shoecab",
+    "pool": "shoecab",
+    "primary": "roomStyle",
+    "role": "required"
+   },
+   {
+    "slot": "bench",
+    "pool": "bench",
+    "primary": "roomStyle",
+    "role": "optional"
+   },
+   {
+    "slot": "coatrack",
+    "pool": "coatrack",
+    "primary": "roomStyle",
+    "role": "optional"
+   },
+   {
+    "slot": "mirror",
+    "pool": "mirror",
+    "primary": "roomStyle",
+    "role": "optional"
+   },
+   {
+    "slot": "runner",
+    "pool": "runner",
+    "primary": "roomStyle",
+    "role": "optional"
+   }
+  ],
+  "gardrob": [
+   {
+    "slot": "wardsys",
+    "pool": "wardsys",
+    "primary": "roomStyle",
+    "role": "required"
+   },
+   {
+    "slot": "mirror",
+    "pool": "mirror",
+    "primary": "roomStyle",
+    "role": "optional"
+   },
+   {
+    "slot": "bench",
+    "pool": "bench",
+    "primary": "roomStyle",
+    "role": "optional"
+   },
+   {
+    "slot": "storebox",
+    "pool": "storebox",
+    "primary": "roomStyle",
+    "role": "optional"
+   }
+  ],
+  "spajz": [
+   {
+    "slot": "shelving",
+    "pool": "shelving",
+    "primary": "roomStyle",
+    "role": "required"
+   },
+   {
+    "slot": "storebox",
+    "pool": "storebox",
+    "primary": "roomStyle",
+    "role": "optional"
+   }
+  ],
+  "tarolo": [
+   {
+    "slot": "shelving",
+    "pool": "shelving",
+    "primary": "roomStyle",
+    "role": "required"
+   },
+   {
+    "slot": "storebox",
+    "pool": "storebox",
+    "primary": "roomStyle",
+    "role": "optional"
+   }
+  ]
+ },
+ "categories": {
+  "faucet": {
+   "def": {
+    "label": {
+     "hu": "Mosdócsaptelep",
+     "en": "Basin mixer tap"
+    },
+    "icon": "🚰",
+    "floor": "none",
+    "plan": null,
+    "planQty": 1,
+    "accessoryOnly": true
+   },
+   "measure": "none",
+   "items": [
+    {
+     "id": "faucet.sallsjon.kromozott",
+     "url": "https://www.ikea.com/hu/hu/p/sallsjoen-fuerdoszobai-keverocsap-kromozott-20600826/"
+    }
+   ]
+  },
+  "vanity": {
+   "def": {
+    "label": {
+     "hu": "Mosdószekrény mosdóval",
+     "en": "Vanity with basin"
+    },
+    "icon": "🚰",
+    "floor": "furniture",
+    "plan": "vanity",
+    "planQty": 1
+   },
+   "measure": "whd",
+   "requires": [
+    {
+     "id": "faucet",
+     "label": {
+      "hu": "Mosdócsaptelep",
+      "en": "Basin mixer tap"
+     },
+     "per": 1,
+     "note": "",
+     "ref": "faucet.sallsjon.kromozott"
+    }
+   ],
+   "items": [
+    {
+     "url": "https://www.ikea.com/hu/hu/p/enhet-tvaellen-mosdoallvany-fiokokkal-mosdo-feher-s49613343/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/nysjoen-bjoerkan-mosdoallvany-ajtoval-mosdo-csap-feher-s19546699/",
+     "requires": []
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-fiokokkal-mosdo-feher-s59629391/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/aengsjoen-backsjoen-mosdoallvany-fiokokkal-mosdo-toelgyfa-hatasu-s29629444/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/taennforsen-orrsjoen-mosdoallvany-fiokokkal-mosdo-feher-s09629789/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/aengsjoen-orrsjoen-mosdoallvany-fiokokkal-mosdo-toelgyfa-hatasu-s09629647/"
+    }
+   ]
+  },
+  "bathmirror": {
+   "def": {
+    "label": {
+     "hu": "Fürdőszobatükör",
+     "en": "Bathroom mirror"
+    },
+    "icon": "🪞",
+    "floor": "none",
+    "plan": null,
+    "planQty": 1
+   },
+   "measure": "wh",
+   "wall": true,
+   "items": [
+    {
+     "url": "https://www.ikea.com/hu/hu/p/enhet-tuekroes-szekreny-ajtokkal-feher-50623044/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/nysjoen-tuekroes-szekreny-feher-10470830/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/lettan-tuekoer-80556401/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/kaerrsjoen-tuekoer-beepitett-vilagitassal-koedmentes-60613394/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/faxaelven-tuekroesszekreny-beepitett-vilagitas-toelgyfa-hatasu-s09516711/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/treasjoen-tuekroesszekreny-1ajto-beep-vilagit-50564445/"
+    }
+   ]
+  },
+  "bathcab": {
+   "def": {
+    "label": {
+     "hu": "Fürdőszobai magas szekrény",
+     "en": "Bathroom tall cabinet"
+    },
+    "icon": "🗄️",
+    "floor": "furniture",
+    "plan": "bathcab",
+    "planQty": 1
+   },
+   "measure": "whd",
+   "items": [
+    {
+     "url": "https://www.ikea.com/hu/hu/p/enhet-alloszkr-ajtoval-feher-10623036/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/havbaeck-alloszkr-ajtoval-feher-40535000/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/aengsjoen-alloszkr-ajtoval-toelgyfa-hatasu-80535079/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/ivoesjoen-szekreny-ajtok-zoeld-30569095/"
+    }
+   ]
+  },
+  "bathmat": {
+   "def": {
+    "label": {
+     "hu": "Fürdőszobaszőnyeg",
+     "en": "Bath mat"
+    },
+    "icon": "🟫",
+    "floor": "rug",
+    "plan": "rug",
+    "planQty": 1
+   },
+   "measure": "wd",
+   "items": [
+    {
+     "url": "https://www.ikea.com/hu/hu/p/alstern-fuerdoszobai-szonyeg-feher-00447350/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/toftbo-fuerdoszobai-szonyeg-bezs-60610263/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/backmara-fuerdoszobaszonyeg-bezs-00603166/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/almtjaern-fuerdoszobaszonyeg-soetetszuerke-60630303/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/almtjaern-toalettszonyeg-soetetszuerke-40630318/"
+    }
+   ]
+  },
+  "hamper": {
+   "def": {
+    "label": {
+     "hu": "Szennyestartó",
+     "en": "Laundry basket"
+    },
+    "icon": "🧺",
+    "floor": "small",
+    "plan": null,
+    "planQty": 1
+   },
+   "measure": "none",
+   "items": [
+    {
+     "url": "https://www.ikea.com/hu/hu/p/skubb-szennyestarto-allvany-feher-90224048/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/purrpingla-szennyestarto-bezs-00493832/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/branaes-belelt-ruhaskosar-rattan-20214731/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/enhet-goergos-szennyestarto-antracit-70613906/"
+    }
+   ]
+  },
+  "shoecab": {
+   "def": {
+    "label": {
+     "hu": "Cipősszekrény",
+     "en": "Shoe cabinet"
+    },
+    "icon": "👟",
+    "floor": "furniture",
+    "plan": "shoecab",
+    "planQty": 1
+   },
+   "measure": "whd",
+   "items": [
+    {
+     "url": "https://www.ikea.com/hu/hu/p/bissa-ciposszekreny-3-reszes-feher-10530259/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/bissa-ciposszekreny-2-taroloval-feher-70530256/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/bissa-ciposszekreny-3-reszes-toelgyfa-hatasu-10530221/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/staell-ciposszekreny-4-reszes-feher-60530266/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/brusali-ciposszekreny-3-reszes-feher-80480393/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/gullaberg-ciposszekreny-2-taroloval-feher-50587692/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/trones-ciposszekreny-tarolo-feher-00397307/",
+     "wall": true
+    }
+   ]
+  },
+  "bench": {
+   "def": {
+    "label": {
+     "hu": "Pad",
+     "en": "Bench"
+    },
+    "icon": "🪑",
+    "floor": "furniture",
+    "plan": "bench",
+    "planQty": 1
+   },
+   "measure": "whd",
+   "items": [
+    {
+     "url": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-70152702/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/nipasen-pad-cipotarolo-fekete-20586142/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/kallsoe-pad-cipotarolo-szuerke-20599328/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/gullaberg-pad-taroloval-feher-80573957/"
+    }
+   ]
+  },
+  "coatrack": {
+   "def": {
+    "label": {
+     "hu": "Fogas",
+     "en": "Coat rack"
+    },
+    "icon": "🧥",
+    "floor": "small",
+    "plan": null,
+    "planQty": 1
+   },
+   "measure": "none",
+   "items": [
+    {
+     "url": "https://www.ikea.com/hu/hu/p/ekrar-allo-fogas-kalaptarto-feher-10415594/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/aelganaes-allo-fogas-kalaptarto-fekete-90585894/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/mackapaer-fogas-kalaptarto-feher-10530990/",
+     "wall": true
+    }
+   ]
+  },
+  "mirror": {
+   "def": {
+    "label": {
+     "hu": "Tükör",
+     "en": "Mirror"
+    },
+    "icon": "🪞",
+    "floor": "none",
+    "plan": null,
+    "planQty": 1
+   },
+   "measure": "wh",
+   "wall": true,
+   "items": [
+    {
+     "url": "https://www.ikea.com/hu/hu/p/nissedal-tuekoer-feher-10320317/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/liljetraed-tuekoer-feher-20592100/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/nyponbuske-tuekoer-szuerke-bezs-00609880/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/lindbyn-tuekoer-fekete-20458615/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/lindbyn-tuekoer-aranyszinu-60597959/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/songe-tuekoer-ezuestszinu-10336950/"
+    }
+   ]
+  },
+  "runner": {
+   "def": {
+    "label": {
+     "hu": "Futószőnyeg",
+     "en": "Runner rug"
+    },
+    "icon": "🟫",
+    "floor": "rug",
+    "plan": "rug",
+    "planQty": 1
+   },
+   "measure": "wd",
+   "items": [
+    {
+     "url": "https://www.ikea.com/hu/hu/p/lydersholm-szonyeg-sikszoevoett-bel-kuelteri-koezepbarna-50495391/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/morum-szonyeg-sikszoevoett-bel-kuelteri-bezs-80624160/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/vaexelfel-szonyeg-roevid-szalu-toertfeher-20636972/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/stoense-szonyeg-roevid-szalu-toertfeher-50426802/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/maevinn-futo-sikszoevoett-fonott-juta-30643830/"
+    }
+   ]
+  },
+  "shelving": {
+   "def": {
+    "label": {
+     "hu": "Polcrendszer",
+     "en": "Shelving unit"
+    },
+    "icon": "🗃️",
+    "floor": "furniture",
+    "plan": "shelving",
+    "planQty": 1
+   },
+   "measure": "whd",
+   "items": [
+    {
+     "url": "https://www.ikea.com/hu/hu/p/ivar-1-reszes-polcok-fenyo-s29403845/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/hejne-1-resz-puhafa-s39031411/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/albert-polcos-elem-puhafa-00111994/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/hyllis-polcos-elem-bel-kuelter-00278578/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/bror-polcos-elem-fekete-s89617443/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/boaxel-kombinacio-mosokonyhaba-feher-fem-s79332407/"
+    }
+   ]
+  },
+  "storebox": {
+   "def": {
+    "label": {
+     "hu": "Tárolódoboz",
+     "en": "Storage box"
+    },
+    "icon": "📦",
+    "floor": "none",
+    "plan": null,
+    "planQty": 4,
+    "minQty": 1
+   },
+   "measure": "none",
+   "items": [
+    {
+     "url": "https://www.ikea.com/hu/hu/p/samla-fedeles-doboz-atlatszo-s69440761/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/droena-doboz-soetetszuerke-10443974/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/sockerbit-fedeles-doboz-feher-40316069/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/branaes-kosar-rattan-00138432/"
+    }
+   ]
+  },
+  "wardsys": {
+   "def": {
+    "label": {
+     "hu": "Gardróbrendszer",
+     "en": "Wardrobe system"
+    },
+    "icon": "👔",
+    "floor": "furniture",
+    "plan": "wardsys",
+    "planQty": 1
+   },
+   "measure": "whd",
+   "items": [
+    {
+     "url": "https://www.ikea.com/hu/hu/p/boaxel-gardrob-komb-feher-s19332373/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/boaxel-gardrob-komb-feher-toelgy-s09575786/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/boaxel-gardrob-komb-feher-toelgy-s19575818/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/lastare-gardrob-komb-feher-magasitoval-s69602895/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/elvarli-gardrob-komb-feher-s99157902/"
+    },
+    {
+     "url": "https://www.ikea.com/hu/hu/p/elvarli-gardrob-komb-feher-s09158152/"
+    }
+   ]
+  }
+ },
+ "primary": {
+  "furdo": {
+   "modern": {
+    "vanity": "vanity.enhet-tvallen.64x43x65-cm",
+    "bathmirror": "bathmirror.enhet.feher-60x17x75-cm",
+    "bathcab": "bathcab.havback.feher-40x35x195-cm",
+    "bathmat": "bathmat.almtjarn.szurke-60x90-cm",
+    "hamper": "hamper.enhet.szurke-80-l"
+   },
+   "skandinav": {
+    "vanity": "vanity.angsjon-backsjon.60x48x69-cm",
+    "bathmirror": "bathmirror.faxalven.bezs-60x15x95-cm",
+    "bathcab": "bathcab.angsjon.bezs-40x35x195-cm",
+    "bathmat": "bathmat.toftbo.bezs-50x80-cm",
+    "hamper": "hamper.branas.bezs-80-l"
+   },
+   "minimalista": {
+    "vanity": "vanity.nysjon-bjorkan.feher-54x40x88-cm",
+    "bathmirror": "bathmirror.nysjon.feher-50x60-cm",
+    "bathcab": "bathcab.enhet.feher-30x32x180-cm",
+    "bathmat": "bathmat.alstern.feher-50x80-cm",
+    "hamper": "hamper.skubb.feher-80-l"
+   },
+   "japandi": {
+    "vanity": "vanity.angsjon-backsjon.60x48x69-cm",
+    "bathmirror": "bathmirror.faxalven.bezs-60x15x95-cm",
+    "bathcab": "bathcab.angsjon.bezs-40x35x195-cm",
+    "bathmat": "bathmat.backmara.bezs-50x80-cm",
+    "hamper": "hamper.branas.bezs-80-l"
+   },
+   "luxus": {
+    "vanity": "vanity.tannforsen-orrsjon.82x49x69-cm",
+    "bathmirror": "bathmirror.karrsjon.60x80-cm",
+    "bathcab": "bathcab.havback.feher-40x35x195-cm",
+    "bathmat": "bathmat.almtjarn.szurke-60x90-cm",
+    "hamper": "hamper.purrpingla.bezs-100-l"
+   },
+   "ipari": {
+    "vanity": "vanity.enhet-tvallen.64x43x65-cm",
+    "bathmirror": "bathmirror.treasjon.szurke-50x17x75-cm",
+    "bathcab": "bathcab.enhet.feher-30x32x180-cm",
+    "bathmat": "bathmat.almtjarn.szurke-60x90-cm",
+    "hamper": "hamper.enhet.szurke-80-l"
+   }
+  },
+  "wc": {
+   "modern": {
+    "vanity": "vanity.havback-orrsjon.42x34x69-cm",
+    "bathmirror": "bathmirror.enhet.feher-60x17x75-cm",
+    "bathmat": "bathmat.almtjarn.szurke-55x60-cm"
+   },
+   "skandinav": {
+    "vanity": "vanity.havback-orrsjon.42x34x69-cm",
+    "bathmirror": "bathmirror.faxalven.bezs-60x15x95-cm",
+    "bathmat": "bathmat.almtjarn.szurke-55x60-cm"
+   },
+   "minimalista": {
+    "vanity": "vanity.havback-orrsjon.42x34x69-cm",
+    "bathmirror": "bathmirror.nysjon.feher-50x60-cm",
+    "bathmat": "bathmat.almtjarn.szurke-55x60-cm"
+   },
+   "japandi": {
+    "vanity": "vanity.havback-orrsjon.42x34x69-cm",
+    "bathmirror": "bathmirror.faxalven.bezs-60x15x95-cm",
+    "bathmat": "bathmat.almtjarn.szurke-55x60-cm"
+   },
+   "luxus": {
+    "vanity": "vanity.havback-orrsjon.42x34x69-cm",
+    "bathmirror": "bathmirror.karrsjon.60x80-cm",
+    "bathmat": "bathmat.almtjarn.szurke-55x60-cm"
+   },
+   "ipari": {
+    "vanity": "vanity.havback-orrsjon.42x34x69-cm",
+    "bathmirror": "bathmirror.treasjon.szurke-50x17x75-cm",
+    "bathmat": "bathmat.almtjarn.szurke-55x60-cm"
+   }
+  },
+  "mosokonyha": {
+   "modern": {
+    "shelving": "shelving.boaxel.feher-82x40x201-cm",
+    "bathcab": "bathcab.havback.feher-40x35x195-cm",
+    "hamper": "hamper.enhet.szurke-80-l",
+    "storebox": "storebox.samla.feher-57x39x28-cm-45-l"
+   },
+   "skandinav": {
+    "shelving": "shelving.boaxel.feher-82x40x201-cm",
+    "bathcab": "bathcab.angsjon.bezs-40x35x195-cm",
+    "hamper": "hamper.branas.bezs-80-l",
+    "storebox": "storebox.branas.barna-32x34x32-cm"
+   },
+   "minimalista": {
+    "shelving": "shelving.boaxel.feher-82x40x201-cm",
+    "bathcab": "bathcab.enhet.feher-30x32x180-cm",
+    "hamper": "hamper.skubb.feher-80-l",
+    "storebox": "storebox.samla.feher-57x39x28-cm-45-l"
+   },
+   "japandi": {
+    "shelving": "shelving.boaxel.feher-82x40x201-cm",
+    "bathcab": "bathcab.angsjon.bezs-40x35x195-cm",
+    "hamper": "hamper.branas.bezs-80-l",
+    "storebox": "storebox.branas.barna-32x34x32-cm"
+   },
+   "luxus": {
+    "shelving": "shelving.boaxel.feher-82x40x201-cm",
+    "bathcab": "bathcab.havback.feher-40x35x195-cm",
+    "hamper": "hamper.purrpingla.bezs-100-l",
+    "storebox": "storebox.sockerbit.feher-38x25x15-cm"
+   },
+   "ipari": {
+    "shelving": "shelving.boaxel.feher-82x40x201-cm",
+    "bathcab": "bathcab.enhet.feher-30x32x180-cm",
+    "hamper": "hamper.enhet.szurke-80-l",
+    "storebox": "storebox.drona.szurke-33x38x33-cm"
+   }
+  },
+  "eloszoba": {
+   "modern": {
+    "shoecab": "shoecab.bissa.feher-49x28x135-cm",
+    "bench": "bench.tjusig.feher-108x34x50-cm",
+    "coatrack": "coatrack.ekrar.feher-169-cm",
+    "mirror": "mirror.nissedal.feher-65x150-cm",
+    "runner": "runner.stoense.bezs-feher-80x150-cm"
+   },
+   "skandinav": {
+    "shoecab": "shoecab.bissa.bezs-barna-49x28x135-cm",
+    "bench": "bench.kallso.80x38x56-cm",
+    "coatrack": "coatrack.ekrar.feher-169-cm",
+    "mirror": "mirror.nyponbuske.bezs-szurke-40x135-cm",
+    "runner": "runner.morum.bezs-80x200-cm"
+   },
+   "minimalista": {
+    "shoecab": "shoecab.stall.feher-96x17x90-cm",
+    "bench": "bench.tjusig.feher-108x34x50-cm",
+    "coatrack": "coatrack.mackapar.feher-78-cm",
+    "mirror": "mirror.liljetrad.feher-30x115-cm",
+    "runner": "runner.vaxelfel.feher-80x180-cm"
+   },
+   "japandi": {
+    "shoecab": "shoecab.bissa.bezs-barna-49x28x135-cm",
+    "bench": "bench.kallso.80x38x56-cm",
+    "coatrack": "coatrack.alganas.fekete-173x33-cm",
+    "mirror": "mirror.nyponbuske.bezs-szurke-40x135-cm",
+    "runner": "runner.mavinn.bezs-80x150-cm"
+   },
+   "luxus": {
+    "shoecab": "shoecab.gullaberg.feher-88x30x122-cm",
+    "bench": "bench.gullaberg.148x43x52-cm",
+    "coatrack": "coatrack.alganas.fekete-173x33-cm",
+    "mirror": "mirror.lindbyn.aranyszinu-60x170-cm",
+    "runner": "runner.stoense.bezs-feher-80x150-cm"
+   },
+   "ipari": {
+    "shoecab": "shoecab.stall.feher-96x17x90-cm",
+    "bench": "bench.nipasen.fekete-79x35x52-cm",
+    "coatrack": "coatrack.alganas.fekete-173x33-cm",
+    "mirror": "mirror.lindbyn.fekete-40x130-cm",
+    "runner": "runner.lydersholm.barna-80x150-cm"
+   }
+  },
+  "gardrob": {
+   "modern": {
+    "wardsys": "wardsys.boaxel.feher-125x40x201-cm",
+    "mirror": "mirror.nissedal.feher-65x150-cm",
+    "bench": "bench.tjusig.feher-108x34x50-cm",
+    "storebox": "storebox.samla.feher-57x39x28-cm-45-l"
+   },
+   "skandinav": {
+    "wardsys": "wardsys.boaxel.bezs-barna-feher-245x40x201-cm",
+    "mirror": "mirror.nyponbuske.bezs-szurke-40x135-cm",
+    "bench": "bench.kallso.80x38x56-cm",
+    "storebox": "storebox.branas.barna-32x34x32-cm"
+   },
+   "minimalista": {
+    "wardsys": "wardsys.elvarli.feher-92x51x222-350-cm",
+    "mirror": "mirror.liljetrad.feher-30x115-cm",
+    "bench": "bench.tjusig.feher-108x34x50-cm",
+    "storebox": "storebox.samla.feher-57x39x28-cm-45-l"
+   },
+   "japandi": {
+    "wardsys": "wardsys.boaxel.bezs-barna-feher-245x40x201-cm",
+    "mirror": "mirror.nyponbuske.bezs-szurke-40x135-cm",
+    "bench": "bench.kallso.80x38x56-cm",
+    "storebox": "storebox.branas.barna-32x34x32-cm"
+   },
+   "luxus": {
+    "wardsys": "wardsys.elvarli.feher-135x51x222-350-cm",
+    "mirror": "mirror.lindbyn.aranyszinu-60x170-cm",
+    "bench": "bench.gullaberg.148x43x52-cm",
+    "storebox": "storebox.sockerbit.feher-38x25x15-cm"
+   },
+   "ipari": {
+    "wardsys": "wardsys.lastare.feher-60x42x237-cm",
+    "mirror": "mirror.lindbyn.fekete-40x130-cm",
+    "bench": "bench.nipasen.fekete-79x35x52-cm",
+    "storebox": "storebox.drona.szurke-33x38x33-cm"
+   }
+  },
+  "spajz": {
+   "modern": {
+    "shelving": "shelving.ivar.89x30x179-cm",
+    "storebox": "storebox.samla.feher-57x39x28-cm-45-l"
+   },
+   "skandinav": {
+    "shelving": "shelving.ivar.89x30x179-cm",
+    "storebox": "storebox.branas.barna-32x34x32-cm"
+   },
+   "minimalista": {
+    "shelving": "shelving.albert.bezs-64x28x159-cm",
+    "storebox": "storebox.samla.feher-57x39x28-cm-45-l"
+   },
+   "japandi": {
+    "shelving": "shelving.ivar.89x30x179-cm",
+    "storebox": "storebox.branas.barna-32x34x32-cm"
+   },
+   "luxus": {
+    "shelving": "shelving.ivar.89x30x179-cm",
+    "storebox": "storebox.sockerbit.feher-38x25x15-cm"
+   },
+   "ipari": {
+    "shelving": "shelving.bror.fekete-85x55x190-cm",
+    "storebox": "storebox.drona.szurke-33x38x33-cm"
+   }
+  },
+  "tarolo": {
+   "modern": {
+    "shelving": "shelving.hyllis.szurke-60x27x140-cm",
+    "storebox": "storebox.samla.feher-57x39x28-cm-45-l"
+   },
+   "skandinav": {
+    "shelving": "shelving.hejne.bezs-78x31x171-cm",
+    "storebox": "storebox.branas.barna-32x34x32-cm"
+   },
+   "minimalista": {
+    "shelving": "shelving.hyllis.szurke-60x27x140-cm",
+    "storebox": "storebox.samla.feher-57x39x28-cm-45-l"
+   },
+   "japandi": {
+    "shelving": "shelving.hejne.bezs-78x31x171-cm",
+    "storebox": "storebox.branas.barna-32x34x32-cm"
+   },
+   "luxus": {
+    "shelving": "shelving.ivar.89x30x179-cm",
+    "storebox": "storebox.sockerbit.feher-38x25x15-cm"
+   },
+   "ipari": {
+    "shelving": "shelving.bror.fekete-85x55x190-cm",
+    "storebox": "storebox.drona.szurke-33x38x33-cm"
+   }
+  },
+  "vendeg": {
+   "modern": {
+    "bed": "bed.malm.magas-feher-160-200",
+    "wardrobe": "wardrobe.kleppstad-3-ajtos.feher",
+    "rug": "rug.stoense.200-300",
+    "lamp": "lamp.nymane.feher"
+   },
+   "skandinav": {
+    "bed": "bed.slattum.160-200",
+    "wardrobe": "wardrobe.kleppstad-2-ajtos.feher",
+    "rug": "rug.stoense.200-300",
+    "lamp": "lamp.lauters.koris-feher"
+   },
+   "minimalista": {
+    "bed": "bed.slattum.160-200",
+    "wardrobe": "wardrobe.kleppstad-2-ajtos.feher",
+    "rug": "rug.stoense.200-300",
+    "lamp": "lamp.hansson.fekete-155-cm"
+   },
+   "japandi": {
+    "bed": "bed.malm.magas-feher-160-200",
+    "wardrobe": "wardrobe.kleppstad-3-ajtos.feher",
+    "rug": "rug.lohals.natur-200-300",
+    "lamp": "lamp.lauters.koris-feher"
+   },
+   "luxus": {
+    "bed": "bed.kongsberg.bezs-160-200",
+    "wardrobe": "wardrobe.kleppstad-3-ajtos.feher",
+    "rug": "rug.stoense.200-300",
+    "lamp": "lamp.stockholm.sargarez-bev"
+   },
+   "ipari": {
+    "bed": "bed.malm.magas-feher-160-200",
+    "wardrobe": "wardrobe.kleppstad-3-ajtos.feher",
+    "rug": "rug.stoense.200-300",
+    "lamp": "lamp.hansson.fekete-155-cm"
+   }
+  }
+ }
+}

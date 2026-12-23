@@ -12,9 +12,9 @@
 
   const WALL=6, GAP=5, MOUNT_BOTTOM=140, EPS=0.01;
   // Becsült magasság (cm), ha a katalógusban nincs ellenőrzött érték — a 3D-hez és a falra szerelt elem alatti helyhez.
-  const H_EST={sofa:80,chair:95,coffee:42,tv:48,rug:2,lamp:150,bed:45,nightstand:45,wardrobe:180,dtable:75,dchair:90,sideboard:80,island:90,barstool:72,kcabinet:120,fridge:180,desk:75,ochair:100,shelf:180,kbed:45,kdesk:65};
+  const H_EST={sofa:80,chair:95,coffee:42,tv:48,rug:2,lamp:150,bed:45,nightstand:45,wardrobe:180,dtable:75,dchair:90,sideboard:80,island:90,barstool:72,kcabinet:120,fridge:180,desk:75,ochair:100,shelf:180,kbed:45,kdesk:65,vanity:65,bathcab:190,shoecab:120,bench:50,shelving:180,wardsys:201};
   // Használati helyigény a bútor „eleje” előtt (cm) — szék kihúzása, ajtó/fiók nyitása. Becsült tervezési érték.
-  const CLEAR={dchair:30,barstool:25,ochair:40,wardrobe:60,sideboard:40,nightstand:30,fridge:60,kcabinet:50,shelf:30};
+  const CLEAR={dchair:30,barstool:25,ochair:40,wardrobe:60,sideboard:40,nightstand:30,fridge:60,kcabinet:50,shelf:30,vanity:60,bathcab:40,shoecab:40,bench:40,shelving:40,wardsys:60};
   // A szék a saját asztalától elfelé húzódik ki.
   const PARTNER={dchair:'dtable',barstool:'island',ochair:'desk'};
   const DOOR_DEFAULT={wall:'bottom',offset:40,width:80};
@@ -111,7 +111,7 @@
       if(key==='barstools'){ const isl=out.find(p=>p.kind==='island'), ix=isl?isl.box.x:(W-120)/2, iy=isl?isl.box.y:(D-80)/2-20, iw=isl?isl.w:120, ih=isl?isl.d:80;
         for(let i=0;i<qty;i++) push('barstool',ix+iw*(0.2+0.22*i)-it.w/2,iy+ih+6,it,`barstool~${i+1}`); return; }
       const w=key==='rug'?Math.max(it.w,it.d):it.w, d=key==='rug'?Math.min(it.w,it.d):it.d;
-      let [x,y]=key==='rug'?(roomType==='haloszoba'?[(W-300)/2,D*0.5]:[(W-w)/2,(D-d)/2]):(anchors[key]||[WALL,WALL]);
+      let [x,y]=key==='rug'?(roomType==='haloszoba'||roomType==='vendeg'?[(W-300)/2,D*0.5]:[(W-w)/2,(D-d)/2]):(anchors[key]||[WALL,WALL]);
       const first=push(it.id,x,y,it,it.id,w,d);
       for(let i=2;i<=qty;i++) push(it.id,first?first.box.x+(i-1)*(first.w+12):x,first?first.box.y:y,it,`${it.id}~${i}`,w,d);
     });
@@ -121,14 +121,20 @@
 
   // A szobák alapelrendezése (a korábbi app.js placements3D horgonyai változatlanul).
   const ORDER={nappali:['rug','sofa','coffee','tv','armchair','lamp'],haloszoba:['rug','bed','nightstands','wardrobe','lamp'],etkezo:['rug','dtable','dchairs','sideboard','lamp'],
-    konyha:['kcabinet','island','barstools','fridge','lamp'],dolgozo:['rug','desk','ochair','shelf','lamp'],gyerek:['rug','kbed','kdesk','wardrobe','shelf','lamp']};
+    konyha:['kcabinet','island','barstools','fridge','lamp'],vendeg:['rug','bed','nightstands','wardrobe','lamp'],
+    furdo:['rug','vanity','bathcab'],wc:['rug','vanity'],mosokonyha:['shelving','bathcab'],eloszoba:['rug','shoecab','bench'],gardrob:['wardsys','bench'],spajz:['shelving'],tarolo:['shelving'],dolgozo:['rug','desk','ochair','shelf','lamp'],gyerek:['rug','kbed','kdesk','wardrobe','shelf','lamp']};
   function anchorsFor(room,W,D,find,posOf){
     const sz=(k,dw,dd)=>{ const it=find(k); return it?[it.w,it.d]:[dw,dd]; };
     if(room==='nappali') return {tv:[(W-120)/2,10],sofa:[(W-224)/2,D-90-10],coffee:[(W-110)/2,D/2+10],armchair:[12,D-96-12],lamp:[12,12]};
-    if(room==='haloszoba'){ const [bw]=sz('bed',160,200); return {bed:[(W-bw)/2,12],wardrobe:[W-130,D-55-10],lamp:[W-42,12]}; }
+    if(room==='haloszoba'||room==='vendeg'){ const [bw]=sz('bed',160,200); return {bed:[(W-bw)/2,12],wardrobe:[W-130,D-55-10],lamp:[W-42,12]}; }
     if(room==='etkezo'){ const [tw,th]=sz('dtable',140,85); return {dtable:[(W-tw)/2,(D-th)/2],sideboard:[W-135,D-50-10],lamp:[12,12]}; }
     if(room==='konyha'){ const [iw,ih]=sz('island',120,80); return {island:[(W-iw)/2,(D-ih)/2-20],kcabinet:[12,10],fridge:[W-66,10],lamp:[12,D-52]}; }
     if(room==='dolgozo'){ const [dw,dd]=sz('desk',120,60); return {desk:[(W-dw)/2,10],ochair:[(W-70)/2,10+dd+14],shelf:[12,D-40-10],lamp:[W-42,10]}; }
+    // Béta: vizes helyiségek, közlekedő, tároló — a fő bútor a hátsó fal közepén, a többi a falak mentén
+    if(room==='furdo'||room==='wc'){ const [vw]=sz('vanity',64,43); return {vanity:[(W-vw)/2,WALL],bathcab:[W-50,WALL]}; }
+    if(room==='eloszoba'){ return {shoecab:[WALL,WALL],bench:[W/2,WALL]}; }
+    if(room==='gardrob'){ const [ww]=sz('wardsys',125,40); return {wardsys:[(W-ww)/2,WALL],bench:[(W-110)/2,D-60]}; }
+    if(room==='mosokonyha'||room==='spajz'||room==='tarolo'){ return {shelving:[WALL,WALL],bathcab:[W-50,WALL]}; }
     const [kw]=sz('kdesk',96,60); return {kbed:[12,12],kdesk:[W-kw-12,12],wardrobe:[W-130,D-55-10],shelf:[12,D-40-10],lamp:[(W-30)/2,(D-40)/2]};
   }
 
