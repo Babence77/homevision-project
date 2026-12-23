@@ -45,7 +45,7 @@ test('O06: a bemutató csak elérhető funkciót ígér (nincs AI, fiók vagy fe
 });
 
 test('P05: a vészkapcsolók és a hirdetmény biztonságosak — csak ismert kapcsoló, sima szöveg, hiba esetén minden bekapcsolva', async () => {
-  const app = await readFile('app.js', 'utf8'), css = await readFile('luxe.css', 'utf8');
+  const app = await readFile('app.js', 'utf8'), css = await readFile('dreamr.css', 'utf8');
   const site = JSON.parse(await readFile('site.json', 'utf8'));
   assert.ok(Array.isArray(site.disabled), 'site.json: disabled lista');
   assert.match(app, /const SWITCHES=\['3d','share','pdf','house','latvany'\];/);
