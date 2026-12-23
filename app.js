@@ -107,7 +107,7 @@
   };
   Object.assign(T.hu,{
     welcomeEyebrow:'A TÉR A TIÉD. AZ ÁLOM IS.',welcomeTitle:'Álmodd meg. Lakd meg.',
-    welcomeSubtitle:'Valódi bútorok. Személyes terek. Egy új kezdet.',welcomePromise:'A térből otthon lesz.',
+    welcomeSubtitle:'Valódi bútorok. Személyes terek. Egy új kezdet.',welcomePromise:'Amit megálmodsz, meg is veheted.',sloganA:'Amit megálmodsz,',sloganB:'meg is veheted.',
     guestContinue:'Folytatás vendégként →',sessionLoading:'Profil ellenőrzése…',
     authBusy:'Egy pillanat…',authRemember:'Ezen a böngészőn bejelentkezve maradsz, amíg ki nem jelentkezel.',
     authEmailRequired:'Add meg az e-mail-címed.',authNetwork:'A kapcsolat megszakadt. Próbáld újra.',
@@ -116,7 +116,7 @@
   });
   Object.assign(T.en,{
     welcomeEyebrow:'YOUR SPACE. YOUR DREAM.',welcomeTitle:'Dream it. Live it.',
-    welcomeSubtitle:'Real furniture. Personal spaces. A fresh beginning.',welcomePromise:'A space becomes a home.',
+    welcomeSubtitle:'Real furniture. Personal spaces. A fresh beginning.',welcomePromise:'What you dream up, you can actually buy.',sloganA:'What you dream up,',sloganB:'you can actually buy.',
     guestContinue:'Continue as a guest →',sessionLoading:'Checking your profile…',
     authBusy:'One moment…',authRemember:'You stay signed in on this browser until you sign out.',
     authEmailRequired:'Enter your email address.',authNetwork:'Connection failed. Please try again.',
@@ -803,7 +803,7 @@
     // U04: a mozgatható bútor billentyűzettel is elérhető (Tab), a képernyőolvasó a nevét és a kezelést mondja
     const dattr=dragId?` data-drag="${dragId}" data-x="${P+x}" data-y="${P+y}" style="cursor:grab" tabindex="0" role="button" aria-pressed="${state.selBlock===dragId}" aria-label="${escapeHtml((label||'')+' — '+t('blockKeys'))}"`:'';
     // A belső .pb csoport animálható (beesés), a külső transform marad a pozícióé.
-    return `<g transform="translate(${P+x},${P+y})"${dattr}${cls?` class="${cls}"`:''}><g class="pb" style="--i:${i||0}"><rect width="${w}" height="${h}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="3"/><text x="${w/2}" y="${h/2}" font-size="44" text-anchor="middle" dominant-baseline="central">${icon}</text></g></g>`;
+    return `<g transform="translate(${P+x},${P+y})"${dattr}${cls?` class="${cls}"`:''}><g class="pb" style="--i:${i||0}"><rect width="${w}" height="${h}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="3"/><text x="${w/2}" y="${String(icon).length>3?h+18:h/2}" font-size="${String(icon).length>3?18:44}"${String(icon).length>3?' fill="var(--plan-dim)" font-weight="600"':''} text-anchor="middle" dominant-baseline="central">${icon}</text></g></g>`;
   }
   // R04: ajtó (zsanér, ajtólap, nyitási ív) a választott falon; a nyitási négyzet tiltott terület
   function doorSvg(P,door,wallHex){
