@@ -107,6 +107,8 @@
       out.pos={}; own(c.pos).slice(0,400).forEach(k=>{ const p=c.pos[k]; if(KEY.test(k)&&obj(p)) { const x=num(p.x,-100,5000,null), y=num(p.y,-100,5000,null); if(x!=null&&y!=null) out.pos[k]={x,y}; } });
       out.rot={}; own(c.rot).slice(0,400).forEach(k=>{ const r=c.rot[k]; if(KEY.test(k)&&[0,90,180,270].includes(r)) out.rot[k]=r; });
       const d=obj(c.door)?c.door:{}; out.door={wall:['bottom','top','left','right'].includes(d.wall)?d.wall:'bottom',offset:num(d.offset,0,5000,40),width:num(d.width,60,120,80)};
+      // Technika réteg (konnektor, kapcsoló…): a technika.js szűri — böngészőben előtte töltődik, Node-ban betöltjük
+      { const TE=(typeof self!=='undefined'&&self.DRTech)||(typeof require==='function'?require('./technika.js'):null); out.tech=TE?TE.sanitize(c.tech):[]; }
       const pick=o=>obj(o)?{vid:typeof o.vid==='string'&&variants.has(o.vid)?o.vid:null,key:str(o.key,120),name:str(o.name),store:str(o.store,30),price:num(o.price,0,1e8,null),url:https(o.url)}:null;
       out.replaced={}; own(c.replaced).forEach(k=>{ const r=c.replaced[k]; if(KEY.test(k)&&obj(r)&&obj(r.from)&&obj(r.to)) out.replaced[k]={from:pick(r.from),to:pick(r.to),reason:r.reason==='gone'?'gone':'other',at:str(r.at,40)}; });
       out.picked={}; own(c.picked).forEach(k=>{ const p=c.picked[k]; if(KEY.test(k)&&obj(p)&&['user','search','budget','cheap'].includes(p.how)) out.picked[k]={how:p.how,from:typeof p.from==='string'&&variants.has(p.from)?p.from:null,at:str(p.at,40)}; });
