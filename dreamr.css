@@ -1417,3 +1417,90 @@ body.dark #pageBemutato{background:#FFFFFF;color:#0A1A33;}
   #pageBemutato [style*="padding:72px"],#pageBemutato [style*="padding:80px"]{padding:36px 22px!important;}
 }
 @media(max-width:1399px){#pageBemutato svg.dd-hang[style*="left:10px;top:0"]{left:-34px!important;}}
+
+/* ---- A tervek díszítő rétege (madarak, függő inda, lepke) minden oldalon ---- */
+.pg{isolation:isolate;}
+.pg>.dd-layer{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden;}
+.pg .dd-bird{position:absolute;animation:dd-fly linear infinite}
+.pg .dd-bird svg{display:block;animation:dd-flap .9s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes dd-fly{from{left:-6%;transform:translateY(0)}50%{transform:translateY(-30px)}to{left:106%;transform:translateY(0)}}
+@keyframes dd-flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.3)}}
+.pg .dd-sway{transform-origin:50% 100%;animation:dd-sway 6.5s ease-in-out infinite}
+.pg .dd-hang{transform-origin:50% 0%;animation:dd-sway 8s ease-in-out infinite}
+@keyframes dd-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.pg .dd-cloud{animation:dd-cloud 50s linear infinite}
+@keyframes dd-cloud{from{transform:translateX(-100px)}to{transform:translateX(420px)}}
+.pg .dd-wing{transform-origin:50% 50%;animation:dd-wing .32s ease-in-out infinite}
+@keyframes dd-wing{50%{transform:scaleX(.25)}}
+.pg .dd-flutter{animation:dd-flutter 17s ease-in-out infinite}
+@keyframes dd-flutter{0%,100%{transform:translate(0,0)}25%{transform:translate(70px,-44px)}50%{transform:translate(140px,8px)}75%{transform:translate(50px,34px)}}
+.pg .dd-twinkle{animation:dd-tw 3s ease-in-out infinite}
+@keyframes dd-tw{0%,100%{opacity:1}50%{opacity:.3}}
+.pg .dd-peekbox{position:absolute;width:64px;height:54px;overflow:hidden;pointer-events:none}
+.pg .dd-peek{transform:translateY(110%);animation:dd-peek 15s ease-in-out infinite}
+@keyframes dd-peek{0%,78%{transform:translateY(110%)}82%{transform:translateY(8%)}84%{transform:translateY(12%) rotate(-6deg)}88%{transform:translateY(8%) rotate(5deg)}91%{transform:translateY(10%)}95%,100%{transform:translateY(110%)}}
+.pg .dd-blink{transform-origin:50% 50%;animation:dd-blink 15s linear infinite}
+@keyframes dd-blink{0%,85.5%,87%,100%{transform:scaleY(1)}86.2%{transform:scaleY(.1)}}
+.pg .dd-peekbox{position:absolute;width:64px;height:54px;overflow:hidden;pointer-events:none;z-index:0}
+@keyframes dd-tw{0%,100%{opacity:1}50%{opacity:.35}}
+.pg .dd-smoke{animation:dd-smoke 6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes dd-smoke{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:.8}100%{transform:translate(14px,-70px) scale(1.8);opacity:0}}
+.pg .dd-hop{animation:dd-hop 7s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+@keyframes dd-hop{0%,80%,100%{transform:translateY(0)}84%{transform:translateY(-8px)}88%{transform:translateY(0)}91%{transform:translateY(-4px)}94%{transform:translateY(0)}}
+.pg .dd-blink{transform-box:fill-box;transform-origin:center;animation:dd-blink 6s linear infinite}
+@keyframes dd-blink{0%,90%,94%,100%{transform:scaleY(1)}92%{transform:scaleY(.1)}}
+body.dark .pg .dd-bird path{stroke:#E6ECF5;}
+@media(prefers-reduced-motion:reduce){.pg .dd-bird,.pg .dd-bird svg,.pg .dd-sway,.pg .dd-hang,.pg .dd-wing,.pg .dd-flutter,.pg .dd-twinkle,.pg .dd-peek,.pg .dd-blink,.pg .dd-smoke,.pg .dd-hop,.pg .dd-cloud{animation:none;}}
+@media(max-width:720px){.pg>.dd-layer .dd-hang{display:none;}}
+
+.hm-emptycard h3{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1;margin:8px 0 10px;}
+.hm-emptycard .hm-empty{margin-bottom:18px;}
+
+/* ---- Festék: henger a fejlécben, vödrök az eredménykártyán (a terv szerint) ---- */
+.fs-head{display:flex;gap:40px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;}
+.fs-headtxt{flex:1 1 560px;min-width:0;}
+.fs-hero{flex:0 0 auto;}
+.pg .dd-roller{animation:dd-roller 7s ease-in-out infinite;}
+@keyframes dd-roller{0%,100%{transform:translate(0,0)}25%{transform:translate(0,90px)}50%{transform:translate(0,10px)}75%{transform:translate(0,80px)}}
+.pg .dd-drip{animation:dd-drip 3.6s ease-in infinite;}
+@keyframes dd-drip{0%,60%{transform:translateY(0) scaleY(1);opacity:0}65%{opacity:1}100%{transform:translateY(46px) scaleY(1.4);opacity:0}}
+.fs-result{position:relative;overflow:hidden;}
+.fs-stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.fs-result>*:not(.fs-stars){position:relative;}
+.fs-buckets{display:flex;gap:16px;margin:16px 0 18px;align-items:flex-end;}
+.fs-buckets:empty{display:none;}
+.fs-bucket{flex:1;min-width:0;text-align:center;}
+.fs-can{position:relative;margin:0 auto;width:86px;height:96px;border-radius:8px 8px 18px 18px;background:#24395E;overflow:hidden;border:3px solid #FFFFFF;box-sizing:border-box;}
+.dd-fill{position:absolute;left:0;right:0;bottom:0;transition:height .8s cubic-bezier(.3,.8,.3,1);}
+.dd-wave{position:absolute;left:0;top:-10px;animation:dd-wave 4s ease-in-out infinite;}
+@keyframes dd-wave{0%,100%{transform:translateX(0)}50%{transform:translateX(-30px)}}
+.fs-bl{margin-top:10px;font-family:var(--serif);font-size:34px;line-height:1;color:#FFFFFF;}
+.fs-bl span{font-family:var(--sans);font-size:14px;margin-left:4px;}
+.fs-bs{margin-top:4px;font-size:12px;color:#D3DCEA;}
+@media(max-width:620px){.fs-hero{width:180px;height:160px;}}
+@media(prefers-reduced-motion:reduce){.pg .dd-roller,.pg .dd-drip,.dd-wave{animation:none;}}
+
+/* ---- Tervező: a terv szerinti jobb oldali kép, helyiségenként saját bútorral ---- */
+.tz-scenewrap{position:relative;}
+.tz-scene{height:340px;}
+.tz-potplant{position:absolute;right:34px;top:-168px;z-index:2;pointer-events:none;}
+.tz-scenewrap>.dz-peekbox{z-index:1;}
+.tz-win{top:30px;height:170px;}
+.tz-clouds{opacity:var(--tod-clouds,1);}
+.tz-stars{opacity:var(--tod-stars,0);}
+.tz-sun{fill:var(--tod-sun,#E8B93E);}
+.tz-floor{height:90px!important;background:#EFE9DD!important;}
+.tz-furn{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);overflow:visible;}
+.tz-furn rect,.tz-furn path,.tz-furn circle,.tz-furn ellipse{transition:fill .5s;}
+.tz-plant{position:absolute;left:18px;bottom:62px;}
+.tz-sofa,.tz-sofa-back,.tz-pillow{display:none;}
+@media(max-width:620px){.tz-potplant{display:none;}.tz-furn{width:260px;height:130px;}}
+
+.lv-legend .lg-win{width:22px;height:4px;background:#7FB3E0;border-radius:2px;border:0;}
+.lv-legend .lg-door{width:22px;height:0;border:0;border-top:2px dashed #9FB0C8;border-radius:0;background:none;}
+.lv-legend .lg-short{width:14px;height:14px;border-radius:4px;border:2.5px solid #D9534F;background:none;}
+.lv-legend .lg-grid{width:14px;height:14px;background:#FFFFFF;border:1px solid #E6DFD2;border-radius:0;}
+@media(max-width:700px){#pageBemutato svg.dd-hang[style*="left:10px;top:0"]{left:-58px!important}}
+#pageBemutato .bm-moon{z-index:0;pointer-events:none;}
+@media(max-width:1399px){#pageBemutato .bm-moon{right:-20px!important;top:-30px!important;width:150px;height:150px;}}
+@media(max-width:700px){#pageBemutato .bm-moon{width:110px;height:110px;right:-26px!important;top:-26px!important;}}
