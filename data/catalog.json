@@ -21111,7 +21111,7 @@
      "id": "bench.tjusig.feher-108x34x50-cm",
      "legacyKeys": [],
      "store": "ikea",
-     "sku": "701.527.02",
+     "sku": "106.391.36",
      "name": {
       "hu": "TJUSIG pad+cipőtároló, fehér, 108x34x50 cm"
      },
@@ -21119,8 +21119,8 @@
       "hu": "fehér, 108x34x50 cm"
      },
      "urls": {
-      "canonical": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-70152702/",
-      "buy": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-70152702/"
+      "canonical": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-10639136/",
+      "buy": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-10639136/"
      },
      "basePrice": {
       "amount": 20990,
@@ -21134,20 +21134,20 @@
       "width": {
        "value": 108,
        "status": "verified",
-       "source": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-70152702/",
-       "checkedAt": "2026-12-21"
+       "source": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-10639136/",
+       "checkedAt": "2026-12-23"
       },
       "depth": {
        "value": 34,
        "status": "verified",
-       "source": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-70152702/",
-       "checkedAt": "2026-12-21"
+       "source": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-10639136/",
+       "checkedAt": "2026-12-23"
       },
       "height": {
        "value": 50,
        "status": "verified",
-       "source": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-70152702/",
-       "checkedAt": "2026-12-21"
+       "source": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-10639136/",
+       "checkedAt": "2026-12-23"
       },
       "open": null,
       "wallMounted": {
@@ -21162,22 +21162,22 @@
        "length": null,
        "diameter": null,
        "status": "verified",
-       "source": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-70152702/",
-       "checkedAt": "2026-12-21"
+       "source": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-10639136/",
+       "checkedAt": "2026-12-23"
       }
      },
      "package": {
       "status": "verified",
-      "source": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-70152702/",
-      "checkedAt": "2026-12-21",
+      "source": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-10639136/",
+      "checkedAt": "2026-12-23",
       "parcels": [
        {
         "count": 1,
         "name": "TJUSIG Pad+cipőtároló",
-        "width": 44,
-        "height": 8,
+        "width": 43,
+        "height": 7,
         "length": 112,
-        "weightKg": 14.1
+        "weightKg": 14.2
        }
       ]
      },
@@ -21185,42 +21185,38 @@
       "material": {
        "value": "Fa és farostlemez, Fém, Tömör fa",
        "status": "verified",
-       "source": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-70152702/",
-       "checkedAt": "2026-12-21"
+       "source": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-10639136/",
+       "checkedAt": "2026-12-23"
       },
       "color": {
        "value": "fehér",
        "status": "verified",
-       "source": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-70152702/",
-       "checkedAt": "2026-12-21"
+       "source": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-10639136/",
+       "checkedAt": "2026-12-23"
       },
       "availability": {
        "value": "InStock",
        "status": "verified",
-       "source": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-70152702/",
-       "checkedAt": "2026-12-21"
+       "source": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-10639136/",
+       "checkedAt": "2026-12-23"
       },
       "offerPeriod": {
-       "value": {
-        "until": "2027-08-31",
-        "listPrice": 24990
-       },
-       "status": "verified",
-       "source": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-70152702/",
-       "checkedAt": "2026-12-21"
+       "value": null,
+       "status": "missing",
+       "note": "nincs akció"
       },
       "storeCategory": {
        "value": "Előszobai padok",
        "status": "verified",
-       "source": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-70152702/",
-       "checkedAt": "2026-12-21"
+       "source": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-10639136/",
+       "checkedAt": "2026-12-23"
       }
      },
      "image": {
-      "url": "https://www.ikea.com/hu/hu/images/products/tjusig-pad-cipotarolo-feher__0710725_pe727746_s5.jpg",
+      "url": "https://www.ikea.com/hu/hu/images/products/tjusig-pad-cipotarolo-feher__1560464_pe1025377_s5.jpg",
       "status": "verified",
-      "source": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-70152702/",
-      "checkedAt": "2026-12-21",
+      "source": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-10639136/",
+      "checkedAt": "2026-12-23",
       "productMatch": true,
       "license": {
        "status": "unsettled",
@@ -21233,8 +21229,8 @@
      "storeName": {
       "value": "TJUSIG Pad+cipőtároló - fehér 108x34x50 cm",
       "status": "verified",
-      "source": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-70152702/",
-      "checkedAt": "2026-12-21"
+      "source": "https://www.ikea.com/hu/hu/p/tjusig-pad-cipotarolo-feher-10639136/",
+      "checkedAt": "2026-12-23"
      }
     }
    ]
