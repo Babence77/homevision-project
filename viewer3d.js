@@ -189,6 +189,8 @@ function mount(container, opts) {
 
   if(opts.view){camera.position.fromArray(opts.view.position);controls.target.fromArray(opts.view.target);controls.update();}
   window.HV3D.getView=()=>({position:camera.position.toArray(),target:controls.target.toArray()});
+  // a terv ↺ / ↻ gombjai: a kamera a szoba közepe körül fordul (fokban)
+  window.HV3D.rotate=deg=>{ const a=deg*Math.PI/180, t=controls.target, dx=camera.position.x-t.x, dz=camera.position.z-t.z, c=Math.cos(a), s=Math.sin(a); camera.position.x=t.x+dx*c-dz*s; camera.position.z=t.z+dx*s+dz*c; camera.lookAt(t); controls.update(); };
   if(opts.canMove){
     renderer.domElement.addEventListener('pointerdown',down,true);
     renderer.domElement.addEventListener('pointermove',move,true);
