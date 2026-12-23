@@ -48,9 +48,10 @@
   // A katalógusban nincs termékenkénti stílusjelölés — a stílust a gondozott alapajánlat képviseli.
   function rank(eligible,ctx){
     const primary=ctx.primaryVid, ref=(ctx.primaryPrice!=null)?ctx.primaryPrice:null;
-    const fitsF=ctx.fits||(()=>true), verF=ctx.verified||(()=>true);
-    return eligible.map(e=>({...e,fits:fitsF(e.o),verified:verF(e.o),style:e.o.vid===primary}))
-      .sort((a,b)=>(b.fits-a.fits)||(b.verified-a.verified)||(b.style-a.style)||
+    const fitsF=ctx.fits||(()=>true), verF=ctx.verified||(()=>true), toneF=ctx.tone||(()=>0.5);
+    // béta: a választott színkombinációba illő termék (tone 1) megelőzi a stílus alapajánlatát, a kilógó (0) hátrébb kerül
+    return eligible.map(e=>({...e,fits:fitsF(e.o),verified:verF(e.o),tone:toneF(e.o),style:e.o.vid===primary}))
+      .sort((a,b)=>(b.fits-a.fits)||(b.verified-a.verified)||(b.tone-a.tone)||(b.style-a.style)||
         (ref!=null?Math.abs(a.o.price-ref)-Math.abs(b.o.price-ref):0)||(a.o.price-b.o.price)||(a.idx-b.idx));
   }
   // Kezdőajánlat + indoklás (R05). Ha nincs megfelelő: {idx:-1, reason:{code:'none', ...}}.
@@ -69,7 +70,7 @@
       code='alternative';
       // miért nem az alapajánlat: kizárták (bolt, link, méret…), vagy rangsorban lejjebb került (nem fér be / nem ellenőrzött az ára)
       if(prim){ const ex=excluded.find(x=>x.o.vid===prim.vid), pr=ranked.find(r=>r.style);
-        primaryBlocked=ex?ex.reasons:pr?(!pr.fits?['fit']:!pr.verified?['unverified']:[]):[]; }
+        primaryBlocked=ex?ex.reasons:pr?(!pr.fits?['fit']:!pr.verified?['unverified']:pr.tone<top.tone?['palette']:[]):[]; }
     }
     return {idx:top.idx,ranked,eligible,excluded,reason:{code,primaryBlocked,primaryStore:prim?prim.store:null,primaryName:prim?prim.name:null,fits:top.fits,verified:top.verified,...why}};
   }

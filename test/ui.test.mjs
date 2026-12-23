@@ -16,12 +16,12 @@ function texts() {
   return new Function('state', 'window', 'PRICE_DATE', 'PRICE_DATE_HU', 'PRICE_DATE_EN', APP.slice(a, b) + '; return T;')({ lang: 'hu' }, { DRLayout: { DOOR_DEFAULT: {} } }, '', '', '');
 }
 
-test('U01: a lépések sorrendje — szoba, stílus, keret, összeállítás, vásárlás', () => {
-  const ids = ['stepSize', 'stepStyle', 'stepBudget', 'furnitureSection', 'summarySection'].map(id => HTML.indexOf(`id="${id}"`));
+test('U01: a lépések sorrendje — szoba, stílus, keret, festék, összeállítás, vásárlás', () => {
+  const ids = ['stepSize', 'stepStyle', 'stepBudget', 'stepPaint', 'furnitureSection', 'summarySection'].map(id => HTML.indexOf(`id="${id}"`));
   assert.ok(ids.every(i => i > 0), 'minden lépés szakasza megvan');
   assert.deepEqual([...ids].sort((x, y) => x - y), ids, 'a dokumentumban is ebben a sorrendben');
   const nav = HTML.slice(HTML.indexOf('id="steps"'), HTML.indexOf('</nav>', HTML.indexOf('id="steps"')));
-  assert.deepEqual([...nav.matchAll(/data-step="(\w+)"/g)].map(m => m[1]), ['size', 'style', 'budget', 'list', 'shop']);
+  assert.deepEqual([...nav.matchAll(/data-step="(\w+)"/g)].map(m => m[1]), ['size', 'style', 'budget', 'paint', 'list', 'shop']);
   assert.ok(HTML.indexOf('id="roomtabs"') > HTML.indexOf('id="stepSize"') && HTML.indexOf('id="roomtabs"') < HTML.indexOf('id="stepStyle"'), 'a szobatípus az első lépésben');
 });
 
