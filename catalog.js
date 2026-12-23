@@ -67,7 +67,18 @@
     // S06: kívülről érkező terv (megosztott link, helyi vagy felhős mentés, fájl) tisztítása — csak ismert mező,
     // ismert érték és ésszerű tartomány marad; minden szöveg sima szöveg, minden szín #rrggbb, minden link https.
     // Így egy rosszindulatú link sem juthat HTML-be, stílusba vagy URL-be. opts: {styles:[...], colors:[...]}
-    function sanitizePlan(c,opts={}){
+    // Festék fül: a pontos falméretek is a terv részei (megosztott linkből is jöhetnek), ezért szigorúan szűrjük.
+  function sanitizePaint(p){
+    const n=(v,a,b)=>{ const x=+v; return Number.isFinite(x)&&x>=a&&x<=b?Math.round(x*10)/10:null; };
+    const KINDS=['ablak','ajto','beepitett','kiugras'];
+    const walls=Array.isArray(p.walls)?p.walls.slice(0,8).map(w=>w&&typeof w==='object'?{len:n(w.len,1,3000)??0,h:n(w.h,1,800)??0,
+      ops:Array.isArray(w.ops)?w.ops.slice(0,12).filter(o=>o&&KINDS.includes(o.k)).map(o=>({k:o.k,w:n(o.w,0,3000)??0,h:n(o.h,0,800)??0,d:n(o.d,0,200)??0})):[]}:null).filter(Boolean):null;
+    return {line:typeof p.line==='string'&&/^[a-z]{2,20}$/.test(p.line)?p.line:null,ceiling:p.ceiling===true,primer:p.primer!==false,
+      exact:p.exact===true&&!!(walls&&walls.length),walls:walls&&walls.length?walls:null,
+      surface:['sima','uj','durva'].includes(p.surface)?p.surface:'sima',
+      win:n(p.win,0,20)??1,door:n(p.door,0,20)??1};
+  }
+  function sanitizePlan(c,opts={}){
       const obj=v=>v&&typeof v==='object'&&!Array.isArray(v), num=(v,a,b,d)=>{ const n=+v; return Number.isFinite(n)&&n>=a&&n<=b?n:d; };
       const str=(v,max=200)=>typeof v==='string'?v.replace(/[\u0000-\u001f\u007f]/g,'').slice(0,max):'';
       const own=o=>obj(o)?Object.keys(o).filter(k=>k!=='__proto__'&&k!=='constructor'&&k!=='prototype'):[];
@@ -80,7 +91,8 @@
         len:num(c.len,1,30,4),wid:num(c.wid,1,30,5),hei:num(c.hei,2,6,2.7),
         color:(colors.length?colors.concat('none').includes(c.color):/^[a-z]{2,12}$/.test(String(c.color)))?c.color:'white',
         budget:Math.round(num(c.budget,0,100000000,600000)), palette:typeof c.palette==='string'&&/^[a-z]{2,12}$/.test(c.palette)?c.palette:null,
-        paint:c.paint&&typeof c.paint==='object'?{line:typeof c.paint.line==='string'&&/^[a-z]{2,20}$/.test(c.paint.line)?c.paint.line:null,ceiling:c.paint.ceiling===true,primer:c.paint.primer!==false}:null,
+        customPal:obj(c.customPal)&&['wall','main','accent'].every(k=>/^#[0-9a-fA-F]{6}$/.test(c.customPal[k]))?{wall:c.customPal.wall,main:c.customPal.main,accent:c.customPal.accent}:null,
+        paint:c.paint&&typeof c.paint==='object'?sanitizePaint(c.paint):null,
         tvPlacement:c.tvPlacement==='wall'||c.tvPlacement==='stand'?c.tvPlacement:null,
         fulfillment:c.fulfillment==='pickup'?'pickup':'delivery', zone:c.zone==='A'||c.zone==='B'?c.zone:null};
       out.quantity={}; own(c.quantity).forEach(k=>{ const n=+c.quantity[k]; if(cats.includes(k)&&Number.isFinite(n)) out.quantity[k]=Math.min(8,Math.max(1,Math.round(n))); });
@@ -96,6 +108,8 @@
       out.pos={}; own(c.pos).slice(0,400).forEach(k=>{ const p=c.pos[k]; if(KEY.test(k)&&obj(p)) { const x=num(p.x,-100,5000,null), y=num(p.y,-100,5000,null); if(x!=null&&y!=null) out.pos[k]={x,y}; } });
       out.rot={}; own(c.rot).slice(0,400).forEach(k=>{ const r=c.rot[k]; if(KEY.test(k)&&[0,90,180,270].includes(r)) out.rot[k]=r; });
       const d=obj(c.door)?c.door:{}; out.door={wall:['bottom','top','left','right'].includes(d.wall)?d.wall:'bottom',offset:num(d.offset,0,5000,40),width:num(d.width,60,120,80)};
+      // Technika réteg (konnektor, kapcsoló…): a technika.js szűri — böngészőben előtte töltődik, Node-ban betöltjük
+      { const TE=(typeof self!=='undefined'&&self.DRTech)||(typeof require==='function'?require('./technika.js'):null); out.tech=TE?TE.sanitize(c.tech):[]; }
       const pick=o=>obj(o)?{vid:typeof o.vid==='string'&&variants.has(o.vid)?o.vid:null,key:str(o.key,120),name:str(o.name),store:str(o.store,30),price:num(o.price,0,1e8,null),url:https(o.url)}:null;
       out.replaced={}; own(c.replaced).forEach(k=>{ const r=c.replaced[k]; if(KEY.test(k)&&obj(r)&&obj(r.from)&&obj(r.to)) out.replaced[k]={from:pick(r.from),to:pick(r.to),reason:r.reason==='gone'?'gone':'other',at:str(r.at,40)}; });
       out.picked={}; own(c.picked).forEach(k=>{ const p=c.picked[k]; if(KEY.test(k)&&obj(p)&&['user','search','budget','cheap'].includes(p.how)) out.picked[k]={how:p.how,from:typeof p.from==='string'&&variants.has(p.from)?p.from:null,at:str(p.at,40)}; });
@@ -125,7 +139,7 @@
   // O03: kiadásazonosító — a tools/release.mjs írja át; a HTML <meta name="dreamr-build"> és a release.json is ezt hordozza.
   // A GitHub Pages ~10 percig gyorsítótáraz: frissítés után régi HTML kerülhet új programmal vagy katalógussal egy oldalra.
   // Eltérésnél EGYSZER újratöltjük az oldalt (így minden fájl ugyanabból a kiadásból jön); ha az sem segít, betöltünk, de jelezzük.
-  const BUILD='dreamr-v17', CATALOG_FORMAT='dreamr-catalog/1';
+  const BUILD='dreamr-v19', CATALOG_FORMAT='dreamr-catalog/1';
   const api={fromJSON,toItem,ready,current:null,BUILD,CATALOG_FORMAT};
   if(typeof document!=='undefined'&&typeof fetch!=='undefined'){
     const me=document.currentScript, v=me&&me.src.split('?v=')[1]?('?v='+me.src.split('?v=')[1]):'';

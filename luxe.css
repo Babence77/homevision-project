@@ -4,28 +4,29 @@
    ez a réteg a megjelenést és a mozgást adja.
    ========================================================= */
 :root{
-  --dream-bg:#FAF7F1; --dream-surface:#FFFFFF; --dream-ink:#1C1915; --dream-muted:#6E665A; --dream-line:#ECE4D6;
-  --gold:#B08D57; --gold-fill:#C4A266; --gold-ink:#8C6A3A; --gold-soft:#F6EEDF; --gold-glow:rgba(214,183,128,.28);
-  --cta-bg:#1C1915; --cta-ink:#FAF7F1; --badge-bg:#1C1915; --badge-ink:#D9BC86; --shine:rgba(217,188,134,.55);
-  --over:#B4533A; --good:#5F7A4E; --good-soft:#EBF0E3; --warn:#A06A1F; --warn-soft:#F7EDDA; --bad:#B4533A; --bad-soft:#F7E4DD;
-  --plan-bg:#FFFFFF; --plan-grid:#ECE3D3; --plan-wall:#2A2520; --plan-dim:#8C8172; --plan-door:#B5AA98;
-  --enter-c1:#1C1915; --enter-wall:#2A2520; --enter-main:#F3E7D0; --enter-f:#F6F1E8; --enter-fs:#BFB3A0;
-  --luxe-shadow:0 18px 50px rgba(90,70,30,.08);
-  --accent:var(--gold); --accent-soft:var(--gold-soft); --chip:#F3EEE5;
+  --dream-bg:#FFFFFF; --dream-surface:#FFFFFF; --dream-ink:#0A1A33; --dream-muted:#4A5A75; --dream-line:#E3E7EE;
+  --gold:#E8B93E; --gold-fill:#E8B93E; --gold-ink:#7A5C14; --gold-soft:#FBF3DE; --gold-glow:rgba(232,185,62,.22);
+  --cta-bg:#0A1A33; --cta-ink:#FFFFFF; --badge-bg:#0A1A33; --badge-ink:#E8B93E; --shine:rgba(232,185,62,.45);
+  --over:#A2311F; --good:#2F5D46; --good-soft:#EEF6EC; --warn:#9A4A14; --warn-soft:#FFF1E6; --bad:#A2311F; --bad-soft:#FBE9E7;
+  --plan-bg:#FFFFFF; --plan-grid:#E6ECF3; --plan-wall:#0A1A33; --plan-dim:#4A5A75; --plan-door:#9FB0C8;
+  --enter-c1:#0A1A33; --enter-wall:#0A1A33; --enter-main:#EAF4FB; --enter-f:#F3F6FA; --enter-fs:#9FB0C8;
+  --luxe-shadow:0 18px 50px rgba(10,26,51,.07);
+  --accent:#4F7D4C; --accent-soft:#EEF6EC; --chip:#F3F6FA;
+  --green:#4F7D4C; --green-soft:#EEF6EC; --sky:#EAF4FB; --sky-ink:#1D4C80; --soft:#F3F6FA; --leaf:#7DB37A; --petal:#F2A7B5;
   --bg:var(--dream-bg); --card:var(--dream-surface); --ink:var(--dream-ink); --muted:var(--dream-muted); --line:var(--dream-line);
-  --serif:"Cormorant Garamond",Georgia,serif; --sans:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Instrument Serif",Georgia,serif; --sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   --spring:cubic-bezier(.34,1.56,.64,1); --ease:cubic-bezier(.2,.7,.2,1);
 }
 body.dark{
-  --dream-bg:#0C0B0A; --dream-surface:#15130F; --dream-ink:#F3EEE5; --dream-muted:#A79F92; --dream-line:#2A2620;
-  --gold:#CFAE74; --gold-fill:#CFAE74; --gold-ink:#D9BC86; --gold-soft:#221E18; --gold-glow:rgba(207,174,116,.16);
-  --cta-bg:#CFAE74; --cta-ink:#14110C; --badge-bg:#CFAE74; --badge-ink:#14110C; --shine:rgba(255,255,255,.55);
-  --over:#E58A6B; --good:#A9C08F; --good-soft:#1C2418; --warn:#E0B060; --warn-soft:#2A2215; --bad:#E58A6B; --bad-soft:#2E1C16;
-  --plan-bg:#0F0E0C; --plan-grid:#24211B; --plan-wall:#E9E2D6; --plan-dim:#8C8478; --plan-door:#6F685D;
-  --enter-c1:#CFAE74; --enter-wall:#CFAE74; --enter-main:#2B261F; --enter-f:#1F1C17; --enter-fs:#8C8478;
+  --dream-bg:#071226; --dream-surface:#0E1D36; --dream-ink:#F3F6FA; --dream-muted:#A9B6CA; --dream-line:#22365A;
+  --gold:#E8B93E; --gold-fill:#E8B93E; --gold-ink:#F6E3AC; --gold-soft:#1A2A44; --gold-glow:rgba(232,185,62,.14);
+  --cta-bg:#E8B93E; --cta-ink:#0A1A33; --badge-bg:#E8B93E; --badge-ink:#0A1A33; --shine:rgba(255,255,255,.5);
+  --over:#F09A86; --good:#A9D3A6; --good-soft:#15291F; --warn:#F2B36B; --warn-soft:#2A2012; --bad:#F09A86; --bad-soft:#2E1A19;
+  --plan-bg:#0B1730; --plan-grid:#1A2B4A; --plan-wall:#E6ECF3; --plan-dim:#A9B6CA; --plan-door:#5B6B85;
+  --enter-c1:#E8B93E; --enter-wall:#E8B93E; --enter-main:#14284A; --enter-f:#10203C; --enter-fs:#5B6B85;
   --luxe-shadow:0 18px 50px rgba(0,0,0,.45);
-  --chip:#1C1915;
-  --bg:var(--dream-bg); --card:var(--dream-surface); --ink:var(--dream-ink); --muted:var(--dream-muted); --line:var(--dream-line); --accent:var(--gold);
+  --chip:#13233F; --green:#7DB37A; --green-soft:#15291F; --sky:#10203C; --sky-ink:#BFE0F7; --soft:#13233F;
+  --bg:var(--dream-bg); --card:var(--dream-surface); --ink:var(--dream-ink); --muted:var(--dream-muted); --line:var(--dream-line); --accent:#7DB37A;
 }
 body{font-family:var(--sans);background:var(--dream-bg);color:var(--dream-ink);}
 .ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;}

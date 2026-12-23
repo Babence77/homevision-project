@@ -42,3 +42,25 @@ test('P05 adatminőség: minden kiszerelésnek van OBI cikkszáma, ára és term
     for (const s of l.sizes) { assert.match(s.sku, /^\d{7}$/); assert.ok(s.price > 0); assert.ok(s.url.startsWith('https://www.obi.hu/') && s.url.endsWith('/p/' + s.sku)); }
   }
 });
+
+test('P06 pontos mérés: ablak levonva, káva hozzáadva, pillér két oldala, beépített bútor levonva', () => {
+  const r = F.exactWalls([
+    { len: 420, h: 260, ops: [{ k: 'ablak', w: 180, h: 140, d: 25 }] },
+    { len: 360, h: 260, ops: [{ k: 'kiugras', w: 40, h: 260, d: 30 }] },
+    { len: 420, h: 260, ops: [{ k: 'ajto', w: 90, h: 210, d: 0 }] },
+    { len: 360, h: 260, ops: [{ k: 'beepitett', w: 100, h: 150, d: 0 }] }]);
+  assert.deepEqual(r.walls.map(w => +w.net.toFixed(2)), [9.55, 10.92, 9.03, 7.86]);
+  assert.equal(+r.net.toFixed(2), 37.36);
+  assert.equal(F.exactWalls([{ len: 100, h: 100, ops: [{ k: 'ablak', w: 500, h: 500, d: 0 }] }]).net, 0, 'nem lehet negatív');
+  assert.equal(F.exactWalls([{ len: 'x', h: 260, ops: [{ k: 'ismeretlen', w: 1, h: 1, d: 1 }] }]).net, 0, 'hibás adat nem dob hibát');
+});
+test('P07 becslés és ráhagyás: szabványos nyílások, a becslés +5%, a ráhagyás a litert növeli', () => {
+  assert.equal(+F.estimateWalls({ L: 4.2, W: 3.6, H: 2.6, win: 1, door: 1 }).toFixed(2), +(2 * 7.8 * 2.6 - 1.68 - 1.89).toFixed(2));
+  assert.equal(+F.extraFor('sima', false).toFixed(2), 0.1);
+  assert.equal(+F.extraFor('durva', true).toFixed(2), 0.25);
+  const line = data.lines[0];
+  const a = F.plan({ L: 4, W: 3, H: 2.6, line, net: 30 }), b = F.plan({ L: 4, W: 3, H: 2.6, line, net: 30, extra: 0.1 });
+  assert.equal(a.walls, 30);
+  assert.equal(+(b.wall.need / a.wall.need).toFixed(3), 1.1);
+  assert.ok(b.wall.liters >= b.wall.need);
+});

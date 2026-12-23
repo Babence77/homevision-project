@@ -49,3 +49,32 @@ test('Elit: prémium összhang — kicsi szőnyeg, egy éjjeliszekrény és túl
             { id: 'nightstand', category: 'nightstand', w: 40, d: 30, qty: 2, on: true }, { id: 'lamp', category: 'lamp', w: 30, d: 30, qty: 1, on: true }] });
   assert.equal(E.score(good), 100);
 });
+
+test('E10 16 paletta: egyedi azonosító, 60–30–10, létező falszín, illik / kilóg szavak', () => {
+  const walls = ['white', 'greige', 'grey', 'sage', 'blue', 'sand', 'terra', 'char', 'cream', 'travertine'];
+  assert.equal(E.PALETTES.length, 16);
+  assert.equal(new Set(E.PALETTES.map(p => p.id)).size, 16);
+  for (const p of E.PALETTES) {
+    assert.match(p.id, /^[a-z]{2,12}$/);
+    assert.deepEqual(p.parts.map(x => x.w), [60, 30, 10], p.id);
+    assert.ok(walls.includes(p.wall), p.id + ' fal: ' + p.wall);
+    assert.ok(p.prefer.length >= 5 && p.avoid.length >= 4, p.id);
+    assert.ok(!p.prefer.some(w => p.avoid.includes(w)), p.id + ': ugyanaz a szó nem lehet „illik” és „kilóg” is');
+    assert.ok(p.name[0] && p.name[1] && p.inspo[0] && p.inspo[1]);
+  }
+});
+test('E11 saját összeállítás: 9 × 5 árnyalat, a családok szavai illenek, semmi nem „kilóg”; idegen szín elutasítva', () => {
+  assert.equal(E.FAMILIES.length, 9);
+  assert.equal(E.FAMILIES.flatMap(f => f.shades).length, 45);
+  assert.equal(E.custom({ wall: '#ff0000', main: '#4F7D4C', accent: '#E8B93E' }), null);
+  const p = E.setCustom({ wall: '#FAF4EA', main: '#4F7D4C', accent: '#E8B93E' });
+  assert.equal(E.byId('sajat'), p);
+  assert.ok(p.prefer.includes('zöld') && p.prefer.includes('arany') && p.prefer.includes('bézs'));
+  assert.equal(E.tone({ name: 'Zöld bársony fotel' }, 'sajat'), 1);
+  assert.equal(E.tone({ name: 'Piros szék' }, 'sajat'), 0.5);
+  const w = E.nearestWall('#E4EDE0', [{ id: 'white', hex: '#f4f3ef' }, { id: 'sage', hex: '#b9c4b1' }, { id: 'char', hex: '#6b7178' }]);
+  assert.equal(w.id, 'white');
+  assert.equal(E.nearestWall('#6B4A32', [{ id: 'white', hex: '#f4f3ef' }, { id: 'char', hex: '#6b7178' }]).id, 'char');
+  E.setCustom(null);
+  assert.equal(E.byId('sajat'), null);
+});

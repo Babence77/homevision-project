@@ -7,11 +7,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-UK9O+rbB3KhDsGQrE55qyNAJCpV7WHc47zV2U5f4bE4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://cdn.jsdelivr.net https://bawqlphksmkgmwnmbcqi.supabase.co/functions/v1/latvany; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DREAMR — lakberendező tervező</title>
-<meta name="dreamr-build" content="dreamr-v17">
+<meta name="dreamr-build" content="dreamr-v19">
 <!-- O06: meghívásos béta — keresők ne indexeljék (nyitás: a 12. szakasz döntésével, docs/kiadas/eles.md) -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Lakberendező tervező valódi IKEA, JYSK, Mömax és Möbelix bútorokkal: alaprajz, 3D nézet, költség és bevásárlólista egy helyen. Béta.">
-<meta name="theme-color" content="#FAF7F1">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DREAMR">
 <meta property="og:title" content="DREAMR — lakberendező tervező (béta)">
@@ -26,26 +26,22 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23171717%27/%3E%3Ctext x=%2716%27 y=%2724%27 font-size=%2724%27 text-anchor=%27middle%27 fill=%27white%27%3ED%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=dreamr-v17">
-<link rel="stylesheet" href="luxe.css?v=dreamr-v17">
-<link rel="stylesheet" href="latvany.css?v=dreamr-v17">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=dreamr-v19">
+<link rel="stylesheet" href="luxe.css?v=dreamr-v19">
+<link rel="stylesheet" href="latvany.css?v=dreamr-v19">
+<link rel="stylesheet" href="dizajn.css?v=dreamr-v19">
 <!-- T04: az app.js a katalógus után indul, de a letöltése ne várjon rá -->
-<link rel="preload" href="app.js?v=dreamr-v17" as="script">
+<link rel="preload" href="app.js?v=dreamr-v19" as="script">
 </head>
 <body class="welcome-mode">
   <main id="welcomePage" class="welcome-page" aria-labelledby="welcomeTitle">
     <div class="welcome-decor" aria-hidden="true">
-      <div class="welcome-glow"></div>
-      <svg class="welcome-arch" viewBox="0 0 220 300"><path d="M10 300 V110 A100 100 0 0 1 210 110 V300"/></svg>
-      <svg class="welcome-plan" viewBox="0 0 300 220">
-        <path class="wp-wall" d="M20 20 H280 V200 H170 M130 200 H20 Z M150 20 V95 H280"/>
-        <rect class="wp-f" x="40" y="130" width="90" height="38" rx="8"/>
-        <rect class="wp-f" style="--d:.25s" x="58" y="80" width="54" height="30" rx="5"/>
-        <circle class="wp-f" style="--d:.5s" cx="215" cy="150" r="22"/>
-        <rect class="wp-f" style="--d:.75s" x="175" y="40" width="80" height="34" rx="6"/>
-      </svg>
       <div id="welcomeDust" class="welcome-dust"></div>
+      <div class="dz-bird" style="top:110px;animation-duration:40s;animation-delay:0s"><svg width="32" height="13" viewBox="0 0 40 16"><path d="M2 10 Q11 1 20 9 Q29 1 38 10" stroke-width="2.2"/></svg></div><div class="dz-bird" style="top:136px;animation-duration:40s;animation-delay:-1.2s"><svg width="20" height="8" viewBox="0 0 40 16"><path d="M2 10 Q11 1 20 9 Q29 1 38 10" stroke-width="2.6"/></svg></div><div class="dz-bird" style="top:220px;animation-duration:52s;animation-delay:-24s"><svg width="24" height="10" viewBox="0 0 40 16"><path d="M2 10 Q11 1 20 9 Q29 1 38 10" stroke-width="2.4"/></svg></div>
+      <svg class="dz dz-hang welcome-hang" viewBox="0 -70 90 330" width="90" height="330" style=""><line x1="45" y1="-70" x2="45" y2="-38" stroke="#0A1A33" stroke-width="1.5"/><path d="M22 -38 H68 L62 -4 H28 Z" fill="#E8B93E"/><path d="M24 -30 H66" stroke="#F6E3AC" stroke-width="3"/><path d="M45 0 C30 60 60 110 42 170 C30 210 54 240 46 260" fill="none" stroke="#4F7D4C" stroke-width="2.5"/><ellipse cx="34" cy="40" rx="13" ry="6" fill="#7DB37A" transform="rotate(-35 34 40)"/><ellipse cx="54" cy="86" rx="13" ry="6" fill="#5E9A5B" transform="rotate(35 54 86)"/><circle cx="62" cy="98" r="4" fill="#F2A7B5"/><ellipse cx="34" cy="132" rx="13" ry="6" fill="#8DB88A" transform="rotate(-35 34 132)"/><ellipse cx="54" cy="178" rx="13" ry="6" fill="#4F7D4C" transform="rotate(35 54 178)"/><ellipse cx="38" cy="222" rx="13" ry="6" fill="#7DB37A" transform="rotate(-35 38 222)"/></svg>
+      <div class="welcome-scene"><svg viewBox="0 0 600 470"><circle class="dz-twinkle" cx="530" cy="40" r="26" fill="#F6E3AC" opacity=".9"/><rect x="420" y="36" width="34" height="70" fill="#36507A"/><rect x="414" y="30" width="46" height="10" rx="3" fill="#24395E"/><circle class="dz-smoke" cx="437" cy="22" r="9" fill="#FFFFFF"/><circle class="dz-smoke" cx="437" cy="22" r="9" fill="#FFFFFF" style="animation-delay:-2s"/><circle class="dz-smoke" cx="437" cy="22" r="9" fill="#FFFFFF" style="animation-delay:-4s"/><path d="M60 160 L300 40 L540 160 Z" fill="#24395E"/><path d="M60 160 L300 40 L540 160" fill="none" stroke="#0A1A33" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="300" cy="108" r="22" fill="#BFE0F7" stroke="#FFFFFF" stroke-width="6"/><line x1="300" y1="86" x2="300" y2="130" stroke="#FFFFFF" stroke-width="3"/><line x1="278" y1="108" x2="322" y2="108" stroke="#FFFFFF" stroke-width="3"/><rect x="80" y="160" width="440" height="300" fill="#FFFFFF" stroke="#0A1A33" stroke-width="6"/><line x1="80" y1="306" x2="520" y2="306" stroke="#0A1A33" stroke-width="6"/><line x1="262" y1="160" x2="262" y2="306" stroke="#0A1A33" stroke-width="6"/><line x1="380" y1="306" x2="380" y2="460" stroke="#0A1A33" stroke-width="6"/><rect x="86" y="166" width="173" height="137" fill="#FBF3DE"/><rect x="265" y="166" width="252" height="137" fill="#EEF6EC"/><rect x="86" y="309" width="291" height="148" fill="#EAF4FB"/><rect x="383" y="309" width="134" height="148" fill="#F3F6FA"/><rect x="110" y="250" width="110" height="34" rx="10" fill="#6E9B6B"/><rect x="104" y="240" width="122" height="16" rx="8" fill="#6E9B6B" opacity=".75"/><rect x="300" y="228" width="88" height="56" rx="6" fill="#E8B93E" opacity=".85"/><rect x="420" y="230" width="60" height="54" rx="8" fill="#36507A"/><rect x="120" y="402" width="160" height="40" rx="10" fill="#C0704A" opacity=".8"/><rect x="150" y="350" width="100" height="44" rx="6" fill="#0A1A33" opacity=".85"/><rect x="410" y="400" width="40" height="44" rx="6" fill="#4F7D4C"/><rect x="0" y="456" width="600" height="14" rx="7" fill="#7DB37A"/><g class="dz-hop"><ellipse cx="200" cy="96" rx="14" ry="12" fill="#F2A7B5"/><g class="dz-blink"><circle cx="196" cy="93" r="4" fill="#FFFFFF"/><circle cx="205" cy="93" r="4" fill="#FFFFFF"/><circle cx="197" cy="94" r="2" fill="#0A1A33"/><circle cx="206" cy="94" r="2" fill="#0A1A33"/></g><path d="M199 99 L203 99 L201 102 Z" fill="#E98F4C"/><path d="M196 84 Q198 78 202 81" fill="none" stroke="#0A1A33" stroke-width="1.6" stroke-linecap="round"/></g><g class="dz-grow"><path d="M560 460 C556 420 568 380 560 330" fill="none" stroke="#4F7D4C" stroke-width="3"/><ellipse cx="550" cy="420" rx="11" ry="5" fill="#7DB37A" transform="rotate(-30 550 420)"/><ellipse cx="570" cy="390" rx="11" ry="5" fill="#5E9A5B" transform="rotate(30 570 390)"/><ellipse cx="554" cy="360" rx="11" ry="5" fill="#8DB88A" transform="rotate(-30 554 360)"/><circle cx="561" cy="326" r="6" fill="#F2A7B5"/></g><g class="dz-grow"><path d="M36 460 C26 430 30 410 22 380 M36 460 C46 430 42 404 52 384" fill="none" stroke="#4F7D4C" stroke-width="3"/><circle cx="22" cy="376" r="9" fill="#F6C97A"/><circle cx="52" cy="380" r="9" fill="#F2A7B5"/></g></svg>
+<div class="dz-peekbox" style="left:43%;top:-54px"><div class="dz-peek" style="animation-delay:-5s"><svg viewBox="0 0 64 54" width="64" height="54"><ellipse cx="32" cy="40" rx="24" ry="22" fill="#CFE7CD"/><path d="M28 18 Q30 8 36 12" fill="none" stroke="#0A1A33" stroke-width="2.2" stroke-linecap="round"/><g class="dz-blink"><circle cx="23" cy="34" r="7.5" fill="#FFFFFF"/><circle cx="41" cy="34" r="7.5" fill="#FFFFFF"/><circle cx="24.5" cy="35" r="3.6" fill="#0A1A33"/><circle cx="42.5" cy="35" r="3.6" fill="#0A1A33"/><circle cx="25.6" cy="33.8" r="1.2" fill="#FFFFFF"/><circle cx="43.6" cy="33.8" r="1.2" fill="#FFFFFF"/></g><path d="M29 42 L35 42 L32 47 Z" fill="#E98F4C"/><circle cx="15" cy="43" r="3" fill="#F2A7B5" opacity=".7"/><circle cx="49" cy="43" r="3" fill="#F2A7B5" opacity=".7"/></svg></div></div></div>
     </div>
     <header class="welcome-header">
       <a class="brand" href="#top" aria-label="DREAMR">
@@ -79,6 +75,7 @@
       <a href="#planner" data-i18n="navPlanner">Tervező</a>
       <a href="#furnitureSection" data-i18n="navFurniture">Bútorok</a>
       <a href="#summarySection" data-i18n="navSummary">Összegzés</a>
+      <a href="#" id="navHomes" role="button" data-i18n="navHomes">Otthonaim</a>
     </div>
     <div class="nav-actions">
       <button id="langBtn" class="themebtn" type="button" title="Nyelv / Language" aria-label="Nyelv / Language" style="font-size:12px;font-weight:800;">EN</button>
@@ -93,6 +90,7 @@
   <div id="siteNotice" class="net-banner site-notice" role="status" hidden></div>
   <div class="wrap" id="top">
     <section class="dreamr-hero">
+      <div class="dz dz-hero-birds" aria-hidden="true" style="inset:0"><div class="dz-bird" style="top:30px;animation-duration:44s;animation-delay:-8s"><svg width="28" height="11" viewBox="0 0 40 16"><path d="M2 10 Q11 1 20 9 Q29 1 38 10" stroke-width="2.2"/></svg></div><div class="dz-bird" style="top:54px;animation-duration:44s;animation-delay:-9.2s"><svg width="18" height="7" viewBox="0 0 40 16"><path d="M2 10 Q11 1 20 9 Q29 1 38 10" stroke-width="2.6"/></svg></div></div>
       <div class="dreamr-hero-copy">
         <span class="kicker"><span class="dot"></span> <span data-i18n="heroKicker">LAKBERENDEZÉS · VALÓDI TERMÉKEK</span></span>
         <h1><span class="hl" id="styleName">Modern</span> <span id="roomName">nappali</span> <span id="plannerWord">tervező</span></h1>
@@ -172,6 +170,7 @@
         <div class="cardbox" style="margin-top:0;">
           <div class="chead"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M12 4v7h8M4 14h5"/></svg></span><div><h3 data-i18n="planH">Alaprajz (felülnézet)</h3><p data-i18n="planP">Húzd át a bútorokat! A be nem férő, kikapcsolt darabok nem látszanak.</p></div></div>
           <div id="tvChoice" class="tv-choice" role="group" aria-labelledby="tvChoiceTitle" hidden><b id="tvChoiceTitle" data-i18n="tvChoiceTitle">📺 Hol lesz a TV?</b><span data-i18n="tvChoiceText">Az alaprajz és a 3D is ehhez igazodik — később is átállítható.</span><div><button type="button" class="minibtn" data-tv-placement="stand" data-i18n="tvStand">Állványon / polcon</button><button type="button" class="minibtn" data-tv-placement="wall" data-i18n="tvWall">Falra szerelve</button></div></div>
+          <div class="layer-seg" role="group" aria-label="Alaprajz rétege"><button type="button" data-layer="butor" aria-pressed="true" class="sel" data-i18n="layerFurn">Bútorok</button><button type="button" data-layer="tech" aria-pressed="false" data-i18n="layerTech">Technika</button></div>
           <div class="planwrap"><p class="precision-note" data-i18n="precisionNote"></p><p id="layoutStatus" role="status" aria-live="polite"></p><div id="plan"></div></div>
           <div class="plantools">
             <button class="minibtn tv-placement-btn" id="tvPlacementBtn" type="button">TV</button><button class="minibtn" id="rotateBtn" type="button" disabled>↻ Forgatás</button><span class="nudge" id="nudge" role="group" aria-label="Kijelölt bútor mozgatása 10 cm-rel" hidden><button type="button" class="minibtn" data-nudge="-1,0" aria-label="Balra">←</button><button type="button" class="minibtn" data-nudge="0,-1" aria-label="Fel">↑</button><button type="button" class="minibtn" data-nudge="0,1" aria-label="Le">↓</button><button type="button" class="minibtn" data-nudge="1,0" aria-label="Jobbra">→</button></span><button class="minibtn" id="resetLayout" data-i18n="reset">↺ Elrendezés visszaállítása</button>
@@ -179,6 +178,7 @@
             <button class="minibtn dark dr-shine dr-ripple" id="exportBtn2" data-i18n="exportBtn">🧾 Ajánlat (PDF)</button>
             <span class="planhint" data-i18n="planHint">Fogd meg és húzd a bútort.</span>
           </div>
+          <div id="techPanel" class="techpanel" hidden></div>
           <div class="doorrow">
             <span class="flabel" data-i18n="doorLabel">Ajtó:</span>
             <select id="doorWall" aria-label="Ajtó fala"><option value="bottom" data-i18n="doorBottom">alsó fal</option><option value="top" data-i18n="doorTop">felső fal</option><option value="left" data-i18n="doorLeft">bal fal</option><option value="right" data-i18n="doorRight">jobb fal</option></select>
@@ -194,6 +194,7 @@
         <div class="cardbox paintcard" id="stepPaint">
           <div class="chead"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v5H4z"/><path d="M17 7.5h3v5.5h-8.5v3"/><path d="M10 16h3v5h-3z"/></svg></span><div><h3 data-i18n="paintH">Festék — szín, liter, doboz</h3><p data-i18n="paintP">Válassz színt és festéket — kiszámoljuk, hány liter kell, és melyik doboz-kombináció a legolcsóbb.</p></div></div>
           <div class="palette" id="palette"></div>
+          <div class="paintmeasure" id="paintMeasure"></div>
           <div class="paintlines" id="paintLines"></div>
           <div class="paintcalc" id="paintcalc"></div>
         </div>
@@ -260,6 +261,7 @@
       </aside>
     </div>
 
+    <div class="dz-slogan" role="note"><svg aria-hidden="true" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMid slice"><circle class="dz-twinkle" cx="80" cy="40" r="2" fill="#FFFFFF"/><circle class="dz-twinkle" cx="420" cy="200" r="1.6" fill="#FFFFFF" style="animation-delay:-1s"/><circle class="dz-twinkle" cx="980" cy="50" r="1.8" fill="#FFFFFF" style="animation-delay:-2s"/><circle class="dz-twinkle" cx="1130" cy="190" r="1.5" fill="#FFFFFF" style="animation-delay:-.6s"/><path class="dz-twinkle" d="M900 170 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#F6E3AC" style="animation-delay:-1.2s"/></svg><p><span data-i18n="sloganA">Amit megálmodsz,</span> <em data-i18n="sloganB">meg is veheted.</em></p></div>
     <div class="disclaimer"><span>💡</span>
       <div data-i18n-html="tips">Tippek…</div>
     </div>
@@ -276,18 +278,19 @@
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js" defer></script>
-<script src="cloud.js?v=dreamr-v17" defer></script>
-<script src="sales-data.js?v=dreamr-v17" defer></script>
-<script src="pricing.js?v=dreamr-v17" defer></script>
-<script src="motion.js?v=dreamr-v17" defer></script>
+<script src="cloud.js?v=dreamr-v19" defer></script>
+<script src="sales-data.js?v=dreamr-v19" defer></script>
+<script src="pricing.js?v=dreamr-v19" defer></script>
+<script src="motion.js?v=dreamr-v19" defer></script>
 <!-- A katalógust a catalog.js tölti be, és utána indítja az app.js-t (3. szakasz) -->
-<script src="a11y.js?v=dreamr-v17" defer></script>
-<script src="recommendations.js?v=dreamr-v17" defer></script>
-<script src="layout.js?v=dreamr-v17" defer></script>
-<script src="elit.js?v=dreamr-v17" defer></script>
-<script src="festek.js?v=dreamr-v17" defer></script>
-<script src="profil.js?v=dreamr-v17" defer></script>
-<script src="catalog.js?v=dreamr-v17" defer></script>
-<script type="module" src="latvany.js?v=dreamr-v17"></script>
+<script src="a11y.js?v=dreamr-v19" defer></script>
+<script src="recommendations.js?v=dreamr-v19" defer></script>
+<script src="layout.js?v=dreamr-v19" defer></script>
+<script src="elit.js?v=dreamr-v19" defer></script>
+<script src="festek.js?v=dreamr-v19" defer></script>
+<script src="profil.js?v=dreamr-v19" defer></script>
+<script src="technika.js?v=dreamr-v19" defer></script>
+<script src="catalog.js?v=dreamr-v19" defer></script>
+<script type="module" src="latvany.js?v=dreamr-v19"></script>
 </body>
 </html>

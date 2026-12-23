@@ -20,15 +20,46 @@
   }
   const wallArea=(L,W,H,openings=OPENINGS)=>Math.max(2*(L+W)*H-openings,0);
 
+  // ---- Pontos mérés (Festék fül, „Méretek”) ----
+  // Nyílásfajták: ablak és ajtó (levonjuk, a kávát — a nyílás körüli falrészt — hozzáadjuk), beépített bútor / csempe
+  // (levonjuk), kiugrás / pillér (két oldalát hozzáadjuk). Minden méret cm-ben jön, m²-ben számolunk.
+  const OP_KINDS=['ablak','ajto','beepitett','kiugras'];
+  // Becsléshez szabványos nyílásméretek (m): ablak 120 × 140, ajtó 90 × 210.
+  const STD={ablak:[1.2,1.4],ajto:[0.9,2.1]};
+  // Ráhagyás a fal állapota szerint; becslésnél +5%, mert a méretek bizonytalanok.
+  const SURFACES={sima:0.10,uj:0.15,durva:0.20}, ESTIMATE_EXTRA=0.05;
+  const num=v=>{ const x=+v; return Number.isFinite(x)&&x>0?x:0; };
+  function opEffect(o){
+    const w=num(o&&o.w)/100,h=num(o&&o.h)/100,d=num(o&&o.d)/100, k=o&&o.k;
+    if(k==='kiugras') return {sub:0,add:2*d*h};
+    if(k==='ablak'||k==='ajto') return {sub:w*h,add:(2*h+w)*d};
+    if(k==='beepitett') return {sub:w*h,add:0};
+    return {sub:0,add:0};
+  }
+  // walls: [{len,h,ops:[{k,w,h,d}]}] (cm). Visszaad: falankénti bruttó és nettó, összesen.
+  function exactWalls(walls){
+    const list=(walls||[]).map(w=>{ const gross=num(w.len)*num(w.h)/1e4; let sub=0,add=0;
+      const ops=(w.ops||[]).filter(o=>OP_KINDS.includes(o.k)).map(o=>{ const e=opEffect(o); sub+=e.sub; add+=e.add; return {...o,...e}; });
+      return {gross,sub,add,ops,net:Math.max(gross-sub+add,0)}; });
+    return {walls:list,net:list.reduce((a,w)=>a+w.net,0)};
+  }
+  // Becslés: a szoba méretéből és a megadott ablak- / ajtószámból, szabványos méretekkel.
+  function estimateWalls({L,W,H,win=1,door=1}){
+    const open=Math.max(0,win|0)*STD.ablak[0]*STD.ablak[1]+Math.max(0,door|0)*STD.ajto[0]*STD.ajto[1];
+    return Math.max(2*(L+W)*H-open,0);
+  }
+  const extraFor=(surface,estimate)=>(SURFACES[surface]??SURFACES.sima)+(estimate?ESTIMATE_EXTRA:0);
+
   // Egy helyiség festékterve. line: a festékcsalád (data/festekek.json lines[]), primer: az alapozó.
-  function plan({L,W,H,line,primer,ceiling=false,usePrimer=false,openings=OPENINGS}){
+  function plan({L,W,H,line,primer,ceiling=false,usePrimer=false,openings=OPENINGS,net=null,extra=0}){
     if(!line||!(L>0&&W>0&&H>0)) return null;
     const coats=line.coats||2, cov=line.coverage.value;
-    const walls=wallArea(L,W,H,openings), ceil=ceiling?L*W:0;
-    const wallL=walls*coats/cov, ceilL=ceil*coats/cov;
+    // net: ha megvan a pontos (vagy becsült) falfelület, azzal számolunk; extra: ráhagyás (0,1 = +10%)
+    const walls=net!=null&&net>=0?net:wallArea(L,W,H,openings), ceil=ceiling?L*W:0, k=1+(extra>0?extra:0);
+    const wallL=walls*coats/cov*k, ceilL=ceil*coats/cov*k;
     const wall=cheapest(wallL,line.sizes), ceil2=ceiling?cheapest(ceilL,line.sizes):null;
-    const prim=usePrimer&&primer?(()=>{ const l=(walls+ceil)/primer.coverage.value; return {need:l,...cheapest(l,primer.sizes)}; })():null;
-    return {walls,ceil,coats,coverage:cov,estimated:line.coverage.status!=='verified',
+    const prim=usePrimer&&primer?(()=>{ const l=(walls+ceil)/primer.coverage.value*k; return {need:l,...cheapest(l,primer.sizes)}; })():null;
+    return {walls,ceil,coats,coverage:cov,extra:k-1,estimated:line.coverage.status!=='verified',
       wall:{need:wallL,...wall}, ceiling:ceil2&&{need:ceilL,...ceil2}, primer:prim,
       cost:wall.cost+(ceil2?ceil2.cost:0)+(prim?prim.cost:0)};
   }
@@ -43,5 +74,5 @@
     const list=Object.values(groups).map(g=>({...g,...cheapest(g.need,g.sizes)}));
     return {list,cost:list.reduce((a,g)=>a+g.cost,0)};
   }
-  return {OPENINGS,cheapest,wallArea,plan,house};
+  return {OPENINGS,OP_KINDS,STD,SURFACES,ESTIMATE_EXTRA,cheapest,wallArea,opEffect,exactWalls,estimateWalls,extraFor,plan,house};
 });
