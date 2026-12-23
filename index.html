@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-UK9O+rbB3KhDsGQrE55qyNAJCpV7WHc47zV2U5f4bE4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://cdn.jsdelivr.net https://bawqlphksmkgmwnmbcqi.supabase.co/functions/v1/latvany; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DREAMR — lakberendező tervező</title>
-<meta name="dreamr-build" content="dreamr-v22">
+<meta name="dreamr-build" content="dreamr-v23">
 <!-- O06: meghívásos béta — keresők ne indexeljék (nyitás: a 12. szakasz döntésével, docs/kiadas/eles.md) -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Lakberendező tervező valódi IKEA, JYSK, Mömax és Möbelix bútorokkal: alaprajz, 3D nézet, költség és bevásárlólista egy helyen. Béta.">
@@ -28,8 +28,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- T04: az app.js a katalógus után indul, de a letöltése ne várjon rá -->
-<link rel="preload" href="app.js?v=dreamr-v22" as="script">
-<link rel="stylesheet" href="dreamr.css?v=dreamr-v22">
+<link rel="preload" href="app.js?v=dreamr-v23" as="script">
+<link rel="stylesheet" href="dreamr.css?v=dreamr-v23">
 </head>
 <body>
   <nav class="nav pg-nav">
@@ -50,7 +50,7 @@
       <button id="themeBtn" type="button" class="themebtn" title="Sötét / világos mód" aria-label="Sötét mód"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
       <button id="accountBtn" type="button" class="themebtn" title="Fiók" aria-label="Fiók" style="display:none;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.2-3.6 3.9-5.4 7-5.4s5.8 1.8 7 5.4"/></svg></button>
       <button id="navBagBtn" class="themebtn nav-bag" type="button" aria-label="Bevásárlólista"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="nav-bag-count" id="navBagCount">0</span></button>
-      <button class="nav-save" type="button" id="navSave" data-i18n="navSave">Terv mentése</button>
+      <button class="nav-save" type="button" id="navSave">Terv mentése</button>
     </div>
   </nav>
   <div id="netBanner" class="net-banner" role="alert" hidden></div>
@@ -223,7 +223,7 @@
       <div class="lv-row">
         <div class="lv-stagecol">
           <div class="lv-pane lv-pane-plan" data-pane="plan">
-            <div class="lv-pane-top"><div class="layer-seg" role="group" aria-label="Alaprajz rétege"><button type="button" data-layer="butor" aria-pressed="true" class="sel" data-i18n="layerFurn">Bútorok</button><button type="button" data-layer="tech" aria-pressed="false" data-i18n="layerTech">Technika</button></div></div>
+            <div class="lv-pane-top"><div class="layer-seg" role="group" aria-label="Alaprajz rétege"><button type="button" data-layer="butor" aria-pressed="true" class="sel" data-i18n="layerFurn">Bútorok</button><button type="button" data-layer="tech" aria-pressed="false" data-i18n="layerTech">Technika</button></div><div class="lv-ttools" id="lvTechTools" role="group" aria-label="Elem hozzáadása" hidden></div></div>
             <p class="lv-tip" id="lvTip"></p>
             <div id="tvChoice" class="tv-choice" role="group" aria-labelledby="tvChoiceTitle" hidden><b id="tvChoiceTitle" data-i18n="tvChoiceTitle">Hol lesz a TV?</b><span data-i18n="tvChoiceText">Az alaprajz és a 3D is ehhez igazodik — később is átállítható.</span><div><button type="button" class="minibtn" data-tv-placement="stand" data-i18n="tvStand">Állványon / polcon</button><button type="button" class="minibtn" data-tv-placement="wall" data-i18n="tvWall">Falra szerelve</button></div></div>
             <div class="planwrap"><p class="precision-note" data-i18n="precisionNote"></p><p id="layoutStatus" role="status" aria-live="polite"></p><div id="plan"></div></div>
@@ -245,7 +245,7 @@
           <div class="lv-pane lv-pane-3d" data-pane="3d" hidden>
             <div class="lv3d-host" id="lv3dHost"></div>
             <div class="lv3d-ceil"><span><span data-i18n="lvCeil">Belmagasság</span><b id="lvCeilVal"></b></span><button type="button" id="lvCeilDown" data-i18n-aria="lvCeilDown" aria-label="Belmagasság csökkentése 5 cm-rel">−</button><button type="button" id="lvCeilUp" aria-label="Belmagasság növelése 5 cm-rel">+</button></div>
-            <span class="lv3d-tip" data-i18n-html="lv3dTip">Húzd körbe<br><b>a forgatáshoz</b></span>
+            <div class="lv3d-rot"><button type="button" id="lvRotL" data-i18n-aria="lvRotL" aria-label="Forgatás balra">↺</button><span data-i18n="lvRot">Forgasd körbe</span><button type="button" id="lvRotR" data-i18n-aria="lvRotR" aria-label="Forgatás jobbra">↻</button></div>
           </div>
           <div class="lv-pane lv-pane-photo" data-pane="photo" hidden>
             <div class="lvp-demo" aria-hidden="true">
@@ -315,6 +315,7 @@
           <div id="techPanel" class="techpanel" hidden></div>
         </aside>
       </div>
+      <section class="lv-tlist" id="lvTechList" hidden></section>
       <section class="lv-views" aria-labelledby="lvViewsH">
         <h2 id="lvViewsH" class="lv-h2" data-i18n-html="lvViewsH">Melyik nézet <em>mire jó?</em></h2>
         <div class="lv-vgrid">
@@ -421,19 +422,19 @@
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js" defer></script>
-<script src="cloud.js?v=dreamr-v22" defer></script>
-<script src="sales-data.js?v=dreamr-v22" defer></script>
-<script src="pricing.js?v=dreamr-v22" defer></script>
-<script src="motion.js?v=dreamr-v22" defer></script>
+<script src="cloud.js?v=dreamr-v23" defer></script>
+<script src="sales-data.js?v=dreamr-v23" defer></script>
+<script src="pricing.js?v=dreamr-v23" defer></script>
+<script src="motion.js?v=dreamr-v23" defer></script>
 <!-- A katalógust a catalog.js tölti be, és utána indítja az app.js-t (3. szakasz) -->
-<script src="a11y.js?v=dreamr-v22" defer></script>
-<script src="recommendations.js?v=dreamr-v22" defer></script>
-<script src="layout.js?v=dreamr-v22" defer></script>
-<script src="elit.js?v=dreamr-v22" defer></script>
-<script src="festek.js?v=dreamr-v22" defer></script>
-<script src="profil.js?v=dreamr-v22" defer></script>
-<script src="technika.js?v=dreamr-v22" defer></script>
-<script src="catalog.js?v=dreamr-v22" defer></script>
-<script type="module" src="latvany.js?v=dreamr-v22"></script>
+<script src="a11y.js?v=dreamr-v23" defer></script>
+<script src="recommendations.js?v=dreamr-v23" defer></script>
+<script src="layout.js?v=dreamr-v23" defer></script>
+<script src="elit.js?v=dreamr-v23" defer></script>
+<script src="festek.js?v=dreamr-v23" defer></script>
+<script src="profil.js?v=dreamr-v23" defer></script>
+<script src="technika.js?v=dreamr-v23" defer></script>
+<script src="catalog.js?v=dreamr-v23" defer></script>
+<script type="module" src="latvany.js?v=dreamr-v23"></script>
 </body>
 </html>
