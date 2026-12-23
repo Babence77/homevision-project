@@ -194,7 +194,7 @@ test('T01 korábbi hibák: a többször előforduló szöveghelyőrző mindenhol
 
 test('T01 korábbi hibák: az árbetöltés hibajelzője nem „let/const” (6. szakasz, TDZ), a [hidden] mindig rejt', async () => {
   assert.match(APP, /var priceLoadFailed/);
-  assert.match(await readFile('luxe.css', 'utf8'), /\[hidden\]\{display:none!important;?\}/);
+  assert.match(await readFile('dreamr.css', 'utf8'), /\[hidden\]\{display:none!important;?\}/);
 });
 
 test('T01 korábbi hibák: a JYSK házhozszállítási többszöröse az élő adatból jön, de csak érvényes oldalról', () => {

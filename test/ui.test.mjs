@@ -7,7 +7,7 @@ import { readFile } from 'node:fs/promises';
 
 const HTML = await readFile('index.html', 'utf8');
 const APP = await readFile('app.js', 'utf8');
-const CSS = await readFile('luxe.css', 'utf8');
+const CSS = await readFile('dreamr.css', 'utf8');
 const CATJS = await readFile('catalog.js', 'utf8');
 
 // Az app.js szövegtára (T) DOM nélkül kiértékelve
