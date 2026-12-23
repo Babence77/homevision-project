@@ -1,5 +1,5 @@
   // O03: ha ez a program más kiadásból jön, mint a HTML (gyorsítótár frissítés után), egyszer újratöltjük az oldalt
-  if(DRCatalog.staleBuild&&DRCatalog.staleBuild('dreamr-v19')) throw new Error('DREAMR: új kiadás — az oldal újratöltődik');
+  if(DRCatalog.staleBuild&&DRCatalog.staleBuild('dreamr-v20')) throw new Error('DREAMR: új kiadás — az oldal újratöltődik');
   // ---- KATALÓGUS (3. szakasz, C01) ----
   // A termékadat a data/catalog.json-ban él (séma: schemas/product.schema.json). A catalog.js tölti be,
   // és csak utána indítja ezt a fájlt. Termék felvétele vagy módosítása nem igényli az app logikájának módosítását.
@@ -128,7 +128,7 @@
     b1:'14 helyiségtípus',b2:'6 stílus',b3:'4 bolt',b4:'Méretre szabva',b5:'Büdzsére',b6:'PDF-ajánlat',
     reset:'Elrendezés visszaállítása',exportBtn:'Ajánlat (PDF)',autofit:'Igazítás a kerethez',cheapAll:'Legolcsóbb mindenhol',
     exportFull:'Ajánlat letöltése (PDF)',prices:'Árak',shoppingBtn:'Bevásárlólista',slPrint:'Nyomtatás / PDF',view3d:'3D nézet',
-    houseBtn:"Otthonaim",saveRoomBtn:"Mentés az Otthonaimba",houseTitle:"Otthonaim",navHomes:"Otthonaim",homesLead:"Minden mentett szobád egy helyen: hol tartasz, mi van már megvéve, és mi van még hátra. Pipáld ki, amit megvettél.",homesEmpty:"Még nincs mentett szoba. Állíts össze egy szobát a tervezőben, és mentsd el az Otthonaimba.",hmReady:"Az egész otthon",hmReadyS:"kész",hmCost:"Költség",hmCostS:"megvéve {a} · hátravan {b}",hmFurn:"Tételek",hmFurnS:"megvéve az összesből",hmPaint:"Festék",hmPaintS:"az egész otthonra",hmStage0:"Tervezés",hmStage1:"Bevásárlás",hmStage2:"Kész",hmRooms:"Szobák",hmList:"Bevásárlólista",hmNoItems:"Ebben a szobában nincs tétel.",hmBoughtAria:"{x} — megvettem",hmItems:"{a} / {b} tétel",houseShop:'Teljes ház – bevásárlólista',shareBtn:'Megosztás linkkel',latvanyBtn:'📷 Látványterv saját fotóból',aiBtn:'AI látványterv',
+    pgIntro:"Bemutató",pgPlanner:"Tervező",pgView:"Látvány",pgPaint:"Festék",pgHomes:"Otthonaim",navSave:"Terv mentése",navSaved:"✓ Elmentve az Otthonaimba",tod_reggel:"Jó reggelt!",tod_nappal:"Szép napot!",tod_este:"Szép estét!",tod_ejjel:"Jó éjt, álmodj szépet.",bmEyebrow:"LAKBERENDEZÉS, AMI MEG IS VEHETŐ",bmTitle:"Az otthonod,<br><em>összerakva.</em>",bmLead:"Tervezés valódi bútorokkal, pontos árakkal és méretekkel. Te elképzeled, a DREAMR beszerzi.",bmStart:"Kezdjük el →",bmHow:"Nézd meg, hogyan",bmShowH:"Egy kép szép. Egy bevásárlólista <em>hasznos</em>.",bmTag1:"Valódi termék · pontos méret",bmTag1s:"Bolti ár, rendszeresen ellenőrizve",bmTag2:"A szoba összesen",bmC1:"Beszerzi",bmC1p:"Csak létező, ma is megvehető termékek, valódi boltokból, linkkel.",bmC2:"Beáraz",bmC2p:"A teljes szoba ára egyben, szállítással. Az árakat rendszeresen ellenőrizzük a bolt oldalán.",bmC3:"Kiszámol",bmC3p:"Pontos méretek az alaprajzon, festék literre, a legolcsóbb vödör-kombinációval.",bmFiveH:"Öt oldal. <em>Egy út.</em>",bmFiveP:"Minden funkció a saját oldalán. Lapozáskor a madarak veled repülnek tovább.",bmR1:"Mit kapsz, és miért éri meg — ez az oldal.",bmR2:"Helyiség, méret, stílus, színvilág, keret — pár kattintás.",bmR3:"Alaprajz, 3D, és a saját szobád fotója berendezve.",bmR4:"Falanként kiszámolva, literre és kiszerelésre pontosan.",bmR5:"Mentett szobák, egész házak, bevásárlólista és PDF.",bmRealE:"VALÓDI BOLTOK · VALÓDI ÁRAK",bmRealH:"Amit megálmodsz, <em>meg is veheted.</em>",bmRealP:"A DREAMR nem kitalált bútorokkal dolgozik. Minden darab egy valódi bolt valódi terméke, valódi árral.",bmP1:"Valódi boltok",bmP2:"Rendszeresen ellenőrzött árak",bmP3:"Pontos méretek",bmP4:"Festék literre",bmP5:"Egy lista, egy összeg",bmNightH:"Napok helyett <em>percek.</em>",bmNightP:"Nem kell tíz bolt oldalát böngészned, méricskélned és számolnod. Kapsz egy tervet, ami elfér, ami megvehető, és aminek tudod az árát.",bmNightBtn:"Tervezzük meg az első szobát",tzEyebrow:"02 · TERVEZŐ",tzTitle:"Mesélj a <em>szobádról.</em>",tzLead:"Öt kérdés, és összerakjuk belőle a szobát — valódi bútorokkal, ami elfér, és belefér a keretbe.",tzC1:"Helyiség",tzC2:"Méret",tzC3:"Stílus",tzC4:"Színvilág",tzC5:"Keret",tzQ1:"Melyik helyiség?",tzQ2:"Mekkora?",tzQ3:"Milyen hangulat?",tzQ4:"Színvilág",tzQ5:"Mennyit szánsz rá?",tzPalNote:"A falszín a festéklistába is bekerül, literre számolva. A bútorok közül azokat ajánljuk előre, amelyek illenek a színekhez.",tzAreaTxt:"Alapterület: {a} · falfelület festéshez: {w}",tzNow:"A SZOBÁD MOST",tzNowSum:"Összesen, szállítással",tzToView:"Mutasd a szobát → Látvány",tzLater:"Minden lépés később is módosítható.",tzMore:"és még {n} tétel",tzEmpty:"Még nincs kiválasztott bútor.",tzUnder:"A keretből még {x} marad.",tzOver:"{x}-tal a keret fölött — a Keretnél igazíthatsz.",lvEyebrow:"03 · LÁTVÁNY",lvTitle:"Nézd meg,<br><em>mielőtt megveszed.</em>",lvLead:"Ugyanaz a szoba háromféleképpen: alaprajzon, hogy minden elfér-e; 3D-ben, hogy milyen érzés benne lenni; és a saját fotódon, hogy milyen lesz nálad.",lvM1:"Alaprajz",lvM2:"3D",lvM3:"Saját fotó",lvCeil:"belmagasság",lvCount:"{n} tétel, mind valódi bolti termék",lvPhotoNA:"A saját fotós látványterv most nem érhető el.",fsEyebrow:"04 · FESTÉK",fsTitle:"Pontosan annyi festék,<br><em>amennyi kell.</em>",fsLead:"Falanként kiszámoljuk a festendő felületet — ablak és ajtó nélkül —, aztán megmondjuk, melyik kiszerelésből mennyit vegyél, hogy ne maradjon fölösleg.",otEyebrow:"05 · OTTHONAIM",otTitle:"Minden otthonod,<br><em>egy helyen.</em>",otLead:"Szobánként a terv, a festék, a technika és a bevásárlólista, és hogy hol tartasz. Bármikor folytathatod.",houseBtn:"Otthonaim",saveRoomBtn:"Mentés az Otthonaimba",houseTitle:"Otthonaim",navHomes:"Otthonaim",homesLead:"Minden mentett szobád egy helyen: hol tartasz, mi van már megvéve, és mi van még hátra. Pipáld ki, amit megvettél.",homesEmpty:"Még nincs mentett szoba. Állíts össze egy szobát a tervezőben, és mentsd el az Otthonaimba.",hmReady:"Az egész otthon",hmReadyS:"kész",hmCost:"Költség",hmCostS:"megvéve {a} · hátravan {b}",hmFurn:"Tételek",hmFurnS:"megvéve az összesből",hmPaint:"Festék",hmPaintS:"az egész otthonra",hmStage0:"Tervezés",hmStage1:"Bevásárlás",hmStage2:"Kész",hmRooms:"Szobák",hmList:"Bevásárlólista",hmNoItems:"Ebben a szobában nincs tétel.",hmBoughtAria:"{x} — megvettem",hmItems:"{a} / {b} tétel",houseShop:'Teljes ház – bevásárlólista',shareBtn:'Megosztás linkkel',latvanyBtn:'📷 Látványterv saját fotóból',aiBtn:'AI látványterv',
     heroProof:'Valós árak · 3D nézet · PDF-ajánlat',
     enterKicker:'ÜDVÖZLÜNK OTTHON',enterTitle:'Berendezzük',enterTitleAlt:'az álmodat.',signInTab:'Belépés',signUpTab:'Regisztráció',bagLabel:'Bevásárlólista',localTag:'Helyi bolt',localBtn:'📍 Helyi boltok',localTitle:'Helyi boltok Borsodban',localLead:'Kazincbarcikai és miskolci üzletek. A webshoppal rendelkezők termékei a tervezőben is választhatók (a bolt saját oldaláról, naponta ellenőrzött árral); a többiek elérhetősége itt van — érdemes felhívni vagy benézni.',localInApp:'Termékei a tervezőben',localNoPrices:'Még nincs a tervezőben — érdeklődj a boltban',localPhone:'Tel.',localWeb:'Weboldal',localKinds:'Kínálat',localSrc:'forrás',localDetail:'Helyi bolt — {city}',imgMissing:'Nincs ellenőrzött termékfotó',vizColor:'Látványszín',vizColorTitle:'Csak a terv és a 3D nézet színe — nem bolti változat',vizColorNote:'Szemléltető szín; a bolti termék színe: {c}',vizColorNoteNone:'Szemléltető szín; a bolti szín nincs ellenőrizve',details:'Részletek',detailLead:'Minden adat mellett látszik, honnan származik: bolti adat (az ellenőrzés napjával), DREAMR becslés (szemléltető) vagy hiányzik.',detailFoot:'A bolti adatok a termék saját oldaláról származnak.',srcStore:'Bolti adat',srcEstimate:'Becslés (szemléltető)',srcMissing:'Nincs adat',dStoreName:'Bolti név',dSku:'Cikkszám',dPrice:'Ár',dWidth:'Szélesség',dDepth:'Mélység',dHeight:'Magasság',dOpen:'Kinyitva',dClosed:'összecsukva',dWall:'Falra szerelhető',dPackage:'Csomagolás',dMaterial:'Anyag',dColor:'Szín',dCategory:'Kategória',dStock:'Készlet',dOffer:'Ajánlati időszak',dSale:'Kiszerelés',dImage:'Termékkép',yes:'igen',no:'nem',offerUntil:'akciós, {d}-ig',lic_own:'saját kép',lic_licensed:'licencelt',lic_permitted:'engedéllyel használt',lic_unsettled:'bolti fotó — felhasználási engedély nincs rendezve',restoreTitle:'A mentett terv helyreállítása',restoreMissing:'A mentett „{what}” termék már nem érhető el a katalógusban — helyette az alapajánlat látszik.',restoreBroken:'A megosztott link sérült vagy hiányos, ezért nem nyitható meg. Az alapértelmezett terv látszik — kérd el újra a linket.',
     pcChecked:'Ár ellenőrizve:',pcStale:'Elavult ár — utoljára ellenőrizve:',pcUnverified:'Nem ellenőrzött ár — még nem sikerült igazolni a boltban',
@@ -151,7 +151,7 @@
     b1:'14 room types',b2:'6 styles',b3:'4 stores',b4:'Fits your room',b5:'Fits your budget',b6:'PDF offer',
     reset:'Reset layout',exportBtn:'Offer (PDF)',autofit:'Fit to budget',cheapAll:'Cheapest everywhere',
     exportFull:'Download offer (PDF)',prices:'Prices',shoppingBtn:'Shopping list',slPrint:'Print / PDF',view3d:'3D view',
-    houseBtn:"My homes",saveRoomBtn:"Save to My homes",houseTitle:"My homes",navHomes:"My homes",homesLead:"All your saved rooms in one place: progress, what you have bought and what is left. Tick what you bought.",homesEmpty:"No saved rooms yet. Design a room in the planner and save it to My homes.",hmReady:"Whole home",hmReadyS:"done",hmCost:"Cost",hmCostS:"bought {a} · left {b}",hmFurn:"Items",hmFurnS:"bought of all",hmPaint:"Paint",hmPaintS:"for the whole home",hmStage0:"Planning",hmStage1:"Shopping",hmStage2:"Done",hmRooms:"Rooms",hmList:"Shopping list",hmNoItems:"No items in this room.",hmBoughtAria:"{x} — bought",hmItems:"{a} / {b} items",houseShop:'Whole-house shopping list',shareBtn:'Share link',latvanyBtn:'📷 Visualize in your own photo',aiBtn:'AI visualization',
+    pgIntro:"Intro",pgPlanner:"Planner",pgView:"View",pgPaint:"Paint",pgHomes:"My homes",navSave:"Save plan",navSaved:"✓ Saved to My homes",tod_reggel:"Good morning!",tod_nappal:"Have a nice day!",tod_este:"Good evening!",tod_ejjel:"Good night, sweet dreams.",bmEyebrow:"INTERIOR DESIGN YOU CAN ACTUALLY BUY",bmTitle:"Your home,<br><em>put together.</em>",bmLead:"Design with real furniture, exact prices and sizes. You imagine it, DREAMR sources it.",bmStart:"Let’s start →",bmHow:"See how",bmShowH:"A picture is nice. A shopping list is <em>useful</em>.",bmTag1:"Real product · exact size",bmTag1s:"Store price, checked regularly",bmTag2:"Room total",bmC1:"Sources",bmC1p:"Only real products you can buy today, from real stores, with links.",bmC2:"Prices",bmC2p:"The whole room in one price, with delivery. We check prices regularly on the store site.",bmC3:"Calculates",bmC3p:"Exact sizes on the floor plan, paint in litres, with the cheapest can combination.",bmFiveH:"Five pages. <em>One path.</em>",bmFiveP:"Every feature on its own page. The birds fly along as you go.",bmR1:"What you get and why it is worth it — this page.",bmR2:"Room, size, style, palette, budget — a few clicks.",bmR3:"Floor plan, 3D, and your own room photo furnished.",bmR4:"Wall by wall, exact to the litre and the can.",bmR5:"Saved rooms, whole homes, shopping list and PDF.",bmRealE:"REAL STORES · REAL PRICES",bmRealH:"What you dream of, <em>you can buy.</em>",bmRealP:"DREAMR does not use made-up furniture. Every piece is a real product of a real store, at a real price.",bmP1:"Real stores",bmP2:"Regularly checked prices",bmP3:"Exact sizes",bmP4:"Paint in litres",bmP5:"One list, one total",bmNightH:"Minutes, <em>not days.</em>",bmNightP:"No need to browse ten store sites, measure and calculate. You get a plan that fits, that you can buy, and whose price you know.",bmNightBtn:"Let’s design the first room",tzEyebrow:"02 · PLANNER",tzTitle:"Tell us about <em>your room.</em>",tzLead:"Five questions, and we put the room together — with real furniture that fits the room and the budget.",tzC1:"Room",tzC2:"Size",tzC3:"Style",tzC4:"Palette",tzC5:"Budget",tzQ1:"Which room?",tzQ2:"How big?",tzQ3:"What mood?",tzQ4:"Palette",tzQ5:"How much to spend?",tzPalNote:"The wall colour goes onto the paint list, in litres. We suggest furniture that matches the colours first.",tzAreaTxt:"Floor area: {a} · wall area to paint: {w}",tzNow:"YOUR ROOM NOW",tzNowSum:"Total, with delivery",tzToView:"Show me the room → View",tzLater:"Every step can be changed later.",tzMore:"and {n} more items",tzEmpty:"No furniture selected yet.",tzUnder:"{x} left in the budget.",tzOver:"{x} over budget — adjust it under Budget.",lvEyebrow:"03 · VIEW",lvTitle:"See it<br><em>before you buy.</em>",lvLead:"The same room three ways: on the floor plan, to see that everything fits; in 3D, to feel what it is like; and in your own photo, to see it at your place.",lvM1:"Floor plan",lvM2:"3D",lvM3:"My photo",lvCeil:"ceiling",lvCount:"{n} items, all real store products",lvPhotoNA:"The own-photo visual is not available right now.",fsEyebrow:"04 · PAINT",fsTitle:"Exactly as much paint<br><em>as you need.</em>",fsLead:"We work out the paintable area wall by wall — without windows and doors — then tell you which can sizes to buy so nothing is wasted.",otEyebrow:"05 · MY HOMES",otTitle:"All your homes,<br><em>in one place.</em>",otLead:"Per room: the plan, paint, electrics and shopping list, and how far along you are. Continue any time.",houseBtn:"My homes",saveRoomBtn:"Save to My homes",houseTitle:"My homes",navHomes:"My homes",homesLead:"All your saved rooms in one place: progress, what you have bought and what is left. Tick what you bought.",homesEmpty:"No saved rooms yet. Design a room in the planner and save it to My homes.",hmReady:"Whole home",hmReadyS:"done",hmCost:"Cost",hmCostS:"bought {a} · left {b}",hmFurn:"Items",hmFurnS:"bought of all",hmPaint:"Paint",hmPaintS:"for the whole home",hmStage0:"Planning",hmStage1:"Shopping",hmStage2:"Done",hmRooms:"Rooms",hmList:"Shopping list",hmNoItems:"No items in this room.",hmBoughtAria:"{x} — bought",hmItems:"{a} / {b} items",houseShop:'Whole-house shopping list',shareBtn:'Share link',latvanyBtn:'📷 Visualize in your own photo',aiBtn:'AI visualization',
     heroProof:'Real prices · 3D view · PDF offer',
     enterKicker:'WELCOME HOME',enterTitle:'Let’s furnish',enterTitleAlt:'your dream.',signInTab:'Sign in',signUpTab:'Sign up',bagLabel:'Shopping list',localTag:'Local store',localBtn:'📍 Local stores',localTitle:'Local stores in Borsod',localLead:'Shops in Kazincbarcika and Miskolc. Products of those with a webshop can be picked in the planner (from the store’s own site, price checked daily); for the others, contact details are here.',localInApp:'Products in the planner',localNoPrices:'Not in the planner yet — ask in store',localPhone:'Phone',localWeb:'Website',localKinds:'Range',localSrc:'source',localDetail:'Local store — {city}',imgMissing:'No verified product photo',vizColor:'Visual colour',vizColorTitle:'Only the colour in the plan and 3D view — not a store variant',vizColorNote:'Illustrative colour; the store product is: {c}',vizColorNoteNone:'Illustrative colour; store colour not verified',details:'Details',detailLead:'Each field shows its origin: store data (with check date), DREAMR estimate (illustrative) or missing.',detailFoot:'Store data comes from the product’s own page.',srcStore:'Store data',srcEstimate:'Estimate (illustrative)',srcMissing:'No data',dStoreName:'Store name',dSku:'Article no.',dPrice:'Price',dWidth:'Width',dDepth:'Depth',dHeight:'Height',dOpen:'Extended',dClosed:'closed',dWall:'Wall-mounted',dPackage:'Package',dMaterial:'Material',dColor:'Colour',dCategory:'Category',dStock:'Stock',dOffer:'Offer period',dSale:'Sales unit',dImage:'Product image',yes:'yes',no:'no',offerUntil:'on sale until {d}',lic_own:'own image',lic_licensed:'licensed',lic_permitted:'used with permission',lic_unsettled:'store photo — usage permission not settled',restoreTitle:'Restoring the saved plan',restoreMissing:'The saved “{what}” product is no longer in the catalogue — the default is shown instead.',restoreBroken:'The shared link is damaged or incomplete and cannot be opened. The default plan is shown — ask for the link again.',
     pcChecked:'Price checked:',pcStale:'Outdated price — last checked:',pcUnverified:'Unverified price — not yet confirmed at the store',
@@ -1069,11 +1069,12 @@
     // U04: valódi gombok, a kijelölés nem csak színnel (aria-pressed + ✓)
     // Béta: a helyiségek csoportosítva (lakótér · konyha és vizes helyiségek · közlekedő és tároló)
     const RG={living:['Lakótér','Living spaces'],wet:['Konyha és vizes helyiségek','Kitchen & wet rooms'],utility:['Közlekedő és tároló','Hallway & storage']};
-    const btn=r=>`<button type="button" class="tab room ${state.room===r.id?'sel':''}" data-r="${r.id}" aria-pressed="${state.room===r.id}">${state.room===r.id?'<span aria-hidden="true">✓ </span>':(r.icon?`<span aria-hidden="true">${r.icon} </span>`:'')}${ROOM_LABEL[r.id][li()]}</button>`;
+    const btn=r=>`<button type="button" class="tab room ${state.room===r.id?'sel':''}" data-r="${r.id}" aria-pressed="${state.room===r.id}">${state.room===r.id?'<span aria-hidden="true">✓ </span>':''}${ROOM_LABEL[r.id][li()]}</button>`;
     rt.innerHTML=Object.keys(RG).map(g=>{ const rs=ROOMS.filter(r=>(RG[r.group]?r.group:'living')===g); return rs.length?`<div class="rgroup"><div class="rglabel">${RG[g][li()]}</div><div class="rgtabs">${rs.map(btn).join('')}</div></div>`:''; }).join('');
     rt.querySelectorAll('.tab').forEach(el=>el.addEventListener('click',()=>{if(state.room===el.dataset.r) return;state.room=el.dataset.r;markStep('size');state.off=new Set();state.selBlock=null;state.budgetLog=null;state.compareSnap=null;restoreNotes=[];render();}));
     const stb=document.getElementById('styletabs');
-    stb.innerHTML=STYLES.map(s=>`<button type="button" class="tab ${state.style===s.id?'sel':''}" data-s="${s.id}" aria-pressed="${state.style===s.id}">${state.style===s.id?'<span aria-hidden="true">✓ </span>':''}${STYLE_LABEL[s.id][li()]}</button>`).join('');
+    const SW={modern:['#D5DCE6','#4B5563','#E8B93E'],skandinav:['#F2F3F5','#C49A6C','#7FB3E0'],minimalista:['#FFFFFF','#9AA3AF','#0A1A33'],japandi:['#E2CDA6','#6B4A32','#4F7D4C'],luxus:['#1B2A4A','#C9A24B','#F6E3AC'],ipari:['#4B5563','#8C6F4E','#D9825B']};
+    stb.innerHTML=STYLES.map(s=>{ const c=SW[s.id]||['#F3F6FA','#D5DCE6','#E8B93E']; return `<button type="button" class="tab style-pick ${state.style===s.id?'sel':''}" data-s="${s.id}" aria-pressed="${state.style===s.id}"><span class="st-strip" aria-hidden="true"><i style="background:${c[0]}"></i><i style="background:${c[1]}"></i><i style="background:${c[2]}"></i></span><span class="st-l">${state.style===s.id?'<span aria-hidden="true">✓ </span>':''}${STYLE_LABEL[s.id][li()]}</span></button>`; }).join('');
     stb.querySelectorAll('.tab').forEach(el=>el.addEventListener('click',()=>{markStep('style');if(state.style===el.dataset.s){render();return;}state.style=el.dataset.s;state.off=new Set();state.selBlock=null;state.budgetLog=null;state.compareSnap=null;restoreNotes=[];render();}));
   }
   function applyStatic(){
@@ -1081,7 +1082,7 @@
     document.querySelectorAll('[data-i18n]').forEach(e=>{ if(e.id==='welcomeTitle') M.setSplitText(e,t(e.dataset.i18n)); else e.textContent=t(e.dataset.i18n); });
     document.querySelectorAll('[data-i18n-html]').forEach(e=>{e.innerHTML=t(e.dataset.i18nHtml);});
     document.querySelectorAll('[data-i18n-ph]').forEach(e=>{e.placeholder=t(e.dataset.i18nPh);});
-    document.getElementById('plannerWord').textContent=t('planner');
+    { const e=document.getElementById('plannerWord'); if(e) e.textContent=t('planner'); }
     document.getElementById('langBtn').textContent=state.lang==='hu'?'EN':'HU';
     const hb=document.getElementById('houseBtn'); if(hb) hb.textContent=t('houseBtn')+' ('+state.house.length+')';
   }
@@ -1179,8 +1180,8 @@
     state.layoutOmit.clear();
     const list=curItems();
     applyStatic();
-    document.getElementById('styleName').textContent=STYLE_LABEL[state.style][li()];
-    document.getElementById('roomName').textContent=ROOM_LOWER[state.room][li()];
+    { const e=document.getElementById('styleName'); if(e) e.textContent=STYLE_LABEL[state.style][li()]; }
+    { const e=document.getElementById('roomName'); if(e) e.textContent=ROOM_LOWER[state.room][li()]; }
     // R06: a listaszűrő CSAK a megjelenítést szűkíti — az összeg, az alaprajz és a 3D minden tételt tartalmaz.
     const q=RECO.fold((state.search||'').trim());
     let hiddenN=0;
@@ -1348,7 +1349,7 @@
   let draftRestored=false, draftTimer=null;
   function render(){
     const fk=focusKey();
-    renderCore();
+    renderCore(); renderPages();
     sizeCheck(); renderGuide(); updateNudge(); if(typeof priceLoadNote==='function') priceLoadNote();
     // T04: mérési pont — az első teljes kirajzolás (a tervező használható); a böngésző teljesítménymérője olvassa
     if(!render.marked){ render.marked=true; try{ performance.mark('dreamr-ready'); }catch(e){} }
@@ -1356,6 +1357,49 @@
     if(fk&&(!document.activeElement||document.activeElement===document.body||!document.activeElement.isConnected)){ const el=document.querySelector(fk); if(el) el.focus({preventScroll:true}); }
     // U05: piszkozat mentése (a bevitt adatok újratöltés után is megmaradnak)
     if(!document.body.classList.contains('welcome-mode')&&!window.__dreamrWiping){ clearTimeout(draftTimer); draftTimer=setTimeout(()=>{ if(window.__dreamrWiping) return; try{ localStorage.setItem(DRAFT_KEY,JSON.stringify(currentConfig())); }catch(e){} },400); }
+  }
+
+  // ---- Öt oldal (Bemutató · Tervező · Látvány · Festék · Otthonaim): #/oldal címmel, egyszerre egy látszik ----
+  const PAGES=['bemutato','tervezo','latvany','festek','otthonaim'];
+  function curPage(){ const m=location.hash.match(/^#\/([a-z]+)/); if(m&&PAGES.includes(m[1])) return m[1]; if(/^#c=/.test(location.hash)) return 'latvany'; return document.body.dataset.page||'bemutato'; }
+  function go(p){ if(location.hash!=='#/'+p) location.hash='#/'+p; else showPage(p,true); }
+  function showPage(p,moved){
+    if(!PAGES.includes(p)) p='bemutato';
+    document.body.dataset.page=p;
+    document.querySelectorAll('section.pg').forEach(s=>{ s.hidden=s.dataset.page!==p; });
+    document.querySelectorAll('.pg-links a').forEach(a=>{ const on=a.dataset.page===p; a.classList.toggle('sel',on); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    window.scrollTo(0,0);
+    if(p==='otthonaim') openHouse(); else render();
+    if(moved){ const h=document.querySelector('section.pg[data-page="'+p+'"] h1'); if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); } }
+  }
+  window.addEventListener('hashchange',()=>{ const m=location.hash.match(/^#\/([a-z]+)/); if(m&&PAGES.includes(m[1])&&!document.body.classList.contains('welcome-mode')) showPage(m[1],true); });
+  // oldalon belüli ugrás (pl. a Tervező kérdés-gombjai): görgetés, a cím nem változik
+  document.querySelectorAll('section.pg a[href^="#"]:not([href^="#/"])').forEach(a=>a.addEventListener('click',e=>{ const el=document.getElementById(a.getAttribute('href').slice(1)); if(!el) return; e.preventDefault();
+    el.scrollIntoView({behavior:M.reduced()?'auto':'smooth',block:'start'}); setTimeout(()=>el.querySelector('button,input,select')?.focus({preventScroll:true}),M.reduced()?0:450); }));
+  function savedFlash(ok){ const b=document.getElementById('navSave'); if(!b) return; b.textContent=ok?t('navSaved'):t('saveFailLocal'); b.classList.toggle('is-done',ok); clearTimeout(savedFlash.tm); savedFlash.tm=setTimeout(()=>{ b.textContent=t('navSave'); b.classList.remove('is-done'); },2400); }
+  document.getElementById('navSave')?.addEventListener('click',saveRoom);
+  // napszak: reggel / nappal / este / éjjel — az ég, a nap és a köszönés ehhez igazodik
+  function setTod(){ const h=new Date().getHours(), n=h>=5&&h<10?'reggel':h>=10&&h<17?'nappal':h>=17&&h<21?'este':'ejjel'; document.body.dataset.tod=n; const g=document.getElementById('bmGreet'); if(g) g.textContent=t('tod_'+n); }
+  setTod(); setInterval(setTod,10*60*1000);
+  // Látvány nézetváltó: alaprajz itt, a 3D és a saját fotó a meglévő nézőkben nyílik
+  document.querySelectorAll('[data-lvmode]').forEach(b=>b.addEventListener('click',()=>{ const m=b.dataset.lvmode;
+    if(m==='3d') document.getElementById('view3dBtn')?.click();
+    else if(m==='photo'){ const lb=document.getElementById('latvanyBtn'); if(lb&&!lb.hidden) lb.click(); else { const s=document.getElementById('layoutStatus'); if(s) s.innerHTML='<b>'+t('lvPhotoNA')+'</b>'; } }
+    else document.querySelector('#pageLatvany .planwrap')?.scrollIntoView({behavior:M.reduced()?'auto':'smooth',block:'center'}); }));
+  function renderPages(){
+    const cost=lastCost; if(!cost) return;
+    const L=len(),W=wid(),H=hei(), E=window.DRElit, pal=E&&state.palette?E.byId(state.palette):null;
+    const main=pal?pal.parts[1].hex:'#24395E', accent=pal?pal.parts[2].hex:'#E8B93E';
+    const sc=document.getElementById('tzScene'); if(sc){ sc.style.setProperty('--tz-wall',wallHex()); sc.style.setProperty('--tz-main',main); sc.style.setProperty('--tz-accent',accent); }
+    const lb=document.getElementById('tzLabel'); if(lb) lb.textContent=ROOM_LABEL[state.room][li()]+' · '+STYLE_LABEL[state.style][li()];
+    const ar=document.getElementById('tzArea'); if(ar){ const wallM2=2*(L+W)*H; ar.innerHTML=t('tzAreaTxt').replace('{a}','<b>'+(L*W).toFixed(1).replace('.',state.lang==='hu'?',':'.')+' m²</b>').replace('{w}','<b>'+wallM2.toFixed(1).replace('.',state.lang==='hu'?',':'.')+' m²</b>'); }
+    const items=curItems(), lines=cost.lines.filter(l=>l.units);
+    const nl=document.getElementById('tzNowList'); if(nl) nl.innerHTML=lines.length?lines.slice(0,7).map(l=>{ const it=items.find(x=>x.id===l.id)||{}; const dims=it.w&&it.d?it.w+' × '+it.d+' cm':'';
+      return '<div class="tz-now-row"><span>'+escapeHtml(catName(l.id))+'<small>'+escapeHtml(dims)+'</small></span><span>'+(l.total!=null?fmt(l.total)+' Ft':t('costNoPrice'))+'</span></div>'; }).join('')+(lines.length>7?'<p class="tz-now-more">'+t('tzMore').replace('{n}',lines.length-7)+'</p>':''):'<p class="tz-now-more">'+t('tzEmpty')+'</p>';
+    const grand=cost.totals.known||0, tt=document.getElementById('tzNowTotal'); if(tt) tt.textContent=fmt(grand)+' Ft';
+    const nn=document.getElementById('tzNowNote'); if(nn){ const b=+state.budget||0; nn.textContent=!b?'':grand<=b?t('tzUnder').replace('{x}',fmt(b-grand)+' Ft'):t('tzOver').replace('{x}',fmt(grand-b)+' Ft'); }
+    const bt=document.getElementById('bmTotal'); if(bt) bt.textContent=fmt(grand)+' Ft'+(state.lang==='hu'?', szállítással':', with delivery');
+    const lm=document.getElementById('lvMeta'); if(lm) lm.innerHTML=escapeHtml(ROOM_LABEL[state.room][li()]+' · '+STYLE_LABEL[state.style][li()]+' · '+String(L).replace('.',',')+' × '+String(W).replace('.',',')+' m · '+t('lvCeil')+' '+String(H).replace('.',',')+' m')+'<br><b>'+t('lvCount').replace('{n}',lines.length)+'</b>';
   }
   // ---- U01: végigvezetés (szoba → stílus → keret → összeállítás → vásárlás) ----
   const STEPS=['size','style','budget','paint','list','shop'], STEP_TARGET={size:'stepSize',style:'stepStyle',budget:'stepBudget',paint:'stepPaint',list:'furnitureSection',shop:'summarySection'};
@@ -1372,13 +1416,11 @@
       a.setAttribute('aria-label',(STEPS.indexOf(k)+1)+'. '+t('step'+k[0].toUpperCase()+k.slice(1))+(done?' — '+t('stepDone'):'')); });
     const g=document.getElementById('stepGuide');
     const restored=draftRestored?`<p class="draft-note">${t('draftRestored')} <button type="button" class="linkbtn" id="draftReset">${t('draftReset')}</button></p>`:'';
-    if(guide.hidden||!cur){ g.innerHTML=restored+(cur||guide.hidden?'':`<p class="guide-done">${t('guideAllDone')}</p>`); }
-    else { const i=STEPS.indexOf(cur);
-      g.innerHTML=restored+`<div class="guide-card"><span class="guide-no">${i+1}/${STEPS.length}</span><div><b>${t('guideT_'+cur)}</b><p>${t('guideP_'+cur)}</p></div><div class="guide-btns"><button type="button" class="minibtn dark" id="guideNext">${i<STEPS.length-1?t('guideNext'):t('guideFinish')}</button><button type="button" class="linkbtn" id="guideHide">${t('guideHide')}</button></div></div>`; }
+    g.innerHTML=restored;   // az öt oldal maga a végigvezetés (Tervező → Látvány → Festék → Otthonaim)
     g.querySelector('#guideNext')?.addEventListener('click',()=>{ markStep(cur); const nx=STEPS.find(k=>!guide.done[k]);
       if(cur==='shop'){ openShopping(); renderGuide(); return; }
       renderGuide(); if(nx){ const el=document.getElementById(STEP_TARGET[nx]); el?.scrollIntoView({behavior:M.reduced()?'auto':'smooth',block:'start'}); setTimeout(()=>{ const f=el?.querySelector('button,input,select,a[href]'); f?.focus({preventScroll:true}); },M.reduced()?0:450); } });
-    g.querySelector('#guideHide')?.addEventListener('click',()=>{ guide.hidden=true; saveGuide(); renderGuide(); document.getElementById('steps').focus?.(); });
+    g.querySelector('#guideHide')?.addEventListener('click',()=>{ guide.hidden=true; saveGuide(); renderGuide(); document.getElementById('steps')?.focus?.(); });
     g.querySelector('#draftReset')?.addEventListener('click',()=>{ if(!confirm(t('draftResetConfirm'))) return; try{ localStorage.removeItem(DRAFT_KEY); }catch(e){} location.hash=''; location.reload(); });
   }
   document.querySelectorAll('#steps [data-step]').forEach(a=>a.addEventListener('click',e=>{ const el=document.getElementById(STEP_TARGET[a.dataset.step]); if(!el) return; e.preventDefault();
@@ -1658,7 +1700,7 @@
   let lib3D=null;
   function load3D(){
     if(window.HV3D) return Promise.resolve(true);
-    if(!lib3D) lib3D=import('./viewer3d.js?v=dreamr-v19').then(()=>!!window.HV3D).catch(e=>{ console.warn('DREAMR 3D:',e); lib3D=null; return false; });
+    if(!lib3D) lib3D=import('./viewer3d.js?v=dreamr-v20').then(()=>!!window.HV3D).catch(e=>{ console.warn('DREAMR 3D:',e); lib3D=null; return false; });
     return lib3D;
   }
   const v3b=document.getElementById('view3dBtn');
@@ -1706,7 +1748,7 @@
     // C06: verziózott rekord (helyi és felhős mentés egyaránt); a config maga dreamr-plan/2
     state.house.push({ format:'dreamr-room/2', id:'h'+Date.now()+Math.random().toString(36).slice(2,6), name, roomId:state.room, styleLabel:STYLE_LABEL[state.style][li()], sizeStr:snap.L+'×'+snap.W+' m', total:snap.grand, hasUnknown:snap.hasUnknown, items:snap.items, bought:[], priceSnap:snap.priceSnap,
       config:currentConfig() });
-    saveHouse(); openHouse();
+    const ok=saveHouse(); if(curPage()==='otthonaim') openHouse(); else { render(); savedFlash(ok); }
   }
   // C06: a mentett / megosztott terv betöltéskor a jelenlegi formátumra vezetődik át (DRCatalog.migratePlan).
   // A régi sorszámok a rögzített régi sorrendből azonosítóra fordulnak; ami már nem létezik, arról üzenet szól.
@@ -1725,7 +1767,7 @@
     r={...r,priceSnap:r.priceSnap?(()=>{ try{ return CAT.sanitizePlan({room:c.room,style:c.style,snap:r.priceSnap},PLAN_OPTS).snap; }catch(e){ return null; } })():null}; document.getElementById('len').value=c.len; document.getElementById('wid').value=c.wid; document.getElementById('hei').value=c.hei; state.room=c.room; state.style=c.style; state.color=c.color; state.palette=c.palette||null; state.customPal=c.customPal||null; if(window.DRElit) window.DRElit.setCustom(state.customPal); if(state.palette==='sajat'&&!(window.DRElit&&window.DRElit.byId('sajat'))) state.palette=null; state.palTab=state.palette==='sajat'?'sajat':'ajanlott'; state.paint={line:"platinum",ceiling:false,primer:true,...(c.paint||{})}; if(!state.paint.line) state.paint.line="platinum"; state.budget=c.budget; state.tvPlacement=c.tvPlacement==='wall'?'wall':'stand'; state.quantity=JSON.parse(JSON.stringify(c.quantity||{})); state.itemColors=JSON.parse(JSON.stringify(c.itemColors||{})); document.getElementById('budgetNum').value=c.budget; document.getElementById('budgetRange').value=Math.min(Math.max(c.budget,100000),1200000); const mig=migrateConfig(c); restoreNotes=mig.notes; state.sel=JSON.parse(JSON.stringify(mig.config.sel)); state.replaced=JSON.parse(JSON.stringify(c.replaced||{})); if(c.fulfillment==='pickup'||c.fulfillment==='delivery') state.fulfillment=c.fulfillment; state.zone=c.zone==='A'||c.zone==='B'?c.zone:state.zone; state.compareSnap=r.priceSnap||c.snap||null; state.off=new Set(c.off||[]); state.stores=new Set(c.stores&&c.stores.length?c.stores.filter(s=>STORES.includes(s)):STORES); if(!state.stores.size) state.stores=new Set(STORES); state.pos=JSON.parse(JSON.stringify(c.pos||{}));
     // 5. szakasz (opcionális mezők — régebbi mentésben hiányoznak, akkor alapérték)
     state.rot=JSON.parse(JSON.stringify(c.rot||{})); state.locked=new Set(c.locked||[]); state.door={...LY.DOOR_DEFAULT,...(c.door||{})}; state.tech=window.DRTech?window.DRTech.sanitize(c.tech):[]; state.techSel=null; state.techTool=null; state.picked=JSON.parse(JSON.stringify(c.picked||{})); state.budgetLog=null; state.selBlock=null;
-    closeHouse(); render(); }
+    closeHouse(); render(); if(curPage()==='otthonaim') go('tervezo'); }
   function closeHouse(){ document.getElementById('houseOverlay').style.display='none'; }
   function printHouseShopping(){
     const g={}; let grand=0; const order=STORES;
@@ -1746,7 +1788,8 @@
   }
   let houseSel=null;
   function openHouse(){
-    const ov=document.getElementById('houseOverlay'), H=state.house;
+    if(curPage()!=='otthonaim'){ go('otthonaim'); return; }
+    const ov=document.getElementById('homesRoot'), H=state.house;
     if(!H.some(r=>r.id===houseSel)) houseSel=H.length?H[0].id:null;
     const st=houseSaveState, saveMsg=!st.ok?`<p class="save-state is-error" role="alert">${t('saveFailLocal')}</p>`
       :st.at?`<p class="save-state" role="status">${t('saveOkLocal').replace('{t}',st.at.toLocaleTimeString(state.lang==='hu'?'hu-HU':'en-GB',{hour:'2-digit',minute:'2-digit'}))}</p>`:'';
@@ -1776,12 +1819,11 @@
           <h4>${t('hmList')}</h4><div class="hm-list">${list}</div></div>`;
       body=tiles+`<div class="hm-grid"><div><h4 class="hm-h4">${t('hmRooms')}</h4><div class="hm-cards">${cards}</div></div>${detail}</div>`+housePaintHtml();
     }
-    let html=`<div class="slbox homes-box"><div class="slhead"><h3>${t('houseTitle')}</h3><button type="button" class="slclose" id="hX" aria-label="${t('slClose')}">✕</button></div>${saveMsg}<p class="detail-lead">${t('homesLead')} ${t('houseLocalNote')}</p>${body}`;
-    html+=`<div class="slbtns"><button type="button" class="pr" id="hSave">${t('saveRoomBtn')}</button>${H.length?`<button type="button" class="cl" id="hShop">${t('houseShop')}</button>`:''}<button type="button" class="cl" id="hX2">${t('slClose')}</button></div>
+    let html=`<div class="homes-box homes-page">${saveMsg}<p class="detail-lead">${t('houseLocalNote')}</p>${body}`;
+    html+=`<div class="slbtns"><button type="button" class="pr" id="hSave">${t('saveRoomBtn')}</button>${H.length?`<button type="button" class="cl" id="hShop">${t('houseShop')}</button>`:''}</div>
       <div class="backup-row"><button type="button" class="linkbtn" id="hExport" ${H.length?'':'disabled'}>${t('backupExport')}</button><label class="linkbtn" tabindex="0" role="button" id="hImportLbl">${t('backupImport')}<input type="file" id="hImport" accept="application/json,.json" hidden></label><span id="hMsg" role="status" aria-live="polite"></span></div></div>`;
     const focusKey=document.activeElement&&ov.contains(document.activeElement)?(document.activeElement.dataset.buy!=null?'[data-buy="'+document.activeElement.dataset.buy+'"]':document.activeElement.dataset.hsel?'[data-hsel="'+CSS.escape(document.activeElement.dataset.hsel)+'"]':null):null;
-    ov.innerHTML=html; ov.style.display='flex';
-    ov.querySelector('#hX').onclick=closeHouse; ov.querySelector('#hX2').onclick=closeHouse; ov.onclick=e=>{ if(e.target===ov) closeHouse(); };
+    ov.innerHTML=html;
     ov.querySelector('#hSave').onclick=saveRoom; const sh=ov.querySelector('#hShop'); if(sh) sh.onclick=printHouseShopping;
     ov.querySelectorAll('[data-hsel]').forEach(b=>b.onclick=()=>{ houseSel=b.dataset.hsel; openHouse(); });
     ov.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{ const r=H.find(x=>x.id===houseSel); if(!r) return; const i=+b.dataset.buy; r.bought=r.bought.includes(i)?r.bought.filter(x=>x!==i):r.bought.concat(i); saveHouse(); openHouse(); });
@@ -1795,7 +1837,7 @@
     if(focusKey){ const f=ov.querySelector(focusKey); if(f) f.focus(); }
     const hb=document.getElementById('houseBtn'); if(hb) hb.textContent=t('houseBtn')+' ('+state.house.length+')';
   }
-  document.getElementById('navHomes')?.addEventListener('click',e=>{ e.preventDefault(); openHouse(); });
+  
   // S04: biztonsági mentés — fiók nélkül ez a módja, hogy a terv másik eszközre vagy böngészőre átkerüljön
   function exportBackup(){
     const data={format:'dreamr-house-backup/1',exportedAt:new Date().toISOString(),rooms:state.house};
@@ -1839,8 +1881,8 @@
     };
   }
   document.querySelectorAll('[data-open="privacy"]').forEach(b=>b.addEventListener('click',openPrivacy));
-  document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.goto)?.scrollIntoView({behavior:M.reduced()?'auto':'smooth'})));
-  document.getElementById('houseBtn').addEventListener('click',openHouse);
+  document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>go('tervezo')));
+  document.getElementById('houseBtn').addEventListener('click',()=>go('otthonaim'));
 
   // ---- MEGOSZTHATÓ LINK (a szoba állapota a URL #c= részébe kódolva) ----
   function currentConfig(){
@@ -1903,7 +1945,7 @@
     }catch(e){ console.warn('DREAMR megosztott link:',e); restoreNotes=[{code:'brokenLink'}]; } // C06: érthető üzenet, az app alaphelyzetből indul
   }
   const heroCompare=document.getElementById('heroCompare');
-  heroCompare.addEventListener('input',()=>{
+  if(heroCompare) heroCompare.addEventListener('input',()=>{
     document.querySelector('.dreamr-hero-visual').style.setProperty('--compare-position',heroCompare.value+'%');
   });
 
@@ -1949,7 +1991,7 @@
     document.getElementById('welcomeAuth').innerHTML='';
     document.getElementById('authOverlay').style.display='none';
     document.getElementById('authOverlay').innerHTML='';
-    render();
+    showPage(/^#\/[a-z]/.test(location.hash)||/^#c=/.test(location.hash)?curPage():(draftRestored?'tervezo':'bemutato'));
     if(!M.reduced()){ document.body.classList.add('dr-intro'); setTimeout(()=>document.body.classList.remove('dr-intro'),2400); }
     if(!profile&&!draftRestored&&!/^#c=/.test(location.hash)) setTimeout(()=>{ if(!document.body.classList.contains('welcome-mode')) openProfil(); },M.reduced()?0:2500);
   }

@@ -16,15 +16,22 @@ function texts() {
   return new Function('state', 'window', 'PRICE_DATE', 'PRICE_DATE_HU', 'PRICE_DATE_EN', APP.slice(a, b) + '; return T;')({ lang: 'hu' }, { DRLayout: { DOOR_DEFAULT: {} } }, '', '', '');
 }
 
-test('U01: a lépések sorrendje — szoba, stílus, keret, festék, összeállítás, vásárlás', () => {
-  const ids = ['stepSize', 'stepStyle', 'stepBudget', 'stepPaint', 'furnitureSection', 'summarySection'].map(id => HTML.indexOf(`id="${id}"`));
-  assert.ok(ids.every(i => i > 0), 'minden lépés szakasza megvan');
-  assert.deepEqual([...ids].sort((x, y) => x - y), ids, 'a dokumentumban is ebben a sorrendben');
-  const nav = HTML.slice(HTML.indexOf('id="steps"'), HTML.indexOf('</nav>', HTML.indexOf('id="steps"')));
-  assert.deepEqual([...nav.matchAll(/data-step="(\w+)"/g)].map(m => m[1]), ['size', 'style', 'budget', 'paint', 'list', 'shop']);
-  assert.ok(HTML.indexOf('id="roomtabs"') > HTML.indexOf('id="stepSize"') && HTML.indexOf('id="roomtabs"') < HTML.indexOf('id="stepStyle"'), 'a szobatípus az első lépésben');
+test('U01: öt oldal a terv szerint — Bemutató, Tervező, Látvány, Festék, Otthonaim; a Tervező öt kérdése sorban', () => {
+  const pages = ['bemutato', 'tervezo', 'latvany', 'festek', 'otthonaim'];
+  const at = pages.map(p => HTML.indexOf(`<section class="pg" id="page${p[0].toUpperCase() + p.slice(1)}" data-page="${p}"`));
+  assert.ok(at.every(i => i > 0), 'minden oldal megvan');
+  assert.deepEqual([...at].sort((x, y) => x - y), at, 'a dokumentumban is ebben a sorrendben');
+  const nav = HTML.slice(HTML.indexOf('class="nav-center pg-links"'), HTML.indexOf('</div>', HTML.indexOf('class="nav-center pg-links"')));
+  assert.deepEqual([...nav.matchAll(/data-page="(\w+)"/g)].map(m => m[1]), pages, 'a menü sorrendje');
+  const q = ['stepRoom', 'stepSize', 'stepStyle', 'stepPalette', 'stepBudget'].map(id => HTML.indexOf(`id="${id}"`));
+  assert.ok(q.every(i => i > at[1] && i < at[2]), 'az öt kérdés a Tervező oldalon');
+  assert.deepEqual([...q].sort((x, y) => x - y), q);
+  const inPage = (id, p) => { const i = HTML.indexOf(`id="${id}"`), k = pages.indexOf(p); return i > at[k] && (k === 4 || i < at[k + 1]); };
+  assert.ok(inPage('roomtabs', 'tervezo') && inPage('palettes', 'tervezo'));
+  assert.ok(inPage('plan', 'latvany') && inPage('furnitureSection', 'latvany') && inPage('summarySection', 'latvany'));
+  assert.ok(inPage('stepPaint', 'festek') && inPage('homesRoot', 'otthonaim'));
+  assert.match(APP, /const PAGES=\['bemutato','tervezo','latvany','festek','otthonaim'\]/);
 });
-
 test('U01: a TV-elhelyezés az alaprajzban kérdez rá, nem tiltja le a felületet', () => {
   assert.ok(!HTML.includes('tvPlacementOverlay'), 'nincs felugró, mindent letiltó TV-ablak');
   assert.ok(HTML.indexOf('id="tvChoice"') > HTML.indexOf('id="plan"') - 2000 && HTML.includes('data-tv-placement="stand"') && HTML.includes('data-tv-placement="wall"'));
