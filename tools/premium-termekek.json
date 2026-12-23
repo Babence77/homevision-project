@@ -1,0 +1,42 @@
+{
+ "_leiras": "Béta: lekerekített, márványhatású és arany részletes prémium darabok valódi IKEA-termékekből, hogy a színkombinációknak (elit.js) több választásuk legyen. Felvétel: node tools/ikea-felvetel.mjs tools/premium-termekek.json",
+ "categories": {
+  "sofa": { "measure": "whd", "items": [
+   { "url": "https://www.ikea.com/hu/hu/p/stockholm-2025-3-szemelyes-kanape-sundhamn-bezs-90586092/" },
+   { "url": "https://www.ikea.com/hu/hu/p/saltsjoebaden-3-szemelyes-kanape-tonerud-voeroesbarna-s99622566/" },
+   { "url": "https://www.ikea.com/hu/hu/p/ekholma-3-szemelyes-kanape-hakebo-bezs-s79535594/" }
+  ] },
+  "chair": { "measure": "whd", "items": [
+   { "url": "https://www.ikea.com/hu/hu/p/stockholm-2025-fotel-djurmo-szuer-feh-20594750/" },
+   { "url": "https://www.ikea.com/hu/hu/p/holmsta-fotel-kezzel-keszuelt-bezs-90508551/" },
+   { "url": "https://www.ikea.com/hu/hu/p/saltsjoebaden-fotel-fridtuna-vilagosbezs-s79627621/" },
+   { "url": "https://www.ikea.com/hu/hu/p/veinge-fotel-skiftebo-vilagosbezs-10558564/" }
+  ] },
+  "coffee": { "measure": "wd", "items": [
+   { "url": "https://www.ikea.com/hu/hu/p/torsjoe-dohanyzoasztal-aranyhatasu-ueveg-50590406/" },
+   { "url": "https://www.ikea.com/hu/hu/p/borgeby-dohanyzoasztal-nyir-furner-70389356/" },
+   { "url": "https://www.ikea.com/hu/hu/p/kragsta-dohanyzoasztal-fekete-80262253/" },
+   { "url": "https://www.ikea.com/hu/hu/p/froetorp-dohanyzoasztal-antracit-marvany-hatasu-fekete-ueveg-10492276/" }
+  ] },
+  "dtable": { "measure": "wd", "items": [
+   { "url": "https://www.ikea.com/hu/hu/p/norrmjoele-asztal-fekete-marvany-hatasu-fekete-50620564/" },
+   { "url": "https://www.ikea.com/hu/hu/p/docksta-asztal-feher-feher-s19324995/" },
+   { "url": "https://www.ikea.com/hu/hu/p/lisabo-asztal-koris-furner-40416498/" }
+  ] },
+  "mirror": { "measure": "wh", "items": [
+   { "url": "https://www.ikea.com/hu/hu/p/stockholm-tuekoer-toelgy-furner-90591588/" },
+   { "url": "https://www.ikea.com/hu/hu/p/kvalmsoe-tuekoer-bezs-90635304/" },
+   { "url": "https://www.ikea.com/hu/hu/p/edsgarn-tuekoer-toelgyfa-hatasu-00635308/" }
+  ] },
+  "lamp": { "measure": "whd", "items": [
+   { "url": "https://www.ikea.com/hu/hu/p/vagsallat-allolampa-ivelt-feher-nikkelezett-00612514/" }
+  ] },
+  "nightstand": { "measure": "whd", "items": [
+   { "url": "https://www.ikea.com/hu/hu/p/tolkning-ejjeliszekreny-kezzel-keszuelt-20512660/" }
+  ] },
+  "vanity": { "measure": "whd", "requires": [{"id":"faucet","label":{"hu":"Mosdócsaptelep","en":"Basin mixer tap"},"per":1,"note":"","ref":"faucet.sallsjon.kromozott"}], "items": [
+   { "url": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-ajtokkal-mosdo-feher-fekete-marvany-hatasu-s59629428/" },
+   { "url": "https://www.ikea.com/hu/hu/p/havbaeck-orrsjoen-mosdoallvany-fiokokkal-mosdo-soetetszuerke-fekete-marvany-hatasu-s99629407/" }
+  ] }
+ }
+}

@@ -8,10 +8,13 @@ Interaktív lakberendező-tervező webalkalmazás magyar és angol nyelven: val�
 - **Tudja:**
   - 14 helyiségtípus (lakótér, konyha és vizes helyiségek, közlekedő és tároló) és 6 stílus;
   - IKEA, JYSK, Mömax és Möbelix termékek;
+  - személyre szabott indulás: 4 kérdés → stílus, elit színkombináció és festék (indoklással);
+  - festék fül: 4 valódi OBI-festék, gyártói kiadósság, legolcsóbb doboz-kombináció, mennyezet és alapozó, a teljes ház festéklistája;
+  - lekerekített, márványhatású és arany részletes prémium darabok (`tools/premium-termekek.json`);
   - alaprajz mozgatható bútorokkal, egyszerű 3D-nézet;
   - költség szállítással és kiegészítőkkel, bevásárlólista, PDF;
   - mentés ezen az eszközön, biztonsági mentés fájlba, megosztás linkkel.
-- **Árak:** az IKEA- és JYSK-árakat naponta automatikusan ellenőrizzük (`update-prices.mjs`). A Mömax/Möbelix árak „nem ellenőrzött” jelzést kapnak. Az ismeretlen összeget soha nem számoljuk nullának.
+- **Árak:** az IKEA- és JYSK-árakat naponta automatikusan ellenőrizzük (`update-prices.mjs`), a festékárakat az OBI termékoldaláról (`tools/festek-arak.mjs`). A Mömax/Möbelix árak „nem ellenőrzött” jelzést kapnak. Az ismeretlen összeget soha nem számoljuk nullának.
 - **Nincs benne (kikapcsolva):** fiók, felhőmentés, AI-látványterv — lásd `docs/adatkezeles/bekapcsolas.md`.
 - **Fejlesztői dokumentáció:**
   - szakaszjelentések: `reports/szakasz-*.md`;
