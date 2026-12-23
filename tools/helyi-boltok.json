@@ -1,0 +1,232 @@
+{
+ "_leiras": "Borsodi helyi boltok. A 'stores' a webshoppal rendelkezők (termékeik a katalógusba kerülnek, az áruk naponta ellenőrzött), a 'directory' a webes árlista nélküliek (címjegyzék). Felvétel: node tools/helyi-felvetel.mjs [--dry]",
+ "stores": {
+  "juro": {
+   "label": "Juro Bútor",
+   "city": "Miskolc",
+   "address": "3527 Miskolc, Szendrei János utca 2.",
+   "phone": "06 20 512 3621",
+   "web": "https://jurobutor.hu",
+   "platform": "woocommerce",
+   "perCategory": 6,
+   "priceNote": {
+    "hu": "Tájékoztató ár — a Juro szerint a végleges ár a miskolci bemutatóteremben derül ki.",
+    "en": "Indicative price — Juro confirms the final price in its Miskolc showroom."
+   },
+   "shipping": {
+    "delivery": {
+     "type": "unknown",
+     "note": {
+      "hu": "A szállítást a bemutatóteremben egyeztetik",
+      "en": "Delivery is arranged in the showroom"
+     }
+    },
+    "pickup": {
+     "type": "unknown",
+     "note": {
+      "hu": "Átvétel a miskolci bemutatóteremben, a bolttal egyeztetve",
+      "en": "Pickup at the Miskolc showroom, by arrangement"
+     }
+    }
+   },
+   "categories": {
+    "32": "sofa",
+    "55": "wardrobe",
+    "61": "dtable",
+    "63": "coffee",
+    "69": "nightstand",
+    "88": "shoecab",
+    "94": "bed",
+    "99": "tv",
+    "509": "mirror",
+    "511": "ochair",
+    "512": "desk",
+    "515": "dchair",
+    "519": "barstool",
+    "534": "chair"
+   }
+  },
+  "rutin": {
+   "label": "Rutin Bútor",
+   "city": "Kazincbarcika",
+   "address": "3700 Kazincbarcika, Herbolyai út 7/B.",
+   "web": "https://rutinbutor.hu",
+   "platform": "woocommerce",
+   "perCategory": 6,
+   "priceNote": null,
+   "shipping": {
+    "delivery": {
+     "type": "unknown",
+     "note": {
+      "hu": "200 000 Ft felett ingyenes Borsodban, Hevesben és Szabolcsban (behordás nélkül); alatta a bolt díjtáblája szerint",
+      "en": "Free over 200 000 Ft in Borsod, Heves and Szabolcs (no carry-in); below that per the store's fee table"
+     },
+     "source": "https://rutinbutor.hu/szallitas/"
+    },
+    "pickup": {
+     "type": "unknown",
+     "note": {
+      "hu": "Átvétel a kazincbarcikai raktáráruházban, a bolttal egyeztetve",
+      "en": "Pickup at the Kazincbarcika warehouse store, by arrangement"
+     }
+    }
+   },
+   "categories": {
+    "27": "dtable",
+    "28": [
+     "dchair",
+     "barstool"
+    ],
+    "37": "chair",
+    "46": "coffee",
+    "48": "tv",
+    "54": [
+     "dchair",
+     "barstool"
+    ],
+    "60": "nightstand",
+    "72": "wardrobe",
+    "73": "desk",
+    "84": "shelf",
+    "85": "nightstand",
+    "86": "tv",
+    "89": "shoecab",
+    "102": "coffee",
+    "103": "sideboard",
+    "186": "bed",
+    "1868": "ochair"
+   }
+  },
+  "butornekem": {
+   "label": "Bútor Nekem",
+   "city": "Miskolc",
+   "address": "3527 Miskolc, Üteg u. 1.",
+   "phone": "+36 46 324 899",
+   "web": "https://butorboltmiskolc.hu",
+   "platform": "virtuemart",
+   "perCategory": 6,
+   "priceNote": null,
+   "categories": {
+    "/kategoria-nezet/1-nappali-bútor/2-kanapék.html": "sofa",
+    "/kategoria-nezet/1-nappali-bútor/11-kisasztalok/12-dohányzóasztalok.html": "coffee",
+    "/kategoria-nezet/1-nappali-bútor/11-kisasztalok/13-tv-állvány.html": "tv",
+    "/kategoria-nezet/1-nappali-bútor/16-könyvespolcok.html": "shelf",
+    "/kategoria-nezet/106-hálószoba-bútorok/119-éjjeliszekrény.html": "nightstand",
+    "/kategoria-nezet/106-hálószoba-bútorok/120-gardróbszekrény.html": "wardrobe",
+    "/kategoria-nezet/53-konyhabútorok-és-étkezők/97-székek.html": [
+     "dchair",
+     "barstool"
+    ],
+    "/kategoria-nezet/53-konyhabútorok-és-étkezők/55-tálalószekrények-és-komódok.html": "sideboard",
+    "/kategoria-nezet/45-előszoba-és-folyosó/49-cipőtárolók.html": "shoecab",
+    "/kategoria-nezet/134-lakás-dekoráció-lakáskiegészítők/135-tükör.html": "mirror",
+    "/kategoria-nezet/30-irodabútorok/32-számítógépasztalok.html": "desk",
+    "/kategoria-nezet/30-irodabútorok/31-irodai-székek.html": "ochair",
+    "/kategoria-nezet/1-nappali-bútor/3-fotelek/4-relax-fotelek.html": "chair",
+    "/kategoria-nezet/1-nappali-bútor/3-fotelek/7-állítható-fotelek.html": "chair",
+    "/kategoria-nezet/1-nappali-bútor/3-fotelek/5-tv-fotel.html": "chair",
+    "/kategoria-nezet/106-hálószoba-bútorok/113-ágyak/114-egyszemélyes-ágyak.html": "bed",
+    "/kategoria-nezet/106-hálószoba-bútorok/113-ágyak/115-franciaágyak.html": "bed",
+    "/kategoria-nezet/53-konyhabútorok-és-étkezők/59-étkezőasztalok/60-kihúzható-asztal.html": "dtable",
+    "/kategoria-nezet/53-konyhabútorok-és-étkezők/59-étkezőasztalok/61-nem-széthúzható-asztalok.html": "dtable"
+   }
+  }
+ },
+ "directory": [
+  {
+   "name": "Fantázia Lakberendezés – Bútor – Lámpa",
+   "city": "Kazincbarcika",
+   "address": "Építők útja 35–37.",
+   "kind": [
+    "bútor",
+    "lámpa"
+   ]
+  },
+  {
+   "name": "Mentavill",
+   "city": "Kazincbarcika",
+   "address": "Pollack Mihály út 34.",
+   "kind": [
+    "lámpa",
+    "villamossági"
+   ],
+   "web": "https://www.mentavill.hu"
+  },
+  {
+   "name": "Trója Festék Centrum",
+   "city": "Kazincbarcika",
+   "address": "Építők útja 39.",
+   "kind": [
+    "festék"
+   ],
+   "web": "https://trojafestek.hu"
+  },
+  {
+   "name": "Alpincolor Festékbolt",
+   "city": "Kazincbarcika",
+   "address": "Egressy Béni út 52.",
+   "kind": [
+    "festék"
+   ]
+  },
+  {
+   "name": "Marex Festék",
+   "city": "Kazincbarcika",
+   "address": "Széchenyi u. 87.",
+   "kind": [
+    "festék"
+   ]
+  },
+  {
+   "name": "Festék Diszkont",
+   "city": "Kazincbarcika",
+   "address": "Szemere Bertalan tér 12–13.",
+   "kind": [
+    "festék"
+   ]
+  },
+  {
+   "name": "Kápolnai Műszaki-Bútor Szaküzlet",
+   "city": "Kazincbarcika",
+   "address": "Hadak útja 2/D.",
+   "kind": [
+    "bútor"
+   ]
+  },
+  {
+   "name": "Balla Bútor",
+   "city": "Miskolc",
+   "address": "Zsolcai kapu 16.",
+   "kind": [
+    "bútor"
+   ],
+   "web": "https://www.ballabutor.hu",
+   "note": "az árak bejelentkezés után láthatók"
+  },
+  {
+   "name": "Szollbut Bútorbolt",
+   "city": "Miskolc",
+   "address": "Szeles u. 71.",
+   "kind": [
+    "bútor"
+   ]
+  },
+  {
+   "name": "Falcon Wood Bútor Kft.",
+   "city": "Miskolc",
+   "kind": [
+    "egyedi bútor"
+   ],
+   "note": "egyedi konyha, gardrób, fürdőbútor — árajánlatra"
+  },
+  {
+   "name": "Indeco bútorgyártás",
+   "city": "Miskolc",
+   "kind": [
+    "egyedi bútor"
+   ],
+   "note": "egyedi bútor, beépített szekrény — árajánlatra"
+  }
+ ],
+ "_megjegyzes": "A címjegyzék csak a felmérésben (2026-12) talált nevet, várost, címet és weboldalt tartalmazza; telefonszám csak a bolt saját oldaláról igazolva kerül be."
+}

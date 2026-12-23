@@ -105,7 +105,7 @@
     }
     return {
       raw:catalog, legacy, migratePlan, sanitizePlan,
-      categories:catalog.categories, rooms:catalog.rooms, roomTypes:catalog.roomTypes||{},
+      categories:catalog.categories, rooms:catalog.rooms, roomTypes:catalog.roomTypes||{}, localStores:catalog.localStores||{}, localDirectory:catalog.localDirectory||[],
       variant:id=>variants.get(id)||null, product:id=>products.get(id)||null,
       byUrl:url=>byUrl.get(url)||null, byLegacyKey:key=>byLegacy.get(key)||[],
       allItems:()=>[...variants.values()],
@@ -125,7 +125,7 @@
   // O03: kiadásazonosító — a tools/release.mjs írja át; a HTML <meta name="dreamr-build"> és a release.json is ezt hordozza.
   // A GitHub Pages ~10 percig gyorsítótáraz: frissítés után régi HTML kerülhet új programmal vagy katalógussal egy oldalra.
   // Eltérésnél EGYSZER újratöltjük az oldalt (így minden fájl ugyanabból a kiadásból jön); ha az sem segít, betöltünk, de jelezzük.
-  const BUILD='dreamr-v16', CATALOG_FORMAT='dreamr-catalog/1';
+  const BUILD='dreamr-v17', CATALOG_FORMAT='dreamr-catalog/1';
   const api={fromJSON,toItem,ready,current:null,BUILD,CATALOG_FORMAT};
   if(typeof document!=='undefined'&&typeof fetch!=='undefined'){
     const me=document.currentScript, v=me&&me.src.split('?v=')[1]?('?v='+me.src.split('?v=')[1]):'';

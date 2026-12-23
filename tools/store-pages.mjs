@@ -3,6 +3,8 @@
 // (és változat), amelyre a link mutat. Kategóriaoldal, idegen cikkszám, más változat
 // vagy robotszűrő esetén nincs elfogadott ár — ilyenkor a hívó az utolsó jó árat tartja meg.
 
+// Borsodi helyi boltok (WooCommerce): a termékoldalon a JSON-LD ajánlat erre az oldalra mutat — így azonosítunk.
+export const WOO = new Set(['juro', 'rutin']);
 export const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
 
 // Állapotok (a jelentésekben és a prices.json-ban is ezek szerepelnek)
@@ -67,6 +69,13 @@ const toHuf = v => {
 };
 
 // Minden JSON-LD termék kilapítva (@graph, tömbök, ProductGroup.hasVariant).
+const lenientJson = src => { let out = '', inStr = false, esc = false;
+  for (const ch of src) {
+    if (inStr) { if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === '"') inStr = false; else if (ch === '\n') { out += '\\n'; continue; } else if (ch === '\r' || ch === '\t') { out += ' '; continue; } }
+    else if (ch === '"') inStr = true;
+    out += ch;
+  }
+  return out; };
 export function ldProducts(html) {
   const out = [];
   const visit = o => {
@@ -78,7 +87,11 @@ export function ldProducts(html) {
     if (o.hasVariant) visit(o.hasVariant);
   };
   for (const m of html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)) {
-    try { visit(JSON.parse(m[1])); } catch { /* hibás blokk: kihagyjuk */ }
+    try { visit(JSON.parse(m[1])); } catch {
+      // Egyes boltok (VirtueMart) nyers sortörést tesznek a szövegmezőkbe — ez érvénytelen JSON; a sortörés
+      // csak idézőjelen belül cserélődik szóközre, máshol nem nyúlunk hozzá.
+      try { visit(JSON.parse(lenientJson(m[1]))); } catch { /* hibás blokk: kihagyjuk */ }
+    }
   }
   return out;
 }
@@ -96,6 +109,8 @@ const isProductPath = (store, url) => {
   const p = new URL(url).pathname;
   if (store === 'ikea') return /\/p\/[^/]+-s?\d{8}\/?$/.test(p);
   if (store === 'jysk') return p.split('/').filter(Boolean).length >= 3 && !/\/taxonomy\//.test(p);
+  if (WOO.has(store)) return /^\/termek\/[^/]+\/?$/.test(p);
+  if (store === 'butornekem') return /^\/kategoria-nezet\/.+\/\d+-[^/]+\.html$/.test(p);
   return /\/p\/.+-\d{12}\/?$/.test(p);
 };
 
@@ -119,14 +134,18 @@ export function evaluate(store, url, page, now = new Date()) {
     const want = expectedId(store, url);
     match = products.find(p => [p.sku, p.productID, p.mpn].some(v => v != null && digits(v) === want));
     if (!match) reason = `a várt cikkszám (${want}) nincs az oldalon; talált: ${products.map(p => p.sku || p.productID).filter(Boolean).join(', ') || '—'}`;
-  } else if (store === 'jysk') {
+  } else if (store === 'jysk' || WOO.has(store)) {
     // A JYSK oldalon termékcsoport van; az a változat a miénk, amelynek ajánlata erre az oldalra mutat.
     match = products.find(p => offersOf(p).some(o => o.url && norm(o.url) === norm(page.finalUrl)));
     if (!match) reason = 'nincs olyan változat, amelynek ajánlata erre a termékoldalra mutat';
+  } else if (store === 'butornekem') {
+    // VirtueMart: a termékoldalon pontosan egy Product van, az ajánlatában nincs url — az oldal maga azonosít
+    match = products.length === 1 ? products[0] : null;
+    if (!match) reason = `nem egyértelmű termékoldal (${products.length} termék)`;
   }
   if (!match) return { ...base, status: STATUS.MISMATCH, reason };
 
-  const offer = offersOf(match).find(o => store !== 'jysk' || (o.url && norm(o.url) === norm(page.finalUrl))) || offersOf(match)[0];
+  const offer = offersOf(match).find(o => (store !== 'jysk' && !WOO.has(store)) || (o.url && norm(o.url) === norm(page.finalUrl))) || offersOf(match)[0];
   const sku = match.sku || match.productID || match.mpn || null;
   const pageName = match.name || null;
   if (!offer) return { ...base, sku, pageName, status: STATUS.PARSE, reason: 'a terméknek nincs ajánlata (offer)' };
