@@ -208,3 +208,45 @@ svg.plan.is-tech [data-drag]{opacity:.5;pointer-events:none;}
 .tp-tag.is-uj{background:var(--green-soft);color:var(--good);} .tp-tag.is-athelyez{background:var(--warn-soft);color:var(--warn);}
 .tp-note{font-size:12px;color:var(--dream-muted);margin:10px 0 0;}
 #printArea .tp-table{font-size:12px;} #printArea .tp-tag{border:1px solid #999;}
+
+/* ---- Otthonaim (a régi „Házam” ablak) ---- */
+.slbox.homes-box{max-width:1080px;padding:30px;border-radius:36px;}
+.homes-box .slhead h3{font-size:44px!important;line-height:1;}
+.hm-empty{padding:18px;border-radius:20px;background:var(--soft);color:var(--dream-muted);font-size:15px;}
+.hm-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0;}
+.hm-tile{padding:18px 20px;border-radius:24px;background:var(--soft);}
+.hm-tile b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05;margin-top:6px;}
+.hm-tile>span:not(.hm-tl){font-size:12.5px;color:var(--dream-muted);}
+.hm-tl{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;}
+.hm-tile.is-dark{background:#0A1A33;color:#FFFFFF;} .hm-tile.is-dark .hm-tl{color:#F6E3AC;} .hm-tile.is-dark>span:not(.hm-tl){color:#D3DCEA;}
+.hm-tile.is-dark .hm-bar{background:#24395E;} .hm-tile.is-dark .hm-bar span{background:#E8B93E;}
+.hm-tile.is-gold{background:var(--gold-soft);} .hm-tile.is-gold .hm-tl{color:var(--gold-ink);}
+.hm-tile.is-green{background:var(--green-soft);} .hm-tile.is-green .hm-tl{color:var(--good);}
+.hm-tile.is-sky{background:var(--sky);} .hm-tile.is-sky .hm-tl{color:var(--sky-ink);}
+.hm-bar{display:block;height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin-top:10px;width:100%;}
+.hm-bar span{display:block;height:100%;border-radius:4px;background:var(--green);transition:width .6s var(--ease);}
+.hm-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start;}
+@media(max-width:820px){.hm-grid{grid-template-columns:1fr;}}
+.hm-h4,.hm-detail h4{margin:0 0 10px;font-family:var(--serif);font-weight:400;font-size:26px;}
+.hm-cards{display:flex;flex-direction:column;gap:10px;}
+.hm-card{display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px 18px;border-radius:22px;border:1.5px solid var(--dream-line);background:var(--dream-surface);color:var(--dream-ink);cursor:pointer;font-family:var(--sans);}
+.hm-card:hover{border-color:var(--dream-ink);} .hm-card.sel{border-color:var(--dream-ink);box-shadow:0 0 0 3px var(--gold-soft);}
+.hm-ch{display:flex;justify-content:space-between;gap:10px;align-items:center;} .hm-ch b{font-size:17px;}
+.hm-chip{border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;white-space:nowrap;}
+.hm-chip.is-plan{background:var(--sky);color:var(--sky-ink);} .hm-chip.is-shop{background:var(--gold-soft);color:var(--gold-ink);} .hm-chip.is-done{background:var(--green-soft);color:var(--good);}
+.hm-meta{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--dream-muted);margin-top:4px;}
+.hm-detail{padding:18px;border-radius:26px;border:1.5px solid var(--dream-line);background:var(--dream-surface);}
+.hm-dh{display:flex;gap:16px;align-items:center;margin-bottom:14px;color:var(--dream-ink);}
+.hm-dn{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1;} .hm-dn>span{font-size:12.5px;color:var(--dream-muted);}
+.hm-dn .hname{font:400 30px var(--serif);border:0;border-bottom:1.5px solid var(--dream-line);background:transparent;color:var(--dream-ink);padding:2px 0;width:100%;}
+.hm-db{display:flex;gap:8px;margin-top:6px;} .hm-db button{padding:8px 16px;border-radius:999px;font-weight:700;cursor:pointer;}
+.hm-list{display:flex;flex-direction:column;}
+.hm-item{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;border-radius:14px;padding:10px 8px;text-align:left;color:var(--dream-ink);cursor:pointer;min-height:48px;font-family:var(--sans);}
+.hm-item:hover{background:var(--soft);}
+.hm-box{width:24px;height:24px;border-radius:7px;border:2px solid #9FB0C8;display:grid;place-items:center;font-size:14px;font-weight:700;color:#FFFFFF;flex:0 0 auto;}
+.hm-item.is-done .hm-box{background:var(--green);border-color:var(--green);}
+.hm-in{flex:1;min-width:0;} .hm-in b{display:block;font-size:14.5px;font-weight:600;} .hm-in small{font-size:12px;color:var(--dream-muted);}
+.hm-item.is-done .hm-in b{text-decoration:line-through;opacity:.6;}
+.hm-pr{font-size:13.5px;color:var(--dream-muted);white-space:nowrap;}
+.homes-box .housepaint{margin-top:18px;padding:18px;border-radius:24px;background:var(--sky);}
+@media(max-width:640px){.hm-tiles{grid-template-columns:1fr 1fr;gap:8px;}.hm-tile{padding:14px;border-radius:18px;}.hm-tile b{font-size:24px;}.slbox.homes-box{padding:20px;border-radius:26px;}.homes-box .slhead h3{font-size:34px!important;}}

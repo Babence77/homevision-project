@@ -128,7 +128,7 @@
     b1:'14 helyiségtípus',b2:'6 stílus',b3:'4 bolt',b4:'Méretre szabva',b5:'Büdzsére',b6:'PDF-ajánlat',
     reset:'Elrendezés visszaállítása',exportBtn:'Ajánlat (PDF)',autofit:'Igazítás a kerethez',cheapAll:'Legolcsóbb mindenhol',
     exportFull:'Ajánlat letöltése (PDF)',prices:'Árak',shoppingBtn:'Bevásárlólista',slPrint:'Nyomtatás / PDF',view3d:'3D nézet',
-    houseBtn:'Házam',saveRoomBtn:'Mentés a házamba',houseShop:'Teljes ház – bevásárlólista',shareBtn:'Megosztás linkkel',latvanyBtn:'📷 Látványterv saját fotóból',aiBtn:'AI látványterv',
+    houseBtn:"Otthonaim",saveRoomBtn:"Mentés az Otthonaimba",houseTitle:"Otthonaim",navHomes:"Otthonaim",homesLead:"Minden mentett szobád egy helyen: hol tartasz, mi van már megvéve, és mi van még hátra. Pipáld ki, amit megvettél.",homesEmpty:"Még nincs mentett szoba. Állíts össze egy szobát a tervezőben, és mentsd el az Otthonaimba.",hmReady:"Az egész otthon",hmReadyS:"kész",hmCost:"Költség",hmCostS:"megvéve {a} · hátravan {b}",hmFurn:"Tételek",hmFurnS:"megvéve az összesből",hmPaint:"Festék",hmPaintS:"az egész otthonra",hmStage0:"Tervezés",hmStage1:"Bevásárlás",hmStage2:"Kész",hmRooms:"Szobák",hmList:"Bevásárlólista",hmNoItems:"Ebben a szobában nincs tétel.",hmBoughtAria:"{x} — megvettem",hmItems:"{a} / {b} tétel",houseShop:'Teljes ház – bevásárlólista',shareBtn:'Megosztás linkkel',latvanyBtn:'📷 Látványterv saját fotóból',aiBtn:'AI látványterv',
     heroProof:'Valós árak · 3D nézet · PDF-ajánlat',
     enterKicker:'ÜDVÖZLÜNK OTTHON',enterTitle:'Berendezzük',enterTitleAlt:'az álmodat.',signInTab:'Belépés',signUpTab:'Regisztráció',bagLabel:'Bevásárlólista',localTag:'Helyi bolt',localBtn:'📍 Helyi boltok',localTitle:'Helyi boltok Borsodban',localLead:'Kazincbarcikai és miskolci üzletek. A webshoppal rendelkezők termékei a tervezőben is választhatók (a bolt saját oldaláról, naponta ellenőrzött árral); a többiek elérhetősége itt van — érdemes felhívni vagy benézni.',localInApp:'Termékei a tervezőben',localNoPrices:'Még nincs a tervezőben — érdeklődj a boltban',localPhone:'Tel.',localWeb:'Weboldal',localKinds:'Kínálat',localSrc:'forrás',localDetail:'Helyi bolt — {city}',imgMissing:'Nincs ellenőrzött termékfotó',vizColor:'Látványszín',vizColorTitle:'Csak a terv és a 3D nézet színe — nem bolti változat',vizColorNote:'Szemléltető szín; a bolti termék színe: {c}',vizColorNoteNone:'Szemléltető szín; a bolti szín nincs ellenőrizve',details:'Részletek',detailLead:'Minden adat mellett látszik, honnan származik: bolti adat (az ellenőrzés napjával), DREAMR becslés (szemléltető) vagy hiányzik.',detailFoot:'A bolti adatok a termék saját oldaláról származnak.',srcStore:'Bolti adat',srcEstimate:'Becslés (szemléltető)',srcMissing:'Nincs adat',dStoreName:'Bolti név',dSku:'Cikkszám',dPrice:'Ár',dWidth:'Szélesség',dDepth:'Mélység',dHeight:'Magasság',dOpen:'Kinyitva',dClosed:'összecsukva',dWall:'Falra szerelhető',dPackage:'Csomagolás',dMaterial:'Anyag',dColor:'Szín',dCategory:'Kategória',dStock:'Készlet',dOffer:'Ajánlati időszak',dSale:'Kiszerelés',dImage:'Termékkép',yes:'igen',no:'nem',offerUntil:'akciós, {d}-ig',lic_own:'saját kép',lic_licensed:'licencelt',lic_permitted:'engedéllyel használt',lic_unsettled:'bolti fotó — felhasználási engedély nincs rendezve',restoreTitle:'A mentett terv helyreállítása',restoreMissing:'A mentett „{what}” termék már nem érhető el a katalógusban — helyette az alapajánlat látszik.',restoreBroken:'A megosztott link sérült vagy hiányos, ezért nem nyitható meg. Az alapértelmezett terv látszik — kérd el újra a linket.',
     pcChecked:'Ár ellenőrizve:',pcStale:'Elavult ár — utoljára ellenőrizve:',pcUnverified:'Nem ellenőrzött ár — még nem sikerült igazolni a boltban',
@@ -151,7 +151,7 @@
     b1:'14 room types',b2:'6 styles',b3:'4 stores',b4:'Fits your room',b5:'Fits your budget',b6:'PDF offer',
     reset:'Reset layout',exportBtn:'Offer (PDF)',autofit:'Fit to budget',cheapAll:'Cheapest everywhere',
     exportFull:'Download offer (PDF)',prices:'Prices',shoppingBtn:'Shopping list',slPrint:'Print / PDF',view3d:'3D view',
-    houseBtn:'My house',saveRoomBtn:'Save to my house',houseShop:'Whole-house shopping list',shareBtn:'Share link',latvanyBtn:'📷 Visualize in your own photo',aiBtn:'AI visualization',
+    houseBtn:"My homes",saveRoomBtn:"Save to My homes",houseTitle:"My homes",navHomes:"My homes",homesLead:"All your saved rooms in one place: progress, what you have bought and what is left. Tick what you bought.",homesEmpty:"No saved rooms yet. Design a room in the planner and save it to My homes.",hmReady:"Whole home",hmReadyS:"done",hmCost:"Cost",hmCostS:"bought {a} · left {b}",hmFurn:"Items",hmFurnS:"bought of all",hmPaint:"Paint",hmPaintS:"for the whole home",hmStage0:"Planning",hmStage1:"Shopping",hmStage2:"Done",hmRooms:"Rooms",hmList:"Shopping list",hmNoItems:"No items in this room.",hmBoughtAria:"{x} — bought",hmItems:"{a} / {b} items",houseShop:'Whole-house shopping list',shareBtn:'Share link',latvanyBtn:'📷 Visualize in your own photo',aiBtn:'AI visualization',
     heroProof:'Real prices · 3D view · PDF offer',
     enterKicker:'WELCOME HOME',enterTitle:'Let’s furnish',enterTitleAlt:'your dream.',signInTab:'Sign in',signUpTab:'Sign up',bagLabel:'Shopping list',localTag:'Local store',localBtn:'📍 Local stores',localTitle:'Local stores in Borsod',localLead:'Shops in Kazincbarcika and Miskolc. Products of those with a webshop can be picked in the planner (from the store’s own site, price checked daily); for the others, contact details are here.',localInApp:'Products in the planner',localNoPrices:'Not in the planner yet — ask in store',localPhone:'Phone',localWeb:'Website',localKinds:'Range',localSrc:'source',localDetail:'Local store — {city}',imgMissing:'No verified product photo',vizColor:'Visual colour',vizColorTitle:'Only the colour in the plan and 3D view — not a store variant',vizColorNote:'Illustrative colour; the store product is: {c}',vizColorNoteNone:'Illustrative colour; store colour not verified',details:'Details',detailLead:'Each field shows its origin: store data (with check date), DREAMR estimate (illustrative) or missing.',detailFoot:'Store data comes from the product’s own page.',srcStore:'Store data',srcEstimate:'Estimate (illustrative)',srcMissing:'No data',dStoreName:'Store name',dSku:'Article no.',dPrice:'Price',dWidth:'Width',dDepth:'Depth',dHeight:'Height',dOpen:'Extended',dClosed:'closed',dWall:'Wall-mounted',dPackage:'Package',dMaterial:'Material',dColor:'Colour',dCategory:'Category',dStock:'Stock',dOffer:'Offer period',dSale:'Sales unit',dImage:'Product image',yes:'yes',no:'no',offerUntil:'on sale until {d}',lic_own:'own image',lic_licensed:'licensed',lic_permitted:'used with permission',lic_unsettled:'store photo — usage permission not settled',restoreTitle:'Restoring the saved plan',restoreMissing:'The saved “{what}” product is no longer in the catalogue — the default is shown instead.',restoreBroken:'The shared link is damaged or incomplete and cannot be opened. The default plan is shown — ask for the link again.',
     pcChecked:'Price checked:',pcStale:'Outdated price — last checked:',pcUnverified:'Unverified price — not yet confirmed at the store',
@@ -1658,7 +1658,8 @@
     return {format:'dreamr-room/2',id:/^[a-z0-9]{3,40}$/i.test(r.id)?r.id:'h'+Date.now()+Math.random().toString(36).slice(2,6),
       name:str(r.name,80)||ROOM_LABEL[config.room][0],roomId:config.room,styleLabel:str(r.styleLabel,40),sizeStr:str(r.sizeStr,40),
       total:num(r.total),hasUnknown:!!r.hasUnknown,priceSnap:snap,config,
-      items:(Array.isArray(r.items)?r.items:[]).slice(0,200).filter(x=>x&&typeof x==='object').map(x=>({cat:str(x.cat,60),name:str(x.name,200),store:str(x.store,30),price:num(x.price),quantity:num(x.quantity),color:HEX6.test(x.color||'')?x.color:undefined,url:safeUrl(x.url)}))};
+      items:(Array.isArray(r.items)?r.items:[]).slice(0,200).filter(x=>x&&typeof x==='object').map(x=>({cat:str(x.cat,60),name:str(x.name,200),store:str(x.store,30),price:num(x.price),quantity:num(x.quantity),color:HEX6.test(x.color||'')?x.color:undefined,url:safeUrl(x.url)})),
+      bought:[...new Set((Array.isArray(r.bought)?r.bought:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<Math.min(200,Array.isArray(r.items)?r.items.length:0)))]};
   }
   function loadHouse(){ try{ const s=localStorage.getItem(LSKEY); if(s){ const arr=JSON.parse(s); state.house=(Array.isArray(arr)?arr:[]).map(sanitizeHouseRecord).filter(Boolean); } }catch(e){ console.warn('DREAMR Házam:',e); } }
   // S04: a mentés eredménye mindig látszik — sikertelen mentés nem kap sikerüzenetet
@@ -1681,7 +1682,7 @@
     const snap=currentSnapshot(), label=ROOM_LABEL[state.room][li()];
     const n=state.house.filter(r=>r.roomId===state.room).length, name=label+(n>0?(' '+(n+1)):'');
     // C06: verziózott rekord (helyi és felhős mentés egyaránt); a config maga dreamr-plan/2
-    state.house.push({ format:'dreamr-room/2', id:'h'+Date.now()+Math.random().toString(36).slice(2,6), name, roomId:state.room, styleLabel:STYLE_LABEL[state.style][li()], sizeStr:snap.L+'×'+snap.W+' m', total:snap.grand, hasUnknown:snap.hasUnknown, items:snap.items, priceSnap:snap.priceSnap,
+    state.house.push({ format:'dreamr-room/2', id:'h'+Date.now()+Math.random().toString(36).slice(2,6), name, roomId:state.room, styleLabel:STYLE_LABEL[state.style][li()], sizeStr:snap.L+'×'+snap.W+' m', total:snap.grand, hasUnknown:snap.hasUnknown, items:snap.items, bought:[], priceSnap:snap.priceSnap,
       config:currentConfig() });
     saveHouse(); openHouse();
   }
@@ -1721,30 +1722,58 @@
       return `<div class="row"><span>${label}<small> · ${litStr(g.need)} ${t('paintNeed')}</small></span><b>${canStr(g)} · ${fmt(g.cost)} Ft</b></div>`; }).join('');
     return `<div class="housepaint"><h4>${t('housePaintH')}</h4><p>${t('housePaintP')}</p>${rows}<div class="row ptotal"><span>${t('paintCost')}</span><b>${fmt(h.cost)} Ft</b></div></div>`;
   }
+  let houseSel=null;
   function openHouse(){
-    const ov=document.getElementById('houseOverlay'); let rows='';
-    if(!state.house.length){ rows=`<div style="color:var(--muted);padding:14px 2px;font-size:14px;">${t('houseEmpty')}</div>`; }
-    else state.house.forEach(r=>{ rows+=`<div class="slstore"><div class="sst"><input class="hname" data-id="${escapeHtml(r.id)}" value="${escapeHtml(r.name||'')}" aria-label="${escapeHtml(t('houseNameAria'))}"><span class="sub">${fmt(+r.total||0)} Ft</span></div><div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">${ROOM_LABEL[r.roomId]?ROOM_LABEL[r.roomId][li()]:r.roomId} · ${escapeHtml(r.styleLabel)} · ${escapeHtml(r.sizeStr)} · ${r.items.length} ${t('slItems')}</div><div class="slbtns" style="margin-top:0;"><button class="pr" data-load="${r.id}">${t('load')}</button><button class="cl" data-del="${r.id}">${t('del')}</button></div></div>`; });
-    const grand=state.house.reduce((a,r)=>a+r.total,0);
+    const ov=document.getElementById('houseOverlay'), H=state.house;
+    if(!H.some(r=>r.id===houseSel)) houseSel=H.length?H[0].id:null;
     const st=houseSaveState, saveMsg=!st.ok?`<p class="save-state is-error" role="alert">${t('saveFailLocal')}</p>`
       :st.at?`<p class="save-state" role="status">${t('saveOkLocal').replace('{t}',st.at.toLocaleTimeString(state.lang==='hu'?'hu-HU':'en-GB',{hour:'2-digit',minute:'2-digit'}))}</p>`:'';
-    let html=`<div class="slbox"><div class="slhead"><h3>${t('houseTitle')}</h3><button type="button" class="slclose" id="hX" aria-label="${t('slClose')}">✕</button></div>${saveMsg}<p class="detail-lead">${t('houseLocalNote')}</p>${rows}`;
-    if(state.house.length) html+=`<div class="slgrand"><span>${t('houseTotal')}</span><span>${fmt(grand)} Ft</span></div>`;
-    html+=housePaintHtml();
-    html+=`<div class="slbtns"><button type="button" class="pr" id="hSave">${t('saveRoomBtn')}</button>${state.house.length?`<button type="button" class="cl" id="hShop">${t('houseShop')}</button>`:''}<button type="button" class="cl" id="hX2">${t('slClose')}</button></div>
-      <div class="backup-row"><button type="button" class="linkbtn" id="hExport" ${state.house.length?'':'disabled'}>${t('backupExport')}</button><label class="linkbtn" tabindex="0" role="button" id="hImportLbl">${t('backupImport')}<input type="file" id="hImport" accept="application/json,.json" hidden></label><span id="hMsg" role="status" aria-live="polite"></span></div></div>`;
+    const prog=r=>{ const n=r.items.length, d=r.bought.length; return {n,d,pct:n?Math.round(d/n*100):0}; };
+    const stage=p=>p>=100?['hmStage2','is-done']:p>0?['hmStage1','is-shop']:['hmStage0','is-plan'];
+    let body='';
+    if(!H.length) body=`<p class="hm-empty">${t('homesEmpty')}</p>`;
+    else {
+      const all=H.reduce((a,r)=>a+r.items.length,0), done=H.reduce((a,r)=>a+r.bought.length,0), pct=all?Math.round(done/all*100):0;
+      const grand=H.reduce((a,r)=>a+(+r.total||0),0), paid=H.reduce((a,r)=>a+r.bought.reduce((s,i)=>s+(+(r.items[i]||{}).price||0),0),0);
+      let liters=null; if(PAINTS&&window.DRFestek){ const rooms=H.map(r=>r.config).filter(c=>c&&c.color&&c.color!=='none').map(c=>({L:+c.len,W:+c.wid,H:+c.hei,color:c.color,line:(c.paint&&c.paint.line)||'platinum',ceiling:!!(c.paint&&c.paint.ceiling),usePrimer:false,...(c.paint?paintArea(+c.len,+c.wid,+c.hei,c.paint):{})}));
+        if(rooms.length) liters=window.DRFestek.house(rooms,PAINTS).list.reduce((s,g)=>s+g.need,0); }
+      const tiles=`<div class="hm-tiles">
+        <div class="hm-tile is-dark"><span class="hm-tl">${t('hmReady')}</span><b>${pct}%</b><span>${t('hmReadyS')}</span><div class="hm-bar"><span style="width:${pct}%"></span></div></div>
+        <div class="hm-tile is-gold"><span class="hm-tl">${t('hmCost')}</span><b>${fmt(grand)} Ft</b><span>${t('hmCostS').replace('{a}',fmt(paid)+' Ft').replace('{b}',fmt(Math.max(0,grand-paid))+' Ft')}</span></div>
+        <div class="hm-tile is-green"><span class="hm-tl">${t('hmFurn')}</span><b>${done} / ${all}</b><span>${t('hmFurnS')}</span></div>
+        <div class="hm-tile is-sky"><span class="hm-tl">${t('hmPaint')}</span><b>${liters!=null?litStr(liters):'—'}</b><span>${t('hmPaintS')}</span></div></div>`;
+      const cards=H.map(r=>{ const p=prog(r), [sk,sc]=stage(p.pct), on=r.id===houseSel;
+        return `<button type="button" class="hm-card${on?' sel':''}" data-hsel="${escapeHtml(r.id)}" aria-pressed="${on}"><span class="hm-ch"><b>${escapeHtml(r.name||'')}</b><span class="hm-chip ${sc}">${t(sk)}</span></span>
+          <span class="hm-bar"><span style="width:${p.pct}%"></span></span><span class="hm-meta"><span>${ROOM_LABEL[r.roomId]?ROOM_LABEL[r.roomId][li()]:escapeHtml(r.roomId)} · ${escapeHtml(r.sizeStr)} · ${t('hmItems').replace('{a}',p.d).replace('{b}',p.n)}</span><span>${fmt(+r.total||0)} Ft</span></span></button>`; }).join('');
+      const r=H.find(x=>x.id===houseSel), p=prog(r), C=2*Math.PI*40;
+      const list=r.items.length?r.items.map((it,i)=>{ const d=r.bought.includes(i);
+        return `<button type="button" class="hm-item${d?' is-done':''}" role="checkbox" aria-checked="${d}" data-buy="${i}" aria-label="${escapeHtml(t('hmBoughtAria').replace('{x}',it.name))}"><span class="hm-box" aria-hidden="true">${d?'✓':''}</span><span class="hm-in"><b>${escapeHtml(it.name)}</b><small>${escapeHtml(it.cat||'')}${it.store?' · '+escapeHtml(STORE_LABEL[it.store]||it.store):''}</small></span><span class="hm-pr">${fmt(+it.price||0)} Ft</span></button>`; }).join(''):`<p class="hm-empty">${t('hmNoItems')}</p>`;
+      const detail=`<div class="hm-detail"><div class="hm-dh"><svg viewBox="0 0 100 100" width="84" height="84" role="img" aria-label="${p.pct}%"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--soft)" stroke-width="10"/><circle cx="50" cy="50" r="40" fill="none" stroke="${p.pct>=100?'var(--green)':'var(--gold)'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C*p.pct/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-size="24" fill="currentColor" font-family="var(--serif)">${p.pct}%</text></svg>
+          <div class="hm-dn"><input class="hname" data-id="${escapeHtml(r.id)}" value="${escapeHtml(r.name||'')}" aria-label="${escapeHtml(t('houseNameAria'))}"><span>${ROOM_LABEL[r.roomId]?ROOM_LABEL[r.roomId][li()]:escapeHtml(r.roomId)} · ${escapeHtml(r.styleLabel)} · ${escapeHtml(r.sizeStr)}</span>
+          <span class="hm-db"><button type="button" class="pr" data-load="${escapeHtml(r.id)}">${t('load')}</button><button type="button" class="cl" data-del="${escapeHtml(r.id)}">${t('del')}</button></span></div></div>
+          <h4>${t('hmList')}</h4><div class="hm-list">${list}</div></div>`;
+      body=tiles+`<div class="hm-grid"><div><h4 class="hm-h4">${t('hmRooms')}</h4><div class="hm-cards">${cards}</div></div>${detail}</div>`+housePaintHtml();
+    }
+    let html=`<div class="slbox homes-box"><div class="slhead"><h3>${t('houseTitle')}</h3><button type="button" class="slclose" id="hX" aria-label="${t('slClose')}">✕</button></div>${saveMsg}<p class="detail-lead">${t('homesLead')} ${t('houseLocalNote')}</p>${body}`;
+    html+=`<div class="slbtns"><button type="button" class="pr" id="hSave">${t('saveRoomBtn')}</button>${H.length?`<button type="button" class="cl" id="hShop">${t('houseShop')}</button>`:''}<button type="button" class="cl" id="hX2">${t('slClose')}</button></div>
+      <div class="backup-row"><button type="button" class="linkbtn" id="hExport" ${H.length?'':'disabled'}>${t('backupExport')}</button><label class="linkbtn" tabindex="0" role="button" id="hImportLbl">${t('backupImport')}<input type="file" id="hImport" accept="application/json,.json" hidden></label><span id="hMsg" role="status" aria-live="polite"></span></div></div>`;
+    const focusKey=document.activeElement&&ov.contains(document.activeElement)?(document.activeElement.dataset.buy!=null?'[data-buy="'+document.activeElement.dataset.buy+'"]':document.activeElement.dataset.hsel?'[data-hsel="'+CSS.escape(document.activeElement.dataset.hsel)+'"]':null):null;
     ov.innerHTML=html; ov.style.display='flex';
     ov.querySelector('#hX').onclick=closeHouse; ov.querySelector('#hX2').onclick=closeHouse; ov.onclick=e=>{ if(e.target===ov) closeHouse(); };
     ov.querySelector('#hSave').onclick=saveRoom; const sh=ov.querySelector('#hShop'); if(sh) sh.onclick=printHouseShopping;
-    ov.querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{ const r=state.house.find(x=>x.id===b.dataset.load); if(r) loadRoom(r); });
+    ov.querySelectorAll('[data-hsel]').forEach(b=>b.onclick=()=>{ houseSel=b.dataset.hsel; openHouse(); });
+    ov.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{ const r=H.find(x=>x.id===houseSel); if(!r) return; const i=+b.dataset.buy; r.bought=r.bought.includes(i)?r.bought.filter(x=>x!==i):r.bought.concat(i); saveHouse(); openHouse(); });
+    ov.querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{ const r=H.find(x=>x.id===b.dataset.load); if(r) loadRoom(r); });
     ov.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{ state.house=state.house.filter(x=>x.id!==b.dataset.del); saveHouse(); openHouse(); });
-    ov.querySelectorAll('.hname').forEach(inp=>inp.onchange=()=>{ const r=state.house.find(x=>x.id===inp.dataset.id); if(r){ r.name=inp.value.slice(0,80); saveHouse(); } });
+    ov.querySelectorAll('.hname').forEach(inp=>inp.onchange=()=>{ const r=state.house.find(x=>x.id===inp.dataset.id); if(r){ r.name=inp.value.slice(0,80); saveHouse(); openHouse(); } });
     ov.querySelector('#hExport').onclick=exportBackup;
     const imp=ov.querySelector('#hImport'), lbl=ov.querySelector('#hImportLbl');
     lbl.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); imp.click(); } });
     imp.onchange=()=>{ if(imp.files&&imp.files[0]) importBackup(imp.files[0]); };
+    if(focusKey){ const f=ov.querySelector(focusKey); if(f) f.focus(); }
     const hb=document.getElementById('houseBtn'); if(hb) hb.textContent=t('houseBtn')+' ('+state.house.length+')';
   }
+  document.getElementById('navHomes')?.addEventListener('click',e=>{ e.preventDefault(); openHouse(); });
   // S04: biztonsági mentés — fiók nélkül ez a módja, hogy a terv másik eszközre vagy böngészőre átkerüljön
   function exportBackup(){
     const data={format:'dreamr-house-backup/1',exportedAt:new Date().toISOString(),rooms:state.house};
