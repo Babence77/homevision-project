@@ -31,7 +31,7 @@
     {id:'terra',name:"Terrakotta",hex:"#cf9077"},{id:'char',name:"Antracit",hex:"#6b7178"},
     {id:'cream',name:"Krémfehér",hex:"#efe8dc"},{id:'travertine',name:"Travertin",hex:"#dccdb4"}
   ];
-  const STORE_LABEL={ikea:'IKEA',jysk:'JYSK',momax:'MÖMAX',mobelix:'MÖBELIX',kondela:'KONDELA',bonami:'BONAMI',juro:'JURO · MISKOLC',rutin:'RUTIN · BARCIKA'};
+  const STORE_LABEL={ikea:'IKEA',jysk:'JYSK',momax:'MÖMAX',mobelix:'MÖBELIX',kondela:'KONDELA',bonami:'BONAMI',juro:'JURO · MISKOLC',rutin:'RUTIN · BARCIKA',butornekem:'BÚTOR NEKEM · MISKOLC'};
   const escapeHtml=value=>String(value==null?'':value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // S06: külső (bolti, feedből jövő, mentett) link csak https lehet — javascript:, data: és társai nem
   const safeUrl=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/i.test(u)?u:'#';

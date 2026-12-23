@@ -22,20 +22,56 @@ const text = h => String(h || '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|l
 const decode = s => text(s).replace(/\s+/g, ' ').trim();
 
 import { parseDims, plausible } from './helyi-meret.mjs';
+import { ldProducts } from './store-pages.mjs';
 const colorOf = (name, t) => { const m = (name + ' ' + t).match(/sz[íi]n\s*:\s*([a-záéíóöőúüű][a-záéíóöőúüű /\-]{2,30})/i); return m ? m[1].split(/\s{2,}|\n/)[0].trim().replace(/\s+(anyag|méret).*$/i, '') : null; };
 const materialOf = t => { const m = t.match(/anyag\w*\s*:\s*([^,\n.]{3,60})/i); return m ? m[1].trim() : null; };
+
+async function getText(u) { for (let i = 0; i < 3; i++) { try { const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(30000) }); if (r.ok) return await r.text(); if (r.status === 404) return null; } catch {} await sleep(2000 * (i + 1)); } return null; }
+
+// VirtueMart (Bútor Nekem): kategórialista (lapozással) → termékoldal JSON-LD-je (név, kép, leírás, ár).
+// Csak árszint szerint szétszórt mintát töltünk le (kategóriánként legfeljebb 4 × perCategory oldal), kíméletes tempóban.
+async function vmCandidates(s, paths, cat, skip) {
+  const urls = new Set();
+  for (const path of paths) {
+    const first = new URL(path, s.web).href, html = await getText(first); if (!html) continue;
+    const pages = [html];
+    const more = [...new Set([...html.matchAll(/href="([^"]*\/results,\d+-\d+\.html)"/g)].map(m => new URL(m[1], s.web).href))];
+    for (const u of more.slice(0, 6)) { await sleep(600); const h = await getText(u); if (h) pages.push(h); }
+    for (const h of pages) for (const m of h.matchAll(/href="([^"]+)"[^>]*>\s*Termék részletes adatai/g)) urls.add(new URL(m[1], s.web).href);
+  }
+  const list = [...urls].filter(u => !skip.has(u));
+  const want = Math.min(list.length, s.perCategory * 4), sample = [];
+  for (let i = 0; i < want; i++) sample.push(list[Math.round(i * (list.length - 1) / Math.max(1, want - 1))]);
+  const cands = [];
+  for (const u of [...new Set(sample)]) {
+    await sleep(600);
+    const html = await getText(u); if (!html) continue;
+    const ps = ldProducts(html); if (ps.length !== 1) continue;
+    const p = ps[0], offer = [].concat(p.offers || [])[0];
+    const price = offer && offer.priceCurrency === 'HUF' ? Math.round(+offer.price) : 0;
+    const img = [].concat(p.image || [])[0];
+    if (!(price > 0) || !img) continue;
+    const t = text(p.description || '');
+    const name = decode(p.name || '');
+    const dims = parseDims(t, cat); if (!dims || !plausible(cat, dims, name)) continue;
+    const idm = u.match(/\/(\d+)-[^/]+\.html$/);
+    cands.push({ p: { id: idm[1], sku: idm[1], slug: name, name, permalink: u, images: [{ src: img }], vm: true }, price, dims, t });
+  }
+  return cands;
+}
 
 async function getJSON(u) { for (let i = 0; i < 3; i++) { try { const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(30000) }); if (r.ok) return { j: await r.json(), total: +r.headers.get('x-wp-totalpages') || 1 }; } catch {} await sleep(2000 * (i + 1)); } throw new Error('nem elérhető: ' + u); }
 
 const have = new Set(catalog.products.flatMap(p => p.variants.map(v => v.id)));
-const report = [], usedWc = new Set();
+const report = [], usedWc = new Set(), usedUrl = new Set();
 for (const [store, s] of Object.entries(CFG.stores)) {
   if (ONLY && store !== ONLY) continue;
   const byCat = {}; for (const [wcCat, cats] of Object.entries(s.categories)) for (const cat of [].concat(cats)) (byCat[cat] ||= []).push(wcCat);
   for (const [cat, wcCats] of Object.entries(byCat)) {
     if (!catalog.categories[cat]) { report.push(`${store} ${cat}: ismeretlen DREAMR-kategória`); continue; }
-    const cands = [], seen = new Set();
-    for (const wcCat of wcCats) for (let page = 1; page <= 5; page++) {
+    let cands = [], seen = new Set();
+    if (s.platform === 'virtuemart') cands = await vmCandidates(s, wcCats, cat, usedUrl);
+    else for (const wcCat of wcCats) for (let page = 1; page <= 5; page++) {
       const { j, total } = await getJSON(`${s.web}/wp-json/wc/store/v1/products?category=${wcCat}&per_page=100&page=${page}`);
       for (const p of j) {
         if (seen.has(p.id) || usedWc.has(store + ':' + p.id)) continue; seen.add(p.id);
@@ -57,7 +93,7 @@ for (const [store, s] of Object.entries(CFG.stores)) {
     report.push(`${store.padEnd(6)} ${cat.padEnd(11)} (wc ${wcCats.join('+')}): ${cands.length} megfelelő → ${uniq.length} felvéve`);
     const pool = catalog.assortment.pools[cat] || (catalog.assortment.pools[cat] = []);
     for (const { p, price, dims, t } of uniq) {
-      usedWc.add(store + ':' + p.id);
+      usedWc.add(store + ':' + p.id); usedUrl.add(p.permalink);
       const name = decode(p.name), base = `${cat}.${store}-${slug(p.slug || name)}`, vid = `${base}.${slug(String(p.sku || p.id))}`;
       if (have.has(vid)) { if (!pool.includes(vid)) pool.push(vid); continue; }
       const url = p.permalink, src = { status: 'verified', source: url, checkedAt: TODAY, note: 'a bolt termékleírása (' + dims.how + ')' };
@@ -69,7 +105,7 @@ for (const [store, s] of Object.entries(CFG.stores)) {
         basePrice: { amount: price, currency: 'HUF', basis: 'salesUnit', status: 'verified', source: url, checkedAt: TODAY },
         dimensions: { unit: 'cm', width: { value: dims.w, ...src }, depth: { value: dims.d, ...src }, height: dims.h ? { value: dims.h, ...src } : { value: null, status: 'missing' }, open: null, wallMounted: { value: cat === 'mirror', status: 'estimated', source: 'DREAMR feltételezés (termékfajta)' } },
         package: { status: 'missing' },
-        attributes: { material: material ? { value: material, status: 'verified', source: url, checkedAt: TODAY } : { value: null, status: 'missing' }, color: color ? { value: color, status: 'verified', source: url, checkedAt: TODAY } : { value: null, status: 'missing' }, availability: { value: 'InStock', status: 'verified', source: url, checkedAt: TODAY }, offerPeriod: { value: null, status: 'missing' } },
+        attributes: { material: material ? { value: material, status: 'verified', source: url, checkedAt: TODAY } : { value: null, status: 'missing' }, color: color ? { value: color, status: 'verified', source: url, checkedAt: TODAY } : { value: null, status: 'missing' }, availability: p.vm ? { value: null, status: 'missing' } : { value: 'InStock', status: 'verified', source: url, checkedAt: TODAY }, offerPeriod: { value: null, status: 'missing' } },
         image: { url: p.images[0].src, status: 'verified', source: url, checkedAt: TODAY, productMatch: true, license: { status: 'unsettled', owner: store, note: 'Bolti termékfotó a bolt saját oldaláról; felhasználási engedély nincs rögzítve (partneri megállapodással rendezhető).' } },
         sale: null, requires: []
       };

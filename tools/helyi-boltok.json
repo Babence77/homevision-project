@@ -96,6 +96,40 @@
     "186": "bed",
     "1868": "ochair"
    }
+  },
+  "butornekem": {
+   "label": "Bútor Nekem",
+   "city": "Miskolc",
+   "address": "3527 Miskolc, Üteg u. 1.",
+   "phone": "+36 46 324 899",
+   "web": "https://butorboltmiskolc.hu",
+   "platform": "virtuemart",
+   "perCategory": 6,
+   "priceNote": null,
+   "categories": {
+    "/kategoria-nezet/1-nappali-bútor/2-kanapék.html": "sofa",
+    "/kategoria-nezet/1-nappali-bútor/11-kisasztalok/12-dohányzóasztalok.html": "coffee",
+    "/kategoria-nezet/1-nappali-bútor/11-kisasztalok/13-tv-állvány.html": "tv",
+    "/kategoria-nezet/1-nappali-bútor/16-könyvespolcok.html": "shelf",
+    "/kategoria-nezet/106-hálószoba-bútorok/119-éjjeliszekrény.html": "nightstand",
+    "/kategoria-nezet/106-hálószoba-bútorok/120-gardróbszekrény.html": "wardrobe",
+    "/kategoria-nezet/53-konyhabútorok-és-étkezők/97-székek.html": [
+     "dchair",
+     "barstool"
+    ],
+    "/kategoria-nezet/53-konyhabútorok-és-étkezők/55-tálalószekrények-és-komódok.html": "sideboard",
+    "/kategoria-nezet/45-előszoba-és-folyosó/49-cipőtárolók.html": "shoecab",
+    "/kategoria-nezet/134-lakás-dekoráció-lakáskiegészítők/135-tükör.html": "mirror",
+    "/kategoria-nezet/30-irodabútorok/32-számítógépasztalok.html": "desk",
+    "/kategoria-nezet/30-irodabútorok/31-irodai-székek.html": "ochair",
+    "/kategoria-nezet/1-nappali-bútor/3-fotelek/4-relax-fotelek.html": "chair",
+    "/kategoria-nezet/1-nappali-bútor/3-fotelek/7-állítható-fotelek.html": "chair",
+    "/kategoria-nezet/1-nappali-bútor/3-fotelek/5-tv-fotel.html": "chair",
+    "/kategoria-nezet/106-hálószoba-bútorok/113-ágyak/114-egyszemélyes-ágyak.html": "bed",
+    "/kategoria-nezet/106-hálószoba-bútorok/113-ágyak/115-franciaágyak.html": "bed",
+    "/kategoria-nezet/53-konyhabútorok-és-étkezők/59-étkezőasztalok/60-kihúzható-asztal.html": "dtable",
+    "/kategoria-nezet/53-konyhabútorok-és-étkezők/59-étkezőasztalok/61-nem-széthúzható-asztalok.html": "dtable"
+   }
   }
  },
  "directory": [
@@ -158,16 +192,6 @@
    "kind": [
     "bútor"
    ]
-  },
-  {
-   "name": "Bútor Nekem",
-   "city": "Miskolc",
-   "address": "Üteg u. 1.",
-   "kind": [
-    "bútor"
-   ],
-   "web": "https://butorboltmiskolc.hu",
-   "note": "webes árlista van — a következő körben bekerülhet"
   },
   {
    "name": "Balla Bútor",

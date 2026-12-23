@@ -79,7 +79,7 @@
   .dims{color:#334155;font-weight:600;}
   .store{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;margin-left:5px;vertical-align:middle;}
   .store.ikea{background:#fbdd0022;color:#a67c00;} .store.jysk{background:#0a4ea222;color:#0a4ea2;}
-  .store.juro,.store.rutin{background:#2e7d5b22;color:#2e7d5b;}
+  .store.juro,.store.rutin,.store.butornekem{background:#2e7d5b22;color:#2e7d5b;}
   .detail-local{margin:12px 0 4px;padding:10px 12px;border-radius:10px;background:#2e7d5b12;font-size:13px;line-height:1.5;}
   .local-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;max-height:60vh;overflow:auto;margin:10px 0;}
   .local-card{border:1px solid #0001;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;}

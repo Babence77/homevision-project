@@ -4,7 +4,7 @@
 const AXIS = l => { l = l.toLowerCase().replace(/\.$/, '');
   if (/^(sz|sz[ée]|sz[ée]l|sz[ée]less[ée]g|hossz|hossz[úu]s[áa]g|h)$/.test(l)) return 'w';
   if (/^(m[ée]|m[ée]ly|m[ée]lys[ée]g)$/.test(l)) return 'd';
-  if (/^(ma|mag|magass[áa]g|m)$/.test(l)) return 'h';
+  if (/^(ma|mag|magass[áa]g|m|v)$/.test(l)) return 'h';
   if (/^(átm|átm[ée]r[őo])$/.test(l)) return 'dia';
   return null; };
 export function parseDims(t, cat = '') {
@@ -29,6 +29,11 @@ export function parseDims(t, cat = '') {
   m = t.match(new RegExp('([a-záéíóöőúü]{1,10})\\.?\\s*:\\s*' + N + '\\s*x\\s*([a-záéíóöőúü]{1,10})\\.?\\s*:\\s*' + N + '(?:\\s*x\\s*([a-záéíóöőúü]{1,10})\\.?\\s*:\\s*' + N + ')?\\s*(mm|cm)', 'i'));
   if (m) { const o = {}, u = m[7].toLowerCase(); [[m[1], m[2]], [m[3], m[4]], [m[5], m[6]]].forEach(([k, v]) => { const a = k && AXIS(k); if (a && v) o[a] = cm(+v, u); });
     const r = fin(o, 'címkézett méret'); if (r) return r; }
+  // összevont betűjel zárójelben: „Méretek (SzéxMaxMé): 115x48x55 cm”, „(ÁtmérőxMa): 80x40 cm”
+  m = t.match(new RegExp('\\(\\s*([a-záéíóöőúü]{1,8}(?:\\s*x\\s*[a-záéíóöőúü]{1,8}){1,2})\\s*\\)\\s*:?\\s*' + N + '\\s*x\\s*' + N + '(?:\\s*x\\s*' + N + ')?\\s*(mm|cm)', 'i'));
+  if (m) { const keys = m[1].split(/\s*x\s*/i).map(AXIS), vals = [m[2], m[3], m[4]], o = {};
+    if (keys.every(Boolean)) { keys.forEach((k, i) => { if (vals[i] != null) o[k] = cm(+vals[i], m[5].toLowerCase()); });
+      const r = fin(o, 'zárójeles betűjel'); if (r) return r; } }
   // címkézett külön sorok: Szélesség / Mélység / Magasság
   const lab = re => { const x = t.match(re); return x ? Math.round(+x[1]) : null; };
   const W0 = '(?<![a-záéíóöőúü])(?<!ülés |ülő |támla |fej |láb )';
@@ -44,7 +49,7 @@ export function parseDims(t, cat = '') {
 // Kategóriánkénti józansági határ (cm): ami ezen kívül esik, az valószínűleg alkatrész vagy más termékfajta.
 const LIMITS = { sofa: [140, 60], chair: [55, 55], coffee: [40, 35], tv: [80, 25], nightstand: [25, 25], dtable: [60, 60], dchair: [35, 35], shoecab: [40, 18], bed: [80, 180], wardrobe: [50, 35], desk: [80, 45], ochair: [40, 40], barstool: [28, 28], shelf: [40, 20], sideboard: [80, 30], mirror: [20, 2] };
 // Név szerinti szűrő kategóriánként: a bolt kategóriájában más termékfajta is lehet (pl. komód az éjjeliszekrények közt).
-const NAME = { nightstand: /éjjeli/i, tv: /tv/i, shelf: /polc|könyv|térelválasztó/i, wardrobe: /gardrób|szekrény/i, chair: /fotel/i, bed: /ágy(?!nemű)/i, sofa: /kanapé|heverő|szófa/i, dchair: /^(?!.*bárszék).*szék/i, barstool: /bárszék/i, ochair: /szék/i, desk: /asztal/i, dtable: /asztal/i, coffee: /dohányzó|kávé|asztal/i, shoecab: /cipő/i };
+const NAME = { nightstand: /éjjeli/i, tv: /tv/i, shelf: /polc|könyv|térelválasztó/i, wardrobe: /gardrób|szekrény/i, chair: /fotel/i, bed: /ágy(?!nemű)/i, sofa: /kanapé|heverő|szófa/i, dchair: /^(?!.*bárszék).*szék/i, barstool: /bárszék/i, ochair: /szék/i, desk: /asztal/i, dtable: /asztal/i, coffee: /dohányzó|kávé|asztal/i, shoecab: /cipő/i, mirror: /^(?!.*előszobafal).*tükör/i };
 // Ennél alacsonyabb magasság az adott fajtánál valószínűleg ülésmagasság vagy elírás → a magasságot nem vesszük át.
 const MIN_H = { sofa: 60, chair: 60, dchair: 70, ochair: 80, dtable: 65, desk: 65, nightstand: 30, wardrobe: 120, bed: 25 };
 const MAX_H = { tv: 100, nightstand: 90, coffee: 75, dtable: 90 };

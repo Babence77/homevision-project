@@ -77,7 +77,7 @@
     ok('a PDF-ben ott az alaprajz, ugyanannyi bútorral',p.planSvg===s.planIds.length,{pdf:p.planSvg,screen:s.planIds.length});
     ok('a PDF tartalmazza a terv linkjét',!!p.link&&/#c=/.test(p.link),null);
     ok('a megosztott link ugyanazt a tervet nyitja meg (szoba, stílus, tételek, alaprajz, végösszeg)',back&&back.room===sc.room&&back.style===sc.style&&same(back.checked,s.checked)&&same(back.planIds,s.planIds)&&back.grand===s.grand,{back,screen:s});
-    ok('a tervben csak engedélyezett bolt terméke van',sh.items.every(i=>sc.stores.some(st=>(i.link||'').includes({ikea:'ikea.com',jysk:'jysk.hu',momax:'moemax.hu',mobelix:'moebelix.hu',juro:'jurobutor.hu',rutin:'rutinbutor.hu'}[st]))),sh.items.map(i=>i.link));
+    ok('a tervben csak engedélyezett bolt terméke van',sh.items.every(i=>sc.stores.some(st=>(i.link||'').includes({ikea:'ikea.com',jysk:'jysk.hu',momax:'moemax.hu',mobelix:'moebelix.hu',juro:'jurobutor.hu',rutin:'rutinbutor.hu',butornekem:'butorboltmiskolc.hu'}[st]))),sh.items.map(i=>i.link));
     return {scenario:sc,screen:{grand:s.grand,items:s.checked.length,plan:s.planIds.length},checks,passed:checks.every(c=>c.ok)};
   }
   const ALL=['ikea','jysk','momax','mobelix'];
