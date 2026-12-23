@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-UK9O+rbB3KhDsGQrE55qyNAJCpV7WHc47zV2U5f4bE4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://cdn.jsdelivr.net https://bawqlphksmkgmwnmbcqi.supabase.co/functions/v1/latvany; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DREAMR — lakberendező tervező</title>
-<meta name="dreamr-build" content="dreamr-v21">
+<meta name="dreamr-build" content="dreamr-v22">
 <!-- O06: meghívásos béta — keresők ne indexeljék (nyitás: a 12. szakasz döntésével, docs/kiadas/eles.md) -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Lakberendező tervező valódi IKEA, JYSK, Mömax és Möbelix bútorokkal: alaprajz, 3D nézet, költség és bevásárlólista egy helyen. Béta.">
@@ -28,8 +28,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- T04: az app.js a katalógus után indul, de a letöltése ne várjon rá -->
-<link rel="preload" href="app.js?v=dreamr-v21" as="script">
-<link rel="stylesheet" href="dreamr.css?v=dreamr-v21">
+<link rel="preload" href="app.js?v=dreamr-v22" as="script">
+<link rel="stylesheet" href="dreamr.css?v=dreamr-v22">
 </head>
 <body>
   <nav class="nav pg-nav">
@@ -154,6 +154,7 @@
             <div class="selgroup"><div class="sglabel" id="roomLabel" data-i18n="selRoom">Szobatípus</div><div class="tabs" id="roomtabs" role="group" aria-labelledby="roomLabel"></div></div>
           </article>
           <article class="tz-card tz-size" id="stepSize"><div class="tz-h"><h2 id="sizeTitle" data-i18n="tzQ2">Mekkora?</h2><span>2 / 5</span></div>
+      <div class="tz-size-row"><div class="tz-size-f">
       <div class="fields">
         <div class="field"><label for="len" data-i18n="len">Hossz (m)</label><input id="len" type="number" min="1" max="30" step="0.1" value="4.0" inputmode="decimal" aria-describedby="sizeMsg"></div>
         <span class="times">×</span>
@@ -167,6 +168,7 @@
       </div>
 <p id="sizeMsg" class="field-msg" role="alert" hidden></p>
             <p class="tz-area" id="tzArea"></p>
+      </div><svg class="tz-mini" id="tzMini" aria-hidden="true" viewBox="0 0 220 190" width="220" height="190"></svg></div>
           </article>
           <article class="tz-card" id="stepStyle"><div class="tz-h"><h2 id="styleTitle" data-i18n="tzQ3">Milyen hangulat?</h2><span>3 / 5</span></div>
             <div class="profil-cta" id="profilCta"></div>
@@ -177,13 +179,13 @@
             <p class="tz-note" data-i18n="tzPalNote">A falszín a festéklistába is bekerül, literre számolva. A bútorok közül azokat ajánljuk előre, amelyek illenek a színekhez.</p>
           </article>
           <article class="tz-card" id="stepBudget"><div class="tz-h"><h2 id="budgetTitle" data-i18n="tzQ5">Mennyit szánsz rá?</h2><span>5 / 5</span></div>
-      <div class="fields" style="align-items:center;gap:18px;">
-        <input id="budgetRange" type="range" aria-label="Keret (Ft)" min="100000" max="1200000" step="10000" value="600000" style="flex:1;min-width:180px;accent-color:var(--accent);">
-        <div class="field"><label for="budgetNum" data-i18n="budgetField">Keret (Ft)</label><input id="budgetNum" type="number" min="0" step="10000" value="600000" style="width:130px;"></div>
-        <button class="preset autofit dr-shine dr-ripple" id="autofit" data-i18n="autofit">Igazítás a kerethez</button>
-      </div>
-      <div class="note" id="budgetHint" style="margin-top:10px;font-size:13px;"></div>
+      <div class="tz-bud" id="budTiers" role="group" aria-labelledby="budgetTitle"></div>
+      <label class="tz-exact" for="budgetNum"><span data-i18n="tzExact">Vagy írd be a pontos keretet (Ft)</span><input id="budgetNum" type="number" min="0" step="10000" value="600000" inputmode="numeric"></label>
+      <input id="budgetRange" type="range" hidden aria-hidden="true" tabindex="-1" min="100000" max="1200000" step="10000" value="600000">
+      <button class="preset autofit" id="autofit" hidden data-i18n="autofit">Igazítás a kerethez</button>
+      <div class="note" id="budgetHint"></div>
       <div id="budgetLog"></div>
+      <div class="tz-stores"><p class="tz-sub" data-i18n="tzStoresH">Melyik boltokból válogassunk?</p><div id="storechips" class="storechips"></div><div class="tz-stores-btns"><button class="minibtn" id="localStoresBtn" type="button" data-i18n="localBtn">Helyi boltok</button><button class="minibtn" id="catalogSearchBtn" type="button" data-i18n="catSearchBtn">Teljes katalógus</button><button class="minibtn" id="cheapAll" data-i18n="cheapAll" style="margin-left:auto;">⤓ Legolcsóbb mindenhol</button></div></div>
           </article>
         </div>
         <aside class="tz-aside" aria-label="A szobád">
@@ -197,6 +199,7 @@
             <div id="tzNowList"></div>
             <div class="tz-now-sum"><span data-i18n="tzNowSum">Összesen, szállítással</span><b id="tzNowTotal">—</b></div>
             <p class="tz-now-note" id="tzNowNote"></p>
+            <p class="tz-now-note tz-bud-note" id="tzBudNote"></p>
           </div>
           <a class="pg-btn is-green" href="#/latvany" data-i18n="tzToView">Mutasd a szobát → Látvány</a>
           <p class="tz-small" data-i18n="tzLater">Minden lépés később is módosítható.</p>
@@ -212,52 +215,60 @@
         <p class="pg-lead" data-i18n="lvLead">Ugyanaz a szoba háromféleképpen: alaprajzon, hogy minden elfér-e; 3D-ben, hogy milyen érzés benne lenni; és a saját fotódon, hogy milyen lesz nálad.</p></div>
         <p class="lv-meta" id="lvMeta"></p>
       </header>
-      <div class="lv-modes" role="group" aria-label="Nézet"><button type="button" class="sel" aria-pressed="true" data-lvmode="plan" data-i18n="lvM1">Alaprajz</button><button type="button" aria-pressed="false" data-lvmode="3d" data-i18n="lvM2">3D</button><button type="button" aria-pressed="false" data-lvmode="photo" data-i18n="lvM3">Saját fotó</button></div>
-      <div class="grid lv-grid">
-        <div class="lv-main">
-        <div class="cardbox" style="margin-top:0;">
-          <div class="chead"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M12 4v7h8M4 14h5"/></svg></span><div><h3 data-i18n="planH">Alaprajz (felülnézet)</h3><p data-i18n="planP">Húzd át a bútorokat! A be nem férő, kikapcsolt darabok nem látszanak.</p></div></div>
-          <div id="tvChoice" class="tv-choice" role="group" aria-labelledby="tvChoiceTitle" hidden><b id="tvChoiceTitle" data-i18n="tvChoiceTitle">Hol lesz a TV?</b><span data-i18n="tvChoiceText">Az alaprajz és a 3D is ehhez igazodik — később is átállítható.</span><div><button type="button" class="minibtn" data-tv-placement="stand" data-i18n="tvStand">Állványon / polcon</button><button type="button" class="minibtn" data-tv-placement="wall" data-i18n="tvWall">Falra szerelve</button></div></div>
-          <div class="layer-seg" role="group" aria-label="Alaprajz rétege"><button type="button" data-layer="butor" aria-pressed="true" class="sel" data-i18n="layerFurn">Bútorok</button><button type="button" data-layer="tech" aria-pressed="false" data-i18n="layerTech">Technika</button></div>
-          <div class="planwrap"><p class="precision-note" data-i18n="precisionNote"></p><p id="layoutStatus" role="status" aria-live="polite"></p><div id="plan"></div></div>
-          <div class="plantools">
-            <button class="minibtn tv-placement-btn" id="tvPlacementBtn" type="button">TV</button><button class="minibtn" id="rotateBtn" type="button" disabled>↻ Forgatás</button><span class="nudge" id="nudge" role="group" aria-label="Kijelölt bútor mozgatása 10 cm-rel" hidden><button type="button" class="minibtn" data-nudge="-1,0" aria-label="Balra">←</button><button type="button" class="minibtn" data-nudge="0,-1" aria-label="Fel">↑</button><button type="button" class="minibtn" data-nudge="0,1" aria-label="Le">↓</button><button type="button" class="minibtn" data-nudge="1,0" aria-label="Jobbra">→</button></span><button class="minibtn" id="resetLayout" data-i18n="reset">↺ Elrendezés visszaállítása</button>
-            <button class="minibtn" id="view3dBtn" data-i18n="view3d">3D nézet</button>
-            <button class="minibtn dark dr-shine dr-ripple" id="exportBtn2" data-i18n="exportBtn">Ajánlat (PDF)</button>
-            <span class="planhint" data-i18n="planHint">Fogd meg és húzd a bútort.</span>
-          </div>
-          <div id="techPanel" class="techpanel" hidden></div>
-          <div class="doorrow">
+      <div class="lv-modebar">
+        <div class="dz-peekbox lv-peek1" aria-hidden="true"><div class="dz-peek"><svg viewBox="0 0 64 54" width="64" height="54"><ellipse cx="32" cy="40" rx="24" ry="22" fill="#F6E3AC"/><path d="M28 18 Q30 8 36 12" fill="none" stroke="#0A1A33" stroke-width="2.2" stroke-linecap="round"/><g class="dz-blink"><circle cx="23" cy="34" r="7.5" fill="#FFFFFF"/><circle cx="41" cy="34" r="7.5" fill="#FFFFFF"/><circle cx="24.5" cy="35" r="3.6" fill="#0A1A33"/><circle cx="42.5" cy="35" r="3.6" fill="#0A1A33"/></g><path d="M29 42 L35 42 L32 47 Z" fill="#E98F4C"/><circle cx="15" cy="43" r="3" fill="#F2A7B5" opacity=".7"/><circle cx="49" cy="43" r="3" fill="#F2A7B5" opacity=".7"/></svg></div></div>
+        <div class="lv-modes" role="tablist" aria-label="Nézet"><button type="button" role="tab" class="sel" aria-selected="true" data-lvmode="plan" data-i18n="lvM1">Alaprajz</button><button type="button" role="tab" aria-selected="false" data-lvmode="3d" data-i18n="lvM2">3D</button><button type="button" role="tab" aria-selected="false" data-lvmode="photo" data-i18n="lvM3">Saját fotó</button></div>
+        <p class="lv-mhint" id="lvHint"></p>
+      </div>
+      <div class="lv-row">
+        <div class="lv-stagecol">
+          <div class="lv-pane lv-pane-plan" data-pane="plan">
+            <div class="lv-pane-top"><div class="layer-seg" role="group" aria-label="Alaprajz rétege"><button type="button" data-layer="butor" aria-pressed="true" class="sel" data-i18n="layerFurn">Bútorok</button><button type="button" data-layer="tech" aria-pressed="false" data-i18n="layerTech">Technika</button></div></div>
+            <p class="lv-tip" id="lvTip"></p>
+            <div id="tvChoice" class="tv-choice" role="group" aria-labelledby="tvChoiceTitle" hidden><b id="tvChoiceTitle" data-i18n="tvChoiceTitle">Hol lesz a TV?</b><span data-i18n="tvChoiceText">Az alaprajz és a 3D is ehhez igazodik — később is átállítható.</span><div><button type="button" class="minibtn" data-tv-placement="stand" data-i18n="tvStand">Állványon / polcon</button><button type="button" class="minibtn" data-tv-placement="wall" data-i18n="tvWall">Falra szerelve</button></div></div>
+            <div class="planwrap"><p class="precision-note" data-i18n="precisionNote"></p><p id="layoutStatus" role="status" aria-live="polite"></p><div id="plan"></div></div>
+            <div class="lv-legend">
+              <span><i class="lg-door"></i><span data-i18n="lvLegDoor">ajtó nyílása</span></span>
+              <span><i class="lg-clear"></i><span data-i18n="lvLegClear">használati sáv (szék, ajtó, fiók)</span></span>
+              <span><i class="lg-short"></i><span data-i18n="lvLegShort">kevés a hely</span></span>
+              <span><i class="lg-wall" id="wallDot"></i><span data-i18n="legWall">Falszín</span></span>
+            </div>
+            <div class="lv-under"><div class="doorrow">
             <span class="flabel" data-i18n="doorLabel">Ajtó:</span>
             <select id="doorWall" aria-label="Ajtó fala"><option value="bottom" data-i18n="doorBottom">alsó fal</option><option value="top" data-i18n="doorTop">felső fal</option><option value="left" data-i18n="doorLeft">bal fal</option><option value="right" data-i18n="doorRight">jobb fal</option></select>
             <label><input id="doorOffset" type="number" min="0" step="5" value="40" aria-label="Ajtó helye a saroktól (cm)"> <span data-i18n="doorFrom">cm-től</span></label>
             <label><span data-i18n="doorWidthL">szélesség (cm)</span> <input id="doorWidth" type="number" min="60" max="120" step="5" value="80"></label>
           </div>
-          <div class="planlegend">
-            <span><span class="swatchdot" style="background:#9aa6b2"></span> <span data-i18n="legFurn">Bútor</span></span>
-            <span><span class="swatchdot" style="background:#e7ded0"></span> <span data-i18n="legRug">Szőnyeg</span></span>
-            <span><span class="swatchdot" id="wallDot" style="background:#eee"></span> <span data-i18n="legWall">Falszín</span></span>
+              <button class="minibtn" id="resetLayout" data-i18n="reset">↺ Elrendezés visszaállítása</button>
+            </div>
+          </div>
+          <div class="lv-pane lv-pane-3d" data-pane="3d" hidden>
+            <div class="lv3d-host" id="lv3dHost"></div>
+            <div class="lv3d-ceil"><span><span data-i18n="lvCeil">Belmagasság</span><b id="lvCeilVal"></b></span><button type="button" id="lvCeilDown" data-i18n-aria="lvCeilDown" aria-label="Belmagasság csökkentése 5 cm-rel">−</button><button type="button" id="lvCeilUp" aria-label="Belmagasság növelése 5 cm-rel">+</button></div>
+            <span class="lv3d-tip" data-i18n-html="lv3dTip">Húzd körbe<br><b>a forgatáshoz</b></span>
+          </div>
+          <div class="lv-pane lv-pane-photo" data-pane="photo" hidden>
+            <div class="lvp-demo" aria-hidden="true">
+              <div class="lvp-before"><i class="lvp-floor"></i><i class="lvp-win"></i><i class="lvp-box"></i></div>
+              <div class="lvp-after"><i class="lvp-floor"></i><i class="lvp-win"><i></i><i></i></i><i class="lvp-sofa"></i><i class="lvp-back"></i><i class="lvp-cush"></i><i class="lvp-rug"></i><i class="lvp-table"></i><i class="lvp-lamp"></i><i class="lvp-shade"></i><i class="lvp-frame"></i></div>
+              <div class="lvp-handle"><span>↔</span></div>
+              <span class="lvp-now" data-i18n="lvpNow">Most</span><span class="lvp-plan" data-i18n="lvpPlan">Látványterv</span>
+            </div>
+            <div class="lvp-cards">
+              <div class="lvp-up"><div class="lvp-phone" aria-hidden="true"><i></i><i></i><i class="lvp-scan"></i></div><div><h3 data-i18n="lvpUpH">Töltsd fel a szobád fotóját</h3><p data-i18n="lvpUpP">JPG vagy PNG, telefonról is. A fotódat csak a látványtervhez használjuk.</p><button type="button" class="lv-btn-dark" id="lvPhotoBtn" data-i18n="lvpUpBtn">Fotó kiválasztása</button><p class="lv-err" id="lvPhotoNA" hidden></p></div></div>
+              <div class="lvp-tips"><h3 data-i18n="lvpTipsH">Így lesz a legszebb</h3><ol data-i18n-html="lvpTips"><li>Nappali fénynél, lámpák nélkül</li><li>A szoba sarkából, vízszintesen tartva</li><li>Látsszon a padló és legalább két fal</li><li>Pakold el, amit nem akarsz a képen</li></ol></div>
+            </div>
+            <p class="lvp-note" data-i18n="lvpNote">A látványterv hangulatkép. A pontos méretet az alaprajz, a pontos árat a lista adja: ugyanazokkal a bútorokkal.</p>
           </div>
         </div>
-        <div class="cardbox">
-          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-            <input id="searchBox" class="searchbox" data-i18n-ph="searchPh" placeholder="Keresés a bútorok közt…">
-            <button class="minibtn" id="catalogSearchBtn" type="button" data-i18n="catSearchBtn">Teljes katalógus</button>
-            <span class="flabel" data-i18n="storesLabel">Boltok:</span>
-            <div id="storechips" class="storechips"></div>
-            <button class="minibtn" id="localStoresBtn" type="button" data-i18n="localBtn">Helyi boltok</button>
-            <button class="minibtn" id="cheapAll" data-i18n="cheapAll" style="margin-left:auto;">⤓ Legolcsóbb mindenhol</button>
-          </div>
-        </div>
-        <div class="list-head" id="furnitureSection">
-          <div><div class="section-label" data-i18n="listLabel">Bútorlista</div><h2 data-i18n="listH">Az összeállítás elemei</h2></div>
-          <div class="count-pill" id="countPill">—</div>
-        </div>
-        <p id="filterNote" class="filter-note" role="status" hidden></p>
-        <div id="list"></div>
-        </div>
-      <aside id="summarySection">
-        <div class="summary">
+        <aside class="lv-side" aria-label="A szoba bútorai">
+          <div class="dz-peekbox lv-peek2" aria-hidden="true"><div class="dz-peek"><svg viewBox="0 0 64 54" width="64" height="54"><ellipse cx="32" cy="40" rx="24" ry="22" fill="#BFE0F7"/><path d="M28 18 Q30 8 36 12" fill="none" stroke="#0A1A33" stroke-width="2.2" stroke-linecap="round"/><g class="dz-blink"><circle cx="23" cy="34" r="7.5" fill="#FFFFFF"/><circle cx="41" cy="34" r="7.5" fill="#FFFFFF"/><circle cx="24.5" cy="35" r="3.6" fill="#0A1A33"/><circle cx="42.5" cy="35" r="3.6" fill="#0A1A33"/></g><path d="M29 42 L35 42 L32 47 Z" fill="#E98F4C"/><circle cx="15" cy="43" r="3" fill="#F2A7B5" opacity=".7"/><circle cx="49" cy="43" r="3" fill="#F2A7B5" opacity=".7"/></svg></div></div>
+          <div class="lv-furn" id="lvFurn">
+            <div class="lv-sel" id="lvSel"></div>
+            <div class="lv-list" id="lvList"></div>
+            <div class="lv-sum"><span data-i18n="lvSum">A szoba összesen, szállítással</span><b id="lvTotal"></b></div>
+            <details class="lv-more" id="summarySection"><summary data-i18n="lvMore">Költség részletei, szállítás, letöltések</summary>
+            <div class="summary">
           <div class="fulfill-seg" id="fulfillSeg" role="group" aria-label="Teljesítés módja">
             <span class="fulfill-ind"></span>
             <button type="button" data-mode="delivery" aria-pressed="true" data-i18n="modeDelivery">Házhozszállítás</button>
@@ -299,7 +310,51 @@
           <button class="exportbtn exportbtn-gold dr-ripple" id="latvanyBtn" data-i18n="latvanyBtn" hidden style="margin-top:8px;">Látványterv saját fotóból</button>
           <div class="note" style="margin-top:12px;" data-i18n-html="note">Az árak <strong>2026. augusztus 29-i</strong> tájékoztató árak. A pontos árat a termék oldalán ellenőrizd.</div>
         </div>
-      </aside>
+            </details>
+          </div>
+          <div id="techPanel" class="techpanel" hidden></div>
+        </aside>
+      </div>
+      <section class="lv-views" aria-labelledby="lvViewsH">
+        <h2 id="lvViewsH" class="lv-h2" data-i18n-html="lvViewsH">Melyik nézet <em>mire jó?</em></h2>
+        <div class="lv-vgrid">
+          <div class="dz-peekbox lv-peek3" aria-hidden="true"><div class="dz-peek"><svg viewBox="0 0 64 54" width="64" height="54"><ellipse cx="32" cy="40" rx="24" ry="22" fill="#CFE7CD"/><path d="M28 18 Q30 8 36 12" fill="none" stroke="#0A1A33" stroke-width="2.2" stroke-linecap="round"/><g class="dz-blink"><circle cx="23" cy="34" r="7.5" fill="#FFFFFF"/><circle cx="41" cy="34" r="7.5" fill="#FFFFFF"/><circle cx="24.5" cy="35" r="3.6" fill="#0A1A33"/><circle cx="42.5" cy="35" r="3.6" fill="#0A1A33"/></g><path d="M29 42 L35 42 L32 47 Z" fill="#E98F4C"/><circle cx="15" cy="43" r="3" fill="#F2A7B5" opacity=".7"/><circle cx="49" cy="43" r="3" fill="#F2A7B5" opacity=".7"/></svg></div></div>
+          <div class="lv-vcard v1"><span>01</span><h3 data-i18n="lvV1H">Alaprajz</h3><p data-i18n="lvV1P">Felülről, centire pontosan. Itt látod, hogy minden elfér-e, kinyílik-e az ajtó, és marad-e kényelmes hely a járáshoz.</p></div>
+          <div class="lv-vcard v2"><span>02</span><h3 data-i18n="lvV2H">3D</h3><p data-i18n="lvV2P">Körbejárhatod a szobát. A magasságok, az arányok és a színek együtt adják meg, milyen érzés lesz benne lenni.</p></div>
+          <div class="lv-vcard v3"><span>03</span><h3 data-i18n="lvV3H">Fotóból</h3><p data-i18n="lvV3P">A saját szobád fotóján mutatjuk meg a tervet. Így a legkönnyebb dönteni, és megmutatni a családnak.</p></div>
+        </div>
+      </section>
+      <section class="lv-save" aria-labelledby="lvSaveH">
+        <svg class="lv-hang" aria-hidden="true" viewBox="0 -70 90 250" width="90" height="250"><path d="M22 -38 H68 L62 -4 H28 Z" fill="#E8B93E"/><path d="M24 -30 H66" stroke="#F6E3AC" stroke-width="3"/><path d="M45 0 C30 50 60 90 42 140 C34 160 50 170 46 180" fill="none" stroke="#4F7D4C" stroke-width="2.5"/><ellipse cx="34" cy="40" rx="13" ry="6" fill="#7DB37A" transform="rotate(-35 34 40)"/><ellipse cx="54" cy="86" rx="13" ry="6" fill="#5E9A5B" transform="rotate(35 54 86)"/><circle cx="62" cy="98" r="4" fill="#F2A7B5"/><ellipse cx="36" cy="132" rx="13" ry="6" fill="#8DB88A" transform="rotate(-35 36 132)"/><ellipse cx="52" cy="170" rx="13" ry="6" fill="#4F7D4C" transform="rotate(35 52 170)"/></svg>
+        <div class="lv-save-box">
+          <svg class="lv-stars" aria-hidden="true" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice"><circle class="dz-twinkle" cx="80" cy="50" r="2" fill="#FFFFFF"/><circle class="dz-twinkle" cx="240" cy="210" r="1.5" fill="#FFFFFF"/><circle class="dz-twinkle" cx="420" cy="40" r="1.8" fill="#FFFFFF"/><circle class="dz-twinkle" cx="600" cy="250" r="1.4" fill="#FFFFFF"/><circle class="dz-twinkle" cx="760" cy="70" r="2" fill="#FFFFFF"/><circle class="dz-twinkle" cx="1100" cy="220" r="1.6" fill="#FFFFFF"/><circle class="dz-twinkle" cx="1000" cy="40" r="1.4" fill="#FFFFFF"/><path class="dz-twinkle" d="M880 120 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#F6E3AC"/></svg>
+          <div><h2 id="lvSaveH" data-i18n-html="lvSaveH">Tetszik? <em>Mentsd el.</em></h2><p data-i18n="lvSaveP">Az Otthonaimban együtt marad a terv, a 3D, a fotó és a bevásárlólista. Bármikor folytathatod.</p></div>
+          <button type="button" class="lv-save-btn" id="lvSaveBtn" data-i18n="lvSaveBtn">Mentés az Otthonaimba →</button>
+        </div>
+      </section>
+      <div class="lv-legacy" hidden>
+        <div class="plantools">
+            <button class="minibtn tv-placement-btn" id="tvPlacementBtn" type="button">TV</button><button class="minibtn" id="rotateBtn" type="button" disabled>↻ Forgatás</button><span class="nudge" id="nudge" role="group" aria-label="Kijelölt bútor mozgatása 10 cm-rel" hidden><button type="button" class="minibtn" data-nudge="-1,0" aria-label="Balra">←</button><button type="button" class="minibtn" data-nudge="0,-1" aria-label="Fel">↑</button><button type="button" class="minibtn" data-nudge="0,1" aria-label="Le">↓</button><button type="button" class="minibtn" data-nudge="1,0" aria-label="Jobbra">→</button></span>
+            <button class="minibtn" id="view3dBtn" data-i18n="view3d">3D nézet</button>
+            <button class="minibtn dark dr-shine dr-ripple" id="exportBtn2" data-i18n="exportBtn">Ajánlat (PDF)</button>
+            <span class="planhint" data-i18n="planHint">Fogd meg és húzd a bútort.</span>
+          </div>
+        <div class="cardbox">
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+            <input id="searchBox" class="searchbox" data-i18n-ph="searchPh" placeholder="Keresés a bútorok közt…">
+            
+            
+            
+            
+            
+          </div>
+        </div>
+        <div class="list-head" id="furnitureSection">
+          <div><div class="section-label" data-i18n="listLabel">Bútorlista</div><h2 data-i18n="listH">Az összeállítás elemei</h2></div>
+          <div class="count-pill" id="countPill">—</div>
+        </div>
+        <p id="filterNote" class="filter-note" role="status" hidden></p>
+        <div id="list"></div>
       </div>
     </section>
 
@@ -366,19 +421,19 @@
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js" defer></script>
-<script src="cloud.js?v=dreamr-v21" defer></script>
-<script src="sales-data.js?v=dreamr-v21" defer></script>
-<script src="pricing.js?v=dreamr-v21" defer></script>
-<script src="motion.js?v=dreamr-v21" defer></script>
+<script src="cloud.js?v=dreamr-v22" defer></script>
+<script src="sales-data.js?v=dreamr-v22" defer></script>
+<script src="pricing.js?v=dreamr-v22" defer></script>
+<script src="motion.js?v=dreamr-v22" defer></script>
 <!-- A katalógust a catalog.js tölti be, és utána indítja az app.js-t (3. szakasz) -->
-<script src="a11y.js?v=dreamr-v21" defer></script>
-<script src="recommendations.js?v=dreamr-v21" defer></script>
-<script src="layout.js?v=dreamr-v21" defer></script>
-<script src="elit.js?v=dreamr-v21" defer></script>
-<script src="festek.js?v=dreamr-v21" defer></script>
-<script src="profil.js?v=dreamr-v21" defer></script>
-<script src="technika.js?v=dreamr-v21" defer></script>
-<script src="catalog.js?v=dreamr-v21" defer></script>
-<script type="module" src="latvany.js?v=dreamr-v21"></script>
+<script src="a11y.js?v=dreamr-v22" defer></script>
+<script src="recommendations.js?v=dreamr-v22" defer></script>
+<script src="layout.js?v=dreamr-v22" defer></script>
+<script src="elit.js?v=dreamr-v22" defer></script>
+<script src="festek.js?v=dreamr-v22" defer></script>
+<script src="profil.js?v=dreamr-v22" defer></script>
+<script src="technika.js?v=dreamr-v22" defer></script>
+<script src="catalog.js?v=dreamr-v22" defer></script>
+<script type="module" src="latvany.js?v=dreamr-v22"></script>
 </body>
 </html>
