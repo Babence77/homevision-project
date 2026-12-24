@@ -1504,3 +1504,6 @@ body.dark .pg .dd-bird path{stroke:#E6ECF5;}
 #pageBemutato .bm-moon{z-index:0;pointer-events:none;}
 @media(max-width:1399px){#pageBemutato .bm-moon{right:-20px!important;top:-30px!important;width:150px;height:150px;}}
 @media(max-width:700px){#pageBemutato .bm-moon{width:110px;height:110px;right:-26px!important;top:-26px!important;}}
+
+/* telefonos elemek: a telefon.css kapcsolja be őket */
+.tab-ico,.m-meadow{display:none;}
