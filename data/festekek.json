@@ -30,7 +30,7 @@
      "price": 7899,
      "status": "failed",
      "checkedAt": "2026-12-23T12:26:11.520Z",
-     "lastAttempt": "2026-12-24T04:14:39.586Z",
+     "lastAttempt": "2026-12-25T04:16:04.306Z",
      "reason": "HTTP 404"
     },
     {
@@ -41,7 +41,7 @@
      "price": 12490,
      "status": "failed",
      "checkedAt": "2026-12-23T12:26:11.520Z",
-     "lastAttempt": "2026-12-24T04:14:39.586Z",
+     "lastAttempt": "2026-12-25T04:16:04.306Z",
      "reason": "HTTP 404"
     }
    ]
@@ -73,7 +73,7 @@
      "price": 8649,
      "status": "failed",
      "checkedAt": "2026-12-23T12:26:11.520Z",
-     "lastAttempt": "2026-12-24T04:14:39.586Z",
+     "lastAttempt": "2026-12-25T04:16:04.306Z",
      "reason": "HTTP 404"
     },
     {
@@ -84,7 +84,7 @@
      "price": 14490,
      "status": "failed",
      "checkedAt": "2026-12-23T12:26:11.520Z",
-     "lastAttempt": "2026-12-24T04:14:39.586Z",
+     "lastAttempt": "2026-12-25T04:16:04.306Z",
      "reason": "HTTP 404"
     }
    ]
@@ -116,7 +116,7 @@
      "price": 4449,
      "status": "failed",
      "checkedAt": "2026-12-23T12:26:11.520Z",
-     "lastAttempt": "2026-12-24T04:14:39.586Z",
+     "lastAttempt": "2026-12-25T04:16:04.306Z",
      "reason": "HTTP 404"
     },
     {
@@ -127,7 +127,7 @@
      "price": 7599,
      "status": "failed",
      "checkedAt": "2026-12-23T12:26:11.520Z",
-     "lastAttempt": "2026-12-24T04:14:39.586Z",
+     "lastAttempt": "2026-12-25T04:16:04.306Z",
      "reason": "HTTP 404"
     },
     {
@@ -138,7 +138,7 @@
      "price": 10990,
      "status": "failed",
      "checkedAt": "2026-12-23T12:26:11.520Z",
-     "lastAttempt": "2026-12-24T04:14:39.586Z",
+     "lastAttempt": "2026-12-25T04:16:04.306Z",
      "reason": "HTTP 404"
     },
     {
@@ -149,7 +149,7 @@
      "price": 13990,
      "status": "failed",
      "checkedAt": "2026-12-23T12:26:11.520Z",
-     "lastAttempt": "2026-12-24T04:14:39.586Z",
+     "lastAttempt": "2026-12-25T04:16:04.306Z",
      "reason": "HTTP 404"
     }
    ]
@@ -181,7 +181,7 @@
      "price": 6249,
      "status": "failed",
      "checkedAt": "2026-12-23T12:26:11.520Z",
-     "lastAttempt": "2026-12-24T04:14:39.586Z",
+     "lastAttempt": "2026-12-25T04:16:04.306Z",
      "reason": "HTTP 404"
     },
     {
@@ -192,7 +192,7 @@
      "price": 7799,
      "status": "failed",
      "checkedAt": "2026-12-23T12:26:11.520Z",
-     "lastAttempt": "2026-12-24T04:14:39.586Z",
+     "lastAttempt": "2026-12-25T04:16:04.306Z",
      "reason": "HTTP 404"
     }
    ]
@@ -216,7 +216,7 @@
     "price": 2099,
     "status": "failed",
     "checkedAt": "2026-12-23T12:26:11.520Z",
-    "lastAttempt": "2026-12-24T04:14:39.586Z",
+    "lastAttempt": "2026-12-25T04:16:04.306Z",
     "reason": "HTTP 404"
    },
    {
@@ -227,10 +227,10 @@
     "price": 7899,
     "status": "failed",
     "checkedAt": "2026-12-23T12:26:11.520Z",
-    "lastAttempt": "2026-12-24T04:14:39.586Z",
+    "lastAttempt": "2026-12-25T04:16:04.306Z",
     "reason": "HTTP 404"
    }
   ]
  },
- "checked": "2026-12-24"
+ "checked": "2026-12-25"
 }
