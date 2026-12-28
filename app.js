@@ -1,5 +1,5 @@
   // O03: ha ez a program más kiadásból jön, mint a HTML (gyorsítótár frissítés után), egyszer újratöltjük az oldalt
-  if(DRCatalog.staleBuild&&DRCatalog.staleBuild('dreamr-v25')) throw new Error('DREAMR: új kiadás — az oldal újratöltődik');
+  if(DRCatalog.staleBuild&&DRCatalog.staleBuild('dreamr-v26')) throw new Error('DREAMR: új kiadás — az oldal újratöltődik');
   // ---- KATALÓGUS (3. szakasz, C01) ----
   // A termékadat a data/catalog.json-ban él (séma: schemas/product.schema.json). A catalog.js tölti be,
   // és csak utána indítja ezt a fájlt. Termék felvétele vagy módosítása nem igényli az app logikájának módosítását.
@@ -48,7 +48,7 @@
   const storeBadge=s=>`<span class="store ${s}">${STORE_LABEL[s]||s.toUpperCase()}</span>`;
   const state={room:'nappali', style:'modern', palette:null, paint:{line:'platinum',ceiling:false,primer:true,exact:false,walls:null,surface:'sima',win:1,door:1}, layer:'butor', tech:[], techTool:null, techSel:null, palTab:'ajanlott', palSlot:'wall', customPal:null, off:new Set(), layoutOmit:new Set(), layoutQty:{}, quantity:{}, itemColors:{}, tvPlacement:null, color:'white', budget:600000, sel:{}, replaced:{}, fulfillment:'delivery', zone:null, compareSnap:null, pos:{}, openCmp:new Set(), lang:'hu', stores:new Set(STORES), search:'', house:[],
     // 5. szakasz: zárolt tételek, az ajtó helye, forgatás, kijelölt alaprajzi elem, a választások eredete (visszavonáshoz), a keret-igazítás naplója
-    locked:new Set(), door:{...window.DRLayout.DOOR_DEFAULT}, rot:{}, selBlock:null, picked:{}, budgetLog:null};
+    locked:new Set(), door:{...window.DRLayout.DOOR_DEFAULT}, rot:{}, selBlock:null, picked:{}, auto:{sel:{},off:[],qty:{}}, budgetLog:null};
   const fmt=n=>n.toLocaleString(state.lang==='hu'?'hu-HU':'en-US');
   let guestMode=true;   // nincs belépőkapu: a Bemutató nyílik meg, belépni a fiók gombbal lehet
 
@@ -189,7 +189,7 @@
     blockWall:'Ide nem helyezhető: kilógna a falon túlra. Visszaállt az eredeti helyére.',blockOverlap:'Ide nem helyezhető: másik bútorba ütközne. Visszaállt az eredeti helyére.',
     blockDoor:'Ide nem helyezhető: az ajtó nyitási területe. Visszaállt az eredeti helyére.',blockHeight:'Ide nem helyezhető: magasabb a belmagasságnál.',blockMount:'Falra szerelt elem: csak fal mellé tehető. Visszaállt az eredeti helyére.',
     logCheapTitle:'„Legolcsóbb mindenhol” — cserék:',logOkTitle:'Igazítva a kerethez (−{saving} Ft):',logFailTitle:'A keret a szoba fő funkciójának megtartásával nem érhető el — a legolcsóbb megfelelő összeállítás is {over} Ft-tal túllépi.',
-    logFailWhy:'Ami nem hagyható el:',logNotApplied:'Nem változtattam semmit. A legkisebb elérhető összeg {total} Ft lenne az alábbi lépésekkel:',logApply:'Mégis a legolcsóbb ({total} Ft)',logNothing:'Már belefér a keretbe — nem kellett változtatni.',logNoMove:'Nincs olyan megfelelő, ellenőrzött árú csere, ami csökkentené az összeget.',
+    logFailWhy:'Ami nem hagyható el:',logNotApplied:'Nem változtattam semmit. A legkisebb elérhető összeg {total} Ft lenne az alábbi lépésekkel:',logApply:'Mégis a legolcsóbb ({total} Ft)',logSetTitle:'A keretbe belefér — végösszeg: {total} Ft',logRestored:'Az új keretbe belefér, ezért visszakerültek a korábban lecserélt vagy elhagyott darabok.',logNothing:'Már belefér a keretbe — nem kellett változtatni.',logNoMove:'Nincs olyan megfelelő, ellenőrzött árú csere, ami csökkentené az összeget.',
     logSwap:'{cat}: {from} → {to}',logQty:'{cat}: {from} → {to} db',logDrop:'{cat} elhagyva ({name})',logUndone:'visszavonva',undo:'Visszavonás',undoAll:'Mind visszavonása',
     whyTitle:'Miért ez a termék?',whyHow_search:'A teljes katalógusból választottad.',whyHow_budget:'A kerethez igazítás cserélte olcsóbbra.',whyHow_cheap:'A „Legolcsóbb mindenhol” cserélte.',
     whyBefore:'Előtte: {name}.',whyUser:'Te választottad.',whySaved:'A mentett terv választása.',
@@ -221,7 +221,7 @@
     blockWall:'Cannot go here: it would cross the wall. Moved back.',blockOverlap:'Cannot go here: it would hit other furniture. Moved back.',
     blockDoor:'Cannot go here: door swing area. Moved back.',blockHeight:'Cannot go here: taller than the ceiling.',blockMount:'Wall-mounted item: it must sit against a wall. Moved back.',
     logCheapTitle:'“Cheapest everywhere” — swaps:',logOkTitle:'Fitted to the budget (−{saving} Ft):',logFailTitle:'The budget cannot be met while keeping the room’s core function — even the cheapest suitable set is {over} Ft over.',
-    logFailWhy:'What cannot be removed:',logNotApplied:'Nothing was changed. The lowest reachable total would be {total} Ft with these steps:',logApply:'Apply the cheapest anyway ({total} Ft)',logNothing:'Already within budget — nothing to change.',logNoMove:'No suitable, price-verified swap would lower the total.',
+    logFailWhy:'What cannot be removed:',logNotApplied:'Nothing was changed. The lowest reachable total would be {total} Ft with these steps:',logApply:'Apply the cheapest anyway ({total} Ft)',logSetTitle:'Fits the budget — total: {total} Ft',logRestored:'The new budget has room, so the pieces swapped or removed earlier are back.',logNothing:'Already within budget — nothing to change.',logNoMove:'No suitable, price-verified swap would lower the total.',
     logSwap:'{cat}: {from} → {to}',logQty:'{cat}: {from} → {to} pcs',logDrop:'{cat} removed ({name})',logUndone:'undone',undo:'Undo',undoAll:'Undo all',
     whyTitle:'Why this product?',whyHow_search:'You picked it from the full catalogue.',whyHow_budget:'Budget fitting swapped it for a cheaper one.',whyHow_cheap:'“Cheapest everywhere” swapped it.',
     whyBefore:'Before: {name}.',whyUser:'You chose it.',whySaved:'Chosen in the saved plan.',
@@ -361,7 +361,7 @@
   // Ellenőrzött csere ugyanabból a kategóriából: lehetőleg azonos bolt, a legközelebbi ár.
   function suggestReplacement(slot,fromIdx,allowed){
     const from=slot.options[fromIdx];
-    const cands=(allowed||slot.options.map((o,i)=>i)).filter(i=>i!==fromIdx&&!isGone(slot.options[i])&&isVerified(slot.options[i]));
+    const cands=(allowed||slot.options.map((o,i)=>i)).filter(i=>i!==fromIdx&&RECO.sameUse(slot.options[i],from)&&!isGone(slot.options[i])&&isVerified(slot.options[i]));
     cands.sort((a,b)=>{ const A=slot.options[a],B=slot.options[b];
       return ((A.store!==from.store)-(B.store!==from.store))||(Math.abs(A.price-from.price)-Math.abs(B.price-from.price)); });
     return cands.length?cands[0]:-1;
@@ -378,7 +378,10 @@
     const rug=cat.plan==='rug', w=rug?Math.max(o.w,o.d):o.w, d=rug?Math.min(o.w,o.d):o.d;
     return LY.fitsRoom({w,d,h:heightOf(o)||0,wallMounted:wallMountedOf(o)},roomNow());
   }
-  const recoCtx=slot=>({stores:state.stores,category:CAT.categories[slot.category],keepVid:state.sel[keyOf(slot.id)]||null,
+  // a tétel gondozott termékei: bármelyik stílus alapajánlata ebben a szobában (tartalék, ha a stílusé megszűnt)
+  const CURATED={};
+  const curatedOf=id=>{ const r=CURATED[state.room]=CURATED[state.room]||{}; if(!r[id]){ r[id]=new Set(); Object.keys(STYLE_LABEL).forEach(st=>CAT.slotsFor(state.room,st).forEach(s=>{ if(s.id===id&&s.primaryVid) r[id].add(s.primaryVid); })); } return r[id]; };
+  const recoCtx=slot=>({stores:state.stores,curated:curatedOf(slot.id),category:CAT.categories[slot.category],keepVid:state.sel[keyOf(slot.id)]||null,
     verified:o=>!priceDataLoaded||(!isGone(o)&&isVerified(o)),fits:o=>itemFit(o,slot.id).fits,
     tone:state.palette&&window.DRElit?(o=>window.DRElit.tone(o,state.palette)):null});
   function defaultIdx(slot){ return RECO.recommend(slot,recoCtx(slot)).idx; }
@@ -476,6 +479,9 @@
   function dimsText(it){
     const d=it.variant&&it.variant.dimensions; if(!d) return `${it.w} × ${it.d} cm`;
     const sure=d.width.status==='verified'&&d.depth.status==='verified';
+    // hiányzó méretnél csak az ismert oldalak látszanak, megnevezve
+    if(!(d.width.value>0&&d.depth.value>0)){ const hu=state.lang==='hu', p=[[d.width,hu?'szélesség':'width'],[d.depth,hu?'mélység':'depth'],[d.height,hu?'magasság':'height']].filter(x=>x[0]&&x[0].value>0).map(x=>`${x[1]} ${x[0].value} cm`);
+      return p.length?p.join(', '):hu?'méret a bolt oldalán':'size on the store page'; }
     return `${sure?'':'≈ '}${d.width.value} × ${d.depth.value}${d.height.value?` × ${d.height.value}`:''} cm`;
   }
   const AVAIL={InStock:['Raktáron','In stock'],InStoreOnly:['Csak áruházban','In store only'],OutOfStock:['Nincs készleten','Out of stock'],LimitedAvailability:['Korlátozottan elérhető','Limited']};
@@ -801,25 +807,47 @@
       curItems().forEach(it=>{ if(!fits(it)||state.off.has(it.id)) return; placed[it.id]=it.plan?(state.layoutQty[it.id]||0):qtyFor(it.id); });
       return {total:c.grand,placed}; });
   }
-  function autoFit(){
-    const items=curItems();
+  // A keret oda-vissza működik: minden igazítás előtt visszaáll, amit egy korábbi igazítás változtatott (state.auto),
+  // és onnan számol újra. Amihez a felhasználó közben hozzányúlt vagy zárolt, az marad.
+  const emptyAuto=()=>({sel:{},off:[],qty:{}});
+  function revertAuto(){
+    const a=state.auto; let n=0;
+    Object.entries(a.sel).forEach(([k,x])=>{ if(state.sel[k]!==x.to||state.locked.has(k)) return; if(x.from) state.sel[k]=x.from; else delete state.sel[k]; if(x.how) state.picked[k]={how:x.how,from:null,at:new Date().toISOString()}; else delete state.picked[k]; n++; });
+    a.off.forEach(id=>{ if(state.off.delete(id)) n++; });
+    Object.entries(a.qty).forEach(([id,x])=>{ if(state.quantity[id]!==x.to) return; if(x.from!=null) state.quantity[id]=x.from; else delete state.quantity[id]; n++; });
+    state.auto=emptyAuto(); return n;
+  }
+  const premiumIdx=(it,slot)=>{ const vid=slot.primaryVid, i=it.options.findIndex(o=>o.vid===vid), o=it.options[i];
+    return i>=0&&it.allowed.includes(i)&&!isGone(o)&&isVerified(o)&&itemFit(o,it.id).fits&&RECO.sameUse(o,it.options[it.selFull])?i:-1; };
+  const premiumSlots=()=>new Map(getSlotsFor(state.room,'luxus').map(s=>[s.id,s]));
+  function autoFit(o){
+    const premium=!!(o&&o.premium===true);
+    const before={sel:{...state.sel},off:[...state.off],quantity:{...state.quantity},picked:{...state.picked},auto:JSON.parse(JSON.stringify(state.auto))};
+    const restored=revertAuto(), items=curItems(), lux=premiumSlots();
     const slots=items.map(it=>({id:it.id,role:it.role,locked:it.locked,on:fits(it)&&!state.off.has(it.id),sel:it.selFull,options:it.options,
-      // csere csak megfelelő (R01), ellenőrzött árú és a szobába beférő termékre
-      candidates:it.allowed.filter(i=>{ const o=it.options[i]; return !isGone(o)&&isVerified(o)&&itemFit(o,it.id).fits; }),
+      picked:!!(it.picked&&['user','search'].includes(it.picked.how)),
+      // csere csak megfelelő (R01), ellenőrzött árú, a szobába beférő és ugyanarra való termékre
+      candidates:it.allowed.filter(i=>{ const o=it.options[i]; return !isGone(o)&&isVerified(o)&&itemFit(o,it.id).fits&&RECO.sameUse(o,it.options[it.selFull]); }),
       qty:qtyFor(it.id),minQty:minQtyOf(it.id),qtyLocked:state.quantity[it.id]!=null}));
-    const before={sel:{...state.sel},off:[...state.off],quantity:{...state.quantity},picked:{...state.picked}};
     const r=RECO.fitBudget({slots,budget:state.budget,evaluate:evaluatePlan});
-    const changes=r.changes.map(c=>({...c,slotName:catName(c.slot)}));
+    let changes=r.changes, total=r.total;
+    if(r.ok&&premium){
+      const upgrades=Object.fromEntries(items.map(it=>[it.id,lux.has(it.id)?premiumIdx(it,lux.get(it.id)):-1]));
+      const up=RECO.upgradeWithin({slots,plan:r.plan,budget:state.budget,evaluate:evaluatePlan,upgrades}); total=up.total;
+      slots.forEach(s=>{ const to=up.plan.sel[s.id]; if(to===r.plan.sel[s.id]) return;
+        changes=changes.filter(c=>!(c.type==='swap'&&c.slot===s.id)); if(to!==s.sel) changes.push({type:'swap',slot:s.id,role:s.role,from:s.sel,to,fromName:s.options[s.sel].name,toName:s.options[to].name}); });
+    }
+    changes=changes.map(c=>({...c,slotName:catName(c.slot)}));
     // Ha a fő funkció megtartásával nincs megoldás, magától nem változtat semmit: kimondja, és felajánlja a legolcsóbbat.
     if(r.ok) applyChanges(changes,slots,'budget');
-    state.budgetLog={kind:'budget',at:new Date().toISOString(),before,ok:r.ok,applied:r.ok,over:r.over,total:r.total,startTotal:r.startTotal,budget:state.budget,blockers:r.blockers,changes,slots};
+    state.budgetLog={kind:'budget',at:new Date().toISOString(),before,restored,ok:r.ok,applied:r.ok,over:r.over,total,startTotal:r.startTotal,budget:state.budget,blockers:r.blockers,changes,slots};
     render();
   }
   function applyChanges(changes,slots,how){
     changes.forEach(c=>{ const s=slots.find(x=>x.id===c.slot), k=keyOf(c.slot);
-      if(c.type==='swap'){ c.fromVid=s.options[c.from].vid; c.toVid=s.options[c.to].vid; state.sel[k]=c.toVid; state.picked[k]={how,from:c.fromVid,at:new Date().toISOString()}; }
-      else if(c.type==='qty'){ c.wasSet=state.quantity[c.slot]!=null; state.quantity[c.slot]=c.to; }
-      else if(c.type==='drop') state.off.add(c.slot); });
+      if(c.type==='swap'){ c.fromVid=s.options[c.from].vid; c.toVid=s.options[c.to].vid; if(how==='budget') state.auto.sel[k]={to:c.toVid,from:state.sel[k]||null,how:state.picked[k]&&state.picked[k].how!=='budget'?state.picked[k].how:null}; state.sel[k]=c.toVid; state.picked[k]={how,from:c.fromVid,at:new Date().toISOString()}; }
+      else if(c.type==='qty'){ c.wasSet=state.quantity[c.slot]!=null; if(how==='budget') state.auto.qty[c.slot]={to:c.to,from:c.wasSet?state.quantity[c.slot]:null}; state.quantity[c.slot]=c.to; }
+      else if(c.type==='drop'){ state.off.add(c.slot); if(how==='budget'&&!state.auto.off.includes(c.slot)) state.auto.off.push(c.slot); } });
   }
   function undoChange(i){
     const log=state.budgetLog, c=log&&log.changes[i]; if(!c||c.undone) return;
@@ -831,7 +859,7 @@
   }
   function undoAll(){
     const log=state.budgetLog; if(!log) return;
-    state.sel=log.before.sel; state.off=new Set(log.before.off); state.quantity=log.before.quantity; state.picked=log.before.picked;
+    state.sel=log.before.sel; state.off=new Set(log.before.off); state.quantity=log.before.quantity; state.picked=log.before.picked; if(log.before.auto) state.auto=log.before.auto;
     state.budgetLog=null; render();
   }
   // Egy tétel választásának visszavonása (keresésből, keret-igazításból vagy „legolcsóbb mindenhol”-ból jött csere)
@@ -844,7 +872,7 @@
   }
   function budgetLogHtml(){
     const log=state.budgetLog; if(!log) return '';
-    const head=log.kind==='cheap'?t('logCheapTitle'):log.ok?t('logOkTitle').replace('{saving}',fmt(Math.max(0,log.startTotal-log.total))):t('logFailTitle').replace('{over}',fmt(log.over));
+    const head=log.kind==='cheap'?t('logCheapTitle'):log.ok&&(log.total>=log.startTotal)?t('logSetTitle').replace('{total}',fmt(log.total)):log.ok?t('logOkTitle').replace('{saving}',fmt(Math.max(0,log.startTotal-log.total))):t('logFailTitle').replace('{over}',fmt(log.over));
     const pending=log.kind==='budget'&&!log.applied;
     const rows=log.changes.map((c,i)=>{
       const txt=c.type==='swap'?t('logSwap').replace('{cat}',c.slotName).replace('{from}',escapeHtml(c.fromName)).replace('{to}',escapeHtml(c.toName))
@@ -852,7 +880,7 @@
         :t('logDrop').replace('{cat}',c.slotName).replace('{name}',escapeHtml(c.name||''));
       return `<li class="${c.undone?'is-undone':''}"><span>${txt}${c.saving?` <b>−${fmt(c.saving)} Ft</b>`:''}</span>${pending?'':c.undone?`<em>${t('logUndone')}</em>`:`<button type="button" class="minibtn log-undo" data-undo="${i}">${t('undo')}</button>`}</li>`; }).join('');
     const why=!log.ok&&log.kind!=='cheap'?`<p class="log-why">${t('logFailWhy')} ${log.blockers.map(b=>`<b>${catName(b.slot)}</b> (${b.locked?t('roleLocked'):t('roleRequired')}${b.name?': '+escapeHtml(b.name):''})`).join(', ')}.</p>`:'';
-    const none=!log.changes.length?`<p class="log-why">${log.ok?t('logNothing'):t('logNoMove')}</p>`:'';
+    const none=!log.changes.length?`<p class="log-why">${log.ok?(log.restored?t('logRestored'):t('logNothing')):t('logNoMove')}</p>`:'';
     const offer=pending&&log.changes.length?`<p class="log-why">${t('logNotApplied').replace('{total}',fmt(log.total))}</p><button type="button" class="replace-btn" id="logApply">${t('logApply').replace('{total}',fmt(log.total))}</button>`:'';
     return `<div class="budget-log${log.ok||log.kind==='cheap'?'':' is-fail'}" role="status"><div class="log-head"><b>${head}</b>${log.changes.length&&!pending?`<button type="button" class="minibtn" id="logUndoAll">${t('undoAll')}</button>`:''}<button type="button" class="minibtn" id="logClose" aria-label="${t('slClose')}">✕</button></div>${why}${none}${offer}${rows?`<ul${pending?' class="is-pending"':''}>${rows}</ul>`:''}</div>`;
   }
@@ -1294,7 +1322,7 @@
     rejected.forEach(it=>{ const cb=listEl.querySelector(`.chk[data-id="${it.id}"]`); if(cb){cb.checked=false;cb.disabled=true;cb.closest('.item')?.classList.add('off');const meta=cb.closest('.item')?.querySelector('.meta');meta?.querySelector('.badge-rot')?.remove();if(meta&&!meta.querySelector('.badge-nofit'))meta.insertAdjacentHTML('beforeend',` <span class="badge-nofit">${t('nofitSpace')}</span>`);} });
 
     const photoRect=el=>(el.closest('.item')?.querySelector('.product-photo')||el).getBoundingClientRect();
-    listEl.querySelectorAll('.chk').forEach(c=>c.addEventListener('change',()=>{ if(c.checked){ state.off.delete(c.dataset.id); pendingFly=photoRect(c); } else state.off.add(c.dataset.id); render(); }));
+    listEl.querySelectorAll('.chk').forEach(c=>c.addEventListener('change',()=>{ state.auto.off=state.auto.off.filter(x=>x!==c.dataset.id); if(c.checked){ state.off.delete(c.dataset.id); pendingFly=photoRect(c); } else state.off.add(c.dataset.id); render(); }));
     listEl.querySelectorAll('.furn-color').forEach(c=>c.addEventListener('change',()=>{state.itemColors[c.dataset.id]=c.value;syncFurnitureViews();}));
     labelFurnitureControls(listEl);
     listEl.querySelectorAll('.qty-btn').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.id,before=qtyFor(id);state.quantity[id]=Math.max(1,Math.min(8,before+(+b.dataset.step)));if(state.quantity[id]>before) M.flyTo(photoRect(b),document.getElementById('navBagBtn'));syncFurnitureViews();}));
@@ -1364,6 +1392,7 @@
     document.getElementById('countPill').textContent=onCount+' '+t('on')+' · '+fitCount+'/'+list.length+' '+t('fit');
 
     const budget=state.budget,within=grand<=budget;
+    document.getElementById('autofit').hidden=within||!(budget>0);   // a figyelmeztetés erre a gombra hivatkozik
     document.getElementById('budgetVal').textContent=fmt(budget)+' Ft';
     const bS=document.getElementById('budgetState'),bB=document.getElementById('budgetBar'),bH=document.getElementById('budgetHint');
     bB.style.width=Math.min(budget>0?grand/budget:1,1)*100+'%';
@@ -1502,7 +1531,7 @@
         sel.querySelector('#lvTurn')?.addEventListener('click',()=>{ pick(); rotateSelected(); });
         sel.querySelector('#lvOrig')?.addEventListener('click',()=>{ ps.forEach(q=>{ delete state.pos[keyOf(q.instanceId)]; delete state.rot[keyOf(q.instanceId)]; }); render(); });
         sel.querySelectorAll('[data-swp]').forEach(b=>b.addEventListener('click',()=>{ document.querySelector('#list .sbtn[data-id="'+CSS.escape(it.id)+'"][data-dir="'+b.dataset.swp+'"]')?.click(); }));
-        sel.querySelector('#lvInc')?.addEventListener('change',e=>{ if(e.target.checked) state.off.delete(it.id); else state.off.add(it.id); render(); });
+        sel.querySelector('#lvInc')?.addEventListener('change',e=>{ state.auto.off=state.auto.off.filter(x=>x!==it.id); if(e.target.checked) state.off.delete(it.id); else state.off.add(it.id); render(); });
         sel.querySelector('#lvDet')?.addEventListener('click',()=>{ document.querySelector('#list .detail-btn[data-detail="'+CSS.escape(it.id)+'"]')?.click(); });
       } }
     const list=document.getElementById('lvList');
@@ -1529,15 +1558,22 @@
     const lm=document.getElementById('lvMeta'); if(lm) lm.innerHTML=escapeHtml(ROOM_LABEL[state.room][li()]+' · '+STYLE_LABEL[state.style][li()]+' · '+String(L).replace('.',',')+' × '+String(W).replace('.',',')+' m · '+t('lvCeil')+' '+String(H).replace('.',',')+' m')+'<br><b>'+t('lvCount').replace('{n}',lines.length)+'</b>';
   }
   // Festék oldal: a szoba négy fala kiterítve — a valódi méretekből (pontos mérésnél falanként, nyílásokkal)
+  // A három szint a valóban összeállítható szobából számol (festékkel): legolcsóbb megfelelő darabok / a kettő között /
+  // a gondozott prémium darabok. A darabszám a katalógusé vagy a felhasználóé — nem az, amit az igazítás csökkentett.
   function budTiers(){
-    let lo=0,hi=0; getSlots().forEach(sl=>{ const al=allowedIdxs(sl); if(!al.length) return; const ps=al.map(i=>sl.options[i].price).filter(p=>p>0); if(!ps.length) return; const q=qtyFor(sl.id); lo+=Math.min(...ps)*q; hi+=Math.max(...ps)*q; });
-    const r=x=>Math.max(10000,Math.round(x/10000)*10000); return {takarekos:r(lo*1.1),kozep:r((lo+hi)/2),premium:r(hi*1.05)};
+    let lo=0,hi=0; const lux=premiumSlots(), paint=computePaint(len(),wid(),hei()).cost||0;
+    const qty=id=>{ const a=state.auto.qty[id]; if(!a||state.quantity[id]!==a.to) return qtyFor(id); const keep=state.quantity; state.quantity={...keep}; if(a.from!=null) state.quantity[id]=a.from; else delete state.quantity[id]; try{ return qtyFor(id); } finally{ state.quantity=keep; } };
+    getSlots().forEach(sl=>{ const base=sl.options[defaultIdx(sl)]; if(!base) return;
+      const ps=allowedIdxs(sl).map(i=>sl.options[i]).filter(o=>o.price>0&&!isGone(o)&&isVerified(o)&&itemFit(o,sl.id).fits&&RECO.sameUse(o,base)); if(!ps.length) return;
+      const pv=lux.get(sl.id)&&lux.get(sl.id).primaryVid, p=ps.find(o=>o.vid===pv), q=qty(sl.id);
+      lo+=Math.min(...ps.map(o=>o.price))*q; hi+=Math.max(base.price,p?p.price:0)*q; });
+    const r=x=>Math.max(10000,Math.ceil(x/10000)*10000), a=r(lo*1.1+paint), c=Math.max(r(hi*1.1+paint),a+20000); return {takarekos:a,kozep:r((a+c)/2),premium:c};
   }
   function renderBud(){
     const box=document.getElementById('budTiers'); if(!box) return;
     const tiers=budTiers(), cur=Object.keys(tiers).find(k=>tiers[k]===+state.budget)||'';
     box.innerHTML=Object.keys(tiers).map(k=>'<button type="button" class="tab bud'+(k===cur?' sel':'')+'" data-bud="'+k+'" aria-pressed="'+(k===cur)+'">'+t('bud_'+k)+'<span class="tab-h">'+t('budh_'+k)+'</span><span class="tab-v">'+fmt(tiers[k])+' Ft</span></button>').join('');
-    box.querySelectorAll('[data-bud]').forEach(b=>b.addEventListener('click',()=>{ const v=budTiers()[b.dataset.bud]; state.budget=v; const n=document.getElementById('budgetNum'), rg=document.getElementById('budgetRange'); if(n) n.value=v; if(rg) rg.value=v; markStep('budget'); autoFit(); }));
+    box.querySelectorAll('[data-bud]').forEach(b=>b.addEventListener('click',()=>{ const v=budTiers()[b.dataset.bud]; state.budget=v; const n=document.getElementById('budgetNum'), rg=document.getElementById('budgetRange'); if(n) n.value=v; if(rg) rg.value=v; markStep('budget'); autoFit({premium:b.dataset.bud==='premium'}); }));
     const nn=document.getElementById('tzBudNote'); if(nn) nn.textContent=cur?t('budn_'+cur):'';
   }
   function tzFurnSvg(room,main,acc){
@@ -1678,9 +1714,9 @@
   document.querySelectorAll('.preset').forEach(b=>{ if(b.id==='autofit') return; b.addEventListener('click',()=>{document.getElementById('len').value=b.dataset.l;document.getElementById('wid').value=b.dataset.w;render();}); });
   const bRange=document.getElementById('budgetRange'),bNum=document.getElementById('budgetNum');
   bRange.addEventListener('input',()=>{state.budget=+bRange.value;bNum.value=bRange.value;render();});
-  bNum.addEventListener('input',()=>{state.budget=+bNum.value||0;bRange.value=Math.min(Math.max(state.budget,+bRange.min),+bRange.max);render();});
+  bNum.addEventListener('input',()=>{state.budget=+bNum.value||0; if(state.budgetLog&&state.budgetLog.kind==='budget') state.budgetLog=null; bRange.value=Math.min(Math.max(state.budget,+bRange.min),+bRange.max);render();});
   bNum.addEventListener('change',()=>{ if(state.budget>0) autoFit(); });
-  document.getElementById('autofit').addEventListener('click',autoFit);
+  document.getElementById('autofit').addEventListener('click',()=>autoFit());
   // U01: a lépés magától „kész”, ha a felhasználó használja (méret, keret, lista)
   document.getElementById('stepSize').addEventListener('change',()=>markStep('size'));
   document.querySelectorAll('#stepSize .preset').forEach(b=>b.addEventListener('click',()=>{ markStep('size'); renderGuide(); }));
@@ -1897,7 +1933,7 @@
   let lib3D=null;
   function load3D(){
     if(window.HV3D) return Promise.resolve(true);
-    if(!lib3D) lib3D=import('./viewer3d.js?v=dreamr-v25').then(()=>!!window.HV3D).catch(e=>{ console.warn('DREAMR 3D:',e); lib3D=null; return false; });
+    if(!lib3D) lib3D=import('./viewer3d.js?v=dreamr-v26').then(()=>!!window.HV3D).catch(e=>{ console.warn('DREAMR 3D:',e); lib3D=null; return false; });
     return lib3D;
   }
   const v3b=document.getElementById('view3dBtn');
@@ -1971,7 +2007,7 @@
     let c; try{ c=CAT.sanitizePlan(r.config,PLAN_OPTS); }catch(e){ console.warn('DREAMR terv:',e); restoreNotes=[{code:'brokenLink'}]; render(); return false; }
     r={...r,priceSnap:r.priceSnap?(()=>{ try{ return CAT.sanitizePlan({room:c.room,style:c.style,snap:r.priceSnap},PLAN_OPTS).snap; }catch(e){ return null; } })():null}; document.getElementById('len').value=c.len; document.getElementById('wid').value=c.wid; document.getElementById('hei').value=c.hei; state.room=c.room; state.style=c.style; state.color=c.color; state.palette=c.palette||null; state.customPal=c.customPal||null; if(window.DRElit) window.DRElit.setCustom(state.customPal); if(state.palette==='sajat'&&!(window.DRElit&&window.DRElit.byId('sajat'))) state.palette=null; state.palTab=state.palette==='sajat'?'sajat':'ajanlott'; state.paint={line:"platinum",ceiling:false,primer:true,...(c.paint||{})}; if(!state.paint.line) state.paint.line="platinum"; state.budget=c.budget; state.tvPlacement=c.tvPlacement==='wall'?'wall':'stand'; state.quantity=JSON.parse(JSON.stringify(c.quantity||{})); state.itemColors=JSON.parse(JSON.stringify(c.itemColors||{})); document.getElementById('budgetNum').value=c.budget; document.getElementById('budgetRange').value=Math.min(Math.max(c.budget,100000),1200000); const mig=migrateConfig(c); restoreNotes=mig.notes; state.sel=JSON.parse(JSON.stringify(mig.config.sel)); state.replaced=JSON.parse(JSON.stringify(c.replaced||{})); if(c.fulfillment==='pickup'||c.fulfillment==='delivery') state.fulfillment=c.fulfillment; state.zone=c.zone==='A'||c.zone==='B'?c.zone:state.zone; state.compareSnap=r.priceSnap||c.snap||null; state.off=new Set(c.off||[]); state.stores=new Set(c.stores&&c.stores.length?c.stores.filter(s=>STORES.includes(s)):STORES); if(!state.stores.size) state.stores=new Set(STORES); state.pos=JSON.parse(JSON.stringify(c.pos||{}));
     // 5. szakasz (opcionális mezők — régebbi mentésben hiányoznak, akkor alapérték)
-    state.rot=JSON.parse(JSON.stringify(c.rot||{})); state.locked=new Set(c.locked||[]); state.door={...LY.DOOR_DEFAULT,...(c.door||{})}; state.tech=window.DRTech?window.DRTech.sanitize(c.tech):[]; state.techSel=null; state.techTool=null; state.picked=JSON.parse(JSON.stringify(c.picked||{})); state.budgetLog=null; state.selBlock=null;
+    state.rot=JSON.parse(JSON.stringify(c.rot||{})); state.locked=new Set(c.locked||[]); state.door={...LY.DOOR_DEFAULT,...(c.door||{})}; state.tech=window.DRTech?window.DRTech.sanitize(c.tech):[]; state.techSel=null; state.techTool=null; state.picked=JSON.parse(JSON.stringify(c.picked||{})); state.auto=JSON.parse(JSON.stringify(c.auto||emptyAuto())); state.budgetLog=null; state.selBlock=null;
     closeHouse(); render(); if(curPage()==='otthonaim'&&!r.noNav) go('tervezo'); }
   function closeHouse(){ document.getElementById('houseOverlay').style.display='none'; }
   function printHouseShopping(){
@@ -2121,7 +2157,7 @@
     return {format:'dreamr-plan/2',room:state.room,style:state.style,palette:state.palette,customPal:state.customPal?{...state.customPal}:null,paint:{...state.paint},len:len(),wid:wid(),hei:hei(),color:state.color,budget:state.budget,tvPlacement:state.tvPlacement,
       fulfillment:state.fulfillment,zone:state.zone,stores:STORES.filter(s=>state.stores.has(s)),
       quantity:{...state.quantity},itemColors:{...state.itemColors},sel,replaced:JSON.parse(JSON.stringify(state.replaced)),off:[...state.off],pos:JSON.parse(JSON.stringify(state.pos)),
-      rot:JSON.parse(JSON.stringify(state.rot)),locked:[...state.locked],door:{...state.door},tech:JSON.parse(JSON.stringify(state.tech)),picked:JSON.parse(JSON.stringify(state.picked))};
+      rot:JSON.parse(JSON.stringify(state.rot)),locked:[...state.locked],door:{...state.door},tech:JSON.parse(JSON.stringify(state.tech)),picked:JSON.parse(JSON.stringify(state.picked)),auto:JSON.parse(JSON.stringify(state.auto))};
   }
   function makeShareLink(){
     // A megosztott terv a konfigurációt és egy rövid árpillanatképet visz (URL nélkül, tétel-azonosítóval),
@@ -2420,9 +2456,9 @@
   // Minden csere naplózva és visszavonható (R05).
   document.getElementById('localStoresBtn').addEventListener('click',openLocalStores);
   document.getElementById('cheapAll').addEventListener('click',()=>{
-    const before={sel:{...state.sel},off:[...state.off],quantity:{...state.quantity},picked:{...state.picked}}, changes=[], slots=[];
+    const before={sel:{...state.sel},off:[...state.off],quantity:{...state.quantity},picked:{...state.picked},auto:JSON.parse(JSON.stringify(state.auto))}, changes=[], slots=[];
     curItems().forEach(it=>{ if(it.locked) return;
-      const ok=it.allowed.filter(i=>itemFit(it.options[i],it.id).fits), ver=ok.filter(i=>!isGone(it.options[i])&&isVerified(it.options[i])), pool=ver.length?ver:ok;
+      const ok=it.allowed.filter(i=>itemFit(it.options[i],it.id).fits&&RECO.sameUse(it.options[i],it.options[it.selFull])), ver=ok.filter(i=>!isGone(it.options[i])&&isVerified(it.options[i])), pool=ver.length?ver:ok;
       if(!pool.length) return;
       const best=pool.reduce((b,i)=>it.options[i].price<it.options[b].price?i:b, pool[0]), cur=it.selFull;
       if(best===cur||it.options[best].price>=it.options[cur].price) return;

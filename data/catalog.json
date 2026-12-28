@@ -1363,7 +1363,7 @@
    "roomStyle": {
     "nappali": {
      "modern": {
-      "sofa": "sofa.viskafors.szurke",
+      "sofa": "sofa.ekholma.bezs",
       "chair": "chair.strandmon.sotetszurke",
       "coffee": "coffee.vedde.sotet-tolgy",
       "tv": "tv.besta.feher",
@@ -1389,7 +1389,7 @@
      "japandi": {
       "sofa": "sofa.hellerup.bezs-tolgy",
       "chair": "chair.gedved.szurke-szovet",
-      "coffee": "coffee.lejre.feher-tolgy",
+      "coffee": "coffee.borgeby.bezs-70-cm",
       "tv": "tv.evetofte.vilagos-tolgy",
       "rug": "rug.lohals.natur-200-300",
       "lamp": "lamp.lauters.koris-feher"
@@ -1404,7 +1404,7 @@
      },
      "ipari": {
       "sofa": "sofa.egense.sotetszurke",
-      "chair": "chair.vejen.fekete-textilbor",
+      "chair": "chair.strandmon.sotetszurke",
       "coffee": "coffee.sandby.tolgy-fekete",
       "tv": "tv.fjallbo.fekete-fenyo",
       "rug": "rug.stoense.200-300",
@@ -1413,7 +1413,7 @@
     },
     "haloszoba": {
      "modern": {
-      "bed": "bed.malm.magas-feher-160-200",
+      "bed": "bed.vihals.feher-160-200",
       "wardrobe": "wardrobe.kleppstad-3-ajtos.feher",
       "rug": "rug.stoense.200-300",
       "lamp": "lamp.nymane.feher"
@@ -1431,7 +1431,7 @@
       "lamp": "lamp.hansson.fekete-155-cm"
      },
      "japandi": {
-      "bed": "bed.malm.magas-feher-160-200",
+      "bed": "bed.kleppstad.feher-bezs-160-200",
       "wardrobe": "wardrobe.kleppstad-3-ajtos.feher",
       "rug": "rug.lohals.natur-200-300",
       "lamp": "lamp.lauters.koris-feher"
@@ -1443,7 +1443,7 @@
       "lamp": "lamp.stockholm.sargarez-bev"
      },
      "ipari": {
-      "bed": "bed.malm.magas-feher-160-200",
+      "bed": "bed.slattum.160-200",
       "wardrobe": "wardrobe.kleppstad-3-ajtos.feher",
       "rug": "rug.stoense.200-300",
       "lamp": "lamp.hansson.fekete-155-cm"
@@ -1451,7 +1451,7 @@
     },
     "etkezo": {
      "modern": {
-      "dtable": "dtable.nordviken.fekete",
+      "dtable": "dtable.norrmjole.fekete-105-cm",
       "dchair": "dchair.jonstrup.szurke-tolgy",
       "sideboard": "sideboard.idanas.feher",
       "rug": "rug.stoense.200-300",
@@ -1486,7 +1486,7 @@
       "lamp": "lamp.stockholm.sargarez-bev"
      },
      "ipari": {
-      "dtable": "dtable.nordviken.fekete",
+      "dtable": "dtable.juro-larson-asztal-teglalap-alaku-szin-tolgy.2010001177708",
       "dchair": "dchair.jonstrup.szurke-tolgy",
       "sideboard": "sideboard.idanas.feher",
       "rug": "rug.stoense.200-300",
@@ -1875,7 +1875,7 @@
     },
     "vendeg": {
      "modern": {
-      "bed": "bed.malm.magas-feher-160-200",
+      "bed": "bed.vihals.feher-160-200",
       "wardrobe": "wardrobe.kleppstad-3-ajtos.feher",
       "rug": "rug.stoense.200-300",
       "lamp": "lamp.nymane.feher"
@@ -1893,7 +1893,7 @@
       "lamp": "lamp.hansson.fekete-155-cm"
      },
      "japandi": {
-      "bed": "bed.malm.magas-feher-160-200",
+      "bed": "bed.kleppstad.feher-bezs-160-200",
       "wardrobe": "wardrobe.kleppstad-3-ajtos.feher",
       "rug": "rug.lohals.natur-200-300",
       "lamp": "lamp.lauters.koris-feher"
@@ -1905,7 +1905,7 @@
       "lamp": "lamp.stockholm.sargarez-bev"
      },
      "ipari": {
-      "bed": "bed.malm.magas-feher-160-200",
+      "bed": "bed.slattum.160-200",
       "wardrobe": "wardrobe.kleppstad-3-ajtos.feher",
       "rug": "rug.stoense.200-300",
       "lamp": "lamp.hansson.fekete-155-cm"

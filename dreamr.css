@@ -483,6 +483,7 @@ body.dark .tab.sel,body.dark .tab[aria-pressed="true"]{background:#E8B93E;color:
 #budgetNum{width:170px;}
 .note{font-size:13.5px;color:var(--dream-muted);}
 #budgetHint{margin-top:12px;}
+#autofit{margin-top:12px;}
 .budget-log{margin-top:14px;padding:14px 16px;border-radius:20px;background:var(--soft);font-size:13.5px;}
 .budget-log.is-fail{background:var(--bad-soft);}
 .budget-log .log-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
