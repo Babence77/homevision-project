@@ -42,16 +42,27 @@
   }
   const countReasons=excluded=>excluded.reduce((a,x)=>{ x.reasons.forEach(r=>a[r]=(a[r]||0)+1); return a; },{});
 
+  // Használati osztály: két termék csak akkor cserélhető egymásra magától, ha ugyanarra való.
+  // Franciaágy helyett nem jöhet egyszemélyes, háromszemélyes kanapé helyett heverő vagy kétszemélyes.
+  function useClass(o){
+    const w=o&&o.w>0?o.w:null; if(!o) return null;
+    if(o.category==='bed') return w==null?null:w<140?'single':'double';
+    if(o.category==='sofa') return /hevero/.test(fold(o.name))?'daybed':w==null?null:w<180?'small':'large';
+    return null;
+  }
+  const sameUse=(a,b)=>useClass(a)===useClass(b);
+
   // ---- R01: rangsorolás (csak a megfelelők között) ----
-  // 1. befér a szobába (ha a szoba ismert)  2. ellenőrzött ár  3. stílus: a szoba+stílus alapajánlata
+  // 1. befér a szobába (ha a szoba ismert)  2. ellenőrzött ár  2b. ugyanarra való, mint az alapajánlat (useClass)  3. stílus: a szoba+stílus alapajánlata
+  // 3b. ha az alapajánlat kiesett: előbb a többi stílus gondozott alapajánlata (ctx.curated), csak utána bármi más
   // 4. árszint: a stílus alapajánlatához legközelebbi ár (a stílus „szintje” megmarad)  5. olcsóbb  6. katalógus-sorrend
   // A katalógusban nincs termékenkénti stílusjelölés — a stílust a gondozott alapajánlat képviseli.
   function rank(eligible,ctx){
-    const primary=ctx.primaryVid, ref=(ctx.primaryPrice!=null)?ctx.primaryPrice:null;
+    const primary=ctx.primaryVid, prim=ctx.primaryItem||null, curated=ctx.curated||null, ref=(ctx.primaryPrice!=null)?ctx.primaryPrice:null;
     const fitsF=ctx.fits||(()=>true), verF=ctx.verified||(()=>true), toneF=ctx.tone||(()=>0.5);
     // béta: a választott színkombinációba illő termék (tone 1) megelőzi a stílus alapajánlatát, a kilógó (0) hátrébb kerül
-    return eligible.map(e=>({...e,fits:fitsF(e.o),verified:verF(e.o),tone:toneF(e.o),style:e.o.vid===primary}))
-      .sort((a,b)=>(b.fits-a.fits)||(b.verified-a.verified)||(b.tone-a.tone)||(b.style-a.style)||
+    return eligible.map(e=>({...e,fits:fitsF(e.o),verified:verF(e.o),tone:toneF(e.o),style:e.o.vid===primary,same:prim?sameUse(e.o,prim):true,cur:!!(curated&&curated.has(e.o.vid))}))
+      .sort((a,b)=>(b.fits-a.fits)||(b.verified-a.verified)||(b.same-a.same)||(b.tone-a.tone)||(b.style-a.style)||(b.cur-a.cur)||
         (ref!=null?Math.abs(a.o.price-ref)-Math.abs(b.o.price-ref):0)||(a.o.price-b.o.price)||(a.idx-b.idx));
   }
   // Kezdőajánlat + indoklás (R05). Ha nincs megfelelő: {idx:-1, reason:{code:'none', ...}}.
@@ -59,7 +70,7 @@
     // a stílus alapajánlata; ahol a katalógus nem jelöl ilyet, a gondozott sorrend első tétele
     const pv=ctx0.primaryVid||slot.primaryVid||(slot.options[0]&&slot.options[0].vid)||null;
     const pp=slot.options.find(o=>o&&o.vid===pv);
-    const ctx={...ctx0,primaryVid:pv,primaryPrice:ctx0.primaryPrice!=null?ctx0.primaryPrice:(pp?pp.price:null)};
+    const ctx={...ctx0,primaryVid:pv,primaryItem:pp||null,primaryPrice:ctx0.primaryPrice!=null?ctx0.primaryPrice:(pp?pp.price:null)};
     const {eligible,excluded}=filterSlot(slot,ctx);
     const why={examined:eligible.length,excluded:countReasons(excluded)};
     if(!eligible.length) return {idx:-1,ranked:[],eligible,excluded,reason:{code:'none',...why}};
@@ -157,6 +168,18 @@
     return {ok,plan,changes,total:cur.total,startTotal,over:ok?0:cur.total-budget,blockers};
   }
 
+  // Felfelé igazítás (Prémium szint): a gondozott, magasabb szintű darabok közül annyi kerül be, amennyi a keretbe belefér.
+  // upgrades: {slotId: idx}; a zárolt, kikapcsolt és a felhasználó által választott tételhez (picked) nem nyúl.
+  function upgradeWithin({slots,plan:from,budget,evaluate,upgrades}){
+    let plan={sel:{...from.sel},off:new Set(from.off),qty:{...from.qty}}, cur=evaluate(plan);
+    for(const s of slots){ const i=upgrades[s.id], now=s.options[plan.sel[s.id]];
+      if(i==null||i<0||s.locked||s.picked||plan.off.has(s.id)||!(s.options[i].price>now.price)) continue;
+      const p={sel:{...plan.sel,[s.id]:i},off:new Set(plan.off),qty:{...plan.qty}}, e=evaluate(p);
+      const keeps=Object.entries(cur.placed||{}).every(([id,n])=>((e.placed||{})[id]||0)>=n);
+      if(e.total<=budget&&keeps){ plan=p; cur=e; } }
+    return {plan,total:cur.total};
+  }
+
   // ---- R06: keresés a teljes engedélyezett katalógusban ----
   // items: lapos tételek; f: {q, stores, category, maxW, maxD, minPrice, maxPrice}; ctx.categoryLabel(id) a kategórianévhez.
   // Csak megfelelő (R01 szűrőn átmenő) tétel jelenik meg — tiltott bolt, megszűnt, hiányzó méretű nem.
@@ -184,5 +207,5 @@
     return out.sort((a,b)=>(b.score-a.score)||(a.o.price-b.o.price)).map(x=>x.o);
   }
 
-  return {fold,needsFootprint,exclusions,filterSlot,countReasons,rank,recommend,cheapest,uncertainties,fitBudget,search};
+  return {fold,needsFootprint,exclusions,filterSlot,countReasons,rank,recommend,cheapest,uncertainties,useClass,sameUse,fitBudget,upgradeWithin,search};
 });

@@ -41,7 +41,8 @@ Mindig a legkisebb beavatkozással kezdj.
 
 | Helyzet | Teendő | Mennyi idő |
 |---|---|---|
-| Egy funkció hibás (pl. 3D, PDF, megosztás, „Házam”) | GitHubon a `site.json` szerkesztése: `"disabled": ["3d"]` (lehetséges: `3d`, `share`, `pdf`, `house`), és rövid hirdetmény: `"notice": {"hu": "A 3D-nézet javítás alatt áll.", "en": "The 3D view is under repair."}` → Commit | 1–10 perc |
+| Egy funkció hibás (pl. 3D, PDF, megosztás, „Házam”) | GitHubon a `site.json` szerkesztése: `"disabled": ["3d"]` (lehetséges: `3d`, `share`, `pdf`, `house`, `latvany`, `fotok`), és rövid hirdetmény: `"notice": {"hu": "A 3D-nézet javítás alatt áll.", "en": "The 3D view is under repair."}` → Commit | 1–10 perc |
+| Egy bolt kifogásolja a termékfotóit | `site.json`: `"disabled": ["fotok"]`. Minden bolti fotó eltűnik, a saját rajzunk marad | 1–10 perc |
 | Hibás vagy félrevezető ár egy terméknél | a hirdetmény megadása; a termék javítása a `data/catalog.json`-ban, vagy kivezetése PR-ral; súlyos esetben a teljes kiadás visszaállítása | órák |
 | Az új kiadás után bármi elromlott | **visszaállítás:** a beolvasztási PR → „Revert” → beolvasztás (`docs/kiadas/eles.md` → O05) | 10–20 perc |
 | Az árfrissítés napok óta hibás | a felület magától „elavult” jelzést ad (48 óra után); ok a munkafolyamat naplójában; ha egy bolt oldala megváltozott → fejlesztői javítás (`tools/store-pages.mjs`) | — |

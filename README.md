@@ -13,6 +13,7 @@ Interaktív lakberendező-tervező webalkalmazás magyar és angol nyelven: val�
   - festék fül: 4 valódi OBI-festék, gyártói kiadósság, legolcsóbb doboz-kombináció, mennyezet és alapozó, a teljes ház festéklistája;
   - lekerekített, márványhatású és arany részletes prémium darabok (`tools/premium-termekek.json`);
   - alaprajz mozgatható bútorokkal, egyszerű 3D-nézet;
+  - **V2 (0.24.0):** teljes oldalas Katalógus képekkel, „Mennyiből lakható?” (ugyanaz a szoba három keretből), boltok árral (tételenként és egy boltból összesen) és a terv méretarányosan a saját fotón, a böngészőben — `docs/v2.md`;
   - költség szállítással és kiegészítőkkel, bevásárlólista, PDF;
   - mentés ezen az eszközön, biztonsági mentés fájlba, megosztás linkkel.
 - **Árak:** az IKEA- és JYSK-árakat naponta automatikusan ellenőrizzük (`update-prices.mjs`), a festékárakat az OBI termékoldaláról (`tools/festek-arak.mjs`). A Mömax/Möbelix árak „nem ellenőrzött” jelzést kapnak. Az ismeretlen összeget soha nem számoljuk nullának.

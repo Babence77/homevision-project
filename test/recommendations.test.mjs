@@ -179,3 +179,47 @@ test('R02: visszaépítés — ha egy későbbi csere után a jobb változat is 
   assert.deepEqual(r.changes.map(c => [c.type, c.slot, c.toName]), [['swap', 'sofa', 'közepes kanapé'], ['swap', 'chair', 'olcsó fotel']]);
   assert.equal(r.changes[0].saving, 100000, 'a megtakarítás: amennyivel a visszavonás drágítana');
 });
+
+// ---- 2026-12-29: a kerethez igazítás és a kezdőajánlat javításai ----
+const PRICES = JSON.parse(await readFile('prices.json', 'utf8')).items;
+const isDouble = o => R.useClass(o) === 'double';
+
+test('Használati osztály: franciaágy ≠ egyszemélyes, háromszemélyes kanapé ≠ heverő vagy kétszemélyes', () => {
+  assert.equal(R.useClass({ category: 'bed', w: 111, name: 'x' }), 'single');
+  assert.equal(R.useClass({ category: 'bed', w: 160, name: 'x' }), 'double');
+  assert.equal(R.useClass({ category: 'sofa', w: 192, name: 'ELIOT szivacsos heverő' }), 'daybed');
+  assert.equal(R.useClass({ category: 'sofa', w: 167, name: 'x' }), 'small');
+  assert.equal(R.useClass({ category: 'sofa', w: 207, name: 'x' }), 'large');
+  assert.ok(R.sameUse({ category: 'lamp', w: 20 }, { category: 'lamp', w: 60 }), 'más kategóriában nincs korlát');
+});
+
+test('Megszűnt alapajánlat helyett a többi stílus gondozott, ugyanarra való darabja jön — nem a legközelebbi árú', () => {
+  for (const room of ROOMS) for (const style of STYLES) for (const slot of CAT.slotsFor(room, style)) {
+    const prim = slot.options.find(o => o.vid === slot.primaryVid); if (!prim) continue;
+    const curated = new Set(STYLES.flatMap(s => CAT.slotsFor(room, s)).filter(s => s.id === slot.id && s.primaryVid).map(s => s.primaryVid));
+    const gone = { ...slot, options: slot.options.map(o => o.vid === prim.vid ? withCheck(o, { status: 'gone' }) : withCheck(o, PRICES[o.vid])) };
+    const r = R.recommend(gone, ctxFor(slot, ALL_STORES, { curated })), got = gone.options[r.idx]; if (!got) continue;
+    assert.notEqual(got.vid, prim.vid);
+    const live = gone.options.filter(o => curated.has(o.vid) && o.check?.status !== 'gone' && R.sameUse(o, prim));
+    if (live.length) assert.ok(curated.has(got.vid), `${room}/${style}/${slot.id}: ${got.name}`);
+    if (slot.category === 'bed') assert.ok(isDouble(got), `${room}/${style}: ${got.name}`);
+  }
+});
+
+test('Prémium igazítás: csak a keretig, zárolt és felhasználó által választott tételhez nem nyúl', () => {
+  const opts = [{ name: 'alap', price: 100 }, { name: 'prémium', price: 300 }];
+  const slots = ['a', 'b', 'c', 'd'].map(id => ({ id, options: opts, locked: id === 'b', picked: id === 'c' }));
+  const evaluate = p => ({ total: slots.reduce((n, s) => n + (p.off.has(s.id) ? 0 : opts[p.sel[s.id]].price), 0), placed: { a: 1, b: 1, c: 1, d: 1 } });
+  const plan = { sel: { a: 0, b: 0, c: 0, d: 0 }, off: new Set(), qty: {} }, upgrades = { a: 1, b: 1, c: 1, d: 1 };
+  const all = R.upgradeWithin({ slots, plan, budget: 10000, evaluate, upgrades });
+  assert.deepEqual(all.plan.sel, { a: 1, b: 0, c: 0, d: 1 }); assert.equal(all.total, 800);
+  const tight = R.upgradeWithin({ slots, plan, budget: 650, evaluate, upgrades });
+  assert.deepEqual(tight.plan.sel, { a: 1, b: 0, c: 0, d: 0 }); assert.ok(tight.total <= 650);
+  assert.deepEqual(plan.sel, { a: 0, b: 0, c: 0, d: 0 }, 'a bemenő terv változatlan');
+});
+
+test('A terv tisztítója megőrzi az igazítás visszaállítási adatait, az ismeretlent eldobja', () => {
+  const p = CAT.sanitizePlan({ room: 'nappali', style: 'modern', auto: { sel: { 'nappali:modern:sofa': { to: 'sofa.gedved.szurke', from: 'sofa.ekholma.bezs', how: 'x' }, 'rossz kulcs': { to: 'sofa.gedved.szurke' }, 'nappali:modern:tv': { to: 'nincs.ilyen' } }, off: ['lamp', '<b>'], qty: { cushion: { to: 1, from: 99 }, x: { to: 1 } } } }, { styles: STYLES });
+  assert.deepEqual(p.auto, { sel: { 'nappali:modern:sofa': { to: 'sofa.gedved.szurke', from: 'sofa.ekholma.bezs', how: null } }, off: ['lamp'], qty: { cushion: { to: 1, from: 8 } } });
+  assert.deepEqual(CAT.sanitizePlan({ room: 'nappali', style: 'modern' }, { styles: STYLES }).auto, { sel: {}, off: [], qty: {} });
+});

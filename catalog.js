@@ -115,6 +115,11 @@
       const pick=o=>obj(o)?{vid:typeof o.vid==='string'&&variants.has(o.vid)?o.vid:null,key:str(o.key,120),name:str(o.name),store:str(o.store,30),price:num(o.price,0,1e8,null),url:https(o.url)}:null;
       out.replaced={}; own(c.replaced).forEach(k=>{ const r=c.replaced[k]; if(KEY.test(k)&&obj(r)&&obj(r.from)&&obj(r.to)) out.replaced[k]={from:pick(r.from),to:pick(r.to),reason:r.reason==='gone'?'gone':'other',at:str(r.at,40)}; });
       out.picked={}; own(c.picked).forEach(k=>{ const p=c.picked[k]; if(KEY.test(k)&&obj(p)&&['user','search','budget','cheap'].includes(p.how)) out.picked[k]={how:p.how,from:typeof p.from==='string'&&variants.has(p.from)?p.from:null,at:str(p.at,40)}; });
+      // amit a kerethez igazítás változtatott (magasabb keretnél ebből áll vissza)
+      { const a=obj(c.auto)?c.auto:{}, vid=v=>typeof v==='string'&&variants.has(v)?v:null, q=n=>Number.isFinite(n)?Math.min(8,Math.max(1,Math.round(n))):null; out.auto={sel:{},off:[],qty:{}};
+        own(obj(a.sel)?a.sel:null).forEach(k=>{ const x=a.sel[k]; if(KEY.test(k)&&obj(x)&&vid(x.to)) out.auto.sel[k]={to:x.to,from:vid(x.from),how:['user','search','cheap'].includes(x.how)?x.how:null}; });
+        out.auto.off=(Array.isArray(a.off)?a.off:[]).filter(x=>cats.includes(x)).slice(0,60);
+        own(obj(a.qty)?a.qty:null).forEach(k=>{ const x=a.qty[k]; if(cats.includes(k)&&obj(x)&&q(x.to)) out.auto.qty[k]={to:q(x.to),from:q(x.from)}; }); }
       if(obj(c.snap)){ const s=c.snap; out.snap={at:str(s.at,40),priceDate:str(s.priceDate,20),mode:s.mode==='pickup'?'pickup':'delivery',zone:s.zone==='A'||s.zone==='B'?s.zone:null,known:num(s.known,0,1e9,0),
         lines:(Array.isArray(s.lines)?s.lines:[]).slice(0,100).filter(obj).map(l=>({id:cats.includes(l.id)?l.id:null,url:https(l.url),units:num(l.units,0,1000,0),unitPrice:num(l.unitPrice,0,1e8,null),total:num(l.total,0,1e9,null)})).filter(l=>l.id)}; }
       return out;
@@ -141,7 +146,7 @@
   // O03: kiadásazonosító — a tools/release.mjs írja át; a HTML <meta name="dreamr-build"> és a release.json is ezt hordozza.
   // A GitHub Pages ~10 percig gyorsítótáraz: frissítés után régi HTML kerülhet új programmal vagy katalógussal egy oldalra.
   // Eltérésnél EGYSZER újratöltjük az oldalt (így minden fájl ugyanabból a kiadásból jön); ha az sem segít, betöltünk, de jelezzük.
-  const BUILD='dreamr-v25', CATALOG_FORMAT='dreamr-catalog/1';
+  const BUILD='dreamr-v29', CATALOG_FORMAT='dreamr-catalog/1';
   const api={fromJSON,toItem,ready,current:null,BUILD,CATALOG_FORMAT};
   if(typeof document!=='undefined'&&typeof fetch!=='undefined'){
     const me=document.currentScript, v=me&&me.src.split('?v=')[1]?('?v='+me.src.split('?v=')[1]):'';
