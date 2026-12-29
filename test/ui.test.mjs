@@ -16,8 +16,8 @@ function texts() {
   return new Function('state', 'window', 'PRICE_DATE', 'PRICE_DATE_HU', 'PRICE_DATE_EN', APP.slice(a, b) + '; return T;')({ lang: 'hu' }, { DRLayout: { DOOR_DEFAULT: {} } }, '', '', '');
 }
 
-test('U01: öt oldal a terv szerint — Bemutató, Tervező, Látvány, Festék, Otthonaim; a Tervező három kérdése sorban, a többi a Finomítom alatt', () => {
-  const pages = ['bemutato', 'tervezo', 'latvany', 'festek', 'otthonaim'];
+test('U01: hat oldal — Bemutató, Tervező, Látvány, Katalógus, Festék, Otthonaim; a Tervező három kérdése sorban, a többi a Finomítom alatt', () => {
+  const pages = ['bemutato', 'tervezo', 'latvany', 'katalogus', 'festek', 'otthonaim'];
   const at = pages.map(p => HTML.indexOf(`<section class="pg" id="page${p[0].toUpperCase() + p.slice(1)}" data-page="${p}"`));
   assert.ok(at.every(i => i > 0), 'minden oldal megvan');
   assert.deepEqual([...at].sort((x, y) => x - y), at, 'a dokumentumban is ebben a sorrendben');
@@ -26,11 +26,11 @@ test('U01: öt oldal a terv szerint — Bemutató, Tervező, Látvány, Festék,
   const q = ['stepRoom', 'stepSize', 'stepBudget', 'tzMore', 'stepStores', 'stepStyle', 'stepPalette'].map(id => HTML.indexOf(`id="${id}"`));
   assert.ok(q.every(i => i > at[1] && i < at[2]), 'a kérdések a Tervező oldalon');
   assert.deepEqual([...q].sort((x, y) => x - y), q);
-  const inPage = (id, p) => { const i = HTML.indexOf(`id="${id}"`), k = pages.indexOf(p); return i > at[k] && (k === 4 || i < at[k + 1]); };
+  const inPage = (id, p) => { const i = HTML.indexOf(`id="${id}"`), k = pages.indexOf(p); return i > at[k] && (k === pages.length - 1 || i < at[k + 1]); };
   assert.ok(inPage('roomtabs', 'tervezo') && inPage('palettes', 'tervezo'));
   assert.ok(inPage('plan', 'latvany') && inPage('furnitureSection', 'latvany') && inPage('summarySection', 'latvany'));
-  assert.ok(inPage('stepPaint', 'festek') && inPage('homesRoot', 'otthonaim'));
-  assert.match(APP, /const PAGES=\['bemutato','tervezo','latvany','festek','otthonaim'\]/);
+  assert.ok(inPage('stepPaint', 'festek') && inPage('homesRoot', 'otthonaim') && inPage('katGrid', 'katalogus'));
+  assert.match(APP, /const PAGES=\['bemutato','tervezo','latvany','katalogus','festek','otthonaim'\]/);
 });
 test('U01: a TV-elhelyezés az alaprajzban kérdez rá, nem tiltja le a felületet', () => {
   assert.ok(!HTML.includes('tvPlacementOverlay'), 'nincs felugró, mindent letiltó TV-ablak');
@@ -44,7 +44,7 @@ test('U04: minden használt szövegkulcs megvan magyarul és angolul', () => {
   [...HTML.matchAll(/data-i18n(?:-ph|-html)?="([^"]+)"/g)].forEach(m => used.add(m[1]));
   const dyn = { guideT_: ['size', 'style', 'budget', 'list', 'shop'], guideP_: ['size', 'style', 'budget', 'list', 'shop'], nudge_: ['m1_0', '1_0', '0_m1', '0_1'],
     step: ['Size', 'Style', 'Budget', 'List', 'Shop'], ex_: ['store', 'link', 'variant', 'size'], why_: ['size', 'height', 'space', 'wall', 'mount'], clear_: ['chair', 'door'],
-    whyHow_: ['search', 'budget', 'cheap', 'store'], whyBlk_: ['store', 'link', 'variant', 'size', 'unverified', 'fit'], rotWhy_: ['wall', 'overlap', 'door', 'height', 'mount'],
+    katS_: ['rec', 'asc', 'desc'], whyHow_: ['search', 'budget', 'cheap', 'store'], whyBlk_: ['store', 'link', 'variant', 'size', 'unverified', 'fit'], rotWhy_: ['wall', 'overlap', 'door', 'height', 'mount'],
     u_: ['priceStale', 'priceUnverified', 'gone', 'sizeEstimated', 'heightMissing', 'heightEstimated', 'colorUnknown'] };
   Object.entries(dyn).forEach(([p, ks]) => ks.forEach(k => used.add(p + k)));
   for (const L of ['hu', 'en']) {
@@ -133,4 +133,12 @@ test('V2: a szövegek nem ígérnek többet, mint amit a számítás tud', () =>
   for (const L of ['hu', 'en']) assert.ok(!/pontos árakkal|exact prices|ma ellenőrizve/.test(JSON.stringify(T[L])), L);
   assert.ok(!/pontos árakkal|ma ellenőrizve|naponta ellenőr|holnap már/i.test(HTML));
   assert.ok(!/data-i18n="(tzNowSum|lvSum)"/.test(HTML), 'az összeg felirata attól függ, ismert-e minden szállítási díj');
+});
+
+test('V2: minden termékkategóriának van saját rajza, és a fotók egy kapcsolóval levehetők', async () => {
+  const { createRequire } = await import('node:module'), R = createRequire(import.meta.url)('../rajzok.js');
+  const cat = JSON.parse(await readFile('data/catalog.json', 'utf8'));
+  assert.deepEqual([...new Set(cat.products.map(p => p.category))].filter(c => !R.CATEGORIES.includes(c)), []);
+  assert.ok(!/[<>"]/.test(R.svg('sofa', '"><script>').match(/fill="([^"]*)"/)[1]), 'hibás szín nem kerül a rajzba');
+  assert.ok(CSS.includes('body.off-fotok .th img{display:none;}') && /SWITCHES=\[[^\]]*'fotok'/.test(APP));
 });
