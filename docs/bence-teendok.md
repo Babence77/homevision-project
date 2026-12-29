@@ -28,7 +28,7 @@
 - [~] **Védjegy- és névkeresés** (10. szakasz, O01)
   - **Előzetes keresés kész (2026-12-01):** az EU-ban, Magyarországon és a nemzetközi rendszerben nincs azonos nevű „DREAMR”. Hasonló uniós nevek vannak (DREAMRY, DREAMROOM, DreamRig, Dreamrise), részletek: `docs/kiadas/eles.md` → O01.
   - **Hátra van:** a szakértő értékelése (összetéveszthetőség), és ha kell, a bejelentés. A design és a logó előtt.
-- [ ] **Termékfotók felhasználása** (3. szakasz, C05): engedélykérés vagy elhagyás. A 0.24.0 óta a fotók minden listában és a Katalógusban látszanak, a boltok szerveréről töltve; engedély egyik bolttól sincs. Kikapcsolás: `site.json` → `"disabled": ["fotok"]`.
+- [ ] **Termékfotók felhasználása** (3. szakasz, C05): engedélykérés vagy elhagyás. A 0.24.0 óta a fotók minden listában és a Katalógusban látszanak, a boltok szerveréről töltve; engedély egyik bolttól sincs. **Bence döntése (2026-12-29):** bolti fotó, ahol van, rajz csak ott, ahol nincs. Az engedélykérés nyitva marad. Kikapcsolás: `site.json` → `"disabled": ["fotok"]`.
 
 ## E. Korábbi nyitott üzleti döntések (1–5. szakasz)
 - [ ] A festék (Héra) árforrása.
