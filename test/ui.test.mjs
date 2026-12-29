@@ -100,3 +100,24 @@ test('U06: a PDF és a bevásárlólista tartalmazza a változatot, cikkszámot,
   const share = APP.slice(APP.indexOf('  function shareRoom(){'), APP.indexOf('  function shareError(){'));
   for (const needle of ["t('shareNot')", "t('shareItems')", "t('shareLayout')", 'id="shLink"']) assert.ok(share.includes(needle), 'megosztás: ' + needle);
 });
+
+// ---- V2 ----
+const FOTO = await readFile('fotonezet.js', 'utf8');
+test('V2: a terv a saját fotón mindenkinek működik, és a fotó nem hagyja el a gépet', () => {
+  for (const id of ['lvFoto', 'lvFotoEmpty', 'lvPhotoFile', 'lvSampleBtn', 'lvTiers']) assert.ok(HTML.includes(`id="${id}"`), id);
+  // az egyetlen hálózati kérés a saját mintafotó letöltése
+  assert.deepEqual([...FOTO.matchAll(/fetch\(([^)]*)\)/g)].map(m => m[1]), ["'room-before-dreamr.jpg'"]);
+  assert.ok(!/XMLHttpRequest|sendBeacon|WebSocket/.test(FOTO));
+  assert.ok(FOTO.includes('Méretarányos vázlat') && FOTO.includes('t.stamp'), 'kiírja, hogy vázlat, a letöltött képen is');
+});
+test('V2: a fotós nézet szövegei magyarul és angolul is megvannak', () => {
+  const a = FOTO.indexOf('const TXT = {'), T = new Function(FOTO.slice(a, FOTO.indexOf('const esc =', a)) + '; return TXT;')();
+  assert.deepEqual(Object.keys(T.hu).sort(), Object.keys(T.en).sort());
+  for (const [, k] of FOTO.matchAll(/\$\{t\.([a-zA-Z]+)\b/g)) assert.ok(T.hu[k] !== undefined, k);
+});
+test('V2: a képkészítő szerver a katalógus minden boltjának termékfotóját elfogadja', async () => {
+  const src = await readFile('supabase/functions/latvany/index.ts', 'utf8'), re = new RegExp(src.match(/IMAGE_HOSTS = \/(.+)\/i;/)[1], 'i');
+  const cat = JSON.parse(await readFile('data/catalog.json', 'utf8')), bad = new Set();
+  for (const p of cat.products) for (const v of p.variants) if (v.image?.url && !re.test(v.image.url)) bad.add(new URL(v.image.url).host);
+  assert.deepEqual([...bad], []);
+});

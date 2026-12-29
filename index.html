@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-UK9O+rbB3KhDsGQrE55qyNAJCpV7WHc47zV2U5f4bE4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://cdn.jsdelivr.net https://bawqlphksmkgmwnmbcqi.supabase.co/functions/v1/latvany; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DREAMR — lakberendező tervező</title>
-<meta name="dreamr-build" content="dreamr-v26">
+<meta name="dreamr-build" content="dreamr-v27">
 <!-- O06: meghívásos béta — keresők ne indexeljék (nyitás: a 12. szakasz döntésével, docs/kiadas/eles.md) -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Lakberendező tervező valódi IKEA, JYSK, Mömax és Möbelix bútorokkal: alaprajz, 3D nézet, költség és bevásárlólista egy helyen. Béta.">
@@ -28,9 +28,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- T04: az app.js a katalógus után indul, de a letöltése ne várjon rá -->
-<link rel="preload" href="app.js?v=dreamr-v26" as="script">
-<link rel="stylesheet" href="dreamr.css?v=dreamr-v26">
-<link rel="stylesheet" href="telefon.css?v=dreamr-v26" media="(max-width:720px)">
+<link rel="preload" href="app.js?v=dreamr-v27" as="script">
+<link rel="stylesheet" href="dreamr.css?v=dreamr-v27">
+<link rel="stylesheet" href="telefon.css?v=dreamr-v27" media="(max-width:720px)">
 </head>
 <body>
   <nav class="nav pg-nav">
@@ -343,6 +343,11 @@
         <p class="pg-lead" data-i18n="lvLead">Ugyanaz a szoba háromféleképpen: alaprajzon, hogy minden elfér-e; 3D-ben, hogy milyen érzés benne lenni; és a saját fotódon, hogy milyen lesz nálad.</p></div>
         <p class="lv-meta" id="lvMeta"></p>
       </header>
+      <section class="lv-tiers" aria-labelledby="lvTiersH">
+        <h2 id="lvTiersH" class="lv-h2" data-i18n-html="lvTiersH">Mennyiből <em>lakható?</em></h2>
+        <p class="lv-tiers-p" data-i18n="lvTiersP">Ugyanaz a szoba három keretből, valódi bolti termékekkel, festékkel és ismert szállítással. Válassz egyet: az alaprajz, a 3D és a fotód is átvált rá.</p>
+        <div class="lvt-row" id="lvTiers"></div>
+      </section>
       <div class="lv-modebar">
         <div class="dz-peekbox lv-peek1" aria-hidden="true"><div class="dz-peek"><svg viewBox="0 0 64 54" width="64" height="54"><ellipse cx="32" cy="40" rx="24" ry="22" fill="#F6E3AC"/><path d="M28 18 Q30 8 36 12" fill="none" stroke="#0A1A33" stroke-width="2.2" stroke-linecap="round"/><g class="dz-blink"><circle cx="23" cy="34" r="7.5" fill="#FFFFFF"/><circle cx="41" cy="34" r="7.5" fill="#FFFFFF"/><circle cx="24.5" cy="35" r="3.6" fill="#0A1A33"/><circle cx="42.5" cy="35" r="3.6" fill="#0A1A33"/></g><path d="M29 42 L35 42 L32 47 Z" fill="#E98F4C"/><circle cx="15" cy="43" r="3" fill="#F2A7B5" opacity=".7"/><circle cx="49" cy="43" r="3" fill="#F2A7B5" opacity=".7"/></svg></div></div>
         <div class="lv-modes" role="tablist" aria-label="Nézet"><button type="button" role="tab" class="sel" aria-selected="true" data-lvmode="plan" data-i18n="lvM1">Alaprajz</button><button type="button" role="tab" aria-selected="false" data-lvmode="3d" data-i18n="lvM2">3D</button><button type="button" role="tab" aria-selected="false" data-lvmode="photo" data-i18n="lvM3">Saját fotó</button></div>
@@ -380,6 +385,8 @@
             <div class="lv3d-rot"><button type="button" id="lvRotL" data-i18n-aria="lvRotL" aria-label="Forgatás balra">↺</button><span data-i18n="lvRot">Forgasd körbe</span><button type="button" id="lvRotR" data-i18n-aria="lvRotR" aria-label="Forgatás jobbra">↻</button></div>
           </div>
           <div class="lv-pane lv-pane-photo" data-pane="photo" hidden>
+            <div id="lvFoto" hidden></div>
+            <div id="lvFotoEmpty" class="lvp-empty">
             <div class="lvp-demo" aria-hidden="true">
               <div class="lvp-before"><i class="lvp-floor"></i><i class="lvp-win"></i><i class="lvp-box"></i></div>
               <div class="lvp-after"><i class="lvp-floor"></i><i class="lvp-win"><i></i><i></i></i><i class="lvp-sofa"></i><i class="lvp-back"></i><i class="lvp-cush"></i><i class="lvp-rug"></i><i class="lvp-table"></i><i class="lvp-lamp"></i><i class="lvp-shade"></i><i class="lvp-frame"></i></div>
@@ -387,10 +394,11 @@
               <span class="lvp-now" data-i18n="lvpNow">Most</span><span class="lvp-plan" data-i18n="lvpPlan">Látványterv</span>
             </div>
             <div class="lvp-cards">
-              <div class="lvp-up"><div class="lvp-phone" aria-hidden="true"><i></i><i></i><i class="lvp-scan"></i></div><div><h3 data-i18n="lvpUpH">Töltsd fel a szobád fotóját</h3><p data-i18n="lvpUpP">JPG vagy PNG, telefonról is. A fotódat csak a látványtervhez használjuk.</p><button type="button" class="lv-btn-dark" id="lvPhotoBtn" data-i18n="lvpUpBtn">Fotó kiválasztása</button><p class="lv-err" id="lvPhotoNA" hidden></p></div></div>
-              <div class="lvp-tips"><h3 data-i18n="lvpTipsH">Így lesz a legszebb</h3><ol data-i18n-html="lvpTips"><li>Nappali fénynél, lámpák nélkül</li><li>A szoba sarkából, vízszintesen tartva</li><li>Látsszon a padló és legalább két fal</li><li>Pakold el, amit nem akarsz a képen</li></ol></div>
+              <div class="lvp-up"><div class="lvp-phone" aria-hidden="true"><i></i><i></i><i class="lvp-scan"></i></div><div><h3 data-i18n="lvpUpH">Töltsd fel a szobád fotóját</h3><p data-i18n="lvpUpP">JPG vagy PNG, telefonról is. A fotód a gépeden marad, nem töltjük fel.</p><button type="button" class="lv-btn-dark" id="lvPhotoBtn" data-i18n="lvpUpBtn">Fotó kiválasztása</button> <button type="button" class="minibtn" id="lvSampleBtn" data-i18n="lvpSample">Kipróbálom mintafotón</button><input type="file" id="lvPhotoFile" accept="image/*" hidden><p class="lv-err" id="lvPhotoNA" hidden></p></div></div>
+              <div class="lvp-tips"><h3 data-i18n="lvpTipsH">Így lesz a legszebb</h3><ol data-i18n-html="lvpTips"><li>Nappali fénynél, lámpák nélkül</li><li>Hátrálj ki az ajtóig, tartsd vízszintesen</li><li>Látsszon a szemközti fal mind a négy sarka és a padló</li><li>Pakold el, amit nem akarsz a képen</li></ol></div>
             </div>
-            <p class="lvp-note" data-i18n="lvpNote">A látványterv hangulatkép. A pontos méretet az alaprajz, a pontos árat a lista adja: ugyanazokkal a bútorokkal.</p>
+            <p class="lvp-note" data-i18n="lvpNote">Méretarányos vázlat: a bútorok mérete és színe a termékhez igazodik, a formájuk nem. A pontos méretet az alaprajz, a pontos árat a lista adja: ugyanazokkal a bútorokkal.</p>
+            </div>
           </div>
         </div>
         <aside class="lv-side" aria-label="A szoba bútorai">
@@ -571,20 +579,20 @@
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js" defer></script>
-<script src="cloud.js?v=dreamr-v26" defer></script>
-<script src="sales-data.js?v=dreamr-v26" defer></script>
-<script src="pricing.js?v=dreamr-v26" defer></script>
-<script src="motion.js?v=dreamr-v26" defer></script>
+<script src="cloud.js?v=dreamr-v27" defer></script>
+<script src="sales-data.js?v=dreamr-v27" defer></script>
+<script src="pricing.js?v=dreamr-v27" defer></script>
+<script src="motion.js?v=dreamr-v27" defer></script>
 <!-- A katalógust a catalog.js tölti be, és utána indítja az app.js-t (3. szakasz) -->
-<script src="a11y.js?v=dreamr-v26" defer></script>
-<script src="recommendations.js?v=dreamr-v26" defer></script>
-<script src="layout.js?v=dreamr-v26" defer></script>
-<script src="elit.js?v=dreamr-v26" defer></script>
-<script src="festek.js?v=dreamr-v26" defer></script>
-<script src="profil.js?v=dreamr-v26" defer></script>
-<script src="technika.js?v=dreamr-v26" defer></script>
-<script src="jelenet3d.js?v=dreamr-v26" defer></script>
-<script src="catalog.js?v=dreamr-v26" defer></script>
-<script type="module" src="latvany.js?v=dreamr-v26"></script>
+<script src="a11y.js?v=dreamr-v27" defer></script>
+<script src="recommendations.js?v=dreamr-v27" defer></script>
+<script src="layout.js?v=dreamr-v27" defer></script>
+<script src="elit.js?v=dreamr-v27" defer></script>
+<script src="festek.js?v=dreamr-v27" defer></script>
+<script src="profil.js?v=dreamr-v27" defer></script>
+<script src="technika.js?v=dreamr-v27" defer></script>
+<script src="jelenet3d.js?v=dreamr-v27" defer></script>
+<script src="catalog.js?v=dreamr-v27" defer></script>
+<script type="module" src="latvany.js?v=dreamr-v27"></script>
 </body>
 </html>

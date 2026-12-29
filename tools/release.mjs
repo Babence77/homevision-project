@@ -4,12 +4,12 @@
 //   node tools/release.mjs 0.11.0           → új verzió: a build-szám eggyel nő, és mindenhol átíródik
 //
 // A kiadásazonosító (pl. dreamr-v15) itt szerepel, és mindig együtt változik:
-//   release.json · index.html (<meta name="dreamr-build"> és minden ?v=) · catalog.js (BUILD) · app.js (staleBuild, 3D-modul ?v=)
+//   release.json · index.html (<meta name="dreamr-build"> és minden ?v=) · catalog.js (BUILD) · app.js (staleBuild, 3D- és fotós modul ?v=) · fotonezet.js (kameramodul ?v=)
 // A böngésző ezek alapján ismeri fel, ha frissítés után régi HTML keveredne új programmal vagy katalógussal (catalog.js).
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
-const FILES = ['index.html', 'catalog.js', 'app.js'];
+const FILES = ['index.html', 'catalog.js', 'app.js', 'fotonezet.js'];
 // 12. szakasz: csatorna — „beta” (keresők elől rejtve) vagy „public” (nyilvános).
 //   node tools/release.mjs --channel public  → a noindex lekerül a tervezőről és a súgóról (a 404 mindig rejtett)
 //   node tools/release.mjs --channel beta    → vissza
