@@ -16,15 +16,15 @@ function texts() {
   return new Function('state', 'window', 'PRICE_DATE', 'PRICE_DATE_HU', 'PRICE_DATE_EN', APP.slice(a, b) + '; return T;')({ lang: 'hu' }, { DRLayout: { DOOR_DEFAULT: {} } }, '', '', '');
 }
 
-test('U01: öt oldal a terv szerint — Bemutató, Tervező, Látvány, Festék, Otthonaim; a Tervező öt kérdése sorban', () => {
+test('U01: öt oldal a terv szerint — Bemutató, Tervező, Látvány, Festék, Otthonaim; a Tervező három kérdése sorban, a többi a Finomítom alatt', () => {
   const pages = ['bemutato', 'tervezo', 'latvany', 'festek', 'otthonaim'];
   const at = pages.map(p => HTML.indexOf(`<section class="pg" id="page${p[0].toUpperCase() + p.slice(1)}" data-page="${p}"`));
   assert.ok(at.every(i => i > 0), 'minden oldal megvan');
   assert.deepEqual([...at].sort((x, y) => x - y), at, 'a dokumentumban is ebben a sorrendben');
   const nav = HTML.slice(HTML.indexOf('class="nav-center pg-links"'), HTML.indexOf('</div>', HTML.indexOf('class="nav-center pg-links"')));
   assert.deepEqual([...nav.matchAll(/data-page="(\w+)"/g)].map(m => m[1]), pages, 'a menü sorrendje');
-  const q = ['stepRoom', 'stepSize', 'stepStyle', 'stepPalette', 'stepBudget'].map(id => HTML.indexOf(`id="${id}"`));
-  assert.ok(q.every(i => i > at[1] && i < at[2]), 'az öt kérdés a Tervező oldalon');
+  const q = ['stepRoom', 'stepSize', 'stepBudget', 'tzMore', 'stepStores', 'stepStyle', 'stepPalette'].map(id => HTML.indexOf(`id="${id}"`));
+  assert.ok(q.every(i => i > at[1] && i < at[2]), 'a kérdések a Tervező oldalon');
   assert.deepEqual([...q].sort((x, y) => x - y), q);
   const inPage = (id, p) => { const i = HTML.indexOf(`id="${id}"`), k = pages.indexOf(p); return i > at[k] && (k === 4 || i < at[k + 1]); };
   assert.ok(inPage('roomtabs', 'tervezo') && inPage('palettes', 'tervezo'));
@@ -44,7 +44,7 @@ test('U04: minden használt szövegkulcs megvan magyarul és angolul', () => {
   [...HTML.matchAll(/data-i18n(?:-ph|-html)?="([^"]+)"/g)].forEach(m => used.add(m[1]));
   const dyn = { guideT_: ['size', 'style', 'budget', 'list', 'shop'], guideP_: ['size', 'style', 'budget', 'list', 'shop'], nudge_: ['m1_0', '1_0', '0_m1', '0_1'],
     step: ['Size', 'Style', 'Budget', 'List', 'Shop'], ex_: ['store', 'link', 'variant', 'size'], why_: ['size', 'height', 'space', 'wall', 'mount'], clear_: ['chair', 'door'],
-    whyHow_: ['search', 'budget', 'cheap'], whyBlk_: ['store', 'link', 'variant', 'size', 'unverified', 'fit'], rotWhy_: ['wall', 'overlap', 'door', 'height', 'mount'],
+    whyHow_: ['search', 'budget', 'cheap', 'store'], whyBlk_: ['store', 'link', 'variant', 'size', 'unverified', 'fit'], rotWhy_: ['wall', 'overlap', 'door', 'height', 'mount'],
     u_: ['priceStale', 'priceUnverified', 'gone', 'sizeEstimated', 'heightMissing', 'heightEstimated', 'colorUnknown'] };
   Object.entries(dyn).forEach(([p, ks]) => ks.forEach(k => used.add(p + k)));
   for (const L of ['hu', 'en']) {
@@ -120,4 +120,17 @@ test('V2: a képkészítő szerver a katalógus minden boltjának termékfotój�
   const cat = JSON.parse(await readFile('data/catalog.json', 'utf8')), bad = new Set();
   for (const p of cat.products) for (const v of p.variants) if (v.image?.url && !re.test(v.image.url)) bad.add(new URL(v.image.url).host);
   assert.deepEqual([...bad], []);
+});
+
+test('V2: boltok árral — a rész megvan a Látványon, csak beférő, ugyanarra való és nem megszűnt terméket kínál', () => {
+  for (const id of ['lvBasket', 'lvOffers', 'lvOne', 'lvStFoot', 'lvStOver']) assert.ok(HTML.includes(`id="${id}"`), id);
+  const f = APP.slice(APP.indexOf('  function storeOffers(){'), APP.indexOf('  let oneUndo='));
+  for (const needle of ['it.allowed', 'isGone(o)', 'itemFit(o,it.id).fits', 'RECO.sameUse(o,it)', 'isVerified(o)']) assert.ok(f.includes(needle), needle);
+  assert.ok(APP.includes("t('stUnv')"), 'a nem ellenőrzött ár jelölve van');
+});
+test('V2: a szövegek nem ígérnek többet, mint amit a számítás tud', () => {
+  const T = texts();
+  for (const L of ['hu', 'en']) assert.ok(!/pontos árakkal|exact prices|ma ellenőrizve/.test(JSON.stringify(T[L])), L);
+  assert.ok(!/pontos árakkal|ma ellenőrizve|naponta ellenőr|holnap már/i.test(HTML));
+  assert.ok(!/data-i18n="(tzNowSum|lvSum)"/.test(HTML), 'az összeg felirata attól függ, ismert-e minden szállítási díj');
 });

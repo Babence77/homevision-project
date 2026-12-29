@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { calibrate, project, toFloor, viewMatrix, fovY, wallFrame, bestWall, frontOf } from './foto-kamera.js?v=dreamr-v27';
+import { calibrate, project, toFloor, viewMatrix, fovY, wallFrame, bestWall, frontOf } from './foto-kamera.js?v=dreamr-v28';
 
 const TXT = {
   hu: {
@@ -299,26 +299,30 @@ function wireDrag(cv) {
 // ---------- letölthető képek ----------
 const FONT = "'Space Grotesk',system-ui,sans-serif", SERIF = "'Instrument Serif',Georgia,serif";
 const fit = (g, s, max, size, w, f) => { do { g.font = `${w} ${size}px ${f}`; size -= 1; } while (g.measureText(s).width > max && size > 10); };
-function pill(g, s, x, y, size, bg, fg) { g.font = `700 ${size}px ${FONT}`; const w = g.measureText(s).width + size * 1.3, h = size * 1.9; g.fillStyle = bg; g.beginPath(); g.roundRect(x, y, w, h, h / 2); g.fill(); g.fillStyle = fg; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText(s, x + size * 0.65, y + h / 2 + 1); return w; }
 const still = d => { const v = buildScene(d, S.cam, S.wall, S.exposure); still.seen = new Set(v.roots.map(r => r.userData.item.productId)).size; try { return paint(S.photo.canvas, v, S.photo.w, S.photo.h); } finally { v.dispose(); } };
 async function one() {
   const t = T(), d = data(), im = still(d), bar = Math.round(Math.max(im.width, 900) * 0.085), c = document.createElement('canvas'); c.width = im.width; c.height = im.height + bar; const g = c.getContext('2d');
   g.drawImage(im, 0, 0); g.fillStyle = '#0A1A33'; g.fillRect(0, im.height, c.width, bar); g.fillStyle = '#fff'; g.textBaseline = 'middle'; const y = im.height + bar / 2, m = bar * 0.4;
   g.textAlign = 'left'; fit(g, d.total, c.width * 0.45, bar * 0.52, 400, SERIF); g.fillText(d.total, m, y); g.textAlign = 'right'; g.fillStyle = '#F6E3AC'; const s = `${t.stamp} · DREAMR`; fit(g, s, c.width * 0.45, bar * 0.27, 600, FONT); g.fillText(s, c.width - m, y); return c;
 }
-async function three() {   // álló kép 1080 × 1920: ugyanaz a szoba három keretből
-  const t = T(), tiers = S.api.tiers(), info = S.api.info(), W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
-  g.fillStyle = '#0A1A33'; g.fillRect(0, 0, W, H); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = '#fff'; fit(g, t.title, W - 120, 104, 400, SERIF); g.fillText(t.title, 60, 142); g.fillStyle = '#F6E3AC'; fit(g, info.room, W - 120, 32, 600, FONT); g.fillText(info.room, 60, 196);
-  const top = 232, ph = 508, gap = 16;
+async function three() {   // álló kép 1080 × 1920: ugyanaz a szoba három keretből, a három legfeltűnőbb bútor boltjával és árával
+  const t = T(), tiers = S.api.tiers(), info = S.api.info(), W = 1080, H = 1920, NAVY = '#0A1A33', GOLD = '#E8B93E', CREAM = '#F6F0E4', c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const put = (s, x, y, max, size, w, f, col, al) => { g.textAlign = al || 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = col; fit(g, s, max, size, w, f); g.fillText(s, x, y); };
+  g.fillStyle = NAVY; g.fillRect(0, 0, W, H); put(t.title, W / 2, 142, W - 120, 118, 400, SERIF, CREAM, 'center');
+  if ('letterSpacing' in g) g.letterSpacing = '3px'; put(info.room, W / 2, 204, W - 120, 30, 500, FONT, GOLD, 'center'); if ('letterSpacing' in g) g.letterSpacing = '0px';
+  const top = 248, ph = 516, gap = 12;
   tiers.forEach((x, i) => {
-    const y = top + i * (ph + gap), im = x.scene ? still(x.scene) : S.photo.canvas, k = Math.max((W - 40) / im.width, ph / im.height), sw = (W - 40) / k, sh = ph / k;
+    const y = top + i * (ph + gap), im = x.scene ? still(x.scene) : S.photo.canvas, seen = still.seen, k = Math.max(W / im.width, ph / im.height), sw = W / k, sh = ph / k;
     // álló fotónál a padló a fontos: a kivágás az alja felé csúszik
-    g.save(); g.beginPath(); g.roundRect(20, y, W - 40, ph, 30); g.clip(); g.drawImage(im, (im.width - sw) / 2, (im.height - sh) * 0.75, sw, sh, 20, y, W - 40, ph);
-    const gr = g.createLinearGradient(0, y + ph - 190, 0, y + ph); gr.addColorStop(0, 'rgba(10,26,51,0)'); gr.addColorStop(1, 'rgba(10,26,51,.86)'); g.fillStyle = gr; g.fillRect(20, y + ph - 190, W - 40, 190); g.restore();
-    pill(g, x.name, 44, y + 24, 28, '#E8B93E', '#0A1A33'); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = '#fff'; const s = x.total || t.none; fit(g, s, W - 420, 78, 400, SERIF); g.fillText(s, 50, y + ph - 34);
-    g.textAlign = 'right'; g.font = `600 26px ${FONT}`; g.fillText(x.scene ? `${x.count}, ${t.seen(still.seen)}` : '', W - 50, y + ph - 40);
+    g.drawImage(im, (im.width - sw) / 2, (im.height - sh) * 0.78, sw, sh, 0, y, W, ph);
+    const gr = g.createLinearGradient(0, y + ph - 230, 0, y + ph); gr.addColorStop(0, 'rgba(10,26,51,0)'); gr.addColorStop(0.55, 'rgba(10,26,51,.62)'); gr.addColorStop(1, 'rgba(10,26,51,.94)'); g.fillStyle = gr; g.fillRect(0, y + ph - 230, W, 230);
+    if ('letterSpacing' in g) g.letterSpacing = '2.5px'; const name = x.name.toLocaleUpperCase(S.api.lang()); g.font = `700 23px ${FONT}`; const nw = g.measureText(name).width; g.fillStyle = NAVY; g.fillRect(0, y + 30, nw + 82, 56); g.fillStyle = GOLD; g.fillRect(0, y + 30, 8, 56); put(name, 46, y + 66, 460, 23, 700, FONT, GOLD); if ('letterSpacing' in g) g.letterSpacing = '0px';
+    put(x.total || t.none, 46, y + ph - 34, 540, 104, 400, SERIF, CREAM);
+    const ls = x.scene ? x.shots : []; ls.forEach((s, n) => put(`${s.cat} · ${s.store} · ${s.total}`, W - 46, y + ph - 34 - (ls.length - 1 - n) * 38, 450, 26, 500, FONT, CREAM, 'right'));
+    if (x.scene) { const s = `${x.count}, ${t.seen(seen)}`; g.font = `600 21px ${FONT}`; const w = g.measureText(s).width; g.fillStyle = 'rgba(10,26,51,.78)'; g.beginPath(); g.roundRect(W - w - 72, y + 30, w + 40, 44, 22); g.fill(); put(s, W - 52, y + 59, 460, 21, 600, FONT, CREAM, 'right'); }
   });
-  g.textAlign = 'left'; g.fillStyle = '#A9B6CA'; const f = `${t.stamp}. ${t.foot}, ${info.open ? t.noShip : t.ship}. ${t.prices}: ${info.prices}`; fit(g, f, W - 270, 24, 500, FONT); g.fillText(f, 60, H - 58); g.textAlign = 'right'; g.fillStyle = '#fff'; g.font = `700 34px ${FONT}`; g.fillText('DREAMR', W - 60, H - 55); return c;
+  put(`${t.stamp}. ${t.prices}: ${info.prices}`, 46, H - 50, W - 330, 23, 500, FONT, '#B9C2D0'); put(`${t.foot}, ${info.open ? t.noShip : t.ship}.`, 46, H - 20, W - 330, 23, 500, FONT, '#B9C2D0');
+  if ('letterSpacing' in g) g.letterSpacing = '7px'; put('DREAMR', W - 40, H - 32, 260, 40, 400, SERIF, CREAM, 'right'); if ('letterSpacing' in g) g.letterSpacing = '0px'; return c;
 }
 async function save(btn, make, name) {
   const t = T(), old = btn.textContent; btn.disabled = true; btn.textContent = t.busy; await new Promise(r => setTimeout(r, 30));
