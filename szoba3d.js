@@ -1,8 +1,8 @@
 // DREAMR — a Látvány 3D-nézete (Three.js): a szoba és a termékekhez igazított formájú bútorok (butor3d.js + forma.js).
 // Ha a böngésző nem tud WebGL-t, vagy a könyvtár nem tölthető be, az app.js a régi dobozos nézetet mutatja (jelenet3d.js).
 import * as THREE from 'three';
-import { build, slab, blob, gl, material } from './butor3d.js?v=dreamr-v30';
-import { frontOf } from './foto-kamera.js?v=dreamr-v30';
+import { build, slab, blob, gl, material } from './butor3d.js?v=dreamr-v31';
+import { frontOf } from './foto-kamera.js?v=dreamr-v31';
 
 const YAW = { down: 0, up: Math.PI, right: Math.PI / 2, left: -Math.PI / 2 };
 let S = null;   // { host, cv, key, scene, roots, walls, rot, tilt, opt, raf }
@@ -18,9 +18,9 @@ function planks() {
 
 function make(o) {
   const { env } = gl(), own = [], scene = new THREE.Scene(), { W, D, H } = o.room, roots = [], walls = []; scene.environment = env;
-  const size = Math.max(W, D), sun = new THREE.DirectionalLight('#fff4e4', 1.35); sun.position.set(W * 0.2, H * 2.6, D * 0.95); sun.target.position.set(W * 0.55, 0, D * 0.4);
+  const size = Math.max(W, D), sun = new THREE.DirectionalLight('#fff9f0', 1.3); sun.position.set(W * 0.2, H * 2.6, D * 0.95); sun.target.position.set(W * 0.55, 0, D * 0.4);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -size, right: size, top: size, bottom: -size, near: 1, far: size * 6 }); sun.shadow.radius = 5; sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.6;
-  scene.add(sun, sun.target, new THREE.HemisphereLight('#ffffff', '#d8c8b0', 1.35));
+  scene.add(sun, sun.target, new THREE.HemisphereLight('#ffffff', '#d8cfc2', 1.3));
   const std = p => { const m = new THREE.MeshStandardMaterial({ roughness: 0.95, ...p }); own.push(m); return m; }, plane = (w, h, m) => { const g = new THREE.PlaneGeometry(w, h); own.push(g); const q = new THREE.Mesh(g, m); q.receiveShadow = true; return q; };
   const ft = planks().clone(); ft.needsUpdate = true; ft.repeat.set(W / 150, D / 150); own.push(ft); const fl = plane(W, D, std({ map: ft, color: '#cdc6bd', roughness: 0.75 })); fl.rotation.x = -Math.PI / 2; fl.position.set(W / 2, 0, D / 2); scene.add(fl);
   slab(own, scene, std({ color: '#d9d2c4' }), W + 12, 8, D + 12, W / 2, -8.2, D / 2, 1);

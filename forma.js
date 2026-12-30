@@ -1,8 +1,8 @@
 // DREAMR — milyen formájú a termék? A 3D és a fotós nézet ebből rajzol (butor3d.js).
 // Tiszta függvény, DOM nélkül: böngészőben window.DRForma, Node-ban require('./forma.js').
-// Forrás: a termék neve, kategóriája, mérete és anyaga a katalógusból; az ismert IKEA-családoknál (CSALAD) a típus általánosan
-// ismert felépítése. NEM a termékfotó elemzése — a fotóval még össze kell vetni (docs/v2.md, „3D-formák”).
-(function(root,factory){ const api=factory(); if(typeof module==='object'&&module.exports) module.exports=api; else root.DRForma=api; })(typeof self!=='undefined'?self:this,function(){
+// Elsődleges forrás: a termékfotó alapján kézzel írt leírás (forma-foto.js). Ahol nincs: a termék neve, kategóriája, mérete és anyaga a katalógusból; az ismert IKEA-családoknál (CSALAD) a típus általánosan
+// ismert felépítése. (docs/v2.md, „3D-formák”).
+(function(root,factory){ const api=factory(typeof module==='object'&&module.exports?require('./forma-foto.js'):root.DRFormaFoto); if(typeof module==='object'&&module.exports) module.exports=api; else root.DRForma=api; })(typeof self!=='undefined'?self:this,function(FOTO){
   'use strict';
   // [minta, szín, anyag] — a hosszabb, pontosabb név előbb áll
   const SZIN=[
@@ -103,6 +103,8 @@
     }
     if(!o.test&&cat!=='lamp'){ // nincs szín a névben: a kategória szokásos színe, nem a termék adata
       o.szinbecsult=true; const farostos=!['sofa','chair','bed','ochair','rug','runner','bathmat','fridge','vanity'].includes(cat); o.test=cat==='fridge'||cat==='vanity'?'#e6e5e1':cat.includes('rug')||cat==='runner'||cat==='bathmat'?'#c6b28f':farostos?'#bf976a':'#9a9993'; o.testfa=farostos; if(o.fakeret||o.fej==='emelt') o.test='#dcc194'; }
+    // ha a termék fotója alapján van leírásunk, az az irányadó
+    const id=it.vid||(it.variant||{}).id, foto=FOTO&&id&&FOTO[id]; if(foto){ Object.assign(o,foto); o.biztos='foto'; if(foto.test) o.szinbecsult=false; }
     return o;
   }
   return {of,szinek,csalad,CSALADOK:Object.keys(CSALAD)};
