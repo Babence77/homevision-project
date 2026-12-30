@@ -1600,3 +1600,5 @@ body.off-fotok .th img{display:none;} body.off-fotok .th.has-photo{background:va
 @media(min-width:1001px) and (max-width:1100px){.nav-center a{padding:10px 9px;font-size:13.5px;}}
 @media(min-width:721px){#katTitle br{display:none;}}
 #pageKatalogus .pg-lead{max-width:none;}
+.j3-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;} .j3-wait{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:#4A5A75;}
+body.dark [data-j3view].sel{background:#E8B93E;color:#0B1B34;}

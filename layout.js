@@ -135,7 +135,7 @@
     if(room==='eloszoba'){ return {shoecab:[WALL,WALL],bench:[W/2,WALL]}; }
     if(room==='gardrob'){ const [ww]=sz('wardsys',125,40); return {wardsys:[(W-ww)/2,WALL],bench:[(W-110)/2,D-60]}; }
     if(room==='mosokonyha'||room==='spajz'||room==='tarolo'){ return {shelving:[WALL,WALL],bathcab:[W-50,WALL]}; }
-    const [kw]=sz('kdesk',96,60); return {kbed:[12,12],kdesk:[W-kw-12,12],wardrobe:[W-130,D-55-10],shelf:[12,D-40-10],lamp:[(W-30)/2,(D-40)/2]};
+    const [kw]=sz('kdesk',96,60); return {kbed:[12,12],kdesk:[W-kw-12,12],wardrobe:[W-130,D-55-10],shelf:[12,D-40-10],lamp:[W-kw-12-40,12]};
   }
 
   // R04: használati helyigény — a bútor eleje előtti szabad sáv. Az „eleje” a legközelebbi fallal szemközti oldal,
