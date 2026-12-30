@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-UK9O+rbB3KhDsGQrE55qyNAJCpV7WHc47zV2U5f4bE4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://cdn.jsdelivr.net https://bawqlphksmkgmwnmbcqi.supabase.co/functions/v1/latvany; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DREAMR — lakberendező tervező</title>
-<meta name="dreamr-build" content="dreamr-v30">
+<meta name="dreamr-build" content="dreamr-v31">
 <!-- O06: meghívásos béta — keresők ne indexeljék (nyitás: a 12. szakasz döntésével, docs/kiadas/eles.md) -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Lakberendező tervező valódi IKEA, JYSK, Mömax és Möbelix bútorokkal: alaprajz, 3D nézet, költség és bevásárlólista egy helyen. Béta.">
@@ -28,9 +28,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- T04: az app.js a katalógus után indul, de a letöltése ne várjon rá -->
-<link rel="preload" href="app.js?v=dreamr-v30" as="script">
-<link rel="stylesheet" href="dreamr.css?v=dreamr-v30">
-<link rel="stylesheet" href="telefon.css?v=dreamr-v30" media="(max-width:720px)">
+<link rel="preload" href="app.js?v=dreamr-v31" as="script">
+<link rel="stylesheet" href="dreamr.css?v=dreamr-v31">
+<link rel="stylesheet" href="telefon.css?v=dreamr-v31" media="(max-width:720px)">
 </head>
 <body>
   <nav class="nav pg-nav">
@@ -412,7 +412,7 @@
               <div class="lvp-up"><div class="lvp-phone" aria-hidden="true"><i></i><i></i><i class="lvp-scan"></i></div><div><h3 data-i18n="lvpUpH">Töltsd fel a szobád fotóját</h3><p data-i18n="lvpUpP">JPG vagy PNG, telefonról is. A fotód a gépeden marad, nem töltjük fel.</p><button type="button" class="lv-btn-dark" id="lvPhotoBtn" data-i18n="lvpUpBtn">Fotó kiválasztása</button> <button type="button" class="minibtn" id="lvSampleBtn" data-i18n="lvpSample">Kipróbálom mintafotón</button><input type="file" id="lvPhotoFile" accept="image/*" hidden><p class="lv-err" id="lvPhotoNA" hidden></p></div></div>
               <div class="lvp-tips"><h3 data-i18n="lvpTipsH">Így lesz a legszebb</h3><ol data-i18n-html="lvpTips"><li>Nappali fénynél, lámpák nélkül</li><li>Hátrálj ki az ajtóig, tartsd vízszintesen</li><li>Látsszon a szemközti fal mind a négy sarka és a padló</li><li>Pakold el, amit nem akarsz a képen</li></ol></div>
             </div>
-            <p class="lvp-note" data-i18n="lvpNote">Méretarányos vázlat: a bútorok mérete és színe a termékhez igazodik, a formájuk a termék típusát követi, nem a fotóját. A pontos méretet az alaprajz, az árat a lista adja: ugyanazokkal a bútorokkal.</p>
+            <p class="lvp-note" data-i18n="lvpNote">Méretarányos vázlat: a bútorok mérete a termékhez igazodik, a formájuk és a színük a bolti fotó alapján készült egyszerűsített rajz, ahol nincs fotónk, ott a típust követi. A pontos méretet az alaprajz, az árat a lista adja: ugyanazokkal a bútorokkal.</p>
             </div>
           </div>
         </div>
@@ -618,22 +618,23 @@
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js" defer></script>
-<script src="cloud.js?v=dreamr-v30" defer></script>
-<script src="sales-data.js?v=dreamr-v30" defer></script>
-<script src="pricing.js?v=dreamr-v30" defer></script>
-<script src="motion.js?v=dreamr-v30" defer></script>
+<script src="cloud.js?v=dreamr-v31" defer></script>
+<script src="sales-data.js?v=dreamr-v31" defer></script>
+<script src="pricing.js?v=dreamr-v31" defer></script>
+<script src="motion.js?v=dreamr-v31" defer></script>
 <!-- A katalógust a catalog.js tölti be, és utána indítja az app.js-t (3. szakasz) -->
-<script src="a11y.js?v=dreamr-v30" defer></script>
-<script src="recommendations.js?v=dreamr-v30" defer></script>
-<script src="forma.js?v=dreamr-v30" defer></script>
-<script src="rajzok.js?v=dreamr-v30" defer></script>
-<script src="layout.js?v=dreamr-v30" defer></script>
-<script src="elit.js?v=dreamr-v30" defer></script>
-<script src="festek.js?v=dreamr-v30" defer></script>
-<script src="profil.js?v=dreamr-v30" defer></script>
-<script src="technika.js?v=dreamr-v30" defer></script>
-<script src="jelenet3d.js?v=dreamr-v30" defer></script>
-<script src="catalog.js?v=dreamr-v30" defer></script>
-<script type="module" src="latvany.js?v=dreamr-v30"></script>
+<script src="a11y.js?v=dreamr-v31" defer></script>
+<script src="recommendations.js?v=dreamr-v31" defer></script>
+<script src="forma-foto.js?v=dreamr-v31" defer></script>
+<script src="forma.js?v=dreamr-v31" defer></script>
+<script src="rajzok.js?v=dreamr-v31" defer></script>
+<script src="layout.js?v=dreamr-v31" defer></script>
+<script src="elit.js?v=dreamr-v31" defer></script>
+<script src="festek.js?v=dreamr-v31" defer></script>
+<script src="profil.js?v=dreamr-v31" defer></script>
+<script src="technika.js?v=dreamr-v31" defer></script>
+<script src="jelenet3d.js?v=dreamr-v31" defer></script>
+<script src="catalog.js?v=dreamr-v31" defer></script>
+<script type="module" src="latvany.js?v=dreamr-v31"></script>
 </body>
 </html>

@@ -36,7 +36,7 @@ Egy weboldal általában három részből áll — mi is így bontottuk szét:
 - **`index.html`** — a **szerkezet** (a „csontváz”): milyen elemek vannak az oldalon (gombok, dobozok, szövegek).
 - **`styles.css`** — a **megjelenés** (a „ruha”): színek, méretek, elrendezés, hogy szép legyen.
 - **`app.js`** — a **működés** (az „agy”): a logika — az árak, a szűrők, az alaprajz, minden interaktív dolog.
-- **`szoba3d.js`** — a Látvány **3D-nézete** (Three.js); a bútorokat a **`butor3d.js`** rajzolja, a formájukat a **`forma.js`** adja a termék neve, típusa, mérete és anyaga alapján (`docs/v2.md`, 6. pont). WebGL nélkül a `jelenet3d.js` dobozos nézete a tartalék.
+- **`szoba3d.js`** — a Látvány **3D-nézete** (Three.js); a bútorokat a **`butor3d.js`** rajzolja, a formájukat a **`forma-foto.js`** (bolti fotó alapján leírt termékek) és a **`forma.js`** (a többi: név, típus, méret, anyag) adja (`docs/v2.md`, 6. pont). WebGL nélkül a `jelenet3d.js` dobozos nézete a tartalék.
 - **`viewer3d.js`** — korábbi, a felületről elérhetetlen 3D-nézet: betölti a `models/` mappa 3D-bútormodelljeit és felépíti a szobát.
 
 A `README.md` (ez a fájl) pedig a leírás magának a projektnek.
