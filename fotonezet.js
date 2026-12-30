@@ -3,9 +3,8 @@
 // A kamera számolása: foto-kamera.js. A bútorok helye, mérete, ára az app.js tervéből jön (window.DRFoto.mount → api.scene()).
 // Ami itt látszik, méretarányos vázlat a termék méretével és színével — nem a termék fotója. Ezt a felület és a letöltött kép is kiírja.
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { calibrate, project, toFloor, viewMatrix, fovY, wallFrame, bestWall, frontOf } from './foto-kamera.js?v=dreamr-v29';
+import { build, slab, blob, gl } from './butor3d.js?v=dreamr-v30';
+import { calibrate, project, toFloor, viewMatrix, fovY, wallFrame, bestWall, frontOf } from './foto-kamera.js?v=dreamr-v30';
 
 const TXT = {
   hu: {
@@ -18,7 +17,7 @@ const TXT = {
     height: p => `A megjelölt fal ${Math.abs(p)}%-kal ${p > 0 ? 'magasabb' : 'alacsonyabb'}, mint a megadott belmagasság. Ellenőrizd a méretet vagy a felső sarkokat.`,
     newPhoto: 'Új fotó', edit: 'Sarkok igazítása', orig: 'Eredeti (nyomva tartva)', dl: 'Kép letöltése', three: 'Három keret egy képen', busy: 'Készül a kép…',
     drag: 'Húzd a bútorokat a padlón. A szabályok ugyanazok, mint az alaprajzon.', hidden: n => `Nincs a képen: ${n}. A listában és az összegben benne van.`,
-    note: 'Méretarányos vázlat: a méret és a szín a termékhez igazodik, a forma nem.', local: 'A fotód a gépeden marad, nem töltjük fel.',
+    note: 'Méretarányos vázlat: a méret és a szín a termékhez, a forma a termék típusához igazodik.', local: 'A fotód a gépeden marad, nem töltjük fel.',
     stamp: 'Méretarányos látványterv', title: 'Mennyiből lakható?', foot: 'Valódi bolti termékek · bútor és festék', seen: n => `${n} látszik`, ship: 'szállítással', noShip: 'a szállítás egy része nincs benne', prices: 'Árak', noGl: 'Ez a böngésző nem tud 3D-t rajzolni, ezért a fotós nézet itt nem működik.',
     photoErr: 'Ezt a fotót nem sikerült megnyitni. Próbálj egy JPG vagy PNG képet.', saveErr: 'A képet nem sikerült elkészíteni. Próbáld újra.', stage: 'A szobád fotója a bútorokkal', none: 'nem rakható össze', keys: 'Nyilakkal is mozgatható'
   },
@@ -32,7 +31,7 @@ const TXT = {
     height: p => `The marked wall is ${Math.abs(p)}% ${p > 0 ? 'taller' : 'lower'} than the ceiling height you entered. Check the size or the top corners.`,
     newPhoto: 'New photo', edit: 'Adjust corners', orig: 'Original (hold)', dl: 'Download image', three: 'Three budgets in one image', busy: 'Creating the image…',
     drag: 'Drag the furniture on the floor. The rules are the same as on the floor plan.', hidden: n => `Not in the photo: ${n}. Still in the list and in the total.`,
-    note: 'To-scale sketch: size and colour follow the product, the shape does not.', local: 'Your photo stays on your device. We do not upload it.',
+    note: 'To-scale sketch: size and colour follow the product, the shape follows its type.', local: 'Your photo stays on your device. We do not upload it.',
     stamp: 'To-scale visualization', title: 'What does it cost to live here?', foot: 'Real store products · furniture and paint', seen: n => `${n} visible`, ship: 'delivery included', noShip: 'part of the delivery is not included', prices: 'Prices', noGl: 'This browser cannot draw 3D, so the photo view does not work here.',
     photoErr: 'This photo could not be opened. Try a JPG or PNG image.', saveErr: 'The image could not be created. Please try again.', stage: 'Photo of your room with the furniture', none: 'not possible', keys: 'Arrow keys work too'
   }
@@ -40,116 +39,7 @@ const TXT = {
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const MAX = 1920;
 
-// ---------- anyagok ----------
-const texCache = {};
-function texture(kind) {   // apró, ismétlődő felületi minta: szövet vagy faerezet (szürke, a termék színe szorozza)
-  if (texCache[kind]) return texCache[kind];
-  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), id = g.createImageData(256, 256);
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const wave = Array.from({ length: 6 }, () => [rnd() * 6.28, 1 + Math.floor(rnd() * 3)]);
-  for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) {
-    let v;
-    if (kind === 'wood') { const u = x / 256 * 6.2832, d = wave.reduce((a, [p, k]) => a + Math.sin(u * k + p) * 0.22, 0); v = 228 + 6 * Math.sin((y + d) / 256 * 6.2832 * 7) + 7 * Math.sin((y + d * 2) / 256 * 6.2832 * 23) + 5 * Math.sin((y + d) / 256 * 6.2832 * 61) + rnd() * 9; }
-    else v = 218 + ((x >> 1) % 2 ^ (y >> 1) % 2 ? 14 : -10) + rnd() * 26;
-    const i = (y * 256 + x) * 4; id.data[i] = id.data[i + 1] = id.data[i + 2] = Math.max(0, Math.min(255, v)); id.data[i + 3] = 255;
-  }
-  g.putImageData(id, 0, 0);
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-  return texCache[kind] = t;
-}
-const mix = (hex, k) => { const c = new THREE.Color(hex); return k >= 0 ? c.lerp(new THREE.Color('#ffffff'), k) : c.lerp(new THREE.Color('#14100c'), -k); };
-function material(own, type, color, shade = 0) {
-  const m = new THREE.MeshStandardMaterial({ color: mix(color, shade), roughness: type === 'metal' ? 0.35 : type === 'wood' ? 0.55 : type === 'lacquer' ? 0.42 : 0.95, metalness: type === 'metal' ? 0.7 : 0 });
-  if (type === 'fabric' || type === 'wood') m.map = texture(type === 'fabric' ? 'fabric' : 'wood');
-  own.push(m); return m;
-}
-// Doboz a megadott mérettel; a minta léptéke centiméterhez igazodik, hogy ne nyúljon meg
-function slab(own, g, mat, w, h, d, x, y, z, r = 0.8) {
-  const rr = Math.min(r, w / 2.01, h / 2.01, d / 2.01), geo = new RoundedBoxGeometry(w, h, d, rr > 2 ? 4 : 2, rr);
-  if (mat.map) { const p = geo.attributes.position, n = geo.attributes.normal, uv = geo.attributes.uv, k = mat.map === texCache.wood ? 1 / 70 : 1 / 26;
-    for (let i = 0; i < p.count; i++) { const ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i)), az = Math.abs(n.getZ(i)), X = p.getX(i) + x, Y = p.getY(i), Z = p.getZ(i);
-      if (ay >= ax && ay >= az) uv.setXY(i, X * k, Z * k); else if (ax >= az) uv.setXY(i, Z * k, Y * k); else uv.setXY(i, X * k, Y * k); } }
-  own.push(geo); const m = new THREE.Mesh(geo, mat); m.position.set(x, y + h / 2, z); m.castShadow = m.receiveShadow = true; g.add(m); return m;
-}
-function rod(own, g, mat, r1, r2, h, x, y, z, open = false) {
-  const geo = new THREE.CylinderGeometry(r1, r2, h, 28, 1, open); own.push(geo); const m = new THREE.Mesh(geo, mat); m.position.set(x, y + h / 2, z); m.castShadow = true; m.receiveShadow = !open; g.add(m); return m;
-}
-
-// ---------- bútorok ----------
-// Helyi tengelyek: x a szélesség, z a mélység, a bútor eleje +z felé néz, y=0 a padló. Méret: a termék valódi mérete (cm).
-function build(kind, w, d, h, color, own) {
-  const g = new THREE.Group(), fab = s => material(own, 'fabric', color, s), light = new THREE.Color(color).getHSL({}).l > 0.72;
-  const woodish = light ? 'lacquer' : 'wood', body = s => material(own, woodish, color, s), dark = () => material(own, 'metal', '#2a2a2c');
-  const S = (m, W, H, D, x, y, z, r) => slab(own, g, m, W, H, D, x, y, z, r);
-  const legs = (H, m, s = 4, inset = 3) => [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => S(m, s, H, s, a * (w / 2 - s / 2 - inset), 0, b * (d / 2 - s / 2 - inset), 0.6));
-  if (kind === 'rug') { S(fab(0), w, 1.2, d, 0, 0, 0, 0.5); S(fab(0.16), w - 24, 0.3, d - 24, 0, 1.1, 0, 0.1); return g; }
-  if (kind === 'sofa' || kind === 'chair') {
-    const arm = Math.max(9, Math.min(20, w * (kind === 'sofa' ? 0.085 : 0.14))), back = Math.max(14, d * 0.2), leg = Math.min(12, h * 0.14), seat = h * 0.52, n = kind === 'sofa' ? (w > 190 ? 3 : w > 130 ? 2 : 1) : 1;
-    const base = fab(-0.08), cu = fab(0.05); S(base, w - 2, seat * 0.5, d - 4, 0, leg, 0, 3);
-    S(base, w, h - leg - 6, back, 0, leg, -d / 2 + back / 2, 5);
-    [-1, 1].forEach(a => S(base, arm, h * 0.74 - leg, d - 3, a * (w / 2 - arm / 2), leg, 0, 5));
-    const iw = (w - 2 * arm) / n;
-    for (let i = 0; i < n; i++) { const x = -w / 2 + arm + iw * (i + 0.5); S(cu, iw - 1.2, seat * 0.5, d - back - 2, x, leg + seat * 0.42, back / 2, 5);
-      const b = S(cu, iw - 2, h * 0.46, 16, x, seat * 0.86 + leg * 0.4, -d / 2 + back + 6, 7); b.rotation.x = -0.14; }
-    const lm = material(own, 'wood', '#6b4a2e'); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => rod(own, g, lm, 2.2, 1.5, leg + 1, a * (w / 2 - 9), 0, b * (d / 2 - 9)));
-    return g;
-  }
-  if (kind === 'bed' || kind === 'kbed') {
-    const matH = Math.min(24, h * 0.5), fr = Math.max(12, h - matH), sheet = material(own, 'fabric', '#f1eee8'), hb = Math.max(h + 45, 95);
-    S(body(0), w, fr, d, 0, 5, 0, 1.5); S(body(-0.05), w, hb, 6, 0, 0, -d / 2 + 3, 2); S(sheet, w - 6, matH, d - 12, 0, fr + 2, 2, 6);
-    S(fab(light ? -0.12 : 0.2), w + 1, 7, d * 0.62, 0, fr + matH - 1.5, d * 0.18, 3); S(sheet, w - 2, 7.6, 24, 0, fr + matH - 1.4, -d * 0.12, 3);
-    const n = w > 120 ? 2 : 1, pw = Math.min(70, w / n - 10); for (let i = 0; i < n; i++) { const p = S(sheet, pw, 14, 42, n === 1 ? 0 : (i ? 1 : -1) * w / 4, fr + matH, -d / 2 + 34, 6.5); p.rotation.x = -0.28; }
-    return g;
-  }
-  if (['coffee', 'dtable', 'desk', 'kdesk'].includes(kind)) {
-    const top = body(0), t = kind === 'coffee' ? 3.5 : 3, lm = light ? body(-0.04) : body(-0.12); S(top, w, t, d, 0, h - t, 0, 1);
-    S(lm, w - 14, kind === 'coffee' ? 4 : 7, 2, 0, h - t - (kind === 'coffee' ? 4 : 7), -d / 2 + 6, 0.4); legs(h - t, lm, kind === 'coffee' ? 4.5 : 5.5, 2);
-    if (kind === 'coffee' && h > 34) S(lm, w - 10, 2, d - 10, 0, h * 0.28, 0, 0.5);
-    return g;
-  }
-  if (kind === 'dchair' || kind === 'barstool' || kind === 'ochair') {
-    const sh = kind === 'barstool' ? Math.min(h, 75) - 5 : Math.min(46, h * 0.52), sm = kind === 'ochair' ? fab(0) : body(0);
-    if (kind === 'ochair') { const m = dark(); rod(own, g, m, 2.4, 2.4, sh - 6, 0, 6, 0); for (let i = 0; i < 5; i++) { const a = i / 5 * 6.283, r = Math.min(w, d) * 0.42, s = slab(own, g, m, r, 3, 4, Math.cos(a) * r / 2, 4, Math.sin(a) * r / 2, 1); s.rotation.y = -a; const c = rod(own, g, m, 2.6, 2.6, 4.5, Math.cos(a) * r, 0, Math.sin(a) * r); c.castShadow = true; }
-      S(sm, w * 0.78, 8, d * 0.74, 0, sh, 2, 3.5); const b = S(sm, w * 0.72, h - sh - 14, 6, 0, sh + 12, -d * 0.34, 3); b.rotation.x = -0.1; return g; }
-    S(sm, w, 4, d - 4, 0, sh, 2, 1.8); legs(sh, body(-0.12), 3.6, 1.5);
-    if (kind === 'dchair') { [-1, 1].forEach(a => S(body(-0.12), 3.4, h - sh, 3.4, a * (w / 2 - 3.4), sh, -d / 2 + 3, 1)); S(sm, w - 5, Math.max(12, (h - sh) * 0.42), 2.6, 0, h - Math.max(12, (h - sh) * 0.42), -d / 2 + 3, 1.2); }
-    return g;
-  }
-  if (kind === 'lamp') {
-    const m = dark(), sr = Math.min(w, d) / 2, sh = Math.min(34, h * 0.2), shade = new THREE.MeshStandardMaterial({ color: '#f6ead2', emissive: '#ffdca0', emissiveIntensity: 0.3, side: THREE.DoubleSide, roughness: 0.9 }); own.push(shade);
-    rod(own, g, m, sr * 0.72, sr * 0.76, 2, 0, 0, 0); rod(own, g, m, 1, 1, h - sh * 0.5, 0, 1, 0); rod(own, g, shade, sr * 0.74, sr, sh, 0, h - sh, 0, true); return g;
-  }
-  if (kind === 'island') { S(body(-0.04), w - 6, h - 4, d - 8, 0, 0, 0, 0.8); S(material(own, 'wood', '#a57c50'), w, 4, d, 0, h - 4, 0, 1); return g; }
-  // polcos és ajtós szekrények
-  const open = ['shelf', 'shelving', 'wardsys'].includes(kind), m = body(0), t = 2.2, foot = ['tv', 'sideboard', 'nightstand', 'bench'].includes(kind) ? Math.min(12, h * 0.2) : 4, H = h - foot;
-  if (foot > 5) legs(foot, light ? material(own, 'wood', '#a57c50') : dark(), 3.2, 4); else S(body(-0.2), w - 4, foot, d - 5, 0, 0, -1.5, 0.3);
-  if (kind === 'bench') { S(m, w, 5, d, 0, h - 5, 0, 1.5); S(body(-0.08), w - 8, 3, d - 8, 0, foot, 0, 0.6); [-1, 1].forEach(a => S(m, 4, H - 5, d - 2, a * (w / 2 - 2), foot, 0, 0.6)); return g; }
-  if (open) {
-    [-1, 1].forEach(a => S(m, t, H, d, a * (w / 2 - t / 2), foot, 0, 0.4)); S(body(-0.12), w - 2, H, 1, 0, foot, -d / 2 + 0.6, 0.2);
-    const n = Math.max(2, Math.round(H / 36)); for (let i = 0; i <= n; i++) S(m, w - 2 * t, t, d - 1, 0, foot + i * (H - t) / n, 0, 0.3); return g;
-  }
-  S(m, w, H, d - 2, 0, foot, -1, 0.8);
-  const rows = kind === 'nightstand' ? 2 : kind === 'shoecab' ? 3 : ['tv', 'sideboard', 'vanity', 'kcabinet'].includes(kind) && H > 62 ? 2 : 1, cols = kind === 'nightstand' ? 1 : Math.max(1, Math.round(w / (h > 120 ? 50 : 45))), fw = w / cols, fh = H / rows, front = body(light ? 0.04 : 0.07), knob = dark();
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const x = -w / 2 + fw * (c + 0.5), y = foot + r * fh; S(front, fw - 0.8, fh - 0.8, 1.8, x, y + 0.4, d / 2 - 1, 0.4);
-    if (H > 110) S(knob, 1.1, 16, 1.6, x + (c % 2 ? -1 : 1) * (fw / 2 - 5), y + fh / 2 - 8, d / 2 + 0.4, 0.4); else S(knob, Math.min(12, fw * 0.3), 1.1, 1.6, x, y + fh - 6, d / 2 + 0.4, 0.4); }
-  return g;
-}
-let blobTex = null;
-function blob(own, w, d) {   // puha érintkezési árnyék a bútor alatt
-  if (!blobTex) { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.filter = 'blur(11px)'; g.fillStyle = '#000'; g.fillRect(24, 24, 80, 80); g.filter = 'none'; blobTex = new THREE.CanvasTexture(c); }
-  const geo = new THREE.PlaneGeometry(w * 1.55, d * 1.55), m = new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, opacity: 0.42, depthWrite: false, color: '#1c130a' }); own.push(geo, m);
-  const p = new THREE.Mesh(geo, m); p.rotation.x = -Math.PI / 2; return p;
-}
-
 // ---------- jelenet ----------
-let shared = null;   // egyetlen WebGL-környezet: a képernyő és a letöltött képek is ezt használják
-function gl() {
-  if (shared) return shared;
-  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
-  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.setPixelRatio(1); r.setClearColor(0, 0);
-  const pm = new THREE.PMREMGenerator(r), env = pm.fromScene(new RoomEnvironment(r), 0.04).texture; pm.dispose();
-  return shared = { r, env };
-}
 const FRONT_WALL = { down: 'top', up: 'bottom', right: 'left', left: 'right' }, OPPOSITE = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' };   // melyik falnak háttal áll
 const YAW = { down: 0, up: Math.PI, right: Math.PI / 2, left: -Math.PI / 2 };   // az eleje iránya az alaprajzon (y lefelé = +z)
 const WALL_YAW = { top: 0, bottom: Math.PI, left: -Math.PI / 2, right: Math.PI / 2 };   // az alaprajz elfordítása, hogy az adott fal legyen szemben
@@ -167,7 +57,7 @@ function buildScene(data, cam, wall, exposure) {
     if (depth - R < 25 || !px || px[0] < -0.03 * cam.w || px[0] > 1.03 * cam.w || px[1] > 1.08 * cam.h || px[1] < 0) { hidden.add(p.productId); return; }
     // a kép alján, háttal álló bútor (pl. TV-állvány a kanapéval szemben) eltakarná a szobát: kimarad a képből, és a felület kiírja
     if (!p.rug && !['dchair', 'ochair', 'barstool'].includes(p.kind) && FRONT_WALL[front] === OPPOSITE[wall] && Z > fr.depth * 0.6) { hidden.add(p.productId); return; }
-    const g = build(p.kind, side ? p.d : p.w, side ? p.w : p.d, Math.max(2, p.h || 60), /^#[0-9a-f]{6}$/i.test(p.color || '') ? p.color : '#9a9993', own);
+    const g = build(p, side ? p.d : p.w, side ? p.w : p.d, own);
     const root = new THREE.Group(); root.add(g);
     if (p.instanceId === (data.tv && data.tv.instanceId) || (data.tv && data.tv.mode === 'stand' && p.productId === 'tv')) { const tm = new THREE.MeshStandardMaterial({ color: '#0c0d10', roughness: 0.18, metalness: 0.3 }); own.push(tm); slab(own, g, tm, data.tv.w, data.tv.h, 4, 0, p.h + 4, 0, 1); slab(own, g, tm, 24, 4, 16, 0, p.h, 0, 1); }
     // az alaprajz y tengelye itt +z; az oldalra néző bútor és a kiválasztott fal együtt adja az elfordulást
