@@ -35,7 +35,7 @@ export async function fetchPage(url, { timeoutMs = 25000, maxHops = 5 } = {}) {
         continue;
       }
       const html = await res.text();
-      return { status: res.status, finalUrl: current, chain, html };
+      return { status: res.status, finalUrl: current, chain, html, retryAfter: retryAfterMs(res.headers.get('retry-after')) };
     }
     return { status: 0, finalUrl: current, chain, html: '', error: 'túl sok átirányítás' };
   } catch (e) {
@@ -43,14 +43,24 @@ export async function fetchPage(url, { timeoutMs = 25000, maxHops = 5 } = {}) {
   }
 }
 
+// Retry-After fejléc (másodperc vagy dátum) → ezredmásodperc; hiányzó vagy értelmetlen értéknél null.
+export const retryAfterMs = (v, now = Date.now()) => {
+  if (!v) return null;
+  const ms = /^\d+$/.test(v.trim()) ? +v * 1000 : Date.parse(v) - now;
+  return Number.isFinite(ms) ? Math.max(0, ms) : null;
+};
+
 // Újrapróbálás átmeneti hibánál (hálózat, időtúllépés, 429, 5xx) — 403/404-nél nem, az végleges.
-export async function fetchWithRetry(url, { retries = 2, backoffMs = [2000, 6000], ...opts } = {}) {
+// 429 („túl sok kérés”): annyit várunk, amennyit a bolt kér; ha nem mondja meg, egy percet. Ha túl sokat kér, feladjuk.
+export async function fetchWithRetry(url, { retries = 2, backoffMs = [2000, 6000], rateWaitMs = 60000, maxWaitMs = 120000, ...opts } = {}) {
   let page;
   for (let attempt = 0; attempt <= retries; attempt++) {
     page = await fetchPage(url, opts);
     const transient = page.error || page.status === 429 || page.status >= 500;
     if (!transient) return { ...page, attempts: attempt + 1 };
-    if (attempt < retries) await new Promise(r => setTimeout(r, backoffMs[attempt] ?? backoffMs.at(-1)));
+    let wait = backoffMs[attempt] ?? backoffMs.at(-1);
+    if (page.status === 429) { wait = page.retryAfter ?? rateWaitMs; if (attempt >= 1 || wait > maxWaitMs) return { ...page, attempts: attempt + 1 }; }
+    if (attempt < retries) await new Promise(r => setTimeout(r, wait));
   }
   return { ...page, attempts: retries + 1 };
 }

@@ -1,11 +1,11 @@
 {
- "_leiras": "Boltonkénti árforrás-beállítás az update-prices.mjs számára. failThreshold: ha a bolt linkjeinek ennél nagyobb része sikertelen, a futás piros (hibás). expectBlocked: a bolt ismerten robotszűrő mögött van — próbálkozunk, jelentjük, de nem bukik el miatta a futás, és az árai 'nem ellenőrzöttként' jelennek meg. Ezt partnerenként (pl. hivatalos adatforrás) kell véglegesen rendezni.",
+ "_leiras": "Boltonkénti árforrás-beállítás az update-prices.mjs számára. failThreshold: ha a bolt linkjeinek ennél nagyobb része sikertelen, a futás piros (hibás). delayMs: szünet két lekérés között ezredmásodpercben (alap: 400). expectBlocked: a bolt ismerten robotszűrő mögött van — próbálkozunk, jelentjük, de nem bukik el miatta a futás, és az árai 'nem ellenőrzöttként' jelennek meg. Ezt partnerenként (pl. hivatalos adatforrás) kell véglegesen rendezni.",
  "stores": {
   "ikea":    { "failThreshold": 0.2 },
   "jysk":    { "failThreshold": 0.2 },
   "momax":   { "failThreshold": 0.2, "expectBlocked": true, "since": "2026-11-12", "note": "Cloudflare robotszűrő (HTTP 403). Nem kerüljük meg; partneri adatforrás kell." },
   "mobelix": { "failThreshold": 0.2, "expectBlocked": true, "since": "2026-11-12", "note": "Cloudflare robotszűrő (HTTP 403). Nem kerüljük meg; partneri adatforrás kell." },
-  "juro":    { "failThreshold": 0.25, "note": "Helyi bolt (Miskolc), WooCommerce termékoldal JSON-LD ajánlata. Tájékoztató ár (a bolt szerint)." },
+  "juro":    { "failThreshold": 0.25, "delayMs": 5000, "note": "A bolt szervere sűrű lekérésnél 429-et (túl sok kérés) ad, ezért 5 másodpercenként kérdezzük. Helyi bolt (Miskolc), WooCommerce termékoldal JSON-LD ajánlata. Tájékoztató ár (a bolt szerint)." },
   "rutin":   { "failThreshold": 0.25, "note": "Helyi bolt (Kazincbarcika), WooCommerce termékoldal JSON-LD ajánlata." },
   "butornekem": { "failThreshold": 0.25, "note": "Helyi bolt (Miskolc), VirtueMart termékoldal JSON-LD ajánlata (egy termék az oldalon)." }
  }

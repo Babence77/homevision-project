@@ -58,7 +58,12 @@ console.log(`Termékek: ${catalog.size}${FAIL_STORE ? `  (PRÓBA: a(z) ${FAIL_ST
 
 // --- 2) Végigmegyünk minden terméken ---
 const items = {}; const stats = {};
-for (const [id, it] of catalog) {
+// A legrégebben ellenőrzött termék kerül előre: ha egy bolt menet közben lassítást kér, másnap a kimaradtakkal kezdünk.
+const byStore = {}; for (const e of catalog) (byStore[e[1].store] ||= []).push(e);
+for (const l of Object.values(byStore)) l.sort((a, b) => String(previous[a[0]]?.checkedAt || '').localeCompare(String(previous[b[0]]?.checkedAt || '')));
+const queue = [...catalog.values()].map(it => byStore[it.store].shift());   // a boltok váltakozása megmarad
+const limited = new Set();   // boltok, amelyek ebben a futásban tartósan 429-et (túl sok kérés) adtak: többet nem kérdezzük őket
+for (const [id, it] of queue) {
   const url = it.url;
   const st = (stats[it.store] ||= { total: 0, ok: 0, failed: 0, statuses: {}, changed: 0 });
   const prev = previous[id] || null;
@@ -67,7 +72,9 @@ for (const [id, it] of catalog) {
   const now = new Date();
   const page = it.store === FAIL_STORE
     ? { status: 0, finalUrl: url, chain: [], html: '', error: 'szándékosan elrontott forrás (DREAMR_FAIL_STORE)', attempts: 1 }
+    : limited.has(it.store) ? { status: 429, finalUrl: url, chain: [], html: '', attempts: 0 }
     : await fetchWithRetry(url);
+  if (page.status === 429 && page.attempts) { limited.add(it.store); console.log(`LASSÍTÁS  ${it.store}: a bolt túl sok kérést jelez, a többi termékét ma nem kérdezzük le.`); }
   const r = evaluate(it.store, url, page, now);
   st.statuses[r.status] = (st.statuses[r.status] || 0) + 1;
 
@@ -93,7 +100,7 @@ for (const [id, it] of catalog) {
     st.failed++;
     console.log(`HIBA      ${r.status.padEnd(18)} ${it.name} — ${r.reason}${page.attempts > 1 ? ` (${page.attempts} próbálkozás)` : ''}`);
   }
-  await sleep(400); // kíméletes tempó a boltok szervereivel
+  if (page.attempts !== 0) await sleep(config[it.store]?.delayMs ?? 400); // kíméletes tempó a boltok szervereivel
 }
 
 // --- 3) Hibaküszöb boltonként (A06) ---
