@@ -2,14 +2,14 @@
  "version": 4,
  "priceBasis": "salesUnit",
  "keyedBy": "variantId",
- "date": "2026-12-30",
- "updated": "2026-12-30T04:15:32.569Z",
+ "date": "2026-12-31",
+ "updated": "2026-12-31T04:18:30.816Z",
  "run": {
-  "startedAt": "2026-12-30T04:06:10.920Z",
-  "finishedAt": "2026-12-30T04:15:32.569Z",
+  "startedAt": "2026-12-31T04:05:50.604Z",
+  "finishedAt": "2026-12-31T04:18:30.816Z",
   "healthy": false,
   "problems": [
-   "juro: teljes kiesés — 52/52 sikertelen"
+   "juro: 26/52 sikertelen (50% > 25%)"
   ],
   "stores": {
    "ikea": {
@@ -33,7 +33,7 @@
      "gone": 2,
      "redirect": 1
     },
-    "changed": 13,
+    "changed": 0,
     "failRate": 0.13636363636363635,
     "expectBlocked": false
    },
@@ -61,13 +61,14 @@
    },
    "juro": {
     "total": 52,
-    "ok": 0,
-    "failed": 52,
+    "ok": 26,
+    "failed": 26,
     "statuses": {
-     "parse_error": 52
+     "ok": 26,
+     "http_error": 26
     },
     "changed": 0,
-    "failRate": 1,
+    "failRate": 0.5,
     "expectBlocked": false
    },
    "rutin": {
@@ -476,8 +477,8 @@
    "sku": "593.846.90",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:33.754Z",
-   "lastAttempt": "2026-12-30T04:07:33.754Z",
+   "checkedAt": "2026-12-31T04:07:18.592Z",
+   "lastAttempt": "2026-12-31T04:07:18.592Z",
    "status": "ok",
    "error": null
   },
@@ -489,8 +490,8 @@
    "sku": "601.556.02",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:31.174Z",
-   "lastAttempt": "2026-12-30T04:07:31.174Z",
+   "checkedAt": "2026-12-31T04:07:15.979Z",
+   "lastAttempt": "2026-12-31T04:07:15.979Z",
    "status": "ok",
    "error": null
   },
@@ -502,8 +503,8 @@
    "sku": "504.064.65",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:32.417Z",
-   "lastAttempt": "2026-12-30T04:07:32.417Z",
+   "checkedAt": "2026-12-31T04:07:17.308Z",
+   "lastAttempt": "2026-12-31T04:07:17.308Z",
    "status": "ok",
    "error": null
   },
@@ -515,8 +516,8 @@
    "sku": 691,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:12:35.447Z",
-   "lastAttempt": "2026-12-30T04:12:35.447Z",
+   "checkedAt": "2026-12-31T04:15:32.158Z",
+   "lastAttempt": "2026-12-31T04:15:32.158Z",
    "status": "ok",
    "error": null
   },
@@ -528,8 +529,8 @@
    "sku": 371,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:12:27.758Z",
-   "lastAttempt": "2026-12-30T04:12:27.758Z",
+   "checkedAt": "2026-12-31T04:15:28.249Z",
+   "lastAttempt": "2026-12-31T04:15:28.249Z",
    "status": "ok",
    "error": null
   },
@@ -541,8 +542,8 @@
    "sku": 403,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:12:31.894Z",
-   "lastAttempt": "2026-12-30T04:12:31.894Z",
+   "checkedAt": "2026-12-31T04:15:30.207Z",
+   "lastAttempt": "2026-12-31T04:15:30.207Z",
    "status": "ok",
    "error": null
   },
@@ -554,8 +555,8 @@
    "sku": "304.984.18",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:29.744Z",
-   "lastAttempt": "2026-12-30T04:07:29.744Z",
+   "checkedAt": "2026-12-31T04:07:14.279Z",
+   "lastAttempt": "2026-12-31T04:07:14.279Z",
    "status": "ok",
    "error": null
   },
@@ -567,8 +568,8 @@
    "sku": "805.350.79",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:02.789Z",
-   "lastAttempt": "2026-12-30T04:09:02.789Z",
+   "checkedAt": "2026-12-31T04:08:50.025Z",
+   "lastAttempt": "2026-12-31T04:08:50.025Z",
    "status": "ok",
    "error": null
   },
@@ -580,8 +581,8 @@
    "sku": "106.230.36",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:00.076Z",
-   "lastAttempt": "2026-12-30T04:09:00.076Z",
+   "checkedAt": "2026-12-31T04:08:47.045Z",
+   "lastAttempt": "2026-12-31T04:08:47.045Z",
    "status": "ok",
    "error": null
   },
@@ -593,8 +594,8 @@
    "sku": "405.350.00",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:01.420Z",
-   "lastAttempt": "2026-12-30T04:09:01.420Z",
+   "checkedAt": "2026-12-31T04:08:48.578Z",
+   "lastAttempt": "2026-12-31T04:08:48.578Z",
    "status": "ok",
    "error": null
   },
@@ -606,8 +607,8 @@
    "sku": "305.690.95",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:04.117Z",
-   "lastAttempt": "2026-12-30T04:09:04.117Z",
+   "checkedAt": "2026-12-31T04:08:51.444Z",
+   "lastAttempt": "2026-12-31T04:08:51.444Z",
    "status": "ok",
    "error": null
   },
@@ -619,8 +620,8 @@
    "sku": "406.303.18",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:10.165Z",
-   "lastAttempt": "2026-12-30T04:09:10.165Z",
+   "checkedAt": "2026-12-31T04:08:58.285Z",
+   "lastAttempt": "2026-12-31T04:08:58.285Z",
    "status": "ok",
    "error": null
   },
@@ -632,8 +633,8 @@
    "sku": "606.303.03",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:09.054Z",
-   "lastAttempt": "2026-12-30T04:09:09.054Z",
+   "checkedAt": "2026-12-31T04:08:57.060Z",
+   "lastAttempt": "2026-12-31T04:08:57.060Z",
    "status": "ok",
    "error": null
   },
@@ -645,8 +646,8 @@
    "sku": "004.473.50",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:05.324Z",
-   "lastAttempt": "2026-12-30T04:09:05.324Z",
+   "checkedAt": "2026-12-31T04:08:52.710Z",
+   "lastAttempt": "2026-12-31T04:08:52.710Z",
    "status": "ok",
    "error": null
   },
@@ -658,8 +659,8 @@
    "sku": "006.031.66",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:07.767Z",
-   "lastAttempt": "2026-12-30T04:09:07.767Z",
+   "checkedAt": "2026-12-31T04:08:55.329Z",
+   "lastAttempt": "2026-12-31T04:08:55.329Z",
    "status": "ok",
    "error": null
   },
@@ -671,8 +672,8 @@
    "sku": "606.102.63",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:06.533Z",
-   "lastAttempt": "2026-12-30T04:09:06.533Z",
+   "checkedAt": "2026-12-31T04:08:53.945Z",
+   "lastAttempt": "2026-12-31T04:08:53.945Z",
    "status": "ok",
    "error": null
   },
@@ -684,8 +685,8 @@
    "sku": "506.230.44",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:51.838Z",
-   "lastAttempt": "2026-12-30T04:08:51.838Z",
+   "checkedAt": "2026-12-31T04:08:38.598Z",
+   "lastAttempt": "2026-12-31T04:08:38.598Z",
    "status": "ok",
    "error": null
   },
@@ -697,8 +698,8 @@
    "sku": "095.167.11",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:57.199Z",
-   "lastAttempt": "2026-12-30T04:08:57.199Z",
+   "checkedAt": "2026-12-31T04:08:44.204Z",
+   "lastAttempt": "2026-12-31T04:08:44.204Z",
    "status": "ok",
    "error": null
   },
@@ -710,8 +711,8 @@
    "sku": "606.133.94",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:55.912Z",
-   "lastAttempt": "2026-12-30T04:08:55.912Z",
+   "checkedAt": "2026-12-31T04:08:42.791Z",
+   "lastAttempt": "2026-12-31T04:08:42.791Z",
    "status": "ok",
    "error": null
   },
@@ -723,8 +724,8 @@
    "sku": "805.564.01",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:54.588Z",
-   "lastAttempt": "2026-12-30T04:08:54.588Z",
+   "checkedAt": "2026-12-31T04:08:41.293Z",
+   "lastAttempt": "2026-12-31T04:08:41.293Z",
    "status": "ok",
    "error": null
   },
@@ -736,8 +737,8 @@
    "sku": "104.708.30",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:53.215Z",
-   "lastAttempt": "2026-12-30T04:08:53.215Z",
+   "checkedAt": "2026-12-31T04:08:40.418Z",
+   "lastAttempt": "2026-12-31T04:08:40.418Z",
    "status": "ok",
    "error": null
   },
@@ -749,8 +750,8 @@
    "sku": "505.644.45",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:58.791Z",
-   "lastAttempt": "2026-12-30T04:08:58.791Z",
+   "checkedAt": "2026-12-31T04:08:45.734Z",
+   "lastAttempt": "2026-12-31T04:08:45.734Z",
    "status": "ok",
    "error": null
   },
@@ -762,8 +763,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:15:16.901Z",
-   "lastAttempt": "2026-12-30T04:15:16.901Z",
+   "checkedAt": "2026-12-31T04:18:15.570Z",
+   "lastAttempt": "2026-12-31T04:18:15.570Z",
    "status": "ok",
    "error": null
   },
@@ -775,8 +776,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:15:18.083Z",
-   "lastAttempt": "2026-12-30T04:15:18.083Z",
+   "checkedAt": "2026-12-31T04:18:16.720Z",
+   "lastAttempt": "2026-12-31T04:18:16.720Z",
    "status": "ok",
    "error": null
   },
@@ -788,8 +789,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:15:15.503Z",
-   "lastAttempt": "2026-12-30T04:15:15.503Z",
+   "checkedAt": "2026-12-31T04:18:14.483Z",
+   "lastAttempt": "2026-12-31T04:18:14.483Z",
    "status": "ok",
    "error": null
   },
@@ -801,8 +802,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:15:22.156Z",
-   "lastAttempt": "2026-12-30T04:15:22.156Z",
+   "checkedAt": "2026-12-31T04:18:21.054Z",
+   "lastAttempt": "2026-12-31T04:18:21.054Z",
    "status": "ok",
    "error": null
   },
@@ -814,8 +815,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:15:19.557Z",
-   "lastAttempt": "2026-12-30T04:15:19.557Z",
+   "checkedAt": "2026-12-31T04:18:18.264Z",
+   "lastAttempt": "2026-12-31T04:18:18.264Z",
    "status": "ok",
    "error": null
   },
@@ -827,8 +828,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:15:20.831Z",
-   "lastAttempt": "2026-12-30T04:15:20.831Z",
+   "checkedAt": "2026-12-31T04:18:19.564Z",
+   "lastAttempt": "2026-12-31T04:18:19.564Z",
    "status": "ok",
    "error": null
   },
@@ -840,10 +841,10 @@
    "sku": "1212",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-29T04:21:50.411Z",
-   "lastAttempt": "2026-12-30T04:10:46.646Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:12:12.718Z",
+   "lastAttempt": "2026-12-31T04:12:12.718Z",
+   "status": "ok",
+   "error": null
   },
   "bed.kleppstad.feher-bezs-160-200": {
    "url": "https://www.ikea.com/hu/hu/p/kleppstad-agykeret-feher-vissle-bezs-10492672/",
@@ -853,8 +854,8 @@
    "sku": "104.926.72",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:02.804Z",
-   "lastAttempt": "2026-12-30T04:07:02.804Z",
+   "checkedAt": "2026-12-31T04:06:46.313Z",
+   "lastAttempt": "2026-12-31T04:06:46.313Z",
    "status": "ok",
    "error": null
   },
@@ -866,8 +867,8 @@
    "sku": "3640351",
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:00.178Z",
-   "lastAttempt": "2026-12-30T04:07:00.178Z",
+   "checkedAt": "2026-12-31T04:06:43.571Z",
+   "lastAttempt": "2026-12-31T04:06:43.571Z",
    "status": "ok",
    "error": null
   },
@@ -880,7 +881,7 @@
    "availability": null,
    "deliveryMultiple": null,
    "checkedAt": null,
-   "lastAttempt": "2026-12-30T04:06:59.087Z",
+   "lastAttempt": "2026-12-31T04:06:42.440Z",
    "status": "gone",
    "error": "kategória- vagy gyűjtőoldalra irányít: https://www.ikea.com/hu/hu/cat/termekek-products/",
    "finalUrl": "https://www.ikea.com/hu/hu/cat/termekek-products/"
@@ -893,8 +894,8 @@
    "sku": 4766,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:35.366Z",
-   "lastAttempt": "2026-12-30T04:13:35.366Z",
+   "checkedAt": "2026-12-31T04:16:28.963Z",
+   "lastAttempt": "2026-12-31T04:16:28.963Z",
    "status": "ok",
    "error": null
   },
@@ -906,8 +907,8 @@
    "sku": 4786,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:36.869Z",
-   "lastAttempt": "2026-12-30T04:13:36.869Z",
+   "checkedAt": "2026-12-31T04:16:30.552Z",
+   "lastAttempt": "2026-12-31T04:16:30.552Z",
    "status": "ok",
    "error": null
   },
@@ -919,8 +920,8 @@
    "sku": 4878,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:32.299Z",
-   "lastAttempt": "2026-12-30T04:13:32.299Z",
+   "checkedAt": "2026-12-31T04:16:25.804Z",
+   "lastAttempt": "2026-12-31T04:16:25.804Z",
    "status": "ok",
    "error": null
   },
@@ -932,8 +933,8 @@
    "sku": 4881,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:33.821Z",
-   "lastAttempt": "2026-12-30T04:13:33.821Z",
+   "checkedAt": "2026-12-31T04:16:27.440Z",
+   "lastAttempt": "2026-12-31T04:16:27.440Z",
    "status": "ok",
    "error": null
   },
@@ -945,8 +946,8 @@
    "sku": "405.712.48",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:57.704Z",
-   "lastAttempt": "2026-12-30T04:06:57.704Z",
+   "checkedAt": "2026-12-31T04:06:41.005Z",
+   "lastAttempt": "2026-12-31T04:06:41.005Z",
    "status": "ok",
    "error": null
   },
@@ -958,8 +959,8 @@
    "sku": "606.024.42",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:01.395Z",
-   "lastAttempt": "2026-12-30T04:07:01.395Z",
+   "checkedAt": "2026-12-31T04:06:45.009Z",
+   "lastAttempt": "2026-12-31T04:06:45.009Z",
    "status": "ok",
    "error": null
   },
@@ -971,8 +972,8 @@
    "sku": "901.602.11",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:37.794Z",
-   "lastAttempt": "2026-12-30T04:08:37.794Z",
+   "checkedAt": "2026-12-31T04:08:24.165Z",
+   "lastAttempt": "2026-12-31T04:08:24.165Z",
    "status": "ok",
    "error": null
   },
@@ -984,8 +985,8 @@
    "sku": "706.088.82",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:25.143Z",
-   "lastAttempt": "2026-12-30T04:08:25.143Z",
+   "checkedAt": "2026-12-31T04:08:10.408Z",
+   "lastAttempt": "2026-12-31T04:08:10.408Z",
    "status": "ok",
    "error": null
   },
@@ -997,8 +998,8 @@
    "sku": "805.739.57",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:28.495Z",
-   "lastAttempt": "2026-12-30T04:09:28.495Z",
+   "checkedAt": "2026-12-31T04:09:19.102Z",
+   "lastAttempt": "2026-12-31T04:09:19.102Z",
    "status": "ok",
    "error": null
   },
@@ -1010,8 +1011,8 @@
    "sku": "205.993.28",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:27.269Z",
-   "lastAttempt": "2026-12-30T04:09:27.269Z",
+   "checkedAt": "2026-12-31T04:09:17.635Z",
+   "lastAttempt": "2026-12-31T04:09:17.635Z",
    "status": "ok",
    "error": null
   },
@@ -1023,8 +1024,8 @@
    "sku": "205.861.42",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:26.025Z",
-   "lastAttempt": "2026-12-30T04:09:26.025Z",
+   "checkedAt": "2026-12-31T04:09:16.203Z",
+   "lastAttempt": "2026-12-31T04:09:16.203Z",
    "status": "ok",
    "error": null
   },
@@ -1034,10 +1035,10 @@
    "listPrice": null,
    "saleUntil": null,
    "sku": "106.391.36",
-   "availability": "InStock",
+   "availability": "InStoreOnly",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:24.872Z",
-   "lastAttempt": "2026-12-30T04:09:24.872Z",
+   "checkedAt": "2026-12-31T04:09:14.959Z",
+   "lastAttempt": "2026-12-31T04:09:14.959Z",
    "status": "ok",
    "error": null
   },
@@ -1049,8 +1050,8 @@
    "sku": "705.915.46",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:29.894Z",
-   "lastAttempt": "2026-12-30T04:08:29.894Z",
+   "checkedAt": "2026-12-31T04:08:15.940Z",
+   "lastAttempt": "2026-12-31T04:08:15.940Z",
    "status": "ok",
    "error": null
   },
@@ -1062,8 +1063,8 @@
    "sku": "605.839.24",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:30.975Z",
-   "lastAttempt": "2026-12-30T04:08:30.975Z",
+   "checkedAt": "2026-12-31T04:08:17.163Z",
+   "lastAttempt": "2026-12-31T04:08:17.163Z",
    "status": "ok",
    "error": null
   },
@@ -1075,8 +1076,8 @@
    "sku": "205.840.96",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:28.792Z",
-   "lastAttempt": "2026-12-30T04:08:28.792Z",
+   "checkedAt": "2026-12-31T04:08:14.717Z",
+   "lastAttempt": "2026-12-31T04:08:14.717Z",
    "status": "ok",
    "error": null
   },
@@ -1088,8 +1089,8 @@
    "sku": "005.358.94",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:25.271Z",
-   "lastAttempt": "2026-12-30T04:06:25.271Z",
+   "checkedAt": "2026-12-31T04:06:04.519Z",
+   "lastAttempt": "2026-12-31T04:06:04.519Z",
    "status": "ok",
    "error": null
   },
@@ -1101,8 +1102,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:15:07.729Z",
-   "lastAttempt": "2026-12-30T04:15:07.729Z",
+   "checkedAt": "2026-12-31T04:18:07.369Z",
+   "lastAttempt": "2026-12-31T04:18:07.369Z",
    "status": "ok",
    "error": null
   },
@@ -1114,8 +1115,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:15:09.320Z",
-   "lastAttempt": "2026-12-30T04:15:09.320Z",
+   "checkedAt": "2026-12-31T04:18:09.253Z",
+   "lastAttempt": "2026-12-31T04:18:09.253Z",
    "status": "ok",
    "error": null
   },
@@ -1127,8 +1128,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:15:11.407Z",
-   "lastAttempt": "2026-12-30T04:15:11.407Z",
+   "checkedAt": "2026-12-31T04:18:11.166Z",
+   "lastAttempt": "2026-12-31T04:18:11.166Z",
    "status": "ok",
    "error": null
   },
@@ -1140,8 +1141,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:15:13.966Z",
-   "lastAttempt": "2026-12-30T04:15:13.966Z",
+   "checkedAt": "2026-12-31T04:18:13.256Z",
+   "lastAttempt": "2026-12-31T04:18:13.256Z",
    "status": "ok",
    "error": null
   },
@@ -1153,8 +1154,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:15:05.341Z",
-   "lastAttempt": "2026-12-30T04:15:05.341Z",
+   "checkedAt": "2026-12-31T04:18:05.291Z",
+   "lastAttempt": "2026-12-31T04:18:05.291Z",
    "status": "ok",
    "error": null
   },
@@ -1166,8 +1167,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:15:04.096Z",
-   "lastAttempt": "2026-12-30T04:15:04.096Z",
+   "checkedAt": "2026-12-31T04:18:03.996Z",
+   "lastAttempt": "2026-12-31T04:18:03.996Z",
    "status": "ok",
    "error": null
   },
@@ -1179,8 +1180,8 @@
    "sku": "3690331",
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:24.038Z",
-   "lastAttempt": "2026-12-30T04:06:24.038Z",
+   "checkedAt": "2026-12-31T04:06:03.284Z",
+   "lastAttempt": "2026-12-31T04:06:03.284Z",
    "status": "ok",
    "error": null
   },
@@ -1192,8 +1193,8 @@
    "sku": "905.085.51",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:10:13.687Z",
-   "lastAttempt": "2026-12-30T04:10:13.687Z",
+   "checkedAt": "2026-12-31T04:10:07.788Z",
+   "lastAttempt": "2026-12-31T04:10:07.788Z",
    "status": "ok",
    "error": null
   },
@@ -1205,10 +1206,10 @@
    "sku": "277",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-29T04:25:04.609Z",
-   "lastAttempt": "2026-12-30T04:11:00.951Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:14:52.486Z",
+   "lastAttempt": "2026-12-31T04:14:52.486Z",
+   "status": "ok",
+   "error": null
   },
   "chair.juro-capri-fotel.692": {
    "url": "https://jurobutor.hu/termek/capri-fotel/",
@@ -1219,9 +1220,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-29T04:25:02.611Z",
-   "lastAttempt": "2026-12-30T04:10:59.235Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:14:24.295Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "chair.juro-evelin-textilbor-fotel.405": {
    "url": "https://jurobutor.hu/termek/evelin-textilbor-fotel/",
@@ -1232,9 +1233,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-29T04:25:03.276Z",
-   "lastAttempt": "2026-12-30T04:10:59.807Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:14:33.645Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "chair.juro-lila-fotel.1129": {
    "url": "https://jurobutor.hu/termek/lila-fotel/",
@@ -1245,9 +1246,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-29T04:25:03.941Z",
-   "lastAttempt": "2026-12-30T04:11:00.379Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:14:42.976Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "chair.juro-relax-fotel.219": {
    "url": "https://jurobutor.hu/termek/relax-fotel/",
@@ -1257,10 +1258,10 @@
    "sku": "219",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-29T04:25:01.945Z",
-   "lastAttempt": "2026-12-30T04:10:58.663Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:14:23.419Z",
+   "lastAttempt": "2026-12-31T04:14:23.419Z",
+   "status": "ok",
+   "error": null
   },
   "chair.juro-tuvok-fotel.792": {
    "url": "https://jurobutor.hu/termek/tuvok-fotel/",
@@ -1271,9 +1272,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-29T04:25:32.395Z",
-   "lastAttempt": "2026-12-30T04:11:01.522Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:14:53.362Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "chair.poang.nyir-vilagosbezs": {
    "url": "https://www.ikea.com/hu/hu/p/poaeng-fotel-nyir-furner-knisa-vilagosbezs-s39240787/",
@@ -1283,8 +1284,8 @@
    "sku": "392.407.87",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:22.671Z",
-   "lastAttempt": "2026-12-30T04:06:22.671Z",
+   "checkedAt": "2026-12-31T04:06:01.951Z",
+   "lastAttempt": "2026-12-31T04:06:01.951Z",
    "status": "ok",
    "error": null
   },
@@ -1296,8 +1297,8 @@
    "sku": "796.276.21",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:10:14.991Z",
-   "lastAttempt": "2026-12-30T04:10:14.991Z",
+   "checkedAt": "2026-12-31T04:10:09.137Z",
+   "lastAttempt": "2026-12-31T04:10:09.137Z",
    "status": "ok",
    "error": null
   },
@@ -1309,8 +1310,8 @@
    "sku": "205.947.50",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:10:12.349Z",
-   "lastAttempt": "2026-12-30T04:10:12.349Z",
+   "checkedAt": "2026-12-31T04:10:06.370Z",
+   "lastAttempt": "2026-12-31T04:10:06.370Z",
    "status": "ok",
    "error": null
   },
@@ -1322,8 +1323,8 @@
    "sku": "506.131.63",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:21.340Z",
-   "lastAttempt": "2026-12-30T04:06:21.340Z",
+   "checkedAt": "2026-12-31T04:06:00.656Z",
+   "lastAttempt": "2026-12-31T04:06:00.656Z",
    "status": "ok",
    "error": null
   },
@@ -1335,8 +1336,8 @@
    "sku": "203.432.24",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:20.127Z",
-   "lastAttempt": "2026-12-30T04:06:20.127Z",
+   "checkedAt": "2026-12-31T04:05:58.822Z",
+   "lastAttempt": "2026-12-31T04:05:58.822Z",
    "status": "ok",
    "error": null
   },
@@ -1348,8 +1349,8 @@
    "sku": "105.585.64",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:10:16.234Z",
-   "lastAttempt": "2026-12-30T04:10:16.234Z",
+   "checkedAt": "2026-12-31T04:10:10.544Z",
+   "lastAttempt": "2026-12-31T04:10:10.544Z",
    "status": "ok",
    "error": null
   },
@@ -1362,7 +1363,7 @@
    "availability": null,
    "deliveryMultiple": null,
    "checkedAt": null,
-   "lastAttempt": "2026-12-30T04:06:26.499Z",
+   "lastAttempt": "2026-12-31T04:06:05.839Z",
    "status": "gone",
    "error": "kategória- vagy gyűjtőoldalra irányít: https://jysk.hu/nappali/fotelek",
    "finalUrl": "https://jysk.hu/nappali/fotelek"
@@ -1375,8 +1376,8 @@
    "sku": "905.858.94",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:30.925Z",
-   "lastAttempt": "2026-12-30T04:09:30.925Z",
+   "checkedAt": "2026-12-31T04:09:21.838Z",
+   "lastAttempt": "2026-12-31T04:09:21.838Z",
    "status": "ok",
    "error": null
   },
@@ -1388,8 +1389,8 @@
    "sku": "104.155.94",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:29.715Z",
-   "lastAttempt": "2026-12-30T04:09:29.715Z",
+   "checkedAt": "2026-12-31T04:09:20.495Z",
+   "lastAttempt": "2026-12-31T04:09:20.495Z",
    "status": "ok",
    "error": null
   },
@@ -1401,8 +1402,8 @@
    "sku": "105.309.90",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:32.104Z",
-   "lastAttempt": "2026-12-30T04:09:32.104Z",
+   "checkedAt": "2026-12-31T04:09:23.113Z",
+   "lastAttempt": "2026-12-31T04:09:23.113Z",
    "status": "ok",
    "error": null
   },
@@ -1414,8 +1415,8 @@
    "sku": "703.893.56",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:10:18.637Z",
-   "lastAttempt": "2026-12-30T04:10:18.637Z",
+   "checkedAt": "2026-12-31T04:10:13.140Z",
+   "lastAttempt": "2026-12-31T04:10:13.140Z",
    "status": "ok",
    "error": null
   },
@@ -1428,7 +1429,7 @@
    "availability": null,
    "deliveryMultiple": null,
    "checkedAt": null,
-   "lastAttempt": "2026-12-30T04:06:36.719Z",
+   "lastAttempt": "2026-12-31T04:06:16.201Z",
    "status": "blocked",
    "error": "HTTP 403 — robotszűrő, automatikusan nem ellenőrizhető"
   },
@@ -1440,8 +1441,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:56.018Z",
-   "lastAttempt": "2026-12-30T04:13:56.018Z",
+   "checkedAt": "2026-12-31T04:16:49.178Z",
+   "lastAttempt": "2026-12-31T04:16:49.178Z",
    "status": "ok",
    "error": null
   },
@@ -1453,8 +1454,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:50.512Z",
-   "lastAttempt": "2026-12-30T04:13:50.512Z",
+   "checkedAt": "2026-12-31T04:16:44.349Z",
+   "lastAttempt": "2026-12-31T04:16:44.349Z",
    "status": "ok",
    "error": null
   },
@@ -1466,8 +1467,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:49.231Z",
-   "lastAttempt": "2026-12-30T04:13:49.231Z",
+   "checkedAt": "2026-12-31T04:16:43.056Z",
+   "lastAttempt": "2026-12-31T04:16:43.056Z",
    "status": "ok",
    "error": null
   },
@@ -1479,8 +1480,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:53.330Z",
-   "lastAttempt": "2026-12-30T04:13:53.330Z",
+   "checkedAt": "2026-12-31T04:16:46.606Z",
+   "lastAttempt": "2026-12-31T04:16:46.606Z",
    "status": "ok",
    "error": null
   },
@@ -1492,8 +1493,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:54.589Z",
-   "lastAttempt": "2026-12-30T04:13:54.589Z",
+   "checkedAt": "2026-12-31T04:16:47.804Z",
+   "lastAttempt": "2026-12-31T04:16:47.804Z",
    "status": "ok",
    "error": null
   },
@@ -1505,8 +1506,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:52.018Z",
-   "lastAttempt": "2026-12-30T04:13:52.018Z",
+   "checkedAt": "2026-12-31T04:16:45.368Z",
+   "lastAttempt": "2026-12-31T04:16:45.368Z",
    "status": "ok",
    "error": null
   },
@@ -1518,8 +1519,8 @@
    "sku": "104.922.76",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:34.265Z",
-   "lastAttempt": "2026-12-30T04:06:34.265Z",
+   "checkedAt": "2026-12-31T04:06:13.317Z",
+   "lastAttempt": "2026-12-31T04:06:13.317Z",
    "status": "ok",
    "error": null
   },
@@ -1531,8 +1532,8 @@
    "sku": "704.975.82",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:32.888Z",
-   "lastAttempt": "2026-12-30T04:06:32.888Z",
+   "checkedAt": "2026-12-31T04:06:11.934Z",
+   "lastAttempt": "2026-12-31T04:06:11.934Z",
    "status": "ok",
    "error": null
   },
@@ -1544,8 +1545,8 @@
    "sku": "3640433",
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:31.773Z",
-   "lastAttempt": "2026-12-30T04:06:31.773Z",
+   "checkedAt": "2026-12-31T04:06:11.193Z",
+   "lastAttempt": "2026-12-31T04:06:11.193Z",
    "status": "ok",
    "error": null
   },
@@ -1558,9 +1559,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-29T04:19:47.547Z",
-   "lastAttempt": "2026-12-30T04:10:39.205Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:10:50.991Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "coffee.juro-fregata-dohanyzoasztal-szin-dio-fekete.2010001172666": {
    "url": "https://jurobutor.hu/termek/fregata-dohanyzoasztal-szin-dio-fekete/",
@@ -1571,9 +1572,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-28T04:10:43.692Z",
-   "lastAttempt": "2026-12-30T04:10:40.923Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:11:20.431Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "coffee.juro-kwadro-dohanyzoasztal-szin-wotan-tolgy.2010001163190": {
    "url": "https://jurobutor.hu/termek/kwadro-dohanyzoasztal-szin-wotan-tolgy/",
@@ -1584,9 +1585,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-29T04:19:48.858Z",
-   "lastAttempt": "2026-12-30T04:10:40.350Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:11:10.540Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "coffee.juro-sevilla-dohanyzoasztal-szin-fekete.2010001188889": {
    "url": "https://jurobutor.hu/termek/sevilla-dohanyzoasztal-szin-fekete/",
@@ -1597,9 +1598,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-29T04:21:41.348Z",
-   "lastAttempt": "2026-12-30T04:10:42.068Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:11:39.804Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "coffee.juro-sonia-dohanyzoasztal-szin-artisan-tolgy.2010001203988": {
    "url": "https://jurobutor.hu/termek/sonia-dohanyzoasztal-szin-artisan-tolgy-fekete/",
@@ -1610,9 +1611,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-29T04:21:12.925Z",
-   "lastAttempt": "2026-12-30T04:10:41.495Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:11:29.951Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "coffee.juro-yolanda-dohanyzoasztal-szin-fekete-krom.2010001142171": {
    "url": "https://jurobutor.hu/termek/yolanda-dohanyzoasztal-szin-fekete-krom/",
@@ -1623,9 +1624,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-29T04:19:48.211Z",
-   "lastAttempt": "2026-12-30T04:10:39.777Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:11:00.698Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "coffee.kragsta.fekete-90-cm": {
    "url": "https://www.ikea.com/hu/hu/p/kragsta-dohanyzoasztal-fekete-80262253/",
@@ -1635,8 +1636,8 @@
    "sku": "802.622.53",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:10:19.924Z",
-   "lastAttempt": "2026-12-30T04:10:19.924Z",
+   "checkedAt": "2026-12-31T04:10:14.457Z",
+   "lastAttempt": "2026-12-31T04:10:14.457Z",
    "status": "ok",
    "error": null
   },
@@ -1648,8 +1649,8 @@
    "sku": "904.499.05",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:27.947Z",
-   "lastAttempt": "2026-12-30T04:06:27.947Z",
+   "checkedAt": "2026-12-31T04:06:07.277Z",
+   "lastAttempt": "2026-12-31T04:06:07.277Z",
    "status": "ok",
    "error": null
   },
@@ -1662,7 +1663,7 @@
    "availability": null,
    "deliveryMultiple": null,
    "checkedAt": "2026-12-05T04:05:46.799Z",
-   "lastAttempt": "2026-12-30T04:06:29.249Z",
+   "lastAttempt": "2026-12-31T04:06:08.694Z",
    "status": "gone",
    "error": "kategória- vagy gyűjtőoldalra irányít: https://jysk.hu/nappali/dohanyzoasztalok-es-kisasztalok",
    "finalUrl": "https://jysk.hu/nappali/dohanyzoasztalok-es-kisasztalok"
@@ -1676,7 +1677,7 @@
    "availability": null,
    "deliveryMultiple": null,
    "checkedAt": null,
-   "lastAttempt": "2026-12-30T04:06:37.164Z",
+   "lastAttempt": "2026-12-31T04:06:16.637Z",
    "status": "blocked",
    "error": "HTTP 403 — robotszűrő, automatikusan nem ellenőrizhető"
   },
@@ -1688,8 +1689,8 @@
    "sku": 4754,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:12:40.315Z",
-   "lastAttempt": "2026-12-30T04:12:40.315Z",
+   "checkedAt": "2026-12-31T04:15:35.349Z",
+   "lastAttempt": "2026-12-31T04:15:35.349Z",
    "status": "ok",
    "error": null
   },
@@ -1701,8 +1702,8 @@
    "sku": 4862,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:12:38.636Z",
-   "lastAttempt": "2026-12-30T04:12:38.636Z",
+   "checkedAt": "2026-12-31T04:15:33.816Z",
+   "lastAttempt": "2026-12-31T04:15:33.816Z",
    "status": "ok",
    "error": null
   },
@@ -1714,8 +1715,8 @@
    "sku": "3601296",
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:35.649Z",
-   "lastAttempt": "2026-12-30T04:06:35.649Z",
+   "checkedAt": "2026-12-31T04:06:15.154Z",
+   "lastAttempt": "2026-12-31T04:06:15.154Z",
    "status": "ok",
    "error": null
   },
@@ -1727,8 +1728,8 @@
    "sku": "505.904.06",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:10:17.436Z",
-   "lastAttempt": "2026-12-30T04:10:17.436Z",
+   "checkedAt": "2026-12-31T04:10:11.864Z",
+   "lastAttempt": "2026-12-31T04:10:11.864Z",
    "status": "ok",
    "error": null
   },
@@ -1740,8 +1741,8 @@
    "sku": "3690444",
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:30.665Z",
-   "lastAttempt": "2026-12-30T04:06:30.665Z",
+   "checkedAt": "2026-12-31T04:06:10.008Z",
+   "lastAttempt": "2026-12-31T04:06:10.008Z",
    "status": "ok",
    "error": null
   },
@@ -1753,8 +1754,8 @@
    "sku": "5080030",
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:06.557Z",
-   "lastAttempt": "2026-12-30T04:08:06.557Z",
+   "checkedAt": "2026-12-31T04:07:51.333Z",
+   "lastAttempt": "2026-12-31T04:07:51.333Z",
    "status": "ok",
    "error": null
   },
@@ -1766,8 +1767,8 @@
    "sku": "806.078.20",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:07.969Z",
-   "lastAttempt": "2026-12-30T04:08:07.969Z",
+   "checkedAt": "2026-12-31T04:07:52.464Z",
+   "lastAttempt": "2026-12-31T04:07:52.464Z",
    "status": "ok",
    "error": null
   },
@@ -1779,8 +1780,8 @@
    "sku": "804.178.15",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:05.200Z",
-   "lastAttempt": "2026-12-30T04:08:05.200Z",
+   "checkedAt": "2026-12-31T04:07:49.565Z",
+   "lastAttempt": "2026-12-31T04:07:49.565Z",
    "status": "ok",
    "error": null
   },
@@ -1792,8 +1793,8 @@
    "sku": "5098243",
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:03.868Z",
-   "lastAttempt": "2026-12-30T04:08:03.868Z",
+   "checkedAt": "2026-12-31T04:07:48.393Z",
+   "lastAttempt": "2026-12-31T04:07:48.393Z",
    "status": "ok",
    "error": null
   },
@@ -1805,8 +1806,8 @@
    "sku": "502.975.55",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:09.408Z",
-   "lastAttempt": "2026-12-30T04:08:09.408Z",
+   "checkedAt": "2026-12-31T04:07:53.802Z",
+   "lastAttempt": "2026-12-31T04:07:53.802Z",
    "status": "ok",
    "error": null
   },
@@ -1818,8 +1819,8 @@
    "sku": "505.987.37",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:13.633Z",
-   "lastAttempt": "2026-12-30T04:08:13.633Z",
+   "checkedAt": "2026-12-31T04:07:57.661Z",
+   "lastAttempt": "2026-12-31T04:07:57.661Z",
    "status": "ok",
    "error": null
   },
@@ -1831,8 +1832,8 @@
    "sku": "6886207",
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:14.897Z",
-   "lastAttempt": "2026-12-30T04:08:14.897Z",
+   "checkedAt": "2026-12-31T04:07:59.003Z",
+   "lastAttempt": "2026-12-31T04:07:59.003Z",
    "status": "ok",
    "error": null
   },
@@ -1844,8 +1845,8 @@
    "sku": "6893175",
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:12.099Z",
-   "lastAttempt": "2026-12-30T04:08:12.099Z",
+   "checkedAt": "2026-12-31T04:07:56.657Z",
+   "lastAttempt": "2026-12-31T04:07:56.657Z",
    "status": "ok",
    "error": null
   },
@@ -1857,8 +1858,8 @@
    "sku": "506.359.90",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:10.813Z",
-   "lastAttempt": "2026-12-30T04:08:10.813Z",
+   "checkedAt": "2026-12-31T04:07:55.153Z",
+   "lastAttempt": "2026-12-31T04:07:55.153Z",
    "status": "ok",
    "error": null
   },
@@ -1870,8 +1871,8 @@
    "sku": "703.365.94",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:15.659Z",
-   "lastAttempt": "2026-12-30T04:08:15.659Z",
+   "checkedAt": "2026-12-31T04:07:59.928Z",
+   "lastAttempt": "2026-12-31T04:07:59.928Z",
    "status": "ok",
    "error": null
   },
@@ -1883,8 +1884,8 @@
    "sku": "802.621.87",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:26.495Z",
-   "lastAttempt": "2026-12-30T04:08:26.495Z",
+   "checkedAt": "2026-12-31T04:08:11.823Z",
+   "lastAttempt": "2026-12-31T04:08:11.823Z",
    "status": "ok",
    "error": null
   },
@@ -1896,8 +1897,8 @@
    "sku": "505.507.02",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:27.689Z",
-   "lastAttempt": "2026-12-30T04:08:27.689Z",
+   "checkedAt": "2026-12-31T04:08:13.513Z",
+   "lastAttempt": "2026-12-31T04:08:13.513Z",
    "status": "ok",
    "error": null
   },
@@ -1910,7 +1911,7 @@
    "availability": null,
    "deliveryMultiple": 4,
    "checkedAt": "2026-12-01T04:08:56.358Z",
-   "lastAttempt": "2026-12-30T04:07:15.896Z",
+   "lastAttempt": "2026-12-31T04:06:59.656Z",
    "status": "redirect",
    "error": "másik termékoldalra irányít — kézi ellenőrzés kell: https://jysk.hu/etkezo/etkezoszekek/etkezoszek-bistrup-homokszinu-natur-tolgyszinu",
    "finalUrl": "https://jysk.hu/etkezo/etkezoszekek/etkezoszek-bistrup-homokszinu-natur-tolgyszinu"
@@ -1923,8 +1924,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:34.466Z",
-   "lastAttempt": "2026-12-30T04:14:34.466Z",
+   "checkedAt": "2026-12-31T04:17:34.726Z",
+   "lastAttempt": "2026-12-31T04:17:34.726Z",
    "status": "ok",
    "error": null
   },
@@ -1936,8 +1937,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:38.009Z",
-   "lastAttempt": "2026-12-30T04:14:38.009Z",
+   "checkedAt": "2026-12-31T04:17:38.434Z",
+   "lastAttempt": "2026-12-31T04:17:38.434Z",
    "status": "ok",
    "error": null
   },
@@ -1949,8 +1950,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:31.692Z",
-   "lastAttempt": "2026-12-30T04:14:31.692Z",
+   "checkedAt": "2026-12-31T04:17:32.022Z",
+   "lastAttempt": "2026-12-31T04:17:32.022Z",
    "status": "ok",
    "error": null
   },
@@ -1962,8 +1963,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:36.564Z",
-   "lastAttempt": "2026-12-30T04:14:36.564Z",
+   "checkedAt": "2026-12-31T04:17:36.809Z",
+   "lastAttempt": "2026-12-31T04:17:36.809Z",
    "status": "ok",
    "error": null
   },
@@ -1975,8 +1976,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:32.983Z",
-   "lastAttempt": "2026-12-30T04:14:32.983Z",
+   "checkedAt": "2026-12-31T04:17:33.293Z",
+   "lastAttempt": "2026-12-31T04:17:33.293Z",
    "status": "ok",
    "error": null
   },
@@ -1988,8 +1989,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:35.508Z",
-   "lastAttempt": "2026-12-30T04:14:35.508Z",
+   "checkedAt": "2026-12-31T04:17:35.760Z",
+   "lastAttempt": "2026-12-31T04:17:35.760Z",
    "status": "ok",
    "error": null
   },
@@ -2001,8 +2002,8 @@
    "sku": "105.767.18",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:18.394Z",
-   "lastAttempt": "2026-12-30T04:07:18.394Z",
+   "checkedAt": "2026-12-31T04:07:02.573Z",
+   "lastAttempt": "2026-12-31T04:07:02.573Z",
    "status": "ok",
    "error": null
   },
@@ -2014,8 +2015,8 @@
    "sku": "3640080",
    "availability": null,
    "deliveryMultiple": 4,
-   "checkedAt": "2026-12-30T04:07:14.678Z",
-   "lastAttempt": "2026-12-30T04:07:14.678Z",
+   "checkedAt": "2026-12-31T04:06:58.596Z",
+   "lastAttempt": "2026-12-31T04:06:58.596Z",
    "status": "ok",
    "error": null
   },
@@ -2028,9 +2029,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-29T04:25:01.280Z",
-   "lastAttempt": "2026-12-30T04:10:58.091Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:14:13.920Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "dchair.juro-dariusz-2-szek-szin-sotet-dio.2010001148081": {
    "url": "https://jurobutor.hu/termek/dariusz-2-szek-szin-sotet-dio/",
@@ -2041,9 +2042,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-29T04:24:59.948Z",
-   "lastAttempt": "2026-12-30T04:10:56.946Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:14:03.359Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "dchair.juro-gerard-2-szek-szin-bezs-sotet-dio.2010001150992": {
    "url": "https://jurobutor.hu/termek/gerard-2-szek-szin-bezs-sotet-dio/",
@@ -2053,10 +2054,10 @@
    "sku": "2010001150992",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-29T04:25:00.614Z",
-   "lastAttempt": "2026-12-30T04:10:57.519Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:14:13.044Z",
+   "lastAttempt": "2026-12-31T04:14:13.044Z",
+   "status": "ok",
+   "error": null
   },
   "dchair.juro-hubert-8-szek-szin-feher-bezs.2010001145172": {
    "url": "https://jurobutor.hu/termek/hubert-8-szek-szin-feher-bezs/",
@@ -2067,9 +2068,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-29T04:24:59.282Z",
-   "lastAttempt": "2026-12-30T04:10:56.374Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:13:53.707Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "dchair.juro-hubert-8-szek-szin-sonoma-tolgy-bezs.2010001143390": {
    "url": "https://jurobutor.hu/termek/hubert-8-szek-szin-sonoma-tolgy-bezs/",
@@ -2080,9 +2081,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-29T04:24:58.615Z",
-   "lastAttempt": "2026-12-30T04:10:55.801Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:13:44.379Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "dchair.juro-kerry-bis-szek-szin-barna-wenge.2010000177006": {
    "url": "https://jurobutor.hu/termek/kerry-bis-szek-szin-barna-wenge/",
@@ -2093,9 +2094,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-29T04:24:57.951Z",
-   "lastAttempt": "2026-12-30T04:10:55.229Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:13:34.725Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "dchair.pinntorp.fenyo": {
    "url": "https://www.ikea.com/hu/hu/p/pinntorp-szek-vilagos-barnara-pacolt-fenyo-00590480/",
@@ -2105,8 +2106,8 @@
    "sku": "005.904.80",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:17.058Z",
-   "lastAttempt": "2026-12-30T04:07:17.058Z",
+   "checkedAt": "2026-12-31T04:07:01.150Z",
+   "lastAttempt": "2026-12-31T04:07:01.150Z",
    "status": "ok",
    "error": null
   },
@@ -2118,8 +2119,8 @@
    "sku": 9645,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:12:20.633Z",
-   "lastAttempt": "2026-12-30T04:12:20.633Z",
+   "checkedAt": "2026-12-31T04:15:26.461Z",
+   "lastAttempt": "2026-12-31T04:15:26.461Z",
    "status": "ok",
    "error": null
   },
@@ -2131,8 +2132,8 @@
    "sku": 619,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:11:58.145Z",
-   "lastAttempt": "2026-12-30T04:11:58.145Z",
+   "checkedAt": "2026-12-31T04:15:19.199Z",
+   "lastAttempt": "2026-12-31T04:15:19.199Z",
    "status": "ok",
    "error": null
   },
@@ -2144,8 +2145,8 @@
    "sku": 10099,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:12:12.406Z",
-   "lastAttempt": "2026-12-30T04:12:12.406Z",
+   "checkedAt": "2026-12-31T04:15:24.553Z",
+   "lastAttempt": "2026-12-31T04:15:24.553Z",
    "status": "ok",
    "error": null
   },
@@ -2157,8 +2158,8 @@
    "sku": 9663,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:12:06.873Z",
-   "lastAttempt": "2026-12-30T04:12:06.873Z",
+   "checkedAt": "2026-12-31T04:15:22.904Z",
+   "lastAttempt": "2026-12-31T04:15:22.904Z",
    "status": "ok",
    "error": null
   },
@@ -2170,8 +2171,8 @@
    "sku": 524,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:12:02.702Z",
-   "lastAttempt": "2026-12-30T04:12:02.702Z",
+   "checkedAt": "2026-12-31T04:15:21.055Z",
+   "lastAttempt": "2026-12-31T04:15:21.055Z",
    "status": "ok",
    "error": null
   },
@@ -2183,8 +2184,8 @@
    "sku": 9720,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:11:46.843Z",
-   "lastAttempt": "2026-12-30T04:11:46.843Z",
+   "checkedAt": "2026-12-31T04:15:17.424Z",
+   "lastAttempt": "2026-12-31T04:15:17.424Z",
    "status": "ok",
    "error": null
   },
@@ -2196,8 +2197,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:48.367Z",
-   "lastAttempt": "2026-12-30T04:14:48.367Z",
+   "checkedAt": "2026-12-31T04:17:48.972Z",
+   "lastAttempt": "2026-12-31T04:17:48.972Z",
    "status": "ok",
    "error": null
   },
@@ -2209,8 +2210,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:52.339Z",
-   "lastAttempt": "2026-12-30T04:14:52.339Z",
+   "checkedAt": "2026-12-31T04:17:52.582Z",
+   "lastAttempt": "2026-12-31T04:17:52.582Z",
    "status": "ok",
    "error": null
   },
@@ -2222,8 +2223,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:56.412Z",
-   "lastAttempt": "2026-12-30T04:14:56.412Z",
+   "checkedAt": "2026-12-31T04:17:56.449Z",
+   "lastAttempt": "2026-12-31T04:17:56.449Z",
    "status": "ok",
    "error": null
   },
@@ -2235,8 +2236,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:53.519Z",
-   "lastAttempt": "2026-12-30T04:14:53.519Z",
+   "checkedAt": "2026-12-31T04:17:53.659Z",
+   "lastAttempt": "2026-12-31T04:17:53.659Z",
    "status": "ok",
    "error": null
   },
@@ -2248,8 +2249,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:55.123Z",
-   "lastAttempt": "2026-12-30T04:14:55.123Z",
+   "checkedAt": "2026-12-31T04:17:55.199Z",
+   "lastAttempt": "2026-12-31T04:17:55.199Z",
    "status": "ok",
    "error": null
   },
@@ -2261,8 +2262,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:49.934Z",
-   "lastAttempt": "2026-12-30T04:14:49.934Z",
+   "checkedAt": "2026-12-31T04:17:50.663Z",
+   "lastAttempt": "2026-12-31T04:17:50.663Z",
    "status": "ok",
    "error": null
   },
@@ -2274,10 +2275,10 @@
    "sku": "2010001156604",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-28T04:10:59.033Z",
-   "lastAttempt": "2026-12-30T04:10:54.084Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:13:24.524Z",
+   "lastAttempt": "2026-12-31T04:13:24.524Z",
+   "status": "ok",
+   "error": null
   },
   "desk.juro-b34-iroasztal-szin-sonoma-tolgy-feher.2010001180661": {
    "url": "https://jurobutor.hu/termek/b34-iroasztal-szin-sonoma-tolgy-feher/",
@@ -2288,9 +2289,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-29T04:22:37.424Z",
-   "lastAttempt": "2026-12-30T04:10:52.939Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:13:05.148Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "desk.juro-fino-iroasztal-szin-arany-tolgy-feher.2010001168249": {
    "url": "https://jurobutor.hu/termek/fino-iroasztal-szin-arany-tolgy-feher/",
@@ -2301,9 +2302,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-29T04:22:01.463Z",
-   "lastAttempt": "2026-12-30T04:10:51.795Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:12:46.499Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "desk.juro-grosso-iroasztal-szin-wotan-tolgy-antrac.2010001179412": {
    "url": "https://jurobutor.hu/termek/grosso-iroasztal-szin-wotan-tolgy-antracit/",
@@ -2314,9 +2315,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-29T04:23:05.457Z",
-   "lastAttempt": "2026-12-30T04:10:53.512Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:13:14.822Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "desk.juro-miso-iroasztal-szin-feher-artisan-tolgy.5905248137479": {
    "url": "https://jurobutor.hu/termek/miso-iroasztal-szin-feher-artisan-tolgy/",
@@ -2327,9 +2328,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-28T04:10:57.031Z",
-   "lastAttempt": "2026-12-30T04:10:52.367Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:12:55.816Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "desk.juro-smart-b1-iroasztal-szin-fekete-tolgy.2010001187776": {
    "url": "https://jurobutor.hu/termek/smart-b1-iroasztal-szin-fekete-tolgy/",
@@ -2340,9 +2341,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-29T04:24:29.511Z",
-   "lastAttempt": "2026-12-30T04:10:54.656Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:13:25.400Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "desk.lagkapten-adils.feher": {
    "url": "https://www.ikea.com/hu/hu/p/lagkapten-adils-iroasztal-feher-s29416758/",
@@ -2352,8 +2353,8 @@
    "sku": "294.167.58",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:44.698Z",
-   "lastAttempt": "2026-12-30T04:07:44.698Z",
+   "checkedAt": "2026-12-31T04:07:29.251Z",
+   "lastAttempt": "2026-12-31T04:07:29.251Z",
    "status": "ok",
    "error": null
   },
@@ -2365,8 +2366,8 @@
    "sku": "902.143.08",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:49.011Z",
-   "lastAttempt": "2026-12-30T04:07:49.011Z",
+   "checkedAt": "2026-12-31T04:07:33.213Z",
+   "lastAttempt": "2026-12-31T04:07:33.213Z",
    "status": "ok",
    "error": null
   },
@@ -2378,8 +2379,8 @@
    "sku": "496.193.40",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:46.138Z",
-   "lastAttempt": "2026-12-30T04:07:46.138Z",
+   "checkedAt": "2026-12-31T04:07:30.564Z",
+   "lastAttempt": "2026-12-31T04:07:30.564Z",
    "status": "ok",
    "error": null
   },
@@ -2391,8 +2392,8 @@
    "sku": 6142,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:16.784Z",
-   "lastAttempt": "2026-12-30T04:13:16.784Z",
+   "checkedAt": "2026-12-31T04:16:10.475Z",
+   "lastAttempt": "2026-12-31T04:16:10.475Z",
    "status": "ok",
    "error": null
   },
@@ -2404,8 +2405,8 @@
    "sku": 4875,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:10.390Z",
-   "lastAttempt": "2026-12-30T04:13:10.390Z",
+   "checkedAt": "2026-12-31T04:16:03.818Z",
+   "lastAttempt": "2026-12-31T04:16:03.818Z",
    "status": "ok",
    "error": null
   },
@@ -2417,8 +2418,8 @@
    "sku": 3172,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:13.563Z",
-   "lastAttempt": "2026-12-30T04:13:13.563Z",
+   "checkedAt": "2026-12-31T04:16:07.015Z",
+   "lastAttempt": "2026-12-31T04:16:07.015Z",
    "status": "ok",
    "error": null
   },
@@ -2430,8 +2431,8 @@
    "sku": 3168,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:15.185Z",
-   "lastAttempt": "2026-12-30T04:13:15.185Z",
+   "checkedAt": "2026-12-31T04:16:08.705Z",
+   "lastAttempt": "2026-12-31T04:16:08.705Z",
    "status": "ok",
    "error": null
   },
@@ -2443,8 +2444,8 @@
    "sku": 4919,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:11.965Z",
-   "lastAttempt": "2026-12-30T04:13:11.965Z",
+   "checkedAt": "2026-12-31T04:16:05.402Z",
+   "lastAttempt": "2026-12-31T04:16:05.402Z",
    "status": "ok",
    "error": null
   },
@@ -2456,8 +2457,8 @@
    "sku": 3164,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:08.770Z",
-   "lastAttempt": "2026-12-30T04:13:08.770Z",
+   "checkedAt": "2026-12-31T04:16:02.123Z",
+   "lastAttempt": "2026-12-31T04:16:02.123Z",
    "status": "ok",
    "error": null
   },
@@ -2469,8 +2470,8 @@
    "sku": "3601337",
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:47.500Z",
-   "lastAttempt": "2026-12-30T04:07:47.500Z",
+   "checkedAt": "2026-12-31T04:07:31.961Z",
+   "lastAttempt": "2026-12-31T04:07:31.961Z",
    "status": "ok",
    "error": null
   },
@@ -2482,8 +2483,8 @@
    "sku": "3670432",
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:09.234Z",
-   "lastAttempt": "2026-12-30T04:07:09.234Z",
+   "checkedAt": "2026-12-31T04:06:53.119Z",
+   "lastAttempt": "2026-12-31T04:06:53.119Z",
    "status": "ok",
    "error": null
   },
@@ -2495,8 +2496,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:15:27.737Z",
-   "lastAttempt": "2026-12-30T04:15:27.737Z",
+   "checkedAt": "2026-12-31T04:18:26.477Z",
+   "lastAttempt": "2026-12-31T04:18:26.477Z",
    "status": "ok",
    "error": null
   },
@@ -2508,8 +2509,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:15:26.383Z",
-   "lastAttempt": "2026-12-30T04:15:26.383Z",
+   "checkedAt": "2026-12-31T04:18:25.318Z",
+   "lastAttempt": "2026-12-31T04:18:25.318Z",
    "status": "ok",
    "error": null
   },
@@ -2521,8 +2522,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:15:24.958Z",
-   "lastAttempt": "2026-12-30T04:15:24.958Z",
+   "checkedAt": "2026-12-31T04:18:24.176Z",
+   "lastAttempt": "2026-12-31T04:18:24.176Z",
    "status": "ok",
    "error": null
   },
@@ -2534,8 +2535,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:15:29.106Z",
-   "lastAttempt": "2026-12-30T04:15:29.106Z",
+   "checkedAt": "2026-12-31T04:18:27.594Z",
+   "lastAttempt": "2026-12-31T04:18:27.594Z",
    "status": "ok",
    "error": null
   },
@@ -2547,8 +2548,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:15:23.607Z",
-   "lastAttempt": "2026-12-30T04:15:23.607Z",
+   "checkedAt": "2026-12-31T04:18:22.771Z",
+   "lastAttempt": "2026-12-31T04:18:22.771Z",
    "status": "ok",
    "error": null
   },
@@ -2560,8 +2561,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:15:31.470Z",
-   "lastAttempt": "2026-12-30T04:15:31.470Z",
+   "checkedAt": "2026-12-31T04:18:29.750Z",
+   "lastAttempt": "2026-12-31T04:18:29.750Z",
    "status": "ok",
    "error": null
   },
@@ -2573,8 +2574,8 @@
    "sku": "193.249.95",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:10:22.604Z",
-   "lastAttempt": "2026-12-30T04:10:22.604Z",
+   "checkedAt": "2026-12-31T04:10:17.121Z",
+   "lastAttempt": "2026-12-31T04:10:17.121Z",
    "status": "ok",
    "error": null
   },
@@ -2586,10 +2587,10 @@
    "sku": 7508,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-29T04:18:45.333Z",
-   "lastAttempt": "2026-12-30T04:10:35.771Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:10:34.141Z",
+   "lastAttempt": "2026-12-31T04:10:34.141Z",
+   "status": "ok",
+   "error": null
   },
   "dtable.juro-edgar-2-asztal-kerek-szin-feher-marvany.2010001203858": {
    "url": "https://jurobutor.hu/termek/edgar-2-asztal-kerek-szin-feher-marvany-fekete/",
@@ -2599,10 +2600,10 @@
    "sku": "2010001203858",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-29T04:19:14.438Z",
-   "lastAttempt": "2026-12-30T04:10:36.915Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:10:35.578Z",
+   "lastAttempt": "2026-12-31T04:10:35.578Z",
+   "status": "ok",
+   "error": null
   },
   "dtable.juro-jackson-asztal-ovalis-szin-arany-tolgy-f.2010001184638": {
    "url": "https://jurobutor.hu/termek/jackson-asztal-ovalis-szin-arany-tolgy-fekete/",
@@ -2612,10 +2613,10 @@
    "sku": "2010001184638",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-29T04:19:18.055Z",
-   "lastAttempt": "2026-12-30T04:10:37.487Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:10:37.574Z",
+   "lastAttempt": "2026-12-31T04:10:37.574Z",
+   "status": "ok",
+   "error": null
   },
   "dtable.juro-larson-asztal-teglalap-alaku-szin-tolgy.2010001177708": {
    "url": "https://jurobutor.hu/termek/larson-asztal-teglalap-alaku-szin-tolgy-fekete/",
@@ -2625,10 +2626,10 @@
    "sku": "2010001177708",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-29T04:19:13.774Z",
-   "lastAttempt": "2026-12-30T04:10:36.343Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:10:34.860Z",
+   "lastAttempt": "2026-12-31T04:10:34.860Z",
+   "status": "ok",
+   "error": null
   },
   "dtable.juro-radus-160-asztal-teglalap-alaku-szin-ter.2010001179634": {
    "url": "https://jurobutor.hu/termek/radus-160-asztal-teglalap-alaku-szin-termeszetes-tolgy/",
@@ -2639,9 +2640,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-29T04:19:19.746Z",
-   "lastAttempt": "2026-12-30T04:10:38.632Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:10:41.473Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "dtable.juro-reginald-asztal-kerek-szin-feher-marvany.2010001202806": {
    "url": "https://jurobutor.hu/termek/reginald-asztal-kerek-szin-feher-marvany-ezust/",
@@ -2651,10 +2652,10 @@
    "sku": "2010001202806",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-29T04:19:19.081Z",
-   "lastAttempt": "2026-12-30T04:10:38.059Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:10:39.519Z",
+   "lastAttempt": "2026-12-31T04:10:39.519Z",
+   "status": "ok",
+   "error": null
   },
   "dtable.lisabo.bezs-105-cm": {
    "url": "https://www.ikea.com/hu/hu/p/lisabo-asztal-koris-furner-40416498/",
@@ -2664,8 +2665,8 @@
    "sku": "404.164.98",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:10:24.025Z",
-   "lastAttempt": "2026-12-30T04:10:24.025Z",
+   "checkedAt": "2026-12-31T04:10:18.502Z",
+   "lastAttempt": "2026-12-31T04:10:18.502Z",
    "status": "ok",
    "error": null
   },
@@ -2677,8 +2678,8 @@
    "sku": "503.862.45",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:11.553Z",
-   "lastAttempt": "2026-12-30T04:07:11.553Z",
+   "checkedAt": "2026-12-31T04:06:55.589Z",
+   "lastAttempt": "2026-12-31T04:06:55.589Z",
    "status": "ok",
    "error": null
   },
@@ -2691,7 +2692,7 @@
    "availability": null,
    "deliveryMultiple": null,
    "checkedAt": null,
-   "lastAttempt": "2026-12-30T04:07:10.541Z",
+   "lastAttempt": "2026-12-31T04:06:54.413Z",
    "status": "gone",
    "error": "kategória- vagy gyűjtőoldalra irányít: https://www.ikea.com/hu/hu/cat/termekek-products/",
    "finalUrl": "https://www.ikea.com/hu/hu/cat/termekek-products/"
@@ -2704,8 +2705,8 @@
    "sku": "506.205.64",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:10:21.130Z",
-   "lastAttempt": "2026-12-30T04:10:21.130Z",
+   "checkedAt": "2026-12-31T04:10:15.695Z",
+   "lastAttempt": "2026-12-31T04:10:15.695Z",
    "status": "ok",
    "error": null
   },
@@ -2717,8 +2718,8 @@
    "sku": 894,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:11:22.106Z",
-   "lastAttempt": "2026-12-30T04:11:22.106Z",
+   "checkedAt": "2026-12-31T04:15:12.058Z",
+   "lastAttempt": "2026-12-31T04:15:12.058Z",
    "status": "ok",
    "error": null
   },
@@ -2730,8 +2731,8 @@
    "sku": 904,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:11:29.310Z",
-   "lastAttempt": "2026-12-30T04:11:29.310Z",
+   "checkedAt": "2026-12-31T04:15:13.810Z",
+   "lastAttempt": "2026-12-31T04:15:13.810Z",
    "status": "ok",
    "error": null
   },
@@ -2743,8 +2744,8 @@
    "sku": 1056,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:11:10.617Z",
-   "lastAttempt": "2026-12-30T04:11:10.617Z",
+   "checkedAt": "2026-12-31T04:15:08.058Z",
+   "lastAttempt": "2026-12-31T04:15:08.058Z",
    "status": "ok",
    "error": null
   },
@@ -2756,8 +2757,8 @@
    "sku": 1180,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:11:02.094Z",
-   "lastAttempt": "2026-12-30T04:11:02.094Z",
+   "checkedAt": "2026-12-31T04:15:02.683Z",
+   "lastAttempt": "2026-12-31T04:15:02.683Z",
    "status": "ok",
    "error": null
   },
@@ -2769,8 +2770,8 @@
    "sku": 11093,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:11:31.748Z",
-   "lastAttempt": "2026-12-30T04:11:31.748Z",
+   "checkedAt": "2026-12-31T04:15:15.470Z",
+   "lastAttempt": "2026-12-31T04:15:15.470Z",
    "status": "ok",
    "error": null
   },
@@ -2782,8 +2783,8 @@
    "sku": 9778,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:11:12.360Z",
-   "lastAttempt": "2026-12-30T04:11:12.360Z",
+   "checkedAt": "2026-12-31T04:15:10.081Z",
+   "lastAttempt": "2026-12-31T04:15:10.081Z",
    "status": "ok",
    "error": null
   },
@@ -2795,8 +2796,8 @@
    "sku": "395.785.09",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:13.250Z",
-   "lastAttempt": "2026-12-30T04:07:13.250Z",
+   "checkedAt": "2026-12-31T04:06:57.130Z",
+   "lastAttempt": "2026-12-31T04:06:57.130Z",
    "status": "ok",
    "error": null
   },
@@ -2808,8 +2809,8 @@
    "sku": "206.008.26",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:38.997Z",
-   "lastAttempt": "2026-12-30T04:08:38.997Z",
+   "checkedAt": "2026-12-31T04:08:25.385Z",
+   "lastAttempt": "2026-12-31T04:08:25.385Z",
    "status": "ok",
    "error": null
   },
@@ -2821,8 +2822,8 @@
    "sku": "506.194.57",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:42.070Z",
-   "lastAttempt": "2026-12-30T04:07:42.070Z",
+   "checkedAt": "2026-12-31T04:07:26.577Z",
+   "lastAttempt": "2026-12-31T04:07:26.577Z",
    "status": "ok",
    "error": null
   },
@@ -2834,8 +2835,8 @@
    "sku": "805.728.68",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:40.704Z",
-   "lastAttempt": "2026-12-30T04:07:40.704Z",
+   "checkedAt": "2026-12-31T04:07:25.169Z",
+   "lastAttempt": "2026-12-31T04:07:25.169Z",
    "status": "ok",
    "error": null
   },
@@ -2847,8 +2848,8 @@
    "sku": "005.728.72",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:43.392Z",
-   "lastAttempt": "2026-12-30T04:07:43.392Z",
+   "checkedAt": "2026-12-31T04:07:27.979Z",
+   "lastAttempt": "2026-12-31T04:07:27.979Z",
    "status": "ok",
    "error": null
   },
@@ -2860,8 +2861,8 @@
    "sku": "202.147.31",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:13.708Z",
-   "lastAttempt": "2026-12-30T04:09:13.708Z",
+   "checkedAt": "2026-12-31T04:09:02.706Z",
+   "lastAttempt": "2026-12-31T04:09:02.706Z",
    "status": "ok",
    "error": null
   },
@@ -2873,8 +2874,8 @@
    "sku": "706.139.06",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:14.909Z",
-   "lastAttempt": "2026-12-30T04:09:14.909Z",
+   "checkedAt": "2026-12-31T04:09:04.005Z",
+   "lastAttempt": "2026-12-31T04:09:04.005Z",
    "status": "ok",
    "error": null
   },
@@ -2886,8 +2887,8 @@
    "sku": "004.938.32",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:12.544Z",
-   "lastAttempt": "2026-12-30T04:09:12.544Z",
+   "checkedAt": "2026-12-31T04:09:01.309Z",
+   "lastAttempt": "2026-12-31T04:09:01.309Z",
    "status": "ok",
    "error": null
   },
@@ -2899,8 +2900,8 @@
    "sku": "902.240.48",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:11.214Z",
-   "lastAttempt": "2026-12-30T04:09:11.214Z",
+   "checkedAt": "2026-12-31T04:09:00.001Z",
+   "lastAttempt": "2026-12-31T04:09:00.001Z",
    "status": "ok",
    "error": null
   },
@@ -2912,8 +2913,8 @@
    "sku": "800.359.20",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:28.464Z",
-   "lastAttempt": "2026-12-30T04:07:28.464Z",
+   "checkedAt": "2026-12-31T04:07:13.047Z",
+   "lastAttempt": "2026-12-31T04:07:13.047Z",
    "status": "ok",
    "error": null
   },
@@ -2925,8 +2926,8 @@
    "sku": "305.867.83",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:24.612Z",
-   "lastAttempt": "2026-12-30T04:07:24.612Z",
+   "checkedAt": "2026-12-31T04:07:09.046Z",
+   "lastAttempt": "2026-12-31T04:07:09.046Z",
    "status": "ok",
    "error": null
   },
@@ -2938,8 +2939,8 @@
    "sku": "403.916.57",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:27.290Z",
-   "lastAttempt": "2026-12-30T04:07:27.290Z",
+   "checkedAt": "2026-12-31T04:07:11.773Z",
+   "lastAttempt": "2026-12-31T04:07:11.773Z",
    "status": "ok",
    "error": null
   },
@@ -2951,8 +2952,8 @@
    "sku": "203.591.54",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:25.964Z",
-   "lastAttempt": "2026-12-30T04:07:25.964Z",
+   "checkedAt": "2026-12-31T04:07:10.380Z",
+   "lastAttempt": "2026-12-31T04:07:10.380Z",
    "status": "ok",
    "error": null
   },
@@ -2964,8 +2965,8 @@
    "sku": "096.278.27",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:02.500Z",
-   "lastAttempt": "2026-12-30T04:08:02.500Z",
+   "checkedAt": "2026-12-31T04:07:47.039Z",
+   "lastAttempt": "2026-12-31T04:07:47.039Z",
    "status": "ok",
    "error": null
   },
@@ -2977,8 +2978,8 @@
    "sku": "802.538.09",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:01.056Z",
-   "lastAttempt": "2026-12-30T04:08:01.056Z",
+   "checkedAt": "2026-12-31T04:07:45.632Z",
+   "lastAttempt": "2026-12-31T04:07:45.632Z",
    "status": "ok",
    "error": null
   },
@@ -2990,8 +2991,8 @@
    "sku": "003.627.46",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:59.756Z",
-   "lastAttempt": "2026-12-30T04:07:59.756Z",
+   "checkedAt": "2026-12-31T04:07:44.275Z",
+   "lastAttempt": "2026-12-31T04:07:44.275Z",
    "status": "ok",
    "error": null
   },
@@ -3003,8 +3004,8 @@
    "sku": "605.292.63",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:36.252Z",
-   "lastAttempt": "2026-12-30T04:07:36.252Z",
+   "checkedAt": "2026-12-31T04:07:21.138Z",
+   "lastAttempt": "2026-12-31T04:07:21.138Z",
    "status": "ok",
    "error": null
   },
@@ -3016,8 +3017,8 @@
    "sku": "005.312.40",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:35.063Z",
-   "lastAttempt": "2026-12-30T04:07:35.063Z",
+   "checkedAt": "2026-12-31T04:07:19.897Z",
+   "lastAttempt": "2026-12-31T04:07:19.897Z",
    "status": "ok",
    "error": null
   },
@@ -3029,8 +3030,8 @@
    "sku": "103.267.91",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:38.790Z",
-   "lastAttempt": "2026-12-30T04:07:38.790Z",
+   "checkedAt": "2026-12-31T04:07:23.687Z",
+   "lastAttempt": "2026-12-31T04:07:23.687Z",
    "status": "ok",
    "error": null
   },
@@ -3042,8 +3043,8 @@
    "sku": "395.072.77",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:37.360Z",
-   "lastAttempt": "2026-12-30T04:07:37.360Z",
+   "checkedAt": "2026-12-31T04:07:22.336Z",
+   "lastAttempt": "2026-12-31T04:07:22.336Z",
    "status": "ok",
    "error": null
   },
@@ -3055,8 +3056,8 @@
    "sku": "003.213.17",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:56.423Z",
-   "lastAttempt": "2026-12-30T04:06:56.423Z",
+   "checkedAt": "2026-12-31T04:06:39.670Z",
+   "lastAttempt": "2026-12-31T04:06:39.670Z",
    "status": "ok",
    "error": null
   },
@@ -3068,8 +3069,8 @@
    "sku": "104.303.68",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:55.081Z",
-   "lastAttempt": "2026-12-30T04:06:55.081Z",
+   "checkedAt": "2026-12-31T04:06:38.343Z",
+   "lastAttempt": "2026-12-31T04:06:38.343Z",
    "status": "ok",
    "error": null
   },
@@ -3081,8 +3082,8 @@
    "sku": "4911923",
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:50.105Z",
-   "lastAttempt": "2026-12-30T04:06:50.105Z",
+   "checkedAt": "2026-12-31T04:06:33.060Z",
+   "lastAttempt": "2026-12-31T04:06:33.060Z",
    "status": "ok",
    "error": null
   },
@@ -3094,8 +3095,8 @@
    "sku": "304.050.42",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:52.367Z",
-   "lastAttempt": "2026-12-30T04:06:52.367Z",
+   "checkedAt": "2026-12-31T04:06:35.570Z",
+   "lastAttempt": "2026-12-31T04:06:35.570Z",
    "status": "ok",
    "error": null
   },
@@ -3107,8 +3108,8 @@
    "sku": "804.554.83",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:50.994Z",
-   "lastAttempt": "2026-12-30T04:06:50.994Z",
+   "checkedAt": "2026-12-31T04:06:34.228Z",
+   "lastAttempt": "2026-12-31T04:06:34.228Z",
    "status": "ok",
    "error": null
   },
@@ -3120,8 +3121,8 @@
    "sku": "505.859.14",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:53.819Z",
-   "lastAttempt": "2026-12-30T04:06:53.819Z",
+   "checkedAt": "2026-12-31T04:06:37.002Z",
+   "lastAttempt": "2026-12-31T04:06:37.002Z",
    "status": "ok",
    "error": null
   },
@@ -3133,8 +3134,8 @@
    "sku": "006.125.14",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:10:28.949Z",
-   "lastAttempt": "2026-12-30T04:10:28.949Z",
+   "checkedAt": "2026-12-31T04:10:23.770Z",
+   "lastAttempt": "2026-12-31T04:10:23.770Z",
    "status": "ok",
    "error": null
   },
@@ -3146,8 +3147,8 @@
    "sku": "505.699.52",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:33.632Z",
-   "lastAttempt": "2026-12-30T04:08:33.632Z",
+   "checkedAt": "2026-12-31T04:08:19.951Z",
+   "lastAttempt": "2026-12-31T04:08:19.951Z",
    "status": "ok",
    "error": null
   },
@@ -3159,8 +3160,8 @@
    "sku": "005.686.34",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:36.554Z",
-   "lastAttempt": "2026-12-30T04:08:36.554Z",
+   "checkedAt": "2026-12-31T04:08:22.812Z",
+   "lastAttempt": "2026-12-31T04:08:22.812Z",
    "status": "ok",
    "error": null
   },
@@ -3172,8 +3173,8 @@
    "sku": "405.686.46",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:35.111Z",
-   "lastAttempt": "2026-12-30T04:08:35.111Z",
+   "checkedAt": "2026-12-31T04:08:21.357Z",
+   "lastAttempt": "2026-12-31T04:08:21.357Z",
    "status": "ok",
    "error": null
   },
@@ -3185,8 +3186,8 @@
    "sku": "404.506.18",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:32.155Z",
-   "lastAttempt": "2026-12-30T04:08:32.155Z",
+   "checkedAt": "2026-12-31T04:08:18.451Z",
+   "lastAttempt": "2026-12-31T04:08:18.451Z",
    "status": "ok",
    "error": null
   },
@@ -3198,8 +3199,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:47.193Z",
-   "lastAttempt": "2026-12-30T04:14:47.193Z",
+   "checkedAt": "2026-12-31T04:17:47.783Z",
+   "lastAttempt": "2026-12-31T04:17:47.783Z",
    "status": "ok",
    "error": null
   },
@@ -3211,8 +3212,8 @@
    "sku": "006.353.08",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:10:27.751Z",
-   "lastAttempt": "2026-12-30T04:10:27.751Z",
+   "checkedAt": "2026-12-31T04:10:22.482Z",
+   "lastAttempt": "2026-12-31T04:10:22.482Z",
    "status": "ok",
    "error": null
   },
@@ -3224,8 +3225,8 @@
    "sku": "906.353.04",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:10:26.538Z",
-   "lastAttempt": "2026-12-30T04:10:26.538Z",
+   "checkedAt": "2026-12-31T04:10:21.232Z",
+   "lastAttempt": "2026-12-31T04:10:21.232Z",
    "status": "ok",
    "error": null
   },
@@ -3237,8 +3238,8 @@
    "sku": "205.921.00",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:34.732Z",
-   "lastAttempt": "2026-12-30T04:09:34.732Z",
+   "checkedAt": "2026-12-31T04:09:26.292Z",
+   "lastAttempt": "2026-12-31T04:09:26.292Z",
    "status": "ok",
    "error": null
   },
@@ -3250,8 +3251,8 @@
    "sku": "605.979.59",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:38.226Z",
-   "lastAttempt": "2026-12-30T04:09:38.226Z",
+   "checkedAt": "2026-12-31T04:09:30.070Z",
+   "lastAttempt": "2026-12-31T04:09:30.070Z",
    "status": "ok",
    "error": null
   },
@@ -3263,8 +3264,8 @@
    "sku": "204.586.15",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:37.056Z",
-   "lastAttempt": "2026-12-30T04:09:37.056Z",
+   "checkedAt": "2026-12-31T04:09:28.814Z",
+   "lastAttempt": "2026-12-31T04:09:28.814Z",
    "status": "ok",
    "error": null
   },
@@ -3276,8 +3277,8 @@
    "sku": "103.203.17",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:33.396Z",
-   "lastAttempt": "2026-12-30T04:09:33.396Z",
+   "checkedAt": "2026-12-31T04:09:24.814Z",
+   "lastAttempt": "2026-12-31T04:09:24.814Z",
    "status": "ok",
    "error": null
   },
@@ -3289,8 +3290,8 @@
    "sku": "006.098.80",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:35.910Z",
-   "lastAttempt": "2026-12-30T04:09:35.910Z",
+   "checkedAt": "2026-12-31T04:09:27.572Z",
+   "lastAttempt": "2026-12-31T04:09:27.572Z",
    "status": "ok",
    "error": null
   },
@@ -3302,8 +3303,8 @@
    "sku": "103.369.50",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:39.397Z",
-   "lastAttempt": "2026-12-30T04:09:39.397Z",
+   "checkedAt": "2026-12-31T04:09:31.355Z",
+   "lastAttempt": "2026-12-31T04:09:31.355Z",
    "status": "ok",
    "error": null
   },
@@ -3315,8 +3316,8 @@
    "sku": "905.915.88",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:10:25.326Z",
-   "lastAttempt": "2026-12-30T04:10:25.326Z",
+   "checkedAt": "2026-12-31T04:10:19.926Z",
+   "lastAttempt": "2026-12-31T04:10:19.926Z",
    "status": "ok",
    "error": null
   },
@@ -3328,8 +3329,8 @@
    "sku": "102.349.42",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:23.777Z",
-   "lastAttempt": "2026-12-30T04:08:23.777Z",
+   "checkedAt": "2026-12-31T04:08:09.005Z",
+   "lastAttempt": "2026-12-31T04:08:09.005Z",
    "status": "ok",
    "error": null
   },
@@ -3341,8 +3342,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:18.343Z",
-   "lastAttempt": "2026-12-30T04:14:18.343Z",
+   "checkedAt": "2026-12-31T04:17:17.971Z",
+   "lastAttempt": "2026-12-31T04:17:17.971Z",
    "status": "ok",
    "error": null
   },
@@ -3354,8 +3355,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:17.012Z",
-   "lastAttempt": "2026-12-30T04:14:17.012Z",
+   "checkedAt": "2026-12-31T04:17:15.889Z",
+   "lastAttempt": "2026-12-31T04:17:15.889Z",
    "status": "ok",
    "error": null
   },
@@ -3367,8 +3368,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:14.156Z",
-   "lastAttempt": "2026-12-30T04:14:14.156Z",
+   "checkedAt": "2026-12-31T04:17:12.370Z",
+   "lastAttempt": "2026-12-31T04:17:12.370Z",
    "status": "ok",
    "error": null
   },
@@ -3380,8 +3381,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:19.419Z",
-   "lastAttempt": "2026-12-30T04:14:19.419Z",
+   "checkedAt": "2026-12-31T04:17:19.403Z",
+   "lastAttempt": "2026-12-31T04:17:19.403Z",
    "status": "ok",
    "error": null
   },
@@ -3393,8 +3394,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:21.421Z",
-   "lastAttempt": "2026-12-30T04:14:21.421Z",
+   "checkedAt": "2026-12-31T04:17:22.225Z",
+   "lastAttempt": "2026-12-31T04:17:22.225Z",
    "status": "ok",
    "error": null
   },
@@ -3406,8 +3407,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:15.651Z",
-   "lastAttempt": "2026-12-30T04:14:15.651Z",
+   "checkedAt": "2026-12-31T04:17:14.432Z",
+   "lastAttempt": "2026-12-31T04:17:14.432Z",
    "status": "ok",
    "error": null
   },
@@ -3420,9 +3421,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-29T04:21:47.783Z",
-   "lastAttempt": "2026-12-30T04:10:44.357Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:12:00.750Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "nightstand.juro-everest-ajtos-fiokos-ejjeliszekreny.13522": {
    "url": "https://jurobutor.hu/termek/everest-ajtos-fiokos-ejjeliszekreny/",
@@ -3432,10 +3433,10 @@
    "sku": 13522,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-29T04:21:49.096Z",
-   "lastAttempt": "2026-12-30T04:10:45.501Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:12:11.276Z",
+   "lastAttempt": "2026-12-31T04:12:11.276Z",
+   "status": "ok",
+   "error": null
   },
   "nightstand.juro-firenze-kis-ejjeliszekreny.13495": {
    "url": "https://jurobutor.hu/termek/firenze-kis-ejjeliszekreny/",
@@ -3445,10 +3446,10 @@
    "sku": 13495,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-29T04:21:45.811Z",
-   "lastAttempt": "2026-12-30T04:10:42.640Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:11:49.499Z",
+   "lastAttempt": "2026-12-31T04:11:49.499Z",
+   "status": "ok",
+   "error": null
   },
   "nightstand.juro-havanna-mf-2-fiokos-ejjeliszekreny.13465": {
    "url": "https://jurobutor.hu/termek/havanna-mf-2-fiokos-ejjeliszekreny/",
@@ -3458,10 +3459,10 @@
    "sku": 13465,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-29T04:21:48.440Z",
-   "lastAttempt": "2026-12-30T04:10:44.929Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:12:10.400Z",
+   "lastAttempt": "2026-12-31T04:12:10.400Z",
+   "status": "ok",
+   "error": null
   },
   "nightstand.juro-messina-ajtos-fiokos-ejjeliszekreny.8337": {
    "url": "https://jurobutor.hu/termek/messina-ajtos-fiokos-ejjeliszekreny/",
@@ -3472,9 +3473,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-29T04:21:47.126Z",
-   "lastAttempt": "2026-12-30T04:10:43.785Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:11:51.096Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "nightstand.juro-mf-kis-ejjeliszekreny.8347": {
    "url": "https://jurobutor.hu/termek/mf-kis-ejjeliszekreny/",
@@ -3484,10 +3485,10 @@
    "sku": 8347,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-29T04:21:46.469Z",
-   "lastAttempt": "2026-12-30T04:10:43.213Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:11:50.376Z",
+   "lastAttempt": "2026-12-31T04:11:50.376Z",
+   "status": "ok",
+   "error": null
   },
   "nightstand.kullen.feher": {
    "url": "https://www.ikea.com/hu/hu/p/kullen-2-fiokos-szekreny-feher-80309241/",
@@ -3498,7 +3499,7 @@
    "availability": null,
    "deliveryMultiple": null,
    "checkedAt": null,
-   "lastAttempt": "2026-12-30T04:08:22.736Z",
+   "lastAttempt": "2026-12-31T04:08:07.879Z",
    "status": "gone",
    "error": "kategória- vagy gyűjtőoldalra irányít: https://www.ikea.com/hu/hu/cat/termekek-products/",
    "finalUrl": "https://www.ikea.com/hu/hu/cat/termekek-products/"
@@ -3511,8 +3512,8 @@
    "sku": 3268,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:12:45.344Z",
-   "lastAttempt": "2026-12-30T04:12:45.344Z",
+   "checkedAt": "2026-12-31T04:15:40.458Z",
+   "lastAttempt": "2026-12-31T04:15:40.458Z",
    "status": "ok",
    "error": null
   },
@@ -3524,8 +3525,8 @@
    "sku": 4775,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:12:53.956Z",
-   "lastAttempt": "2026-12-30T04:12:53.956Z",
+   "checkedAt": "2026-12-31T04:15:48.515Z",
+   "lastAttempt": "2026-12-31T04:15:48.515Z",
    "status": "ok",
    "error": null
   },
@@ -3537,8 +3538,8 @@
    "sku": 4827,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:12:50.662Z",
-   "lastAttempt": "2026-12-30T04:12:50.662Z",
+   "checkedAt": "2026-12-31T04:15:45.496Z",
+   "lastAttempt": "2026-12-31T04:15:45.496Z",
    "status": "ok",
    "error": null
   },
@@ -3550,8 +3551,8 @@
    "sku": 4922,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:12:52.335Z",
-   "lastAttempt": "2026-12-30T04:12:52.335Z",
+   "checkedAt": "2026-12-31T04:15:47.040Z",
+   "lastAttempt": "2026-12-31T04:15:47.040Z",
    "status": "ok",
    "error": null
   },
@@ -3563,8 +3564,8 @@
    "sku": 6179,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:12:48.942Z",
-   "lastAttempt": "2026-12-30T04:12:48.942Z",
+   "checkedAt": "2026-12-31T04:15:43.750Z",
+   "lastAttempt": "2026-12-31T04:15:43.750Z",
    "status": "ok",
    "error": null
   },
@@ -3576,8 +3577,8 @@
    "sku": 3110,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:12:47.292Z",
-   "lastAttempt": "2026-12-30T04:12:47.292Z",
+   "checkedAt": "2026-12-31T04:15:42.188Z",
+   "lastAttempt": "2026-12-31T04:15:42.188Z",
    "status": "ok",
    "error": null
   },
@@ -3589,8 +3590,8 @@
    "sku": "205.126.60",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:10:30.340Z",
-   "lastAttempt": "2026-12-30T04:10:30.340Z",
+   "checkedAt": "2026-12-31T04:10:25.132Z",
+   "lastAttempt": "2026-12-31T04:10:25.132Z",
    "status": "ok",
    "error": null
   },
@@ -3602,8 +3603,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:58.729Z",
-   "lastAttempt": "2026-12-30T04:14:58.729Z",
+   "checkedAt": "2026-12-31T04:17:58.660Z",
+   "lastAttempt": "2026-12-31T04:17:58.660Z",
    "status": "ok",
    "error": null
   },
@@ -3615,8 +3616,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:59.979Z",
-   "lastAttempt": "2026-12-30T04:14:59.979Z",
+   "checkedAt": "2026-12-31T04:18:00.006Z",
+   "lastAttempt": "2026-12-31T04:18:00.006Z",
    "status": "ok",
    "error": null
   },
@@ -3628,8 +3629,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:15:01.472Z",
-   "lastAttempt": "2026-12-30T04:15:01.472Z",
+   "checkedAt": "2026-12-31T04:18:01.551Z",
+   "lastAttempt": "2026-12-31T04:18:01.551Z",
    "status": "ok",
    "error": null
   },
@@ -3641,8 +3642,8 @@
    "sku": "894.244.68",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:54.617Z",
-   "lastAttempt": "2026-12-30T04:07:54.617Z",
+   "checkedAt": "2026-12-31T04:07:39.132Z",
+   "lastAttempt": "2026-12-31T04:07:39.132Z",
    "status": "ok",
    "error": null
   },
@@ -3654,8 +3655,8 @@
    "sku": "104.890.28",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:50.450Z",
-   "lastAttempt": "2026-12-30T04:07:50.450Z",
+   "checkedAt": "2026-12-31T04:07:34.548Z",
+   "lastAttempt": "2026-12-31T04:07:34.548Z",
    "status": "ok",
    "error": null
   },
@@ -3667,10 +3668,10 @@
    "sku": "2010001023814",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-29T04:22:00.806Z",
-   "lastAttempt": "2026-12-30T04:10:51.223Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:12:45.782Z",
+   "lastAttempt": "2026-12-31T04:12:45.782Z",
+   "status": "ok",
+   "error": null
   },
   "ochair.juro-vire-skid-szek-szin-fekete.2010000177631": {
    "url": "https://jurobutor.hu/termek/vire-skid-szek-szin-fekete/",
@@ -3680,10 +3681,10 @@
    "sku": "2010000177631",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-29T04:22:00.149Z",
-   "lastAttempt": "2026-12-30T04:10:50.650Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:12:45.063Z",
+   "lastAttempt": "2026-12-31T04:12:45.063Z",
+   "status": "ok",
+   "error": null
   },
   "ochair.markus.sotetszurke": {
    "url": "https://www.ikea.com/hu/hu/p/markus-irodai-szek-vissle-soetetszuerke-70261150/",
@@ -3693,8 +3694,8 @@
    "sku": "702.611.50",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:53.336Z",
-   "lastAttempt": "2026-12-30T04:07:53.336Z",
+   "checkedAt": "2026-12-31T04:07:37.342Z",
+   "lastAttempt": "2026-12-31T04:07:37.342Z",
    "status": "ok",
    "error": null
   },
@@ -3706,8 +3707,8 @@
    "sku": "704.893.94",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:51.915Z",
-   "lastAttempt": "2026-12-30T04:07:51.915Z",
+   "checkedAt": "2026-12-31T04:07:35.955Z",
+   "lastAttempt": "2026-12-31T04:07:35.955Z",
    "status": "ok",
    "error": null
   },
@@ -3719,8 +3720,8 @@
    "sku": "002.773.95",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:45.405Z",
-   "lastAttempt": "2026-12-30T04:06:45.405Z",
+   "checkedAt": "2026-12-31T04:06:28.251Z",
+   "lastAttempt": "2026-12-31T04:06:28.251Z",
    "status": "ok",
    "error": null
   },
@@ -3733,7 +3734,7 @@
    "availability": null,
    "deliveryMultiple": null,
    "checkedAt": null,
-   "lastAttempt": "2026-12-30T04:06:49.670Z",
+   "lastAttempt": "2026-12-31T04:06:32.627Z",
    "status": "blocked",
    "error": "HTTP 403 — robotszűrő, automatikusan nem ellenőrizhető"
   },
@@ -3745,8 +3746,8 @@
    "sku": "801.982.95",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:48.256Z",
-   "lastAttempt": "2026-12-30T04:06:48.256Z",
+   "checkedAt": "2026-12-31T04:06:31.231Z",
+   "lastAttempt": "2026-12-31T04:06:31.231Z",
    "status": "ok",
    "error": null
   },
@@ -3758,8 +3759,8 @@
    "sku": "204.268.08",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:46.849Z",
-   "lastAttempt": "2026-12-30T04:06:46.849Z",
+   "checkedAt": "2026-12-31T04:06:29.683Z",
+   "lastAttempt": "2026-12-31T04:06:29.683Z",
    "status": "ok",
    "error": null
   },
@@ -3771,8 +3772,8 @@
    "sku": "204.700.47",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:44.030Z",
-   "lastAttempt": "2026-12-30T04:06:44.030Z",
+   "checkedAt": "2026-12-31T04:06:26.711Z",
+   "lastAttempt": "2026-12-31T04:06:26.711Z",
    "status": "ok",
    "error": null
   },
@@ -3784,8 +3785,8 @@
    "sku": "504.953.91",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:40.570Z",
-   "lastAttempt": "2026-12-30T04:09:40.570Z",
+   "checkedAt": "2026-12-31T04:09:32.643Z",
+   "lastAttempt": "2026-12-31T04:09:32.643Z",
    "status": "ok",
    "error": null
   },
@@ -3797,8 +3798,8 @@
    "sku": "306.438.30",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:45.628Z",
-   "lastAttempt": "2026-12-30T04:09:45.628Z",
+   "checkedAt": "2026-12-31T04:09:37.877Z",
+   "lastAttempt": "2026-12-31T04:09:37.877Z",
    "status": "ok",
    "error": null
   },
@@ -3810,8 +3811,8 @@
    "sku": "806.241.60",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:41.821Z",
-   "lastAttempt": "2026-12-30T04:09:41.821Z",
+   "checkedAt": "2026-12-31T04:09:33.925Z",
+   "lastAttempt": "2026-12-31T04:09:33.925Z",
    "status": "ok",
    "error": null
   },
@@ -3823,8 +3824,8 @@
    "sku": "504.268.02",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:44.300Z",
-   "lastAttempt": "2026-12-30T04:09:44.300Z",
+   "checkedAt": "2026-12-31T04:09:36.460Z",
+   "lastAttempt": "2026-12-31T04:09:36.460Z",
    "status": "ok",
    "error": null
   },
@@ -3836,8 +3837,8 @@
    "sku": "206.369.72",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:43.169Z",
-   "lastAttempt": "2026-12-30T04:09:43.169Z",
+   "checkedAt": "2026-12-31T04:09:35.177Z",
+   "lastAttempt": "2026-12-31T04:09:35.177Z",
    "status": "ok",
    "error": null
   },
@@ -3849,8 +3850,8 @@
    "sku": "002.638.50",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:58.435Z",
-   "lastAttempt": "2026-12-30T04:07:58.435Z",
+   "checkedAt": "2026-12-31T04:07:42.771Z",
+   "lastAttempt": "2026-12-31T04:07:42.771Z",
    "status": "ok",
    "error": null
   },
@@ -3862,8 +3863,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:05.792Z",
-   "lastAttempt": "2026-12-30T04:14:05.792Z",
+   "checkedAt": "2026-12-31T04:16:58.433Z",
+   "lastAttempt": "2026-12-31T04:16:58.433Z",
    "status": "ok",
    "error": null
   },
@@ -3875,8 +3876,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:12.880Z",
-   "lastAttempt": "2026-12-30T04:14:12.880Z",
+   "checkedAt": "2026-12-31T04:17:10.870Z",
+   "lastAttempt": "2026-12-31T04:17:10.870Z",
    "status": "ok",
    "error": null
   },
@@ -3888,8 +3889,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:07.702Z",
-   "lastAttempt": "2026-12-30T04:14:07.702Z",
+   "checkedAt": "2026-12-31T04:17:00.579Z",
+   "lastAttempt": "2026-12-31T04:17:00.579Z",
    "status": "ok",
    "error": null
   },
@@ -3901,8 +3902,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:09.138Z",
-   "lastAttempt": "2026-12-30T04:14:09.138Z",
+   "checkedAt": "2026-12-31T04:17:04.817Z",
+   "lastAttempt": "2026-12-31T04:17:04.817Z",
    "status": "ok",
    "error": null
   },
@@ -3914,8 +3915,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:10.479Z",
-   "lastAttempt": "2026-12-30T04:14:10.479Z",
+   "checkedAt": "2026-12-31T04:17:08.318Z",
+   "lastAttempt": "2026-12-31T04:17:08.318Z",
    "status": "ok",
    "error": null
   },
@@ -3927,8 +3928,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:11.751Z",
-   "lastAttempt": "2026-12-30T04:14:11.751Z",
+   "checkedAt": "2026-12-31T04:17:09.648Z",
+   "lastAttempt": "2026-12-31T04:17:09.648Z",
    "status": "ok",
    "error": null
   },
@@ -3940,8 +3941,8 @@
    "sku": "202.758.14",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:55.998Z",
-   "lastAttempt": "2026-12-30T04:07:55.998Z",
+   "checkedAt": "2026-12-31T04:07:40.471Z",
+   "lastAttempt": "2026-12-31T04:07:40.471Z",
    "status": "ok",
    "error": null
   },
@@ -3953,8 +3954,8 @@
    "sku": 4872,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:20.266Z",
-   "lastAttempt": "2026-12-30T04:13:20.266Z",
+   "checkedAt": "2026-12-31T04:16:14.077Z",
+   "lastAttempt": "2026-12-31T04:16:14.077Z",
    "status": "ok",
    "error": null
   },
@@ -3966,8 +3967,8 @@
    "sku": 4804,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:27.074Z",
-   "lastAttempt": "2026-12-30T04:13:27.074Z",
+   "checkedAt": "2026-12-31T04:16:20.805Z",
+   "lastAttempt": "2026-12-31T04:16:20.805Z",
    "status": "ok",
    "error": null
   },
@@ -3979,8 +3980,8 @@
    "sku": 6177,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:23.602Z",
-   "lastAttempt": "2026-12-30T04:13:23.602Z",
+   "checkedAt": "2026-12-31T04:16:17.527Z",
+   "lastAttempt": "2026-12-31T04:16:17.527Z",
    "status": "ok",
    "error": null
   },
@@ -3992,8 +3993,8 @@
    "sku": 3121,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:18.586Z",
-   "lastAttempt": "2026-12-30T04:13:18.586Z",
+   "checkedAt": "2026-12-31T04:16:12.296Z",
+   "lastAttempt": "2026-12-31T04:16:12.296Z",
    "status": "ok",
    "error": null
   },
@@ -4005,8 +4006,8 @@
    "sku": 3144,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:21.958Z",
-   "lastAttempt": "2026-12-30T04:13:21.958Z",
+   "checkedAt": "2026-12-31T04:16:15.707Z",
+   "lastAttempt": "2026-12-31T04:16:15.707Z",
    "status": "ok",
    "error": null
   },
@@ -4018,8 +4019,8 @@
    "sku": 3045,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:25.321Z",
-   "lastAttempt": "2026-12-30T04:13:25.321Z",
+   "checkedAt": "2026-12-31T04:16:19.284Z",
+   "lastAttempt": "2026-12-31T04:16:19.284Z",
    "status": "ok",
    "error": null
   },
@@ -4031,8 +4032,8 @@
    "sku": "3640399",
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:57.240Z",
-   "lastAttempt": "2026-12-30T04:07:57.240Z",
+   "checkedAt": "2026-12-31T04:07:41.664Z",
+   "lastAttempt": "2026-12-31T04:07:41.664Z",
    "status": "ok",
    "error": null
   },
@@ -4044,8 +4045,8 @@
    "sku": "001.119.94",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:49.263Z",
-   "lastAttempt": "2026-12-30T04:09:49.263Z",
+   "checkedAt": "2026-12-31T04:09:42.356Z",
+   "lastAttempt": "2026-12-31T04:09:42.356Z",
    "status": "ok",
    "error": null
   },
@@ -4057,8 +4058,8 @@
    "sku": "793.324.07",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:53.107Z",
-   "lastAttempt": "2026-12-30T04:09:53.107Z",
+   "checkedAt": "2026-12-31T04:09:46.506Z",
+   "lastAttempt": "2026-12-31T04:09:46.506Z",
    "status": "ok",
    "error": null
   },
@@ -4070,8 +4071,8 @@
    "sku": "896.174.43",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:51.713Z",
-   "lastAttempt": "2026-12-30T04:09:51.713Z",
+   "checkedAt": "2026-12-31T04:09:45.126Z",
+   "lastAttempt": "2026-12-31T04:09:45.126Z",
    "status": "ok",
    "error": null
   },
@@ -4083,8 +4084,8 @@
    "sku": "390.314.11",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:47.971Z",
-   "lastAttempt": "2026-12-30T04:09:47.971Z",
+   "checkedAt": "2026-12-31T04:09:41.014Z",
+   "lastAttempt": "2026-12-31T04:09:41.014Z",
    "status": "ok",
    "error": null
   },
@@ -4096,8 +4097,8 @@
    "sku": "002.785.78",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:50.425Z",
-   "lastAttempt": "2026-12-30T04:09:50.425Z",
+   "checkedAt": "2026-12-31T04:09:43.671Z",
+   "lastAttempt": "2026-12-31T04:09:43.671Z",
    "status": "ok",
    "error": null
   },
@@ -4109,8 +4110,8 @@
    "sku": "294.038.45",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:46.751Z",
-   "lastAttempt": "2026-12-30T04:09:46.751Z",
+   "checkedAt": "2026-12-31T04:09:39.214Z",
+   "lastAttempt": "2026-12-31T04:09:39.214Z",
    "status": "ok",
    "error": null
   },
@@ -4122,8 +4123,8 @@
    "sku": "105.302.21",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:18.718Z",
-   "lastAttempt": "2026-12-30T04:09:18.718Z",
+   "checkedAt": "2026-12-31T04:09:08.281Z",
+   "lastAttempt": "2026-12-31T04:09:08.281Z",
    "status": "ok",
    "error": null
   },
@@ -4135,8 +4136,8 @@
    "sku": "105.302.59",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:16.084Z",
-   "lastAttempt": "2026-12-30T04:09:16.084Z",
+   "checkedAt": "2026-12-31T04:09:05.656Z",
+   "lastAttempt": "2026-12-31T04:09:05.656Z",
    "status": "ok",
    "error": null
   },
@@ -4148,8 +4149,8 @@
    "sku": "705.302.56",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:17.490Z",
-   "lastAttempt": "2026-12-30T04:09:17.490Z",
+   "checkedAt": "2026-12-31T04:09:06.967Z",
+   "lastAttempt": "2026-12-31T04:09:06.967Z",
    "status": "ok",
    "error": null
   },
@@ -4161,8 +4162,8 @@
    "sku": "804.803.93",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:21.149Z",
-   "lastAttempt": "2026-12-30T04:09:21.149Z",
+   "checkedAt": "2026-12-31T04:09:10.906Z",
+   "lastAttempt": "2026-12-31T04:09:10.906Z",
    "status": "ok",
    "error": null
   },
@@ -4174,8 +4175,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:44.575Z",
-   "lastAttempt": "2026-12-30T04:14:44.575Z",
+   "checkedAt": "2026-12-31T04:17:44.945Z",
+   "lastAttempt": "2026-12-31T04:17:44.945Z",
    "status": "ok",
    "error": null
   },
@@ -4187,8 +4188,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:43.348Z",
-   "lastAttempt": "2026-12-30T04:14:43.348Z",
+   "checkedAt": "2026-12-31T04:17:43.738Z",
+   "lastAttempt": "2026-12-31T04:17:43.738Z",
    "status": "ok",
    "error": null
   },
@@ -4200,8 +4201,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:42.041Z",
-   "lastAttempt": "2026-12-30T04:14:42.041Z",
+   "checkedAt": "2026-12-31T04:17:42.447Z",
+   "lastAttempt": "2026-12-31T04:17:42.447Z",
    "status": "ok",
    "error": null
   },
@@ -4213,8 +4214,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:45.883Z",
-   "lastAttempt": "2026-12-30T04:14:45.883Z",
+   "checkedAt": "2026-12-31T04:17:46.634Z",
+   "lastAttempt": "2026-12-31T04:17:46.634Z",
    "status": "ok",
    "error": null
   },
@@ -4226,8 +4227,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:39.150Z",
-   "lastAttempt": "2026-12-30T04:14:39.150Z",
+   "checkedAt": "2026-12-31T04:17:39.564Z",
+   "lastAttempt": "2026-12-31T04:17:39.564Z",
    "status": "ok",
    "error": null
   },
@@ -4239,8 +4240,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:40.489Z",
-   "lastAttempt": "2026-12-30T04:14:40.489Z",
+   "checkedAt": "2026-12-31T04:17:40.668Z",
+   "lastAttempt": "2026-12-31T04:17:40.668Z",
    "status": "ok",
    "error": null
   },
@@ -4252,8 +4253,8 @@
    "sku": "505.876.92",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:22.331Z",
-   "lastAttempt": "2026-12-30T04:09:22.331Z",
+   "checkedAt": "2026-12-31T04:09:12.239Z",
+   "lastAttempt": "2026-12-31T04:09:12.239Z",
    "status": "ok",
    "error": null
   },
@@ -4265,10 +4266,10 @@
    "sku": 13752,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-29T04:21:49.754Z",
-   "lastAttempt": "2026-12-30T04:10:46.073Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:12:11.996Z",
+   "lastAttempt": "2026-12-31T04:12:11.996Z",
+   "status": "ok",
+   "error": null
   },
   "shoecab.rutin-zero-z26-cipos-szekreny.3124": {
    "url": "https://rutinbutor.hu/termek/zero-z26-cipos-szekreny/",
@@ -4278,8 +4279,8 @@
    "sku": 3124,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:30.515Z",
-   "lastAttempt": "2026-12-30T04:13:30.515Z",
+   "checkedAt": "2026-12-31T04:16:24.132Z",
+   "lastAttempt": "2026-12-31T04:16:24.132Z",
    "status": "ok",
    "error": null
   },
@@ -4291,8 +4292,8 @@
    "sku": 3128,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:28.772Z",
-   "lastAttempt": "2026-12-30T04:13:28.772Z",
+   "checkedAt": "2026-12-31T04:16:22.570Z",
+   "lastAttempt": "2026-12-31T04:16:22.570Z",
    "status": "ok",
    "error": null
   },
@@ -4304,8 +4305,8 @@
    "sku": "605.302.66",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:19.924Z",
-   "lastAttempt": "2026-12-30T04:09:19.924Z",
+   "checkedAt": "2026-12-31T04:09:09.580Z",
+   "lastAttempt": "2026-12-31T04:09:09.580Z",
    "status": "ok",
    "error": null
   },
@@ -4317,8 +4318,8 @@
    "sku": "003.973.07",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:23.587Z",
-   "lastAttempt": "2026-12-30T04:09:23.587Z",
+   "checkedAt": "2026-12-31T04:09:13.583Z",
+   "lastAttempt": "2026-12-31T04:09:13.583Z",
    "status": "ok",
    "error": null
   },
@@ -4330,8 +4331,8 @@
    "sku": "606.214.88",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:23.366Z",
-   "lastAttempt": "2026-12-30T04:07:23.366Z",
+   "checkedAt": "2026-12-31T04:07:07.731Z",
+   "lastAttempt": "2026-12-31T04:07:07.731Z",
    "status": "ok",
    "error": null
   },
@@ -4343,8 +4344,8 @@
    "sku": "405.292.35",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:19.670Z",
-   "lastAttempt": "2026-12-30T04:07:19.670Z",
+   "checkedAt": "2026-12-31T04:07:03.819Z",
+   "lastAttempt": "2026-12-31T04:07:03.819Z",
    "status": "ok",
    "error": null
   },
@@ -4356,8 +4357,8 @@
    "sku": "804.960.25",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:20.842Z",
-   "lastAttempt": "2026-12-30T04:07:20.842Z",
+   "checkedAt": "2026-12-31T04:07:05.145Z",
+   "lastAttempt": "2026-12-31T04:07:05.145Z",
    "status": "ok",
    "error": null
   },
@@ -4369,8 +4370,8 @@
    "sku": "605.687.25",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:22.047Z",
-   "lastAttempt": "2026-12-30T04:07:22.047Z",
+   "checkedAt": "2026-12-31T04:07:06.403Z",
+   "lastAttempt": "2026-12-31T04:07:06.403Z",
    "status": "ok",
    "error": null
   },
@@ -4382,8 +4383,8 @@
    "sku": "305.062.39",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:17.745Z",
-   "lastAttempt": "2026-12-30T04:06:17.745Z",
+   "checkedAt": "2026-12-31T04:05:56.409Z",
+   "lastAttempt": "2026-12-31T04:05:56.409Z",
    "status": "ok",
    "error": null
   },
@@ -4395,8 +4396,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:46.513Z",
-   "lastAttempt": "2026-12-30T04:13:46.513Z",
+   "checkedAt": "2026-12-31T04:16:40.181Z",
+   "lastAttempt": "2026-12-31T04:16:40.181Z",
    "status": "ok",
    "error": null
   },
@@ -4408,8 +4409,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:44.115Z",
-   "lastAttempt": "2026-12-30T04:13:44.115Z",
+   "checkedAt": "2026-12-31T04:16:37.662Z",
+   "lastAttempt": "2026-12-31T04:16:37.662Z",
    "status": "ok",
    "error": null
   },
@@ -4421,8 +4422,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:38.556Z",
-   "lastAttempt": "2026-12-30T04:13:38.556Z",
+   "checkedAt": "2026-12-31T04:16:32.235Z",
+   "lastAttempt": "2026-12-31T04:16:32.235Z",
    "status": "ok",
    "error": null
   },
@@ -4434,8 +4435,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:42.818Z",
-   "lastAttempt": "2026-12-30T04:13:42.818Z",
+   "checkedAt": "2026-12-31T04:16:36.248Z",
+   "lastAttempt": "2026-12-31T04:16:36.248Z",
    "status": "ok",
    "error": null
   },
@@ -4447,8 +4448,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:47.892Z",
-   "lastAttempt": "2026-12-30T04:13:47.892Z",
+   "checkedAt": "2026-12-31T04:16:41.778Z",
+   "lastAttempt": "2026-12-31T04:16:41.778Z",
    "status": "ok",
    "error": null
   },
@@ -4460,8 +4461,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:40.326Z",
-   "lastAttempt": "2026-12-30T04:13:40.326Z",
+   "checkedAt": "2026-12-31T04:16:33.988Z",
+   "lastAttempt": "2026-12-31T04:16:33.988Z",
    "status": "ok",
    "error": null
   },
@@ -4473,8 +4474,8 @@
    "sku": "3690340",
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:15.081Z",
-   "lastAttempt": "2026-12-30T04:06:15.081Z",
+   "checkedAt": "2026-12-31T04:05:54.945Z",
+   "lastAttempt": "2026-12-31T04:05:54.945Z",
    "status": "ok",
    "error": null
   },
@@ -4486,8 +4487,8 @@
    "sku": "795.355.94",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:10:10.881Z",
-   "lastAttempt": "2026-12-30T04:10:10.881Z",
+   "checkedAt": "2026-12-31T04:10:04.989Z",
+   "lastAttempt": "2026-12-31T04:10:04.989Z",
    "status": "ok",
    "error": null
   },
@@ -4499,8 +4500,8 @@
    "sku": "695.090.10",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:12.333Z",
-   "lastAttempt": "2026-12-30T04:06:12.333Z",
+   "checkedAt": "2026-12-31T04:05:52.101Z",
+   "lastAttempt": "2026-12-31T04:05:52.101Z",
    "status": "ok",
    "error": null
   },
@@ -4512,8 +4513,8 @@
    "sku": "3600407",
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:13.728Z",
-   "lastAttempt": "2026-12-30T04:06:13.728Z",
+   "checkedAt": "2026-12-31T04:05:53.559Z",
+   "lastAttempt": "2026-12-31T04:05:53.559Z",
    "status": "ok",
    "error": null
   },
@@ -4525,8 +4526,8 @@
    "sku": "3690473",
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:16.616Z",
-   "lastAttempt": "2026-12-30T04:06:16.616Z",
+   "checkedAt": "2026-12-31T04:05:55.688Z",
+   "lastAttempt": "2026-12-31T04:05:55.688Z",
    "status": "ok",
    "error": null
   },
@@ -4538,10 +4539,10 @@
    "sku": "1207",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-29T04:17:19.334Z",
-   "lastAttempt": "2026-12-30T04:10:32.909Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:10:29.322Z",
+   "lastAttempt": "2026-12-31T04:10:29.322Z",
+   "status": "ok",
+   "error": null
   },
   "sofa.juro-claudia-memoriahabos-kanape.1163": {
    "url": "https://jurobutor.hu/termek/claudia-memoriahabos-kanape/",
@@ -4551,10 +4552,10 @@
    "sku": "1163",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-29T04:17:21.279Z",
-   "lastAttempt": "2026-12-30T04:10:34.626Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:10:32.703Z",
+   "lastAttempt": "2026-12-31T04:10:32.703Z",
+   "status": "ok",
+   "error": null
   },
   "sofa.juro-eliot-szivacsos-hevero.1108": {
    "url": "https://jurobutor.hu/termek/eliot-szivacsos-hevero/",
@@ -4564,10 +4565,10 @@
    "sku": "1108",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-29T04:17:17.914Z",
-   "lastAttempt": "2026-12-30T04:10:31.645Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:10:26.639Z",
+   "lastAttempt": "2026-12-31T04:10:26.639Z",
+   "status": "ok",
+   "error": null
   },
   "sofa.juro-palermo-kanape.1232": {
    "url": "https://jurobutor.hu/termek/palermo-kanape/",
@@ -4577,10 +4578,10 @@
    "sku": "1232",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-29T04:17:19.981Z",
-   "lastAttempt": "2026-12-30T04:10:33.480Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:10:30.041Z",
+   "lastAttempt": "2026-12-31T04:10:30.041Z",
+   "status": "ok",
+   "error": null
   },
   "sofa.juro-ron-kanape.1225": {
    "url": "https://jurobutor.hu/termek/ron-kanape/",
@@ -4590,10 +4591,10 @@
    "sku": "1225",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-28T04:10:37.025Z",
-   "lastAttempt": "2026-12-30T04:10:35.198Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:10:33.422Z",
+   "lastAttempt": "2026-12-31T04:10:33.422Z",
+   "status": "ok",
+   "error": null
   },
   "sofa.juro-zora-kanape.1228": {
    "url": "https://jurobutor.hu/termek/zora-kanape/",
@@ -4603,10 +4604,10 @@
    "sku": "1228",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-29T04:17:20.630Z",
-   "lastAttempt": "2026-12-30T04:10:34.053Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:10:31.985Z",
+   "lastAttempt": "2026-12-31T04:10:31.985Z",
+   "status": "ok",
+   "error": null
   },
   "sofa.kiss.alap": {
    "url": "https://www.moemax.hu/p/kanape-kiss-000812011601",
@@ -4617,7 +4618,7 @@
    "availability": null,
    "deliveryMultiple": null,
    "checkedAt": null,
-   "lastAttempt": "2026-12-30T04:06:19.664Z",
+   "lastAttempt": "2026-12-31T04:05:58.197Z",
    "status": "blocked",
    "error": "HTTP 403 — robotszűrő, automatikusan nem ellenőrizhető"
   },
@@ -4629,8 +4630,8 @@
    "sku": "996.225.66",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:10:09.502Z",
-   "lastAttempt": "2026-12-30T04:10:09.502Z",
+   "checkedAt": "2026-12-31T04:10:03.605Z",
+   "lastAttempt": "2026-12-31T04:10:03.605Z",
    "status": "ok",
    "error": null
   },
@@ -4642,8 +4643,8 @@
    "sku": "905.860.92",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:10:08.147Z",
-   "lastAttempt": "2026-12-30T04:10:08.147Z",
+   "checkedAt": "2026-12-31T04:10:02.277Z",
+   "lastAttempt": "2026-12-31T04:10:02.277Z",
    "status": "ok",
    "error": null
   },
@@ -4656,7 +4657,7 @@
    "availability": null,
    "deliveryMultiple": null,
    "checkedAt": null,
-   "lastAttempt": "2026-12-30T04:06:19.202Z",
+   "lastAttempt": "2026-12-31T04:05:57.744Z",
    "status": "blocked",
    "error": "HTTP 403 — robotszűrő, automatikusan nem ellenőrizhető"
   },
@@ -4669,7 +4670,7 @@
    "availability": null,
    "deliveryMultiple": null,
    "checkedAt": null,
-   "lastAttempt": "2026-12-30T04:06:10.923Z",
+   "lastAttempt": "2026-12-31T04:05:50.607Z",
    "status": "gone",
    "error": "kategória- vagy gyűjtőoldalra irányít: https://www.ikea.com/hu/hu/cat/termekek-products/",
    "finalUrl": "https://www.ikea.com/hu/hu/cat/termekek-products/"
@@ -4682,8 +4683,8 @@
    "sku": "001.384.32",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:58.421Z",
-   "lastAttempt": "2026-12-30T04:09:58.421Z",
+   "checkedAt": "2026-12-31T04:09:52.135Z",
+   "lastAttempt": "2026-12-31T04:09:52.135Z",
    "status": "ok",
    "error": null
   },
@@ -4695,8 +4696,8 @@
    "sku": "104.439.74",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:55.719Z",
-   "lastAttempt": "2026-12-30T04:09:55.719Z",
+   "checkedAt": "2026-12-31T04:09:49.269Z",
+   "lastAttempt": "2026-12-31T04:09:49.269Z",
    "status": "ok",
    "error": null
   },
@@ -4708,8 +4709,8 @@
    "sku": "694.407.61",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:54.509Z",
-   "lastAttempt": "2026-12-30T04:09:54.509Z",
+   "checkedAt": "2026-12-31T04:09:47.913Z",
+   "lastAttempt": "2026-12-31T04:09:47.913Z",
    "status": "ok",
    "error": null
   },
@@ -4721,8 +4722,8 @@
    "sku": "403.160.69",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:57.147Z",
-   "lastAttempt": "2026-12-30T04:09:57.147Z",
+   "checkedAt": "2026-12-31T04:09:50.826Z",
+   "lastAttempt": "2026-12-31T04:09:50.826Z",
    "status": "ok",
    "error": null
   },
@@ -4734,8 +4735,8 @@
    "sku": "802.945.03",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:37.609Z",
-   "lastAttempt": "2026-12-30T04:06:37.609Z",
+   "checkedAt": "2026-12-31T04:06:17.098Z",
+   "lastAttempt": "2026-12-31T04:06:17.098Z",
    "status": "ok",
    "error": null
   },
@@ -4747,8 +4748,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:58.652Z",
-   "lastAttempt": "2026-12-30T04:13:58.652Z",
+   "checkedAt": "2026-12-31T04:16:51.943Z",
+   "lastAttempt": "2026-12-31T04:16:51.943Z",
    "status": "ok",
    "error": null
   },
@@ -4760,8 +4761,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:57.124Z",
-   "lastAttempt": "2026-12-30T04:13:57.124Z",
+   "checkedAt": "2026-12-31T04:16:50.274Z",
+   "lastAttempt": "2026-12-31T04:16:50.274Z",
    "status": "ok",
    "error": null
   },
@@ -4773,8 +4774,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:01.575Z",
-   "lastAttempt": "2026-12-30T04:14:01.575Z",
+   "checkedAt": "2026-12-31T04:16:54.422Z",
+   "lastAttempt": "2026-12-31T04:16:54.422Z",
    "status": "ok",
    "error": null
   },
@@ -4786,8 +4787,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:59.958Z",
-   "lastAttempt": "2026-12-30T04:13:59.958Z",
+   "checkedAt": "2026-12-31T04:16:53.127Z",
+   "lastAttempt": "2026-12-31T04:16:53.127Z",
    "status": "ok",
    "error": null
   },
@@ -4799,8 +4800,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:03.055Z",
-   "lastAttempt": "2026-12-30T04:14:03.055Z",
+   "checkedAt": "2026-12-31T04:16:55.768Z",
+   "lastAttempt": "2026-12-31T04:16:55.768Z",
    "status": "ok",
    "error": null
   },
@@ -4812,8 +4813,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:04.434Z",
-   "lastAttempt": "2026-12-30T04:14:04.434Z",
+   "checkedAt": "2026-12-31T04:16:57.108Z",
+   "lastAttempt": "2026-12-31T04:16:57.108Z",
    "status": "ok",
    "error": null
   },
@@ -4826,7 +4827,7 @@
    "availability": null,
    "deliveryMultiple": null,
    "checkedAt": null,
-   "lastAttempt": "2026-12-30T04:06:43.585Z",
+   "lastAttempt": "2026-12-31T04:06:26.276Z",
    "status": "blocked",
    "error": "HTTP 403 — robotszűrő, automatikusan nem ellenőrizhető"
   },
@@ -4838,8 +4839,8 @@
    "sku": "3696642",
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:39.716Z",
-   "lastAttempt": "2026-12-30T04:06:39.716Z",
+   "checkedAt": "2026-12-31T04:06:21.815Z",
+   "lastAttempt": "2026-12-31T04:06:21.815Z",
    "status": "ok",
    "error": null
   },
@@ -4851,8 +4852,8 @@
    "sku": "903.392.90",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:40.517Z",
-   "lastAttempt": "2026-12-30T04:06:40.517Z",
+   "checkedAt": "2026-12-31T04:06:23.012Z",
+   "lastAttempt": "2026-12-31T04:06:23.012Z",
    "status": "ok",
    "error": null
   },
@@ -4864,8 +4865,8 @@
    "sku": "3670024",
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:38.961Z",
-   "lastAttempt": "2026-12-30T04:06:38.961Z",
+   "checkedAt": "2026-12-31T04:06:20.455Z",
+   "lastAttempt": "2026-12-31T04:06:20.455Z",
    "status": "ok",
    "error": null
   },
@@ -4877,10 +4878,10 @@
    "sku": 23237,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-29T04:21:55.252Z",
-   "lastAttempt": "2026-12-30T04:10:49.507Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:12:43.468Z",
+   "lastAttempt": "2026-12-31T04:12:43.468Z",
+   "status": "ok",
+   "error": null
   },
   "tv.juro-corpus-logens-02-tv-allvany-270-cm-sonom.23241": {
    "url": "https://jurobutor.hu/termek/corpus-logens-02-tv-allvany-270-cm-sonoma-magasfenyu-feher/",
@@ -4890,10 +4891,10 @@
    "sku": 23241,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-29T04:21:57.466Z",
-   "lastAttempt": "2026-12-30T04:10:50.079Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:12:44.344Z",
+   "lastAttempt": "2026-12-31T04:12:44.344Z",
+   "status": "ok",
+   "error": null
   },
   "tv.juro-nova-mf-tv-allvany.13400": {
    "url": "https://jurobutor.hu/termek/nova-mf-tv-allvany/",
@@ -4904,9 +4905,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-29T04:21:54.594Z",
-   "lastAttempt": "2026-12-30T04:10:48.935Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:12:33.801Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "tv.juro-silver-bl-tv-allvany.13414": {
    "url": "https://jurobutor.hu/termek/silver-bl-tv-allvany/",
@@ -4917,9 +4918,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-29T04:21:52.619Z",
-   "lastAttempt": "2026-12-30T04:10:47.218Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:12:13.436Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "tv.juro-silver-mf-tv-allvany.13418": {
    "url": "https://jurobutor.hu/termek/silver-mf-tv-allvany/",
@@ -4929,10 +4930,10 @@
    "sku": 13418,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-29T04:21:53.279Z",
-   "lastAttempt": "2026-12-30T04:10:47.790Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "checkedAt": "2026-12-31T04:12:23.110Z",
+   "lastAttempt": "2026-12-31T04:12:23.110Z",
+   "status": "ok",
+   "error": null
   },
   "tv.juro-toledo-tv-allvany.13430": {
    "url": "https://jurobutor.hu/termek/toledo-tv-allvany/",
@@ -4943,9 +4944,9 @@
    "availability": "InStock",
    "deliveryMultiple": null,
    "checkedAt": "2026-12-29T04:21:53.937Z",
-   "lastAttempt": "2026-12-30T04:10:48.363Z",
-   "status": "parse_error",
-   "error": "nincs termékadat (JSON-LD Product) az oldalon"
+   "lastAttempt": "2026-12-31T04:12:23.986Z",
+   "status": "http_error",
+   "error": "HTTP 429"
   },
   "tv.malta.185-42": {
    "url": "https://www.moebelix.hu/p/tv-elem-malta-001803031864",
@@ -4956,7 +4957,7 @@
    "availability": null,
    "deliveryMultiple": null,
    "checkedAt": null,
-   "lastAttempt": "2026-12-30T04:06:43.140Z",
+   "lastAttempt": "2026-12-31T04:06:25.826Z",
    "status": "blocked",
    "error": "HTTP 403 — robotszűrő, automatikusan nem ellenőrizhető"
   },
@@ -4968,8 +4969,8 @@
    "sku": 4735,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:12:43.776Z",
-   "lastAttempt": "2026-12-30T04:12:43.776Z",
+   "checkedAt": "2026-12-31T04:15:38.893Z",
+   "lastAttempt": "2026-12-31T04:15:38.893Z",
    "status": "ok",
    "error": null
   },
@@ -4981,8 +4982,8 @@
    "sku": 4844,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:12:41.963Z",
-   "lastAttempt": "2026-12-30T04:12:41.963Z",
+   "checkedAt": "2026-12-31T04:15:37.144Z",
+   "lastAttempt": "2026-12-31T04:15:37.144Z",
    "status": "ok",
    "error": null
   },
@@ -4994,8 +4995,8 @@
    "sku": "004.893.02",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:06:41.803Z",
-   "lastAttempt": "2026-12-30T04:06:41.803Z",
+   "checkedAt": "2026-12-31T04:06:24.512Z",
+   "lastAttempt": "2026-12-31T04:06:24.512Z",
    "status": "ok",
    "error": null
   },
@@ -5007,8 +5008,8 @@
    "sku": "296.294.44",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:47.626Z",
-   "lastAttempt": "2026-12-30T04:08:47.626Z",
+   "checkedAt": "2026-12-31T04:08:34.346Z",
+   "lastAttempt": "2026-12-31T04:08:34.346Z",
    "status": "ok",
    "error": null
   },
@@ -5020,8 +5021,8 @@
    "sku": "096.296.47",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:50.501Z",
-   "lastAttempt": "2026-12-30T04:08:50.501Z",
+   "checkedAt": "2026-12-31T04:08:37.223Z",
+   "lastAttempt": "2026-12-31T04:08:37.223Z",
    "status": "ok",
    "error": null
   },
@@ -5033,8 +5034,8 @@
    "sku": "496.133.43",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:40.633Z",
-   "lastAttempt": "2026-12-30T04:08:40.633Z",
+   "checkedAt": "2026-12-31T04:08:27.082Z",
+   "lastAttempt": "2026-12-31T04:08:27.082Z",
    "status": "ok",
    "error": null
   },
@@ -5046,8 +5047,8 @@
    "sku": "996.294.07",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:46.357Z",
-   "lastAttempt": "2026-12-30T04:08:46.357Z",
+   "checkedAt": "2026-12-31T04:08:32.999Z",
+   "lastAttempt": "2026-12-31T04:08:32.999Z",
    "status": "ok",
    "error": null
   },
@@ -5059,8 +5060,8 @@
    "sku": "596.293.91",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:43.672Z",
-   "lastAttempt": "2026-12-30T04:08:43.672Z",
+   "checkedAt": "2026-12-31T04:08:30.114Z",
+   "lastAttempt": "2026-12-31T04:08:30.114Z",
    "status": "ok",
    "error": null
   },
@@ -5072,8 +5073,8 @@
    "sku": "596.294.28",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:45.077Z",
-   "lastAttempt": "2026-12-30T04:08:45.077Z",
+   "checkedAt": "2026-12-31T04:08:31.672Z",
+   "lastAttempt": "2026-12-31T04:08:31.672Z",
    "status": "ok",
    "error": null
   },
@@ -5085,8 +5086,8 @@
    "sku": "195.466.99",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:42.198Z",
-   "lastAttempt": "2026-12-30T04:08:42.198Z",
+   "checkedAt": "2026-12-31T04:08:28.793Z",
+   "lastAttempt": "2026-12-31T04:08:28.793Z",
    "status": "ok",
    "error": null
   },
@@ -5098,8 +5099,8 @@
    "sku": "096.297.89",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:49.008Z",
-   "lastAttempt": "2026-12-30T04:08:49.008Z",
+   "checkedAt": "2026-12-31T04:08:35.753Z",
+   "lastAttempt": "2026-12-31T04:08:35.753Z",
    "status": "ok",
    "error": null
   },
@@ -5111,8 +5112,8 @@
    "sku": "303.097.81",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:21.561Z",
-   "lastAttempt": "2026-12-30T04:08:21.561Z",
+   "checkedAt": "2026-12-31T04:08:06.707Z",
+   "lastAttempt": "2026-12-31T04:08:06.707Z",
    "status": "ok",
    "error": null
   },
@@ -5124,8 +5125,8 @@
    "sku": "605.919.19",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:18.013Z",
-   "lastAttempt": "2026-12-30T04:08:18.013Z",
+   "checkedAt": "2026-12-31T04:08:02.411Z",
+   "lastAttempt": "2026-12-31T04:08:02.411Z",
    "status": "ok",
    "error": null
   },
@@ -5137,8 +5138,8 @@
    "sku": "403.421.34",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:19.094Z",
-   "lastAttempt": "2026-12-30T04:08:19.094Z",
+   "checkedAt": "2026-12-31T04:08:04.043Z",
+   "lastAttempt": "2026-12-31T04:08:04.043Z",
    "status": "ok",
    "error": null
   },
@@ -5150,8 +5151,8 @@
    "sku": "104.709.91",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:16.814Z",
-   "lastAttempt": "2026-12-30T04:08:16.814Z",
+   "checkedAt": "2026-12-31T04:08:01.197Z",
+   "lastAttempt": "2026-12-31T04:08:01.197Z",
    "status": "ok",
    "error": null
   },
@@ -5163,8 +5164,8 @@
    "sku": "104.420.45",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:08:20.423Z",
-   "lastAttempt": "2026-12-30T04:08:20.423Z",
+   "checkedAt": "2026-12-31T04:08:05.482Z",
+   "lastAttempt": "2026-12-31T04:08:05.482Z",
    "status": "ok",
    "error": null
   },
@@ -5176,8 +5177,8 @@
    "sku": "404.079.22",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:06.760Z",
-   "lastAttempt": "2026-12-30T04:07:06.760Z",
+   "checkedAt": "2026-12-31T04:06:50.452Z",
+   "lastAttempt": "2026-12-31T04:06:50.452Z",
    "status": "ok",
    "error": null
   },
@@ -5189,8 +5190,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:30.247Z",
-   "lastAttempt": "2026-12-30T04:14:30.247Z",
+   "checkedAt": "2026-12-31T04:17:30.787Z",
+   "lastAttempt": "2026-12-31T04:17:30.787Z",
    "status": "ok",
    "error": null
   },
@@ -5202,8 +5203,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:26.242Z",
-   "lastAttempt": "2026-12-30T04:14:26.242Z",
+   "checkedAt": "2026-12-31T04:17:27.192Z",
+   "lastAttempt": "2026-12-31T04:17:27.192Z",
    "status": "ok",
    "error": null
   },
@@ -5215,8 +5216,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:22.510Z",
-   "lastAttempt": "2026-12-30T04:14:22.510Z",
+   "checkedAt": "2026-12-31T04:17:23.354Z",
+   "lastAttempt": "2026-12-31T04:17:23.354Z",
    "status": "ok",
    "error": null
   },
@@ -5228,8 +5229,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:24.753Z",
-   "lastAttempt": "2026-12-30T04:14:24.753Z",
+   "checkedAt": "2026-12-31T04:17:25.860Z",
+   "lastAttempt": "2026-12-31T04:17:25.860Z",
    "status": "ok",
    "error": null
   },
@@ -5241,8 +5242,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:29.033Z",
-   "lastAttempt": "2026-12-30T04:14:29.033Z",
+   "checkedAt": "2026-12-31T04:17:29.664Z",
+   "lastAttempt": "2026-12-31T04:17:29.664Z",
    "status": "ok",
    "error": null
   },
@@ -5254,8 +5255,8 @@
    "sku": null,
    "availability": null,
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:14:27.804Z",
-   "lastAttempt": "2026-12-30T04:14:27.804Z",
+   "checkedAt": "2026-12-31T04:17:28.544Z",
+   "lastAttempt": "2026-12-31T04:17:28.544Z",
    "status": "ok",
    "error": null
   },
@@ -5267,8 +5268,8 @@
    "sku": "804.372.34",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:04.159Z",
-   "lastAttempt": "2026-12-30T04:07:04.159Z",
+   "checkedAt": "2026-12-31T04:06:47.778Z",
+   "lastAttempt": "2026-12-31T04:06:47.778Z",
    "status": "ok",
    "error": null
   },
@@ -5280,8 +5281,8 @@
    "sku": "004.417.58",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:05.543Z",
-   "lastAttempt": "2026-12-30T04:07:05.543Z",
+   "checkedAt": "2026-12-31T04:06:49.210Z",
+   "lastAttempt": "2026-12-31T04:06:49.210Z",
    "status": "ok",
    "error": null
   },
@@ -5293,8 +5294,8 @@
    "sku": "904.372.38",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:07:07.982Z",
-   "lastAttempt": "2026-12-30T04:07:07.982Z",
+   "checkedAt": "2026-12-31T04:06:51.819Z",
+   "lastAttempt": "2026-12-31T04:06:51.819Z",
    "status": "ok",
    "error": null
   },
@@ -5306,8 +5307,8 @@
    "sku": 4890,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:12:55.620Z",
-   "lastAttempt": "2026-12-30T04:12:55.620Z",
+   "checkedAt": "2026-12-31T04:15:50.075Z",
+   "lastAttempt": "2026-12-31T04:15:50.075Z",
    "status": "ok",
    "error": null
   },
@@ -5319,8 +5320,8 @@
    "sku": 4900,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:05.398Z",
-   "lastAttempt": "2026-12-30T04:13:05.398Z",
+   "checkedAt": "2026-12-31T04:15:58.697Z",
+   "lastAttempt": "2026-12-31T04:15:58.697Z",
    "status": "ok",
    "error": null
   },
@@ -5332,8 +5333,8 @@
    "sku": 4908,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:03.808Z",
-   "lastAttempt": "2026-12-30T04:13:03.808Z",
+   "checkedAt": "2026-12-31T04:15:57.251Z",
+   "lastAttempt": "2026-12-31T04:15:57.251Z",
    "status": "ok",
    "error": null
   },
@@ -5345,8 +5346,8 @@
    "sku": 4905,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:07.149Z",
-   "lastAttempt": "2026-12-30T04:13:07.149Z",
+   "checkedAt": "2026-12-31T04:16:00.422Z",
+   "lastAttempt": "2026-12-31T04:16:00.422Z",
    "status": "ok",
    "error": null
   },
@@ -5358,8 +5359,8 @@
    "sku": 4912,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:13:01.786Z",
-   "lastAttempt": "2026-12-30T04:13:01.786Z",
+   "checkedAt": "2026-12-31T04:15:55.698Z",
+   "lastAttempt": "2026-12-31T04:15:55.698Z",
    "status": "ok",
    "error": null
   },
@@ -5371,8 +5372,8 @@
    "sku": 12201,
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:12:57.491Z",
-   "lastAttempt": "2026-12-30T04:12:57.491Z",
+   "checkedAt": "2026-12-31T04:15:51.384Z",
+   "lastAttempt": "2026-12-31T04:15:51.384Z",
    "status": "ok",
    "error": null
   },
@@ -5384,8 +5385,8 @@
    "sku": "195.758.18",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:10:02.415Z",
-   "lastAttempt": "2026-12-30T04:10:02.415Z",
+   "checkedAt": "2026-12-31T04:09:56.133Z",
+   "lastAttempt": "2026-12-31T04:09:56.133Z",
    "status": "ok",
    "error": null
   },
@@ -5397,8 +5398,8 @@
    "sku": "095.757.86",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:10:01.128Z",
-   "lastAttempt": "2026-12-30T04:10:01.128Z",
+   "checkedAt": "2026-12-31T04:09:54.815Z",
+   "lastAttempt": "2026-12-31T04:09:54.815Z",
    "status": "ok",
    "error": null
   },
@@ -5410,8 +5411,8 @@
    "sku": "193.323.73",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:09:59.766Z",
-   "lastAttempt": "2026-12-30T04:09:59.766Z",
+   "checkedAt": "2026-12-31T04:09:53.469Z",
+   "lastAttempt": "2026-12-31T04:09:53.469Z",
    "status": "ok",
    "error": null
   },
@@ -5423,8 +5424,8 @@
    "sku": "091.581.52",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:10:06.756Z",
-   "lastAttempt": "2026-12-30T04:10:06.756Z",
+   "checkedAt": "2026-12-31T04:10:00.882Z",
+   "lastAttempt": "2026-12-31T04:10:00.882Z",
    "status": "ok",
    "error": null
   },
@@ -5436,8 +5437,8 @@
    "sku": "991.579.02",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:10:05.337Z",
-   "lastAttempt": "2026-12-30T04:10:05.337Z",
+   "checkedAt": "2026-12-31T04:09:59.432Z",
+   "lastAttempt": "2026-12-31T04:09:59.432Z",
    "status": "ok",
    "error": null
   },
@@ -5449,8 +5450,8 @@
    "sku": "696.028.95",
    "availability": "InStock",
    "deliveryMultiple": null,
-   "checkedAt": "2026-12-30T04:10:03.781Z",
-   "lastAttempt": "2026-12-30T04:10:03.781Z",
+   "checkedAt": "2026-12-31T04:09:57.932Z",
+   "lastAttempt": "2026-12-31T04:09:57.932Z",
    "status": "ok",
    "error": null
   }
