@@ -2,7 +2,7 @@
 // A minta-oldalak a valódi IKEA / JYSK / XXXL oldalak JSON-LD szerkezetét követik (2026-11-12).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { evaluate, offerPrice, STATUS } from '../tools/store-pages.mjs';
+import { fetchWithRetry, retryAfterMs, evaluate, offerPrice, STATUS } from '../tools/store-pages.mjs';
 
 const ld = obj => `<html><head><script type="application/ld+json">${JSON.stringify(obj)}</script></head><body></body></html>`;
 const page = (url, html, status = 200, finalUrl = url) => ({ status, finalUrl, chain: [{ url, status }], html });
@@ -106,4 +106,15 @@ test('Mömax: ha egyszer elérhető, a termékkód egyezése kell', () => {
 test('Hálózati hiba / időtúllépés → network_error', () => {
   const r = evaluate('ikea', IKEA_URL, { status: 0, finalUrl: IKEA_URL, chain: [], html: '', error: 'időtúllépés' }, NOW);
   assert.equal(r.status, STATUS.NETWORK); assert.equal(r.price, null);
+});
+
+test('429 (túl sok kérés): a bolt által kért ideig várunk, egyszer próbáljuk újra, túl hosszú várakozásnál feladjuk', async () => {
+  const real = globalThis.fetch; let calls = 0, retry = '0', until = 1;
+  globalThis.fetch = async () => { calls++; return new Response('x', { status: calls <= until ? 429 : 200, headers: { 'retry-after': retry } }); };
+  try {
+    let p = await fetchWithRetry('https://jurobutor.hu/termek/a/'); assert.deepEqual([p.status, p.attempts, calls], [200, 2, 2]);
+    calls = 0; until = 99; p = await fetchWithRetry('https://jurobutor.hu/termek/a/'); assert.deepEqual([p.status, p.attempts, calls], [429, 2, 2]);
+    calls = 0; retry = '3600'; p = await fetchWithRetry('https://jurobutor.hu/termek/a/'); assert.deepEqual([p.status, p.attempts, calls], [429, 1, 1]);
+  } finally { globalThis.fetch = real; }
+  assert.equal(retryAfterMs('30'), 30000); assert.equal(retryAfterMs(null), null); assert.equal(retryAfterMs('hamarosan'), null);
 });
