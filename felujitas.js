@@ -58,9 +58,16 @@
     ['redony','Redőny, árnyékoló','db',[57000,90000,203000],'','osszesito',HB+'tudastar/ablakcsere-arak-2026-munkadij-anyag-panel-csaladi-haz','redőny ablakra','pl. 120x150 cm'],
     ['klima','Klíma a nappaliba, szereléssel','db',[280000,380000,550000],'k','becsles','']
   ].map(a=>({id:a[0],nev:a[1],egys:a[2],ar:a[3],szint:a[4],forras:a[5],url:a[6],keres:a[7]||'',meret:a[8]||''}));
+  // Csak egyes lakásoknál kell, ezért alapból ki van kapcsolva; mindkét számolásban ott van. Az ár anyaggal és munkadíjjal értendő.
+  const EXTRA=[
+    ['falbontas','Válaszfal bontása, elszállítással','m²',[10000,10750,11500],M+'falbontas-falattores-arak'],
+    ['kivaltas','Nyílás teherhordó falba gerendával, statikai tervvel','db',[725000,760000,795000],M+'falbontas-falattores-arak'],
+    ['konvektor','Gázkonvektor leszerelése, a gázkiállás megszüntetése','db',[27500,28750,30000],M+'konvektorrol-kozponti-futesre'],
+    ['kozpontifutes','Központi fűtés konvektor helyett: kazán, csövek, radiátorok, gázterv','db',[3680000,3850000,4020000],M+'konvektorrol-kozponti-futesre']
+  ].map(a=>({id:a[0],nev:a[1],egys:a[2],ar:a[3],szint:'',forras:'hirdetett',url:a[4],keres:'',meret:''}));
   const BATH=['furdolap','zuhany','kad','mosdo','tukor','csap'];   // ezek helyett állhat egyetlen összeg: furdoanyag
   const MODES=[['sajat','Saját brigád, én veszem az anyagot'],['kulcs','Kivitelező, anyaggal együtt']];
-  const ALL=ITEMS.concat(OWN);
+  const ALL=ITEMS.concat(OWN,EXTRA);
   // Az Allegro ajánlatkereső API-jához új app nem kap hozzáférést, ezért a keresést nyitjuk meg (docs/haz.md)
   const allegro=(i,m)=>i&&i.keres?'https://allegro.hu/kereses?string='+encodeURIComponent((i.keres+' '+(m||'')).trim()):'';
   const ALLEGRO_FOTO='https://allegro.hu/kereses/kep-alapjan';
@@ -84,7 +91,7 @@
     // amerikai konyha: a nappaliban vagy az étkezőben van a konyha is · volt: mi van most ott, amiből a szoba lesz
     const kony=N(r=>r.room==='konyha'||r.konyha), bath=S(r=>r.room==='furdo'), moved=rooms.some(r=>r.volt&&r.volt!==r.room&&(r.volt==='konyha'||r.room==='konyha'||WET.includes(r.room)));
     const tiles=rooms.filter(r=>r.room==='furdo').reduce((n,r)=>n+2*(r.w+r.h)*hei*.9,0);
-    const own={munkadij:r1(area),sitt:area?1:0,atallas:moved?1:0,villanyanyag:r1(area),vizanyag:r1(area),furdoanyag:N(r=>r.room==='furdo'),furdolap:Math.round((tiles+bath)*1.1),zuhany:N(r=>r.room==='furdo'),kad:N(r=>r.room==='furdo'),vizmelegito:area?1:0,redony:rooms.reduce((n,r)=>n+(WINDOW[r.room]||0),0),mosdo:N(r=>r.room==='furdo'),tukor:N(r=>r.room==='furdo'),
+    const own={falbontas:10,kivaltas:1,konvektor:N(r=>['nappali','haloszoba','gyerek','vendeg','dolgozo','konyha'].includes(r.room)),kozpontifutes:1,munkadij:r1(area),sitt:area?1:0,atallas:moved?1:0,villanyanyag:r1(area),vizanyag:r1(area),furdoanyag:N(r=>r.room==='furdo'),furdolap:Math.round((tiles+bath)*1.1),zuhany:N(r=>r.room==='furdo'),kad:N(r=>r.room==='furdo'),vizmelegito:area?1:0,redony:rooms.reduce((n,r)=>n+(WINDOW[r.room]||0),0),mosdo:N(r=>r.room==='furdo'),tukor:N(r=>r.room==='furdo'),
       wcszett:N(r=>r.room==='wc')||Math.min(1,N(r=>r.room==='furdo')),csap:N(r=>r.room==='furdo'),konyhabutorfm:kony*3,konyhagep:kony,padloanyag:r1(S(r=>!WET.includes(r.room)&&!TILE.includes(r.room))*1.1),lapanyag:r1(S(r=>TILE.includes(r.room))*1.1),festekanyag:Math.round(walls+area),gipszkarton:r1(area),
       tapeta:N(r=>['nappali','haloszoba','gyerek','vendeg'].includes(r.room)),falipanel:Math.min(1,N(r=>r.room==='nappali')),lampa:rooms.length,beltajto:rooms.length,bejarati:area?1:0,ablakcsere:rooms.reduce((n,r)=>n+(WINDOW[r.room]||0),0),radiator:N(r=>WINDOW[r.room]),klima:Math.min(1,N(r=>r.room==='nappali'))};
     return {...own,area:r1(area),bontas:r1(area),aljzat:r1(area),villany:r1(area),viz:r1(area),futes:area?1:0,furdo:N(r=>r.room==='furdo'),wc:N(r=>r.room==='wc'),konyha:kony,konyhabutor:kony,
@@ -108,10 +115,10 @@
   function works(d,rooms,hei,tier,lista){
     const q=quantities(rooms,hei), t=TIERS.indexOf(tier||d.tier), k=LEVELS.find(l=>l[0]===d.szint)[3], L=lista||{}, own=d.mod==='sajat';
     const lump=own&&((d.it.furdoanyag||{}).on!=null?d.it.furdoanyag.on:L.furdoanyag!=null&&k!=='t'&&!BATH.some(i=>(d.it[i]||{}).on));
-    const src=own?OWN.concat(ITEMS.filter(i=>i.haz)):ITEMS;
+    const src=own?OWN.concat(EXTRA,ITEMS.filter(i=>i.haz)):ITEMS.concat(EXTRA), kozponti=(d.it.kozpontifutes||{}).on===true;
     const lines=src.filter(i=>!(i.haz&&d.tipus==='lakas')).map(i=>{ const u=d.it[i.id]||{}, n=u.q!=null?u.q:q[i.id], known=L[i.id]!=null&&!(i.id==='munkadij'&&k==='t');
       const p=u.p!=null?u.p:known?L[i.id]:i.ar[t]*(i.id==='munkadij'&&k==='t'?.25:1);   // tisztasági felújításnál a munka töredéke kell
-      const on=i.id==='furdoanyag'?lump:lump&&BATH.includes(i.id)?false:u.on!=null?u.on:i.szint.includes(k)&&n>0, of=(u.o||[])[u.v], terv=on?Math.round(n*p):0;
+      const on=i.id==='furdoanyag'?lump:lump&&BATH.includes(i.id)||kozponti&&['radiator','futes'].includes(i.id)?false:u.on!=null?u.on:i.szint.includes(k)&&n>0, of=(u.o||[])[u.v], terv=on?Math.round(n*p):0;
       const ajanlat=on&&of&&of.p!=null?Math.round(n*of.p+of.sz):null, teny=on&&u.t!=null?u.t:null;
       return {id:i.id,nev:i.nev,egys:i.egys,q:n,p,on,keres:i.keres||'',meret:i.meret||'',url:i.url,sajat:u.p!=null,forras:u.p!=null?'sajat':known?'tanult':i.forras,terv,ajanlat,teny,total:teny!=null?teny:ajanlat!=null?ajanlat:terv}; });
     const sum=(f,g)=>lines.filter(f).reduce((n,l)=>n+g(l),0), egyeb=d.egyeb.reduce((n,e)=>n+e.p,0), munka=sum(()=>true,l=>l.total)+egyeb;

@@ -89,3 +89,7 @@ test('megosztás: az ajánlatok, a tényleges árak és az átalakítás sem ker
   assert.equal(h.d.it.zuhany.t, 7654321); const { inflateRawSync } = await import('node:zlib'), txt = inflateRawSync(Buffer.from((await H.encode(h, {})).slice(1), 'base64url')).toString();
   assert.ok(!/7654321|1234567|TITKOS|konyha/.test(txt));
 });
+test('falbontás és központi fűtés: alapból ki, bekapcsolva a radiátor nem számít kétszer', () => {
+  for (const mod of ['sajat', 'kulcs']) { const a = F.works(own({ mod }), ROOMS, 2.5), b = F.works(own({ mod, it: { kozpontifutes: { on: true }, falbontas: { on: true, q: 6 }, radiator: { on: true }, futes: { on: true } } }), ROOMS, 2.5);
+    assert.ok(!line(a, 'falbontas').on && !line(a, 'kozpontifutes').on); assert.equal(line(b, 'falbontas').total, 64500); assert.ok(!(line(b, 'radiator') || line(b, 'futes')).on && line(b, 'kozpontifutes').on); }
+});
