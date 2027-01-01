@@ -3,8 +3,8 @@
 // A kamera számolása: foto-kamera.js. A bútorok helye, mérete, ára az app.js tervéből jön (window.DRFoto.mount → api.scene()).
 // Ami itt látszik, méretarányos vázlat a termék méretével és színével — nem a termék fotója. Ezt a felület és a letöltött kép is kiírja.
 import * as THREE from 'three';
-import { build, slab, blob, gl } from './butor3d.js?v=dreamr-v31';
-import { calibrate, project, toFloor, viewMatrix, fovY, wallFrame, bestWall, frontOf } from './foto-kamera.js?v=dreamr-v31';
+import { build, slab, blob, gl } from './butor3d.js?v=dreamr-v34';
+import { calibrate, project, toFloor, viewMatrix, fovY, wallFrame, bestWall, frontOf } from './foto-kamera.js?v=dreamr-v34';
 
 const TXT = {
   hu: {

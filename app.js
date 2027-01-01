@@ -1,9 +1,11 @@
   // O03: ha ez a program más kiadásból jön, mint a HTML (gyorsítótár frissítés után), egyszer újratöltjük az oldalt
-  if(DRCatalog.staleBuild&&DRCatalog.staleBuild('dreamr-v31')) throw new Error('DREAMR: új kiadás — az oldal újratöltődik');
+  if(DRCatalog.staleBuild&&DRCatalog.staleBuild('dreamr-v34')) throw new Error('DREAMR: új kiadás — az oldal újratöltődik');
   // ---- KATALÓGUS (3. szakasz, C01) ----
   // A termékadat a data/catalog.json-ban él (séma: schemas/product.schema.json). A catalog.js tölti be,
   // és csak utána indítja ezt a fájlt. Termék felvétele vagy módosítása nem igényli az app logikájának módosítását.
   const CAT=DRCatalog.current;
+  // Egyszerű ház-felület (haz.js, docs/haz.md): ugyanez a motor, másik képernyő. A hatoldalas felület ilyenkor nem rajzol.
+  const HAZ=window.DRHaz&&window.DRHaz.on?window.DRHaz:null;
   const META={}; Object.entries(CAT.categories).forEach(([id,c])=>META[id]={cat:c.label.hu,icon:c.icon,floor:c.floor,plan:c.plan});
   let PRICE_DATE='2026-08-29'; // az árellenőrzés dátuma — a prices.json betöltése automatikusan frissíti
   let PRICE_DATE_HU='2026. augusztus 29-i', PRICE_DATE_EN='29 August 2026';
@@ -923,6 +925,11 @@
       return {it,n,total:ln?ln.total:offerPrice(it,n),all,others:all.filter(x=>x.store!==it.store)};
     }).filter(Boolean);
   }
+  // Egy tétel összes cserélhető darabja (megfelelő, ellenőrzött árú, beférő), ár szerint — a ház-felület cserelistája
+  function offersFor(id){
+    const it=curItems().find(x=>x.id===id); if(!it) return []; const ln=lastCost&&lastCost.lines.find(l=>l.id===id), n=ln?(ln.placed!=null?ln.placed:ln.requested):qtyFor(id);
+    return it.allowed.filter(i=>{ const o=it.options[i]; return o.vid!==it.vid&&!isGone(o)&&isVerified(o)&&itemFit(o,id).fits&&RECO.sameUse(o,it); }).map(idx=>({idx,o:it.options[idx],total:offerPrice(it.options[idx],n||1)})).filter(x=>x.total!=null).sort((a,b)=>a.total-b.total);
+  }
   let oneUndo=null, stOpen=null;
   const planSig=()=>JSON.stringify([state.room,state.style,state.sel]);
   // Egy bolt (vagy a legolcsóbb összeállítás) átvétele a tervbe; egy gombbal visszavonható.
@@ -975,7 +982,7 @@
   function fotoShow(on){ const h=document.getElementById('lvFoto'), e=document.getElementById('lvFotoEmpty'); if(h) h.hidden=!on; if(e) e.hidden=on; }
   async function fotoStart(run){
     fotoErr(''); const btns=[document.getElementById('lvPhotoBtn'),document.getElementById('lvSampleBtn')]; btns.forEach(b=>{ if(b) b.disabled=true; });
-    try{ if(!fotoLib) fotoLib=import('./fotonezet.js?v=dreamr-v31').catch(e=>{ fotoLib=null; throw e; });
+    try{ if(!fotoLib) fotoLib=import('./fotonezet.js?v=dreamr-v34').catch(e=>{ fotoLib=null; throw e; });
       await fotoLib; if(!window.DRFoto.mount(document.getElementById('lvFoto'),fotoApi)) return;
       if(await run(window.DRFoto)) fotoShow(true); }
     catch(e){ console.error('DREAMR fotó:',e); fotoErr(t('lvPhotoFail')); }
@@ -1563,6 +1570,7 @@
   }
   let draftRestored=false, draftTimer=null;
   function render(){
+    if(HAZ){ HAZ.render(); return; }
     const fk=focusKey();
     renderCore(); renderPages();
     sizeCheck(); renderGuide(); updateNudge(); if(typeof priceLoadNote==='function') priceLoadNote();
@@ -1609,7 +1617,7 @@
   function renderJ3(fromRot){
     const host=document.getElementById('lv3dHost'); if(!host||lvMode!=='3d') return;
     document.querySelectorAll('[data-j3view]').forEach(b=>{ const on=b.dataset.j3view===j3.view; b.classList.toggle('sel',on); b.setAttribute('aria-pressed',String(on)); });
-    if(!j3Lib) j3Lib=import('./szoba3d.js?v=dreamr-v31').then(()=>{ j3Ok=true; }).catch(e=>{ console.warn('DREAMR 3D:',e); j3Ok=false; }).then(()=>renderJ3());
+    if(!j3Lib) j3Lib=import('./szoba3d.js?v=dreamr-v34').then(()=>{ j3Ok=true; }).catch(e=>{ console.warn('DREAMR 3D:',e); j3Ok=false; }).then(()=>renderJ3());
     if(j3Ok===null){ if(!host.firstChild) host.innerHTML='<p class="j3-wait" role="status">'+t('j3Wait')+'</p>'; return; }
     if(j3Ok) try{
       const drawn=drawnList(), items=placements3D(len(),wid(),drawn), lay=runLayout(len(),wid(),drawn), ids={curtain:1,cushion:1,vase:1};
@@ -2094,7 +2102,7 @@
   let lib3D=null;
   function load3D(){
     if(window.HV3D) return Promise.resolve(true);
-    if(!lib3D) lib3D=import('./viewer3d.js?v=dreamr-v31').then(()=>!!window.HV3D).catch(e=>{ console.warn('DREAMR 3D:',e); lib3D=null; return false; });
+    if(!lib3D) lib3D=import('./viewer3d.js?v=dreamr-v34').then(()=>!!window.HV3D).catch(e=>{ console.warn('DREAMR 3D:',e); lib3D=null; return false; });
     return lib3D;
   }
   const v3b=document.getElementById('view3dBtn');
@@ -2562,7 +2570,7 @@
   loadHouse();
   // U05: a legutóbbi (nem mentett) terv visszatöltése, ha nincs megosztott link — a bevitt adat nem vész el
   const DRAFT_KEY='dreamr-draft';
-  if(!/^#c=/.test(location.hash)){ try{ const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null'); if(d&&d.room&&d.style){ loadRoom({config:d,noNav:true}); draftRestored=true; } }catch(e){ console.warn('DREAMR piszkozat:',e); } }
+  if(!HAZ&&!/^#c=/.test(location.hash)){ try{ const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null'); if(d&&d.room&&d.style){ loadRoom({config:d,noNav:true}); draftRestored=true; } }catch(e){ console.warn('DREAMR piszkozat:',e); } }
   loadFromHash();
   // O06: a súgóoldal közvetlen linkje az adatkezelési ablakra (sugo.html → ./#adatkezeles)
   if(location.hash==='#adatkezeles') setTimeout(openPrivacy,0);
@@ -2749,4 +2757,22 @@
     if(priceLoadFailed){ el.innerHTML=`${t('priceLoadFail')} <button type="button" class="linkbtn" id="priceRetry">${t('priceRetry')}</button>`; el.querySelector('#priceRetry').onclick=()=>{ el.textContent='…'; loadPrices(); }; }
   }
   loadPrices();
-  showPlanner();
+  if(!HAZ) showPlanner();
+  else HAZ.start({
+    styles:STYLES,fmt,catName,thumb,dims:dimsText,store:storeShort,url:o=>safeUrl(o.url),ship:shipText,date:()=>PRICE_DATE,roomLabel:id=>ROOM_LABEL[id][0],
+    dark:hex=>{ const n=parseInt(String(hex||'#ffffff').slice(1),16); return ((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000<140; },
+    stamp:()=>PRICE_DATE+'|'+priceDataLoaded+'|'+!!PAINTS,
+    load:c=>{ state.stores=new Set(STORES); if(loadRoom({config:c,noNav:true})===false) throw new Error('a szoba terve nem tölthető be: '+c.room+', '+c.style); }, config:currentConfig, pick:id=>pickTier(id,budTiers()[id]),
+    // egy szoba eredménye: tételek a közös házköltséghez, elrendezés, 3D-jelenet
+    result:()=>{ computeCosts(); const cost=lastCost=currentCost(), lay=runLayout(len(),wid(),drawnList()), items=curItems(), ex={curtain:1,cushion:1,vase:1}, on=it=>fits(it)&&!state.off.has(it.id);
+      const placed=placements3D(len(),wid(),drawnList()), missed=[...new Set([...lay.unplaced.map(u=>u.productId),...items.filter(it=>it.plan&&!fits(it)).map(it=>it.id)])];
+      return {ok:!(state.budgetLog&&!state.budgetLog.ok),cost,paint:cost.totals.paint,inputs:items.filter(on).map(costInput),lines:offerLines(cost),room:lay.room,door:lay.door,placed,unplaced:missed.map(id=>({id})),
+        scene:{room:lay.room,items:placed,tv:tvScreen(lay.placed),door:lay.door,wallHex:state.color==='none'?'#F4F1EA':wallHex(),sky:'#BFE0F7',extras:items.filter(it=>ex[it.category]&&on(it)).map(it=>({kind:it.category,color:finishFor(it)}))}}; },
+    total:(lines,paint)=>DRPricing.compute({lines,mode:state.fulfillment,zone:state.zone,shipping:DRSales.SHIPPING,refInfo,paint:{cost:paint},priceDate:PRICE_DATE}),
+    items:()=>curItems(), price:(o,it)=>{ const l=lastCost&&lastCost.lines.find(x=>x.id===it.id); return l&&l.total!=null?l.total:0; },
+    offers:offersFor,
+    swap:(id,i)=>{ setSel(id,i,'user'); delete state.auto.sel[keyOf(id)]; }, off:(id,on)=>{ state.auto.off=state.auto.off.filter(x=>x!==id); if(on) state.off.add(id); else state.off.delete(id); },
+    select:id=>{ state.selBlock=id; }, selected:()=>state.selBlock, turn:rotateSelected, door:d=>{ state.door={...d}; },
+    plan:()=>buildPlan(len(),wid(),drawnList(),wallHex()), drag:attachDrag, load3d:()=>import('./szoba3d.js?v=dreamr-v34')
+  });
+

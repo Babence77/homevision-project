@@ -1,6 +1,6 @@
 {
- "version": "0.26.0",
- "build": "dreamr-v31",
+ "version": "0.28.1",
+ "build": "dreamr-v34",
  "catalogFormat": "dreamr-catalog/1",
  "channel": "beta",
  "note": "A tools/release.mjs kezeli; kézzel ne írd át. A böngésző ebből tudja, melyik kiadás fut most (O03)."
