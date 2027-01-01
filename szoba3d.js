@@ -1,8 +1,8 @@
 // DREAMR — a Látvány 3D-nézete (Three.js): a szoba és a termékekhez igazított formájú bútorok (butor3d.js + forma.js).
 // Ha a böngésző nem tud WebGL-t, vagy a könyvtár nem tölthető be, az app.js a régi dobozos nézetet mutatja (jelenet3d.js).
 import * as THREE from 'three';
-import { build, slab, blob, gl, material } from './butor3d.js?v=dreamr-v32';
-import { frontOf } from './foto-kamera.js?v=dreamr-v32';
+import { build, slab, blob, gl, material } from './butor3d.js?v=dreamr-v33';
+import { frontOf } from './foto-kamera.js?v=dreamr-v33';
 
 const YAW = { down: 0, up: Math.PI, right: Math.PI / 2, left: -Math.PI / 2 };
 let S = null;   // { host, cv, key, scene, roots, walls, rot, tilt, opt, raf }

@@ -1,5 +1,5 @@
   // O03: ha ez a program más kiadásból jön, mint a HTML (gyorsítótár frissítés után), egyszer újratöltjük az oldalt
-  if(DRCatalog.staleBuild&&DRCatalog.staleBuild('dreamr-v32')) throw new Error('DREAMR: új kiadás — az oldal újratöltődik');
+  if(DRCatalog.staleBuild&&DRCatalog.staleBuild('dreamr-v33')) throw new Error('DREAMR: új kiadás — az oldal újratöltődik');
   // ---- KATALÓGUS (3. szakasz, C01) ----
   // A termékadat a data/catalog.json-ban él (séma: schemas/product.schema.json). A catalog.js tölti be,
   // és csak utána indítja ezt a fájlt. Termék felvétele vagy módosítása nem igényli az app logikájának módosítását.
@@ -982,7 +982,7 @@
   function fotoShow(on){ const h=document.getElementById('lvFoto'), e=document.getElementById('lvFotoEmpty'); if(h) h.hidden=!on; if(e) e.hidden=on; }
   async function fotoStart(run){
     fotoErr(''); const btns=[document.getElementById('lvPhotoBtn'),document.getElementById('lvSampleBtn')]; btns.forEach(b=>{ if(b) b.disabled=true; });
-    try{ if(!fotoLib) fotoLib=import('./fotonezet.js?v=dreamr-v32').catch(e=>{ fotoLib=null; throw e; });
+    try{ if(!fotoLib) fotoLib=import('./fotonezet.js?v=dreamr-v33').catch(e=>{ fotoLib=null; throw e; });
       await fotoLib; if(!window.DRFoto.mount(document.getElementById('lvFoto'),fotoApi)) return;
       if(await run(window.DRFoto)) fotoShow(true); }
     catch(e){ console.error('DREAMR fotó:',e); fotoErr(t('lvPhotoFail')); }
@@ -1617,7 +1617,7 @@
   function renderJ3(fromRot){
     const host=document.getElementById('lv3dHost'); if(!host||lvMode!=='3d') return;
     document.querySelectorAll('[data-j3view]').forEach(b=>{ const on=b.dataset.j3view===j3.view; b.classList.toggle('sel',on); b.setAttribute('aria-pressed',String(on)); });
-    if(!j3Lib) j3Lib=import('./szoba3d.js?v=dreamr-v32').then(()=>{ j3Ok=true; }).catch(e=>{ console.warn('DREAMR 3D:',e); j3Ok=false; }).then(()=>renderJ3());
+    if(!j3Lib) j3Lib=import('./szoba3d.js?v=dreamr-v33').then(()=>{ j3Ok=true; }).catch(e=>{ console.warn('DREAMR 3D:',e); j3Ok=false; }).then(()=>renderJ3());
     if(j3Ok===null){ if(!host.firstChild) host.innerHTML='<p class="j3-wait" role="status">'+t('j3Wait')+'</p>'; return; }
     if(j3Ok) try{
       const drawn=drawnList(), items=placements3D(len(),wid(),drawn), lay=runLayout(len(),wid(),drawn), ids={curtain:1,cushion:1,vase:1};
@@ -2102,7 +2102,7 @@
   let lib3D=null;
   function load3D(){
     if(window.HV3D) return Promise.resolve(true);
-    if(!lib3D) lib3D=import('./viewer3d.js?v=dreamr-v32').then(()=>!!window.HV3D).catch(e=>{ console.warn('DREAMR 3D:',e); lib3D=null; return false; });
+    if(!lib3D) lib3D=import('./viewer3d.js?v=dreamr-v33').then(()=>!!window.HV3D).catch(e=>{ console.warn('DREAMR 3D:',e); lib3D=null; return false; });
     return lib3D;
   }
   const v3b=document.getElementById('view3dBtn');
@@ -2773,6 +2773,6 @@
     offers:offersFor,
     swap:(id,i)=>{ setSel(id,i,'user'); delete state.auto.sel[keyOf(id)]; }, off:(id,on)=>{ state.auto.off=state.auto.off.filter(x=>x!==id); if(on) state.off.add(id); else state.off.delete(id); },
     select:id=>{ state.selBlock=id; }, selected:()=>state.selBlock, turn:rotateSelected, door:d=>{ state.door={...d}; },
-    plan:()=>buildPlan(len(),wid(),drawnList(),wallHex()), drag:attachDrag, load3d:()=>import('./szoba3d.js?v=dreamr-v32')
+    plan:()=>buildPlan(len(),wid(),drawnList(),wallHex()), drag:attachDrag, load3d:()=>import('./szoba3d.js?v=dreamr-v33')
   });
 
